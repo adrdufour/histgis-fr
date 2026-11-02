@@ -4319,6 +4319,31 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   1985-01-01 I 1 271,7 ha et II 1 113,0 ha, comme en 1995 et 2012. De 1973 à 1982, la ville manque
   sur la carte. Fichiers : `cartes/sorties/decoupe_vendome/`.
 
+## Roanne (42187)
+
+### 156. Roanne-Sud absent de 1973 à 1985 : Riorges et Villerest restent à Roanne-Nord, la ville sans canton
+
+- **Source** : décret n° 73-662 du 13 juillet 1973, art. 4 (JO du 17 juillet 1973,
+  `jorf_txt/JORF_19730717_164_col.txt` l. 2117-2140) : le canton de Roanne est divisé en
+  Roanne-Nord (Briennon, Mably, La Bénisson-Dieu et la ville au nord de la rue Pierre-Semard, de la
+  voie ferrée et du Renaison, plus la rive droite de la Loire) et Roanne-Sud (Pouilly-les-Nonains,
+  Saint-Léger-sur-Roanne, Riorges, Villerest, Saint-Maurice-sur-Loire, Saint-Jean-le-Puy,
+  Villemontais, Lentigny, Ouches et le reste de la ville).
+- **Base** : la ville (`29290`) est à 4216 jusqu'au 1973-09-23, puis n'a **aucune appartenance**
+  jusqu'au 1985-03-10, date où commencent `29290#4216` (Roanne-Nord) et `29290#4234`
+  (Roanne-Sud). Riorges (42184) et Villerest (42332) sont à **4216** (Nord) de 1973 au 1985-03-10,
+  puis à 4234 : Roanne-Sud ne commence qu'en 1985 dans la base. Les autres communes du Sud sont à
+  vérifier de la même façon (Pouilly-les-Nonains, Saint-Léger, Saint-Maurice-sur-Loire,
+  Saint-Jean-le-Puy, Villemontais, Lentigny, Ouches). Le nom « Roanne-Nord » de 4216 ne commence
+  qu'en 1999.
+- **À inscrire** : l'unité 4234 (Roanne-Sud) et ses neuf communes dès le 1973-09-23 ;
+  `29290#4216` et `29290#4234` du 1973-09-23 au 1985-03-10 ; le nom Roanne-Nord pour 4216 dès le
+  1973-09-23.
+- **Déjà écrit** (2 novembre 2026) : `42187-1973-nord-sud`, du 1973-09-23 au 2013-01-01, ancres
+  non datées Nord `POINT(783500 6551500)` et `POINT(782258 6547171)` (bande de rive droite au
+  sud-ouest, 10,8 ha), Sud `POINT(782000 6547900)`. `carte_coupe_ville` rend déjà au 1975-01-01
+  Nord 1 230,6 ha et Sud 379,4 ha, comme en 1990 et 2012. Fichiers : `cartes/sorties/decoupe_roanne/`.
+
 ---
 
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions

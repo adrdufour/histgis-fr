@@ -1287,6 +1287,15 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   'LGV'`) quand elle est postérieure au décret. La ligne finit exactement sur le contour, si bien
   que `ST_Split` ne coupe pas pour les contrôles maison : `ST_Difference(cible,
   ST_Buffer(chaine_entiere, 0.05))` avec la chaîne non coupée, qui déborde.
+- **« Les quartiers sur la rive droite » sans que la rivière soit nommée comme limite** (Roanne,
+  2 novembre 2026) : toute la rive droite va au canton, donc l'axe de la rivière est la limite en
+  amont du confluent où le texte la quitte. Le contour peut couper la rivière (Roanne : l'axe sort
+  de la commune sur 150 m) et isoler une bande de rive droite : une seconde ancre pour le même
+  canton. Garder dans la ligne le tronçon hors commune ; `98` le tolère.
+- **Polygoniser soi-même pour compter des logements est trompeur** : `ST_Difference(cible,
+  ST_Buffer(ligne, 0.05))` a soudé à Roanne une bande que `pose_coupe.py` sépare (calage à 1 m).
+  Un tampon de 1,5 m rend les mêmes morceaux. Et un `sum(ST_Area)` sur une jointure avec les
+  bâtiments compte l'aire autant de fois qu'il y a de bâtiments.
 - **`--ecrire` pendant l'export d'une autre session sur d'autres départements** (1er novembre 2026) :
   l'écriture et la recette ont fini sans erreur, et l'export a continué. Ne pas arrêter un export
   qui n'est pas le sien.
