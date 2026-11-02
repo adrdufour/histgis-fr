@@ -4344,6 +4344,26 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   sud-ouest, 10,8 ha), Sud `POINT(782000 6547900)`. `carte_coupe_ville` rend déjà au 1975-01-01
   Nord 1 230,6 ha et Sud 379,4 ha, comme en 1990 et 2012. Fichiers : `cartes/sorties/decoupe_roanne/`.
 
+## Saint-Chamond (42207)
+
+### 157. Saint-Chamond sans canton de 1973 à 1985
+
+- **Sources** : décret n° 73-662 du 13 juillet 1973, art. 2 (JO du 17 juillet 1973,
+  `jorf_txt/JORF_19730717_164_col.txt` l. 2080-2086) : canton de Saint-Chamond = Saint-Chamond
+  et La Valla-en-Gier. Puis décret n° 84-1229 du 24 décembre 1984 (JO du 30 décembre 1984,
+  `jorf_txt/JORF_19841230_305_col.txt` l. 14808-14840) : Saint-Chamond-Nord (la ville au nord d'une
+  ligne de voies, sans commune rurale), le reste devenant Saint-Chamond-Sud.
+- **Base** : la ville (`30852`) est à 4218 jusqu'au 1973-09-23, puis n'a **aucune appartenance**
+  jusqu'au 1985-03-10, date où commencent `30852#4218` et `30852#4240`. La Valla-en-Gier (42322)
+  est bien à 4218 sans interruption. 4218 s'appelle « Saint-Chamond » jusqu'en 1999, et
+  « Saint-Chamond-Sud » ensuite.
+- **À inscrire** : la ville entière à 4218 du 1973-09-23 au 1985-03-10 ; le nom Saint-Chamond-Sud
+  pour 4218 dès le 1985-03-10.
+- **Déjà écrit** (2 novembre 2026) : `42207-1985-nord-sud`, du 1985-03-10 au 2013-01-01, rognée à
+  10 m, ancres non datées Nord `POINT(816500 6490000)`, Sud `POINT(817000 6483500)`. Recette
+  conforme (Nord 2 444,4 ha, Sud 3 067,4 ha). De 1973 à 1985, la ville manque sur la carte.
+  Fichiers : `cartes/sorties/decoupe_saint_chamond/`.
+
 ---
 
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions

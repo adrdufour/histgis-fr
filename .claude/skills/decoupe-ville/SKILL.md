@@ -1296,6 +1296,18 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   ST_Buffer(ligne, 0.05))` a soudé à Roanne une bande que `pose_coupe.py` sépare (calage à 1 m).
   Un tampon de 1,5 m rend les mêmes morceaux. Et un `sum(ST_Area)` sur une jointure avec les
   bâtiments compte l'aire autant de fois qu'il y a de bâtiments.
+- **Une « route de X » du décret qui n'est plus la voie BAN de ce nom** (Saint-Chamond 1984) : la
+  « route de Saint-Étienne » de la BAN est à 300 m du texte, et le tronçon qui relie la voie
+  précédente à la suivante porte encore « RTE DE SAINT-ETIENNE » en `alias_gauche`, sous un autre
+  nom BAN (esplanade François-Mitterrand). Lister les alias des tronçons entre les deux voies
+  voisines du texte avant de prendre la voie homonyme.
+- **Un texte qui revient sur ses pas** (Saint-Chamond : rue Loubet vers le sud, puis rue Sibert
+  vers le nord) laisse un triangle d'un côté. Le suivre à la lettre et chiffrer le triangle en
+  fermant la sous-chaîne de la ligne par une corde (`ST_MakePolygon(ST_AddPoint(s,
+  ST_StartPoint(s)))`).
+- **Réseau ferré réduit aux voies principales pour `trace_mixte`** : copier les `42207_*` dans
+  un dossier de la découpe, réécrire `<insee>_fer.geojson` avec `-where "nature='Voie ferrée
+  principale'"`, et poser `VOIRIE = "<ce dossier>/"` en tête du script : `trace_mixte` le lit.
 - **`--ecrire` pendant l'export d'une autre session sur d'autres départements** (1er novembre 2026) :
   l'écriture et la recette ont fini sans erreur, et l'export a continué. Ne pas arrêter un export
   qui n'est pas le sien.
