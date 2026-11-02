@@ -1281,6 +1281,12 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   vaut rien ici ; le dire dans la note plutôt que chercher un point triple.
 - **Pour éprouver hors de `98` une ligne qui finit à 1 m du bord**, `ST_Split` ne coupe pas :
   ajouter un `ST_ShortestLine` au bord pour chaque bout, puis `ST_Difference(cible, ST_Buffer(…, 0.05))`.
+- **« Au Nord de la ligne de chemin de fer X—Y »** (Vendôme, 2 novembre 2026) : lister les
+  tronçons « Voie ferrée principale » à moins de 300 m de la cible avec leurs bouts, les enchaîner
+  à la main (une seule voie en gare), `ST_Intersection` avec la cible. Écarter la LGV (`nature =
+  'LGV'`) quand elle est postérieure au décret. La ligne finit exactement sur le contour, si bien
+  que `ST_Split` ne coupe pas pour les contrôles maison : `ST_Difference(cible,
+  ST_Buffer(chaine_entiere, 0.05))` avec la chaîne non coupée, qui déborde.
 - **`--ecrire` pendant l'export d'une autre session sur d'autres départements** (1er novembre 2026) :
   l'écriture et la recette ont fini sans erreur, et l'export a continué. Ne pas arrêter un export
   qui n'est pas le sien.

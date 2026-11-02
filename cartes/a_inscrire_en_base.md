@@ -4297,6 +4297,28 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Sud 1 006,1 ha, comme en 2000. De 1973 à 1985, la ville manque sur la carte. Fichiers :
   `cartes/sorties/decoupe_romorantin/`.
 
+## Vendôme (41269)
+
+### 155. Vendôme de 1973 à 1992 sans canton, et le 1er canton sous le nom « Vendôme » jusqu'en 1999
+
+- **Source** : décret n° 82-60 du 20 janvier 1982, art. 2 (JO du 22 janvier 1982,
+  `jorf_txt/JORF_19820122_18_col.txt` l. 997-1052) : le canton de Vendôme est divisé en Vendôme-I
+  (Azé, Mazangé, Naveil, Thoré-la-Rochette, Villiers-sur-Loir et la ville au nord de la ligne
+  Tours–Brétigny) et Vendôme-II (Areines, Marcilly-en-Beauce, Meslay, Sainte-Anne, Saint-Ouen,
+  Villerable, Villiersfaux et la ville au sud).
+- **Base** : la ville (`39274`) est à 4124 jusqu'au 1973-09-23, puis n'a **aucune appartenance**
+  jusqu'au 1992-03-22, date où commencent `39274#4124` et `39274#4128`. Les communes rurales sont
+  justes : à 4124 jusqu'au 1982-03-14, puis Areines, Sainte-Anne, Saint-Ouen, Villerable… à 4128
+  (I = 4124, II = 4128). 4124 s'appelle « Vendôme » jusqu'au 1999-01-01, et ne prend le nom
+  « Vendôme 1er Canton » qu'ensuite.
+- **À inscrire** : la ville entière à 4124 du 1973-09-23 au 1982-03-14 ; `39274#4124` et
+  `39274#4128` du 1982-03-14 au 1992-03-22 ; le nom Vendôme-I pour 4124 et Vendôme-II pour 4128
+  dès le 1982-03-14.
+- **Déjà écrit** (2 novembre 2026) : `41269-1982-fer`, du 1982-03-14 au 2013-01-01, ancres non
+  datées I `POINT(553800 6748500)`, II `POINT(556500 6743800)`. `carte_coupe_ville` rend déjà au
+  1985-01-01 I 1 271,7 ha et II 1 113,0 ha, comme en 1995 et 2012. De 1973 à 1982, la ville manque
+  sur la carte. Fichiers : `cartes/sorties/decoupe_vendome/`.
+
 ---
 
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions
