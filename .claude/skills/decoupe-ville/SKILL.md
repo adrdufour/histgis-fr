@@ -1343,3 +1343,14 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   nombreux dans un vieux centre. Avant de chercher une autre lecture, regarder les IRIS : deux IRIS
   « Nord » et « Sud » (WFS, même pour une ville COG) donnaient 45,7 %, et leur limite suivait la
   ligne à 91 %.
+
+- **L'ancienne route nationale garde son nom sur la départementale** (Le Puy, 3 novembre 2026 : la
+  RN 88 de 1973 est l'avenue Foch, l'avenue Baptiste-Marcet et la D188, dont les tronçons portent
+  `nom_collaboratif` « RTE NATIONALE 88 » ; la N88 actuelle est une déviation). `("route", "N88")`
+  prend la déviation et fait 1,7 km de raccords : router sur le nom, pas sur le numéro.
+- **Une ligne du texte qui longe la limite communale** sur quelques centaines de mètres (boulevard
+  Bertrand et Dolaizon contre Vals) pince un canton en deux parts : deux ancres pour la même
+  fraction, pas de `--rogner` (il couperait la ligne en deux).
+- **Un régime posé sur cinq fractions dont deux seulement existent en base** (Le Puy 1973-1985) :
+  avant, la date n'était pas découpée ; après, le tirage rend deux morceaux et perd le reste (519 ha).
+  Le dire dans `a_inscrire_en_base.md` avec l'aire perdue.

@@ -1418,14 +1418,19 @@ et à la reprise sans date connue (Lille, Lyon, Strasbourg, Limoges, Orléans, B
 - **Base** :
   - `28294#4319` (Nord-Ouest) et `#4320` (Sud-Est) de 1870 à 1941 et de 1968 au 23 septembre
     1973 ; rien de 1941 à 1968 ;
-  - rien du 23 septembre 1973 au 10 mars 1985 ; `#4331` Est, `#4332` Ouest, `#4333` Sud-Ouest ne
-    commencent qu'en 1985 ; `#4319` s'appelle encore « Le Puy-Nord-Ouest » de 1985 à 1999 alors
-    que c'est Le Puy-Nord depuis 1973.
+  - du 23 septembre 1973 au 10 mars 1985, `#4319` et `#4320` seuls (sous leurs noms de 1802) ;
+    `#4331` Est, `#4332` Ouest, `#4333` Sud-Ouest ne commencent qu'en 1985 ; `#4319` s'appelle
+    encore « Le Puy-Nord-Ouest » de 1985 à 1999 alors que c'est Le Puy-Nord depuis 1973.
+    Au 1980-01-01 le tirage ne donne que Nord (27,7 ha) et Sud-Est (1 134,9 ha) : 519,4 ha
+    (Est, Ouest, Sud-Ouest) sans fraction.
 - **À inscrire** : les deux fractions de 1941 à 1968 ; les cinq cantons dès 1973.
 - **Tracé** : `43157-1`, 1802-03-16 → 1973-09-23 ; ancres datées Nord-Ouest POINT(769890 6438900)
-  et Sud-Est POINT(769545 6438450). Après 1973 la même ligne sépare Nord et Ouest d'Est, Sud-Est
-  et Sud-Ouest : trois lignes du décret restent à tracer (Nord / Ouest, Est / Sud-Est,
-  Sud-Ouest / Sud-Est).
+  et Sud-Est POINT(769545 6438450). Régime de 1973 posé le 3 novembre 2026, 1973-09-23 →
+  2013-01-01 : `43157-1973-spine` (même WKT que `-1`), `-nord-ouest`, `-est-sudest`,
+  `-sudest-sudouest` ; ancres datées Nord `#4319` POINT(770060 6439016), Ouest `#4332`
+  POINT(769174 6439220), Est `#4331` POINT(770656 6439290), Sud-Est `#4320` POINT(771411 6436558),
+  Sud-Ouest `#4333` POINT(769155 6435712) et POINT(769255 6438271). Elles joueront dès 1973 quand
+  les trois fractions y seront inscrites.
 ---
 
 ## Saint-Étienne (42218)
