@@ -1311,3 +1311,24 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **`--ecrire` pendant l'export d'une autre session sur d'autres départements** (1er novembre 2026) :
   l'écriture et la recette ont fini sans erreur, et l'export a continué. Ne pas arrêter un export
   qui n'est pas le sien.
+
+- **Un boulevard au nom disparu se reconnaît au texte du canton voisin** (Saint-Étienne, 3 novembre
+  2026 : « boulevard du Général-Weygand ») : le Nord-Est-II passe du boulevard directement à la
+  limite de La Talaudière, sans longer Saint-Jean-Bonnefonds ; des deux rues candidates, seule la
+  rue Jean-Rostand aboutit près du point triple (71 m, contre 897 m pour la rue Jean-Huss). Lire
+  les deux descriptions qui bordent la voie avant de choisir.
+- **Un nom écrit en un mot dans la BD TOPO** (« rue de la Harpe » = « Rue de Laharpe ») échappe à
+  une recherche mot à mot : chercher aussi la sous-chaîne sans espace.
+- **Un décret de 1973 qui divise les cantons de 1860** reprend leurs lignes (A-B, C-D) et borne les
+  communes annexées par leurs anciennes limites (« limite de l'ancienne commune de Terrenoire ») :
+  reprendre les WKT anciens sous des `coupe_id` du régime, et les sous-chaînes des lignes de contour
+  déjà posées pour la période d'annexion (`42218-3`, `-5`). Une ligne ancienne prolongée hors de la
+  commune (A-B jusqu'au contour de 1855) se coupe là où elle touche la limite.
+- **Le routeur à voies imposées laisse des épingles aux points de passage** (Saint-Étienne, cinq
+  lignes) : `cartes/sorties/decoupe_saint_etienne/nettoie.py` retire les sommets où la ligne fait
+  demi-tour (angle > 150°), puis `desboucle.py`. Une avenue en lacet (Benoît-Charvet, 312 m) se
+  coupe par sa corde et se chiffre (0,58 ha).
+- **La base de population IRIS 2012 convertie en CSV** a deux lignes d'en-tête : la sixième
+  (index 5) porte les codes (`IRIS`, `COM`, `P12_POP`). Et effacer le CSV dans la même commande
+  que l'extraction, après un `;`, le perd quand l'extraction échoue : plusieurs minutes de conversion
+  à refaire. Enchaîner par `&&`, ou effacer à part.

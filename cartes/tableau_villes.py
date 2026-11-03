@@ -97,7 +97,7 @@ REMARQUES = {
     "37261": "Gaudillère 1801-1956 : la Loire par l'axe du bras nord (îles au Centre) et A-B (rue de la Victoire, boulevards Béranger et Heurteloup), prolongée par le bras sud jusqu'à La Riche (île Simon au Centre, déduction, 16,5 ha). 1973 (D. 73-724, six cantons), 1982 (D. 82-58, Nord dédoublé), 1985 (D. 84-1227, Centre agrandi) au JO, 23 lignes ; Loire prolongée à l'est par l'ancienne limite de Saint-Symphorien (déduction), bras nord du Cher, ancienne ligne des Sables (axe du tram). 1956-1973 non tracé : décret du 4 août 1956 par quartiers, sans limite (plan des lieux). Val-du-Cher et Nord-Ouest absents de la base avant 1985.",
     "38053": "Décret 85-92 (JO 25 janvier 1985), que Gaudillère abrège. Canal du Mouturier absent de la BD TOPO : pris pour le cours aval du Bion (à confirmer). Route d'Italie = avenue Professeur-Tixier (C.D. 54). Stade Berliat, mur sud du CES Pré-Bénit.",
     "38169": "Décret 85-92 (JO 25 janvier 1985), que Gaudillère abrège. Rue Yves-Farge interrompue : 87 m franchis en ligne droite. Boulevard Paul-Langevin suivi par sa chaussée nord-est. La base n'a les fractions qu'à partir de 1998.",
-    "42218": "Gaudillère : A-B (1857-1973, Grand'rue et D1082) et C-D (1860-1973), quatre cantons. Anciennes limites de Terrenoire, Saint-Victor et Rochetaillée posées pour 1969-1973 : morceaux sans ancre (double compte de l'ANR).",
+    "42218": "Gaudillère : A-B (1857-1973, Grand'rue et D1082) et C-D (1860-1973), quatre cantons. Anciennes limites de Terrenoire, Saint-Victor et Rochetaillée posées pour 1969-1973 : morceaux sans ancre (double compte de l'ANR). Décret 73-662 (1973-2013) : neuf cantons, A-B et C-D reprises, sept lignes nouvelles (Weygand = rue Jean-Rostand, Isly = rue André-Ruel, Claude-Martin = rue des Mineurs-de-la-Chana, anciennes limites de Terrenoire et Rochetaillée). Population IRIS à 0,5 point au plus des fractions légales. Base : quatre fractions seulement de 1973 à 1985 (a_inscrire n° 158) ; recette au 1857 sans ancre.",
     "43157": "Gaudillère et décret du 2 août 1973 : limite Nord-Ouest / Sud-Est, posée 1802-1973. Faubourg Saint-Jean, place du Pallet, rue Ronzon ; prolongement par le sentier et le chemin du 18-Août (à confirmer). Les cinq cantons de 1973 restent à tracer.",
     "44109": "Gaudillère 1801-1908 (cinq lignes, six cantons) et 1908-1973 (7e canton = ancien Chantenay au sud des boulevards Ingres et Chabas ; Doulon au 2e). Numéros d'après le plan de 1908-1973.",
     "49007": "Gaudillère 1801-1964 : la Maine (prolongée par la Mayenne, île Saint-Aubin au Nord-Est : déduction) et C-D. Sud-Est = entre la Maine et C-D ; à confirmer (Trélazé touche le morceau du Nord-Est).",
@@ -196,7 +196,7 @@ REMARQUES = {
 # Remarques de REMARQUES révisées après coup (la ville a été reprise) : elles
 # remplacent celle du fichier. N'y mettre que des remarques écrites par ce
 # script, jamais une remarque d'Adrien.
-REVISEES = {"41018", "03185", "03190", "37261", "30007", "31555", "30189", "22278", "21231", "53147", "60057", "62160", "79191", "19272", "65440", "66136", "49328", "72181", "10387", "14258", "15014", "16015", "28085", "34032", "35238", "34172"}
+REVISEES = {"42218", "41018", "03185", "03190", "37261", "30007", "31555", "30189", "22278", "21231", "53147", "60057", "62160", "79191", "19272", "65440", "66136", "49328", "72181", "10387", "14258", "15014", "16015", "28085", "34032", "35238", "34172"}
 
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 NSR = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"

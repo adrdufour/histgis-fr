@@ -1448,6 +1448,41 @@ et à la reprise sans date connue (Lille, Lyon, Strasbourg, Limoges, Orléans, B
   de Terrenoire) et `-4` (contour de Saint-Victor), 1969 → 1973, `-5` (ancienne limite de
   Rochetaillée), 1973. Les trois morceaux annexés restent sans ancre et ne sont pas tirés.
   Points pour Est / Ouest avant 1860 : POINT(810107 6482682) et POINT(808013 6481980).
+
+### 158. Saint-Étienne de 1973 à 1985 : encore quatre fractions, et des noms de 1860 jusqu'en 1999
+
+- **Sources** : décret n° 73-662 du 13 juillet 1973, art. 1er (JO du 17 juillet 1973, p. 7708-7709,
+  `jorf_txt/JORF_19730717_164_col.txt` ; `cantons/communes_coupees_1973_1984.csv`, lignes 48-56) :
+  les quatre cantons sont divisés en neuf, Nord-Est-I et II, Nord-Ouest-I et II, Sud-Est-I à III,
+  Sud-Ouest-I et II. Composition rurale : Nord-Est-II = Saint-Jean-Bonnefonds et
+  Saint-Priest-en-Jarez ; Nord-Ouest-I = Villars ; Nord-Ouest-II = Saint-Genest-Lerpt,
+  Roche-la-Molière et l'ancienne commune de Saint-Victor-sur-Loire ; Sud-Est-I = l'ancienne commune
+  de Rochetaillée ; Nord-Est-I = l'ancienne Terrenoire. Aucun texte ne retouche la ville avant 2015.
+  Populations légales 2011 par fraction : INSEE 2119747, `cartes/sorties/decoupe_roanne/dep42.pdf`.
+- **Base** :
+  - du 1973-09-23 au 1985-03-10, seulement `31635#4219` à `#4222`, sous leurs noms de 1860
+    (Nord-Est, Sud-Est, Nord-Ouest, Sud-Ouest) ; 4219 porte Saint-Jean-Bonnefonds (Nord-Est-II
+    d'après le décret) et 4221 Saint-Genest-Lerpt (Nord-Ouest-II). Les cinq autres fractions
+    (`#4235` à `#4239`) ne commencent qu'au 1985-03-10 ;
+  - du 1985-03-10 au 1999-01-01, les noms ne suivent pas les unités : 4220 s'appelle « Sud-Est »
+    mais porte Saint-Jean-Bonnefonds et Saint-Priest (Nord-Est-II) ; 4222 « Sud-Ouest » porte
+    Roche-la-Molière et Saint-Genest-Lerpt (Nord-Ouest-II) ; 4219 « Nord-Est » (Nord-Est-I) et 4221
+    « Nord-Ouest » (Villars, Nord-Ouest-I). De 1999 à 2013, 4220 s'appelle « Nord-Est-2 », 4221 et
+    4222 « Nord-Ouest » et « Sud-Ouest » ;
+  - les codes INSEE de 2011 confirment la correspondance (19 = NE-1, 20 = NE-2, 21 = NO-1,
+    22 = NO-2, 35 à 37 = SE-1 à 3, 38 et 39 = SO-1 et 2).
+- **À inscrire** : les neuf fractions dès le 1973-09-23, avec les communes rurales du décret ; les
+  noms Nord-Est-I (4219), Nord-Est-II (4220), Nord-Ouest-I (4221), Nord-Ouest-II (4222) dès 1973.
+- **Déjà écrit** (3 novembre 2026) : neuf lignes `42218-1973-*` du 1973-09-23 au 2013-01-01, ancres
+  datées : 4219 `POINT(812761 6482342)`, 4220 `POINT(809800 6485000)`, 4221 `POINT(807600 6485500)`,
+  4222 `POINT(807000 6483500)` et `POINT(799941 6483003)` (Saint-Victor), 4235 `POINT(814269 6479050)`,
+  4236 `POINT(810000 6481500)`, 4237 `POINT(809800 6482600)`, 4238 `POINT(807000 6482000)`,
+  4239 `POINT(808000 6480500)`. De 1973 à 1985, `carte_coupe_ville` tire les quatre fractions de la
+  base sur les morceaux de NE-I, NE-II, NO-I et NO-II (4222 avec Saint-Victor), et les cinq morceaux
+  du sud restent vides. Fichiers : `cartes/sorties/decoupe_saint_etienne/`.
+- **Constaté en passant** : la recette de `98` juge la ville au 1857-01-01, où la base a quatre
+  fractions sous `C42-Saint-Étienne-Est` et `-Ouest` (1815-1863) mais aucune ancre (les ancres de
+  42218-1 et -2 commencent en 1860) : « LIGNE QUI NE FERME PAS », 0 morceau. Antérieur au 3 novembre.
 ---
 
 ## Rennes (35238)
