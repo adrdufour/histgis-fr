@@ -1354,3 +1354,17 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **Un régime posé sur cinq fractions dont deux seulement existent en base** (Le Puy 1973-1985) :
   avant, la date n'était pas découpée ; après, le tirage rend deux morceaux et perd le reste (519 ha).
   Le dire dans `a_inscrire_en_base.md` avec l'aire perdue.
+- **Une grande ville décrite canton par canton, en 1973 puis en 1985** (Nantes, 4 novembre 2026) :
+  tracer chaque limite commune une seule fois (18 lignes pour dix cantons), puis réutiliser les
+  mêmes WKT sous les `coupe_id` du régime suivant, sans les lignes devenues intérieures (le boulevard
+  Schuman au Sud du Cens, la limite V / VI dans Nantes-XI). Le routeur en couches de Toulouse
+  (`decoupe_toulouse/route.py`) se copie tel quel en changeant le préfixe des tables. Les lignes déjà
+  posées pour le régime d'avant (Erdre, canal Saint-Félix, bras de la Madeleine) se reprennent en
+  sous-lignes plutôt que de les retracer.
+- **Des tables `public.<ville>_*` d'un essai antérieur** : `ogr2ogr -nln` sur une table existante
+  AJOUTE les lignes (Nantes : `nantes_voies` doublée). Lister `pg_tables` avant de charger, et
+  prendre un préfixe à soi (`nt_`). Pour réparer : supprimer les `ogc_fid` au-delà du compte d'origine.
+- **Le WFS des bâtiments coupe les grosses réponses** (Nantes, `IncompleteRead` à 2,9 Mo) :
+  télécharger par tuiles (5 × 5) et dédoublonner par `cleabs` (`decoupe_nantes/batiments_tuiles.py`).
+- **La population IRIS 2012 dépasse la légale 2011** (Nantes : +1,3 %) : corriger de ce rapport avant
+  de lire un écart par canton.

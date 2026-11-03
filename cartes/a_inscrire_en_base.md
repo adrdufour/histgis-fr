@@ -1406,6 +1406,20 @@ et à la reprise sans date connue (Lille, Lyon, Strasbourg, Limoges, Orléans, B
   vieille ville, 4e sud, 5e entre B-C et E-F, 6e entre E-F et la Loire, 7e ancien Chantenay.
   Avant 1870 la base n'a pas d'appartenance pour Chantenay et Doulon : la cible les englobe
   (6 564 ha) et le tirage de 1850 est faux ; à corriger avec les appartenances d'avant 1870.
+- **Régimes de 1973 et 1985** (posés le 4 novembre 2026) : décret 73-725 du 23 juillet 1973 (JO du
+  25 juillet, `jorf_txt/JORF_19730725_171_col.txt` l. 2283-2440), dix cantons I à X ; décret 85-130
+  du 29 janvier 1985 (JO du 30 janvier, `JORF_19850130_25_col.txt` l. 2595-2615), Nantes-XI et le
+  Cens entre VI et VII. Lignes `44109-1973-L01` à `-L18` (1973-09-23 → 1985-03-10) et
+  `44109-1985-L01` … `-L21` (19 lignes, 1985-03-10 → 2013-01-01).
+  - **Base de 1973 à 1985** : seulement `12140#4421` à `#4426` (Nantes-2 à 7). Nantes-I
+    (`#4420`), VIII (`#4448`), IX (`#4449`), X (`#4450`) absents : 2 908 ha non tirés au
+    1980-01-01. Ancres datées déjà posées pour eux : I POINT(354931 6690693), VIII
+    POINT(358117 6694814), IX POINT(359250 6691599), X POINT(357158 6686652).
+  - **Atome** : les ancres de 1973 et 1985 sont posées sur `12140#…`, l'atome de Doulon, faute de
+    fractions sur 24557 ; à reprendre si les fractions passent sur 24557 (voir ci-dessus).
+  - **« Nouvelles limites de la commune de Nantes avec celles de Saint-Herblain »** (V et VI,
+    1973) : l'ANR de 24557 n'a qu'un état de 1908 à 2020 ; un échange de territoire vers 1970
+    reste à vérifier.
 ---
 
 ## Le Puy-en-Velay (43157)
