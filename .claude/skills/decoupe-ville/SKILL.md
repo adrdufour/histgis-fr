@@ -1338,3 +1338,8 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   est l'ancien contour ANR de la commune absorbée, partie intérieure ; contrôler qu'il suit ce que
   le texte en dit (rive gauche de l'Allier : 31 m d'écart moyen à l'axe) et que les deux morceaux
   ont les surfaces ANR des deux anciennes communes.
+- **Les logements trompent quand le centre ancien est vide** (Brioude, 3 novembre 2026 : 37,3 % des
+  logements BD TOPO au Nord contre 45,8 % de population légale). Les logements comptent les vacants,
+  nombreux dans un vieux centre. Avant de chercher une autre lecture, regarder les IRIS : deux IRIS
+  « Nord » et « Sud » (WFS, même pour une ville COG) donnaient 45,7 %, et leur limite suivait la
+  ligne à 91 %.

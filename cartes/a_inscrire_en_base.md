@@ -4426,6 +4426,26 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ---
 
+## Brioude (43040)
+
+### 160. Brioude sans canton de 1973 à 1985, et Brioude-Nord sous le nom « Brioude » jusqu'en 1999
+
+- **Sources** : décret n° 84-1230 du 24 décembre 1984, art. 2 (JO du 30 décembre 1984,
+  `jorf_txt/JORF_19841230_305_col.txt` l. 14891-14906) : Brioude-Nord (Saint-Géron,
+  Bournoncle-Saint-Pierre, Cohade, Beaumont, Paulhac, Lamothe, Saint-Beauzire,
+  Saint-Laurent-Chabreuges et la ville au nord d'une ligne de voies), Brioude-Sud (Chaniat,
+  Javaugues, Lavaudieu, Fontannes, Vieille-Brioude, Saint-Just-près-Brioude et le reste de la ville).
+- **Base** : la ville (`5984`) au canton de Brioude (4305) jusqu'au 1973-09-23, puis **aucune
+  appartenance** jusqu'au 1985-03-10, où commencent `5984#4305` et `5984#4334`. 4305 s'appelle
+  « Brioude » jusqu'en 1999 et « Brioude-Nord » ensuite.
+- **À inscrire** : la ville entière à 4305 du 1973-09-23 au 1985-03-10 ; le nom Brioude-Nord pour
+  4305 dès le 1985-03-10.
+- **Déjà écrit** (3 novembre 2026) : `43040-1985-nord-sud`, du 1985-03-10 au 2013-01-01, ancres non
+  datées Nord `POINT(730300 6467500)`, Sud `POINT(730300 6465500)`. Recette conforme (Nord 707,3 ha,
+  Sud 642,4 ha). Fichiers : `cartes/sorties/decoupe_brioude/`.
+
+---
+
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions
 
 Tracé le 3 octobre 2026. Lignes, morceaux, points d'ancre et remarques :
