@@ -4401,6 +4401,31 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ---
 
+## Alleyras (43005)
+
+### 159. Alleyras de 1965 à 1985 : la commune entière à Saugues (1968-1973) ou sans canton
+
+- **Sources** : arrêté préfectoral du 28 décembre 1965 (effet au 1er janvier 1966, `insee_mvt`) :
+  Vabres (43248, rive gauche de l'Allier, canton de Saugues, arrondissement de Brioude) est réunie à
+  Alleyras (rive droite, canton de Cayres, arrondissement du Puy) ; les limites cantonales ne sont
+  pas modifiées (Wikipédia, article Alleyras ; R. Nicolas, *Communes dissoutes de l'arrondissement
+  du Puy*, Cahiers de la Haute-Loire 1996, Gallica bpt6k32056080 f360, avec deux cartes).
+- **Base** : Alleyras (`481`) à Cayres (4306) jusqu'en 1941, puis rien de 1941 à 1968 ; la commune
+  entière à **Saugues** (4325) de 1968 au 1973-09-23 (le COG 1968 la range sous Saugues, ligne
+  marquée « ! » dans `cog1968/communes_1968_fusion.csv`) ; rien de 1973 à 1985 ; les fractions
+  `481#4306` (Cayres) et `481#4325` (Saugues) seulement depuis le 1985-03-10. Vabres (`38531`) à
+  Saugues jusqu'au 1965-01-01.
+- **À inscrire** : `481` à Cayres de 1941 à 1965 ; les deux fractions de 1965 à 1985 (Cayres pour
+  l'ancienne Alleyras, Saugues pour l'ancienne Vabres), en retirant l'appartenance de la commune
+  entière à Saugues de 1968 à 1973.
+- **Déjà écrit** (3 novembre 2026) : `43005-1965-vabres`, l'ancien contour de Vabres (ANR de 38531),
+  du 1965-01-01 au 2013-01-01, source `main`, ancres non datées Cayres `POINT(754320 6423810)`,
+  Saugues `POINT(752381 6423878)`. `carte_coupe_ville` tire déjà les deux fractions en 1970 et en
+  1980 ; en 1968-1973 la commune entière y est aussi, sous Saugues. Fichiers :
+  `cartes/sorties/decoupe_alleyras/`.
+
+---
+
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions
 
 Tracé le 3 octobre 2026. Lignes, morceaux, points d'ancre et remarques :

@@ -1332,3 +1332,9 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   (index 5) porte les codes (`IRIS`, `COM`, `P12_POP`). Et effacer le CSV dans la même commande
   que l'extraction, après un `;`, le perd quand l'extraction échoue : plusieurs minutes de conversion
   à refaire. Enchaîner par `&&`, ou effacer à part.
+- **Une commune rurale coupée par une fusion** (Alleyras, 3 novembre 2026 : Vabres réunie par
+  arrêté du 28 décembre 1965, « les limites cantonales anciennes n'ayant pas été modifiées ») :
+  l'article Wikipédia de la COMMUNE, pas la liste des cantons, donne l'arrêté et la règle. La ligne
+  est l'ancien contour ANR de la commune absorbée, partie intérieure ; contrôler qu'il suit ce que
+  le texte en dit (rive gauche de l'Allier : 31 m d'écart moyen à l'axe) et que les deux morceaux
+  ont les surfaces ANR des deux anciennes communes.
