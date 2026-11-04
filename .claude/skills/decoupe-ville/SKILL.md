@@ -1406,3 +1406,18 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **Un régime absent de la base avec des ancres** (Saint-Nazaire 1973-1985) : `--morceaux N
   --ancres-datees` et les mêmes points d'un régime à l'autre ; les trois passes s'éprouvent à blanc
   d'abord, puis s'écrivent dans un seul script (une recette de `98` par passe).
+
+- **Un transfert de territoire entre communes n'est pas dans `insee_mvt`** (Orléans, 4 novembre
+  2026 : La Source prise à Olivet et Saint-Cyr-en-Val en 1959) : le COG ne note que créations et
+  fusions, et l'ANR peut n'avoir qu'un état (1790-2020) qui contient déjà le territoire transféré.
+  Les lignes n'en souffrent pas, mais le canton qui reçoit ce territoire est trop grand avant la
+  date : le consigner. Une rivière qui est presque partout limite communale peut ne séparer deux
+  cantons que dans l'étranglement qui relie deux parties de la commune (la Dhuy, 107 m) ;
+  `trace_eau` le trouve seul.
+- **Une place citée comme bout d'une rue qui ne la touche plus** (« rue Émile-Zola (jusqu'à la
+  place Albert-Ier) », Orléans 1982 : la rue BD TOPO commence 230 m plus au nord, derrière la gare) :
+  droite dans l'alignement de la rue jusqu'à la place, chiffrée. Le routeur faisait 273 m de
+  raccord par les rues voisines et une épingle sur le boulevard.
+- **Un décret qui renomme deux cantons sans les redécrire** (Orléans 1973 : Est → Bourgogne, Ouest
+  → Carmes) laisse leur limite sans texte : la prendre au décret suivant qui les recrée (82-81) et
+  passer cette seule ligne en source `main` dans le CSV après `--ecrire`, puis `98` sous `appliquer`.

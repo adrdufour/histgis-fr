@@ -4587,3 +4587,35 @@ extrait par quartier `75PQnn_*.geojson`.
   `44184-1982-B` (1982-03-14 → 1985-03-10), `44184-1985-A` et `44184-1985-D` (1985-03-10 → 2013-01-01),
   ancres datées par régime : Est `POINT(307182 6700352)`, Centre `POINT(302350 6700986)`, Ouest
   `POINT(301266 6696761)`. Fichiers : `cartes/sorties/decoupe_saint_nazaire/`.
+
+---
+
+## Orléans (45234)
+
+### 164. Orléans : La Source dans le contour d'avant 1959 ; Nord-Est, Nord-Ouest et Sud absents de 1941 à 1973 ; Orléans-III, IV et V absents de 1973 à 1982
+
+- **Sources** : décret n° 73-726 du 23 juillet 1973, art. 2 à 5 (JO du 25 juillet 1973,
+  `jorf_txt/JORF_19730725_171_col.txt`) : Nord-Ouest divisé (Orléans-Bannier ou III, Fleury-les-Aubrais,
+  Saint-Jean-de-la-Ruelle), Nord-Est dédoublé (Orléans-Saint-Marc ou IV, Saint-Jean-de-Braye), Sud
+  dédoublé (Orléans-Saint-Marceau-La Source ou V, Olivet) ; Est renommé Bourgogne (I), Ouest Carmes (II).
+  Décret n° 82-81 du 25 janvier 1982 (JO du 26 janvier 1982) : six cantons. Chronologie :
+  `cantons/chronologie_cantonale.csv` (1806-08-21, 1973-07-23, 1982-01-25).
+- **Base** : `25733#4521` (Est) et `#4522` (Ouest) de 1815 à 2013 sans interruption ; `#4523`
+  (Nord-Est), `#4524` (Nord-Ouest), `#4525` (Sud) de 1815 à 1941, puis rien jusqu'au 1982-03-14 ;
+  l'atome entier `25733` au canton 4524 Nord-Ouest du 1968-01-01 au 1973-09-23, en même temps que les
+  fractions Est et Ouest. Les noms de 1973 (Bourgogne, Carmes) ne sont pas portés : 4521 et 4522
+  restent « Est » et « Ouest » jusqu'en 2013.
+- **Contour** : l'ANR de l'atome 25733 n'a qu'un état (1790-2020, 2 762 ha), qui comprend La Source,
+  prise à Olivet et Saint-Cyr-en-Val en 1959 ; `insee_mvt` n'a pas ce transfert. Avant 1959 la cible
+  est trop grande et le Sud (`#4525`) reçoit La Source.
+- **À inscrire** : `#4523`, `#4524`, `#4525` du 1941-01-01 au 1973-09-23 (et retirer l'atome entier du
+  4524 en 1968-1973) ; Orléans-III sous 4524, IV sous 4523, V sous 4525 du 1973-09-23 au 1982-03-14
+  (règle du 13 octobre 2026 : l'unité du régime suivant qui hérite le plus) ; les noms Bourgogne et
+  Carmes pour 4521 et 4522 dès le 1973-09-23 ; le contour d'Orléans avant 1959.
+- **Déjà écrit** (4 novembre 2026) : `45234-1806-*` (1815-01-01 → 1973-09-23, source `main`,
+  HYPOTHESE : le décret du 21 août 1806 n'a pas été lu, limites prises au texte de 1973),
+  `45234-1973-*` (→ 1982-03-14 ; la limite I / II, que le décret ne redécrit pas, en `main`),
+  `45234-1982-*` (→ 2013-01-01), ancres datées par régime : Est / Bourgogne `POINT(618600 6756300)`,
+  Ouest / Carmes `POINT(617700 6756300)`, Nord-Ouest / III `POINT(617200 6757500)`, Nord-Est / IV
+  `POINT(619500 6757500)`, Sud / V / Saint-Marceau `POINT(618000 6754500)`, Bannier 1982
+  `POINT(617500 6757600)`, La Source `POINT(620000 6748500)`. Fichiers : `cartes/sorties/decoupe_orleans/`.
