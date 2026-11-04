@@ -1421,3 +1421,18 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **Un décret qui renomme deux cantons sans les redécrire** (Orléans 1973 : Est → Bourgogne, Ouest
   → Carmes) laisse leur limite sans texte : la prendre au décret suivant qui les recrée (82-81) et
   passer cette seule ligne en source `main` dans le CSV après `--ecrire`, puis `98` sous `appliquer`.
+
+- **Un nom de l'an X déformé par l'imprimeur** (Cahors, 4 novembre 2026 : « pont de Nolandre » =
+  pont Valentré, par la « rue de Valandrès » ; « Portal-Guarel » = le Portail Garrel, porte sur les
+  fossés devenus boulevard Gambetta) : la recherche plein texte d'archive.org sur le nom de la porte
+  ou du faubourg trouve les monographies locales qui le situent. Le décret de 2014, qui suit souvent
+  la même ligne dans la ville, confirme la lecture.
+- **Un texte de l'an X qui va « du Lot au Lot »** dans une ville prise dans un méandre ne dit rien des
+  deux rives : prendre les prolongements du décret de 2014, puis les éprouver par les points triples
+  (Cahors : 61 m à l'est, 2 km à l'ouest) et la population ; source `main`, note « HYPOTHESE ».
+- **Avec peu d'IRIS (9), le prorata des surfaces trompe de 4 points** (Cahors, Sud 37,6 % contre
+  33,2) ; au prorata des logements, il faut télécharger les bâtiments de TOUS les IRIS coupés : un
+  IRIS hors de l'emprise téléchargée garde ses 93 logements de bord et donne toute sa population au
+  mauvais morceau (Cabazat, 3 000 habitants).
+- **La recette de `98` peut prendre 25 minutes par passe** (4 novembre 2026, 326 villes) : ce n'est
+  pas un verrou si `pg_stat_activity` montre la requête `villes0` active sans `wait_event`.

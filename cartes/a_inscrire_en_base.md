@@ -4619,3 +4619,21 @@ extrait par quartier `75PQnn_*.geojson`.
   Ouest / Carmes `POINT(617700 6756300)`, Nord-Ouest / III `POINT(617200 6757500)`, Nord-Est / IV
   `POINT(619500 6757500)`, Sud / V / Saint-Marceau `POINT(618000 6754500)`, Bannier 1982
   `POINT(617500 6757600)`, La Source `POINT(620000 6748500)`. Fichiers : `cartes/sorties/decoupe_orleans/`.
+
+---
+
+## Cahors (46042)
+
+### 165. Cahors : l'atome entier au canton Nord de 1968 à 1985, en même temps que les fractions
+
+- **Sources** : arrêté du 13 brumaire an X (Rondonneau, t. 8, p. 538) ; décret n° 84-1231 du
+  24 décembre 1984 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`).
+- **Base** : `6548#4602` (Nord) et `#4603` (Sud) de 1815 à 2013, `#4631` (Nord-Ouest) dès le
+  1985-03-10 ; mais l'atome entier `6548` est aussi au canton 4602 du 1968-01-01 au 1985-03-10.
+- **À inscrire** : retirer l'appartenance de l'atome entier `6548` à 4602 sur 1968-1985 (doublon
+  des fractions).
+- **Déjà écrit** (4 novembre 2026) : `46042-1801-T/W/E` (1815-01-01 → 1985-03-10) et
+  `46042-1985-T/W/E/N` (1985-03-10 → 2013-01-01) ; T du texte de l'an X, W et E en `main`
+  (prolongements hors de la ville pris au décret de 2014), N du décret 84-1231. Ancres datées :
+  Nord / Nord-Est `POINT(575700 6374500)` puis `POINT(576421 6374685)`, Nord-Ouest
+  `POINT(575300 6374500)`, Sud `POINT(576500 6371500)`. Fichiers : `cartes/sorties/decoupe_cahors/`.
