@@ -1368,3 +1368,41 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   télécharger par tuiles (5 × 5) et dédoublonner par `cleabs` (`decoupe_nantes/batiments_tuiles.py`).
 - **La population IRIS 2012 dépasse la légale 2011** (Nantes : +1,3 %) : corriger de ce rapport avant
   de lire un écart par canton.
+- **Un numéro de route nationale qu'aucune donnée ne porte** (Rezé, 4 novembre 2026 : la « RN 23 bis »
+  du décret 73-725 ; la RN 23bis de Wikipédia va de Pré-en-Pail à Ancenis, la RN 23 de Rezé est la
+  D723). Le SCAN 50 de 1950 montre les routes d'alors en rouge, sans numéro : y lister celles qui
+  joignent les deux repères du texte (la Loire, la limite de Bouguenais), puis trancher par la
+  population. Pour superposer la BD TOPO, extraire les pixels rouges du PNG en points Lambert 93
+  (`r>200, g<80, b<80`) et mesurer quelle part de chaque voie est à moins de 12 m. La route de
+  Pont-Rousseau à Bouguenais donnait 34,0 % contre 33,9 % légal ; le boulevard du Général-de-Gaulle
+  (D723), au plus 14 %.
+- **Des voies communales numérotées** (Saint-Herblain 1982 : « VC 5, VC 204, CD 101, VC 2, CD 17, VC 118,
+  VC 126, CD 107 ») n'ont pas de numéro dans la BD TOPO. Le décret de 2014 reprend souvent la même
+  limite avec les noms d'aujourd'hui, et la carte de 1950 montre les anciens chemins : les apparier
+  dans l'ordre, puis contrôler par la population (54,5 % contre 54,2 %). Les CD sont les M de
+  Nantes Métropole (CD 17 = M17, CD 107 = M107) ; l'ex-RN 165 est la « Route de Vannes » BAN, pas
+  la M965. Les rues seulement collaboratives (« R VASCO DE GAMA ») s'ajoutent comme voies dans une
+  copie de `<insee>_voies.geojson`, sinon le plus court chemin prend la bretelle d'à côté.
+- **« Située à l'Ouest » pour le canton Est** (Saint-Herblain, JO du 22 janvier 1982) : une coquille
+  que la population tranche. Ancrer par points.
+- **Un décret qui « détache » des secteurs à l'ouest de lignes de rues** (Saint-Nazaire, 85-130 art. 3)
+  ne donne pas la limite entière : la nouvelle limite est l'ancienne (1982) déviée par ces lignes.
+  Les tracer à part, vérifier où elles s'accrochent (la rue Schubert de la première et l'allée des
+  Lilas de la seconde partent du même carrefour), puis assembler en SQL : ancienne ligne jusqu'au
+  départ de la première, les deux lignes, ancienne ligne depuis l'arrivée de la seconde. Le
+  « boulevard Laënnec » en fin de première ligne n'était que ce carrefour : `trace_mixte` a remonté
+  tout le boulevard (1,3 km) avant que la règle anti-boucle n'en retire 972 m.
+- **« Une ligne parallèle à la rue X passant à l'Est des immeubles qui la bordent »** : courbe
+  parallèle (`ST_OffsetCurve` de l'axe simplifié, 45 m à Saint-Nazaire, d'après les bâtiments BD
+  TOPO), raccordée en droite à ses deux voisines. Le traceur, lui, prend la rue elle-même et fait un
+  aller-retour sur la voie précédente.
+- **Une forme-écluse ou un bassin de radoub** (forme Joubert) n'est ni dans les voies ni dans l'eau
+  BD TOPO : l'orthophoto actuelle (`ORTHOIMAGERY.ORTHOPHOTOS`, WMS) en donne l'axe. Quand l'axe
+  prolongé ne rencontre pas le contour (presque parallèle à la limite dans l'estuaire), finir au
+  point du contour le plus proche de la porte.
+- **Le boulevard de l'Hôpital de 1973 est l'alias d'une voie renommée** (`alias_gauche` « BD DE
+  L'HOPITAL » sur le boulevard Jean-de-Neyman) : chercher `alias_gauche/droit` avant d'ajouter une
+  pseudo-voie.
+- **Un régime absent de la base avec des ancres** (Saint-Nazaire 1973-1985) : `--morceaux N
+  --ancres-datees` et les mêmes points d'un régime à l'autre ; les trois passes s'éprouvent à blanc
+  d'abord, puis s'écrivent dans un seul script (une recette de `98` par passe).

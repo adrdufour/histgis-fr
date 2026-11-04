@@ -4520,3 +4520,70 @@ extrait par quartier `75PQnn_*.geojson`.
 ### 5. `ecole-militaire` deux fois dans la même circonscription (1958-1986 circo 5, 1986 circo 3)
 
 - Doublon de saisie déjà noté dans `circo/note_paris.md` : pas une coupe, rien de tracé.
+
+---
+
+## Rezé (44143)
+
+### 161. Rezé sans canton de 1955 à 1985, et Bouguenais à Bouaye au lieu de Rezé de 1973 à 1985
+
+- **Source** : décret n° 73-725 du 23 juillet 1973, art. 3 et 4 (JO du 25 juillet 1973,
+  `jorf_txt/JORF_19730725_171_col.txt` l. 2446-2460) : création du canton de Rezé (Bouguenais et la
+  part de Rezé au nord-ouest de la « RN 23 bis »), le reste de Rezé à Bouaye avec Brains, Bouaye,
+  Saint-Léger-les-Vignes, Pont-Saint-Martin et Saint-Aignan-de-Grand-Lieu. L'art. 4 écrit « non
+  incluse dans le canton de Bouaye » pour « de Rezé » (coquille du JO).
+- **Base** : Rezé (`28966`) à Bouaye (4404) jusqu'au 1955-01-01, puis **aucune appartenance**
+  jusqu'au 1985-03-10, où commencent `28966#4404` (Bouaye) et `28966#4451` (Rezé). Bouguenais
+  (`5214`) reste à Bouaye jusqu'au 1985-03-10 et ne passe à Rezé (4451) qu'à cette date.
+- **À inscrire** : Rezé entière à Bouaye du 1955-01-01 au 1973-09-23 (à vérifier : rien dans la
+  chronologie entre 1955 et 1973) ; `28966#4404` et `28966#4451` dès le 1973-09-23 ; Bouguenais à
+  4451 dès le 1973-09-23.
+- **Déjà écrit** (4 novembre 2026) : `44143-1973-rn23bis`, du 1973-09-23 au 2013-01-01, ancres non
+  datées Rezé `POINT(354661 6686274)`, Bouaye `POINT(356081 6684532)`. `carte_coupe_ville` tire
+  déjà les deux morceaux en 1980, 1990 et 2010 (1 078,0 et 485,7 ha) ; il manque en 1973-1985 les
+  appartenances. Fichiers : `cartes/sorties/decoupe_reze/`.
+
+---
+
+## Saint-Herblain (44162)
+
+### 162. Saint-Herblain sans canton de 1973 à 1985, Indre dans Nantes-7 de 1973 à 1982
+
+- **Sources** : décret n° 73-725 du 23 juillet 1973, art. 2 (JO du 25 juillet 1973,
+  `jorf_txt/JORF_19730725_171_col.txt` l. 2442-2445) : « un canton comprenant les communes de
+  Saint-Herblain et d'Indre », chef-lieu Saint-Herblain. Décret n° 82-59 du 20 janvier 1982, art. 1
+  (JO du 22 janvier 1982, `jorf_txt/JORF_19820122_18_col.txt` l. 882-904) : division en
+  Saint-Herblain-Est et Saint-Herblain-Ouest-Indre.
+- **Base** : Saint-Herblain (`32239`) à Nantes-7 (4426) jusqu'au 1973-09-23, puis **aucune
+  appartenance** jusqu'au 1985-03-10, où commencent `32239#4452` (Est) et `32239#4455`
+  (Ouest-Indre). Indre (`17552`) reste à Nantes-7 du 1973-09-23 au 1982-03-14, puis passe à 4455.
+- **À inscrire** : un canton de Saint-Herblain (Saint-Herblain entière et Indre) du 1973-09-23 au
+  1982-03-14 ; `32239#4452` et `32239#4455` dès le 1982-03-14.
+- **Déjà écrit** (4 novembre 2026) : `44162-1982-est-ouest`, du 1982-03-14 au 2013-01-01, ancres non
+  datées Est `POINT(351026 6690069)`, Ouest-Indre `POINT(348726 6690978)`. Fichiers :
+  `cartes/sorties/decoupe_saint_herblain/`.
+
+---
+
+## Saint-Nazaire (44184)
+
+### 163. Saint-Nazaire sans canton de 1973 à 1985 ; Pornichet dans 4439 de 1973 à 1982 ; 4439 nommé « Saint-Nazaire » jusqu'en 1999
+
+- **Sources** : décret n° 73-725 du 23 juillet 1973, art. 5 (JO du 25 juillet 1973,
+  `jorf_txt/JORF_19730725_171_col.txt`) : Saint-Nazaire-Est (partie de la ville), Saint-Nazaire-Ouest
+  (Pornichet et le reste de la ville), Montoir-de-Bretagne (sans part de Saint-Nazaire). Décret
+  n° 82-59 du 20 janvier 1982, art. 3 (JO du 22 janvier 1982) : l'Ouest divisé en Saint-Nazaire-Centre
+  et Saint-Nazaire-Ouest-Pornichet. Décret n° 85-130 du 29 janvier 1985, art. 2 et 3 (JO du 30 janvier
+  1985) : Pornichet au canton de La Baule-Escoublac, deux secteurs du Centre à l'Ouest.
+- **Base** : Saint-Nazaire (`33769`) au canton 4439 jusqu'au 1973-09-23, puis **aucune appartenance**
+  jusqu'au 1985-03-10, où commencent `33769#4439` (Est), `33769#4453` (Ouest), `33769#4456` (Centre).
+  4439 s'appelle « Saint-Nazaire » jusqu'en 1999 et « Saint-Nazaire-Est » ensuite (code 39 de
+  l'INSEE = Saint-Nazaire-Est). Pornichet (44132) reste à 4439 du 1973-09-23 au 1982-03-14, au
+  lieu de 4453.
+- **À inscrire** : `33769#4439` et `33769#4453` du 1973-09-23 au 1985-03-10 ; `33769#4456` du
+  1982-03-14 ; Pornichet à 4453 du 1973-09-23 au 1982-03-14 ; le nom Saint-Nazaire-Est pour 4439
+  dès le 1973-09-23.
+- **Déjà écrit** (4 novembre 2026) : `44184-1973-A` (1973-09-23 → 1982-03-14), `44184-1982-A` et
+  `44184-1982-B` (1982-03-14 → 1985-03-10), `44184-1985-A` et `44184-1985-D` (1985-03-10 → 2013-01-01),
+  ancres datées par régime : Est `POINT(307182 6700352)`, Centre `POINT(302350 6700986)`, Ouest
+  `POINT(301266 6696761)`. Fichiers : `cartes/sorties/decoupe_saint_nazaire/`.
