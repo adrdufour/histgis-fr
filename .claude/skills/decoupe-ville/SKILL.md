@@ -1436,3 +1436,30 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   mauvais morceau (Cabazat, 3 000 habitants).
 - **La recette de `98` peut prendre 25 minutes par passe** (4 novembre 2026, 326 villes) : ce n'est
   pas un verrou si `pg_stat_activity` montre la requête `villes0` active sans `wait_event`.
+
+- **Des IRIS nommés d'après les cantons** (Figeac, 4 novembre 2026 : « Zone urbaine Est », « Zone
+  urbaine Ouest ») trahissent le découpage dont l'INSEE s'est servi pour les populations légales par
+  fraction : sommer les IRIS candidats (Centre ancien + Zone urbaine Est = 3 906 contre 4 097 légal)
+  avant de chercher des raccords aux points triples, qui ajoutaient des hameaux et 300 à 800
+  habitants. Une part qui ne touche aucune commune de son canton s'écrit en ligne fermée.
+
+- **L'OCR de Rondonneau t. 8 est déjà dans le dépôt** (Agen, 8 novembre 2026) :
+  `cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`. `tr -s ' ' < … | grep -n "sera divisée"`
+  donne les villes partagées par les arrêtés de l'an X sans rien télécharger. Celui de Lot-et-Garonne
+  (7 brumaire an X) borne Agen par des rues que le décret de 1973 recite (Pont-Long, Garonne,
+  Cornières) : lire l'an X avec le texte de 1973 sous les yeux.
+- **Une voie qui mène au point triple n'est pas suivie jusqu'au bout si le texte cite d'autres voies
+  après elle** (Agen 1973 : « avenue de Stalingrad, chemin départemental n° 4, avenue de Gaillard ») :
+  elle s'arrête au carrefour de la suivante. Suivre Stalingrad jusqu'au point triple déplaçait 86,5 ha ;
+  les IRIS suivaient Gaillard (97,6 %).
+- **Des chemins ruraux de 1973 sans nom ni numéro dans la BD TOPO** (Marmande : « voie communale
+  n° 505, chemin rural de Marmande à Juvelin, chemin rural de Belloc à Charrie ») : regarder d'abord
+  les IRIS du WFS, même pour une ville COG. La limite Beyssac-Mauvezin / Magdeleine et Bouilhats
+  passait par les trois lieux-dits du texte, à moins de 5 m d'un chemin BD TOPO sur 87 % de sa
+  longueur ; le traceur par les noms faisait 2,8 km de détours. Prendre la limite IRIS
+  (`ST_LineSubstring` de l'intersection des deux IRIS, attention au sens) et chiffrer ce qui s'écarte
+  des chemins.
+- **Une commune associée pendant la période** (Mauvezin-sur-Gupie dans Marmande, 1972-2003) : la cible
+  change de contour (6 077 ha, puis 4 486). Une voie du texte qui devient limite communale au
+  rétablissement (route Lalimant) s'écrit comme ligne à part, bornée à la date du rétablissement, et
+  la ligne principale se reprend sous un autre `coupe_id` pour la période suivante.

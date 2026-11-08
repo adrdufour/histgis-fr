@@ -4637,3 +4637,87 @@ extrait par quartier `75PQnn_*.geojson`.
   (prolongements hors de la ville pris au décret de 2014), N du décret 84-1231. Ancres datées :
   Nord / Nord-Est `POINT(575700 6374500)` puis `POINT(576421 6374685)`, Nord-Ouest
   `POINT(575300 6374500)`, Sud `POINT(576500 6371500)`. Fichiers : `cartes/sorties/decoupe_cahors/`.
+
+---
+
+## Figeac (46102)
+
+### 166. Figeac : limite Est / Ouest sans texte, posée sur les IRIS
+
+- **Sources** : arrêté du 13 brumaire an X (Rondonneau, t. 8, p. 537) : l'Est « comprendra la section
+  de la Liberté », l'Ouest « la section de l'Égalité », sans limite. Rien dans Wikipédia ni dans le
+  dépôt.
+- **Base** : `13863#4608` (Est) et `#4609` (Ouest) de 1815 à 2013 ; rien à corriger.
+- **À chercher** : la page de Gaudillère ou un plan des sections de 1790 ; la ligne actuelle
+  (`46102-iris`, source `iris`) suit le contour du Centre ancien et de la Zone urbaine Est, en îlot.
+- **Déjà écrit** (4 novembre 2026) : `46102-iris` (1815-01-01 → 2013-01-01), ancres non datées Est
+  `POINT(623592 6390632)`, Ouest `POINT(621000 6389000)`. Fichiers : `cartes/sorties/decoupe_figeac/`.
+
+---
+
+## Agen (47001)
+
+### 167. Agen : quatre cantons de 1973 à 1985 et cinq de 1985 à 1988 absents ; Le Passage dans Agen-1 jusqu'en 1988
+
+- **Sources** : décret 73-663 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`) :
+  Agen-Centre (sans commune rurale), Agen-Est (Bajamont, Boé, Bon-Encontre, Pont-du-Casse), Agen-Nord
+  (Colayrac-Saint-Cirq, Foulayronnes, Saint-Hilaire-de-Lusignan), Agen-Ouest (Le Passage) ; décret
+  84-1232 du 24 décembre 1984 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305`) : Agen-Sud-Est
+  (Boé, Bon-Encontre) détaché de l'Est, qui devient Agen-Nord-Est. Textes dans
+  `cantons/communes_coupees_1973_1984.csv`.
+- **Base** : la ville reste en deux fractions `148#4701` (Agen-1) et `148#4702` (Agen-2) du 1973-09-23
+  au 1988-09-25 ; `148#4736` (Nord), `#4737` (Ouest) et `#4740` (Sud-Est) n'ont d'appartenance qu'à
+  partir du 1988-09-25 (date COG). Le Passage est sous 4701 du 1973-09-23 au 1988-09-25, alors que 4701
+  est ensuite Agen-Centre (sans commune rurale) ; Boé et Bon-Encontre passent bien à 4740 le 1985-03-10.
+- **À inscrire** : `148#4736` en 4736 et `148#4737` en 4737 du 1973-09-23 au 1988-09-25 ; `148#4740` en
+  4740 du 1985-03-10 au 1988-09-25 ; Le Passage en 4737 du 1973-09-23 au 1988-09-25 (au lieu de 4701).
+  Noms : 4701 = Agen-Centre et 4702 = Agen-Est (puis Nord-Est en 1985) dès 1973 (pas d'`unit_version`
+  entre 1941 et 1999). D'ici là, le tirage de 1973-1988 ne rend que le Centre et l'Est (Nord-Est après 1985) ;
+  il perd le Nord (307 ha) et l'Ouest (175 ha), et de 1985 à 1988 le Sud-Est (54 ha) aussi.
+- **Déjà écrit** (8 novembre 2026) : `47001-1801-A/B/C` (1815-01-01 → 1973-09-23 ; C en source `main`),
+  `47001-1973-A` à `E` (→ 1985-03-10, `--morceaux 4`), `47001-1985-A` à `F` (→ 2013-01-01). Ancres
+  datées : Agen-1 / Nord `148#4701=POINT(509800 6349000)` et Agen-2 `148#4702=POINT(509900 6347300)`
+  avant 1973 ; ensuite Centre `148#4701=POINT(509900 6347300)`, Est / Nord-Est
+  `148#4702=POINT(511300 6349200)`, Nord `148#4736=POINT(509800 6349000)`, Ouest
+  `148#4737=POINT(509400 6346300)`, Sud-Est `148#4740=POINT(511300 6347400)`. Fichiers :
+  `cartes/sorties/decoupe_agen/`.
+
+---
+
+## Marmande (47157)
+
+### 168. Marmande sans fractions de 1973 à 1988 ; Mauvezin-sur-Gupie, associée de 1972 à 2003, dans le canton de Seyches jusqu'en 1988
+
+- **Sources** : décret 73-663 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
+  l. 2228-2257) : Marmande-Est (Agmé, Birac-sur-Trec, Fauguerolles, Gontaud-de-Nogaret, Hautesvignes,
+  Longueville, Saint-Pardoux-du-Breuil, Taillebourg, Virazeil) et Marmande-Ouest (Beaupuy,
+  Sainte-Bazeille, Saint-Martin-Petit), chacun avec une portion de Marmande. Mauvezin-sur-Gupie est
+  associée à Marmande du 1972-11-01 au 2003-02-03 (`insee_mvt`) ; le décret de 1973 ne la nomme pas.
+- **Base** : l'atome entier `21271` en 4719 jusqu'au 1973-09-23, puis plus rien jusqu'au 1988-09-25 ;
+  fractions `21271#4719` (Est) et `#4738` (Ouest) du 1988-09-25 au 2013-01-01. Mauvezin (`21684`) en
+  4731 (Seyches) jusqu'au 1988-09-25, puis en 4738. Les communes rurales de l'Ouest (Beaupuy,
+  Sainte-Bazeille) restent en 4719 de 1973 à 1988.
+- **À inscrire** : `21271#4719` en 4719 et `#4738` en 4738 du 1973-09-23 au 1988-09-25 ; Beaupuy et
+  Sainte-Bazeille (et Saint-Martin-Petit, à vérifier) en 4738 dès le 1973-09-23. Mauvezin : à trancher
+  (texte de rattachement cantonal de la commune associée non trouvé) ; la ligne la laisse du côté Ouest.
+  Les ancres non datées font déjà tirer les deux morceaux de 1973 à 1988, sans appartenance en base.
+- **Déjà écrit** (8 novembre 2026) : `47157-1973-M` et `47157-1973-L` (1973-09-23 → 2003-02-03),
+  `47157-2003-M` (2003-02-03 → 2013-01-01). Ancres non datées : Est `21271#4719=POINT(477500 6383500)`,
+  Ouest `21271#4738=POINT(472000 6383000)`. Fichiers : `cartes/sorties/decoupe_marmande/`.
+
+---
+
+## Villeneuve-sur-Lot (47323)
+
+### 169. Villeneuve-sur-Lot sans fractions de 1973 à 1988
+
+- **Source** : décret 73-663 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`) :
+  Villeneuve-sur-Lot-Nord (Le Lédat et la rive droite du Lot), Villeneuve-sur-Lot-Sud (Bias, Pujols,
+  Saint-Antoine-de-Ficalba, Sainte-Colombe-de-Villeneuve, Sembas et la rive gauche).
+- **Base** : l'atome entier `40317` en 4734 jusqu'au 1973-09-23, rien ensuite jusqu'au 1988-09-25 ;
+  fractions `40317#4734` (Nord) et `#4739` (Sud) du 1988-09-25 au 2013-01-01.
+- **À inscrire** : `40317#4734` en 4734 et `#4739` en 4739 du 1973-09-23 au 1988-09-25 ; les
+  communes rurales de 4739 y sont déjà depuis le 1973-09-23.
+- **Déjà écrit** (8 novembre 2026) : `47323-1973-lot` (1973-09-23 → 2013-01-01), ancres non datées
+  Nord `40317#4734=POINT(519873.9 6373385.15)`, Sud `40317#4739=POINT(519791.6 6368656.75)`.
+  Fichiers : `cartes/sorties/decoupe_villeneuve/`.
