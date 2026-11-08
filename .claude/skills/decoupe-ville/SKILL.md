@@ -1463,3 +1463,51 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   change de contour (6 077 ha, puis 4 486). Une voie du texte qui devient limite communale au
   rétablissement (route Lalimant) s'écrit comme ligne à part, bornée à la date du rétablissement, et
   la ligne principale se reprend sous un autre `coupe_id` pour la période suivante.
+
+- **`trace_eau` peut échouer sur une rivière d'un seul tenant** (Mende, 8 novembre 2026 : « There is
+  no route from start point to end point » pour le Lot, une seule composante de 16,7 km). Prendre
+  alors la traversée en SQL : `ST_LineMerge(ST_Union(ST_Force2D(geom)))` des tronçons du toponyme
+  exact, `ST_Intersection` avec la cible, puis composer rivière, rues, rivière par
+  `ST_LineLocatePoint` / `ST_LineSubstring` aux deux ponts. Un pont que la BD TOPO ne nomme pas
+  (« pont Paulin-Daudé ») est le croisement de l'axe avec le tronçon de la voie qui porte son nom.
+- **« La partie de la ville comprise entre la rivière et une ligne de boulevards »** : les « jusqu'à
+  la place X » disent quels arcs de la ceinture suivre. À Mende, les arcs nord et ouest laissent la
+  vieille ville au Sud ; la population le confirme (57,4 % au Nord contre 59,6 % légal, environ
+  70 % avec l'autre lecture).
+- **`CREATE TABLE md_x` sous `SET search_path TO histgis, public`** crée la table dans `histgis`,
+  pas dans `public` : toujours préfixer `public.` pour les tables de travail.
+- **`pose_coupe.py` sans `--coupe-id` numérote les lignes `<insee>-1`, `-2`…** (Angers, 8 novembre
+  2026) : sur une ville déjà découpée, il écraserait les lignes d'un autre régime de même numéro.
+  Toujours un `--coupe-id` par ligne (`49007-1985-riv`), et un script de passes
+  (`decoupe_angers/passes.sh`) qui sert à blanc puis avec `--ecrire`.
+- **Un décret « sur plan » (1964) se lit par le décret suivant qui renomme sans redécrire** (Angers :
+  « le canton d'Angers-Est prend le nom d'Angers-III ») : les limites de III, décrites par ses voisins
+  en 1973, sont celles de l'Est de 1964.
+- **Un décret rectificatif peut remplacer le texte deux ans après** (Angers, 75-955 du 16 octobre 1975,
+  qui « remplace les articles 1 à 3 » de 73-727) : une passe pour chaque texte, bascule au JO du
+  rectificatif ; chiffrer ce qui change (20 ha à Angers).
+- **Une avenue « jusqu'aux limites de la ville » qui change de nom en route** (avenue Pasteur →
+  avenue Victor-Châtenay) : vérifier que le prolongement tombe au point triple des voisines des deux
+  cantons (7 m à Angers) ; ça confirme la lecture.
+- **Le routeur à voies imposées accepte une voie deux fois** (« avenue Pasteur … boulevard
+  Henri-Dunant et avenue Pasteur ») : chaque mention est une couche. Une étape vide (`[]`) entre deux
+  points remplace un repère disparu (ancien carrefour Dumesnil / Henri-Arnault) sans épingle.
+- **Une voie BD TOPO coupée en troncons qui ne se touchent pas** (Cholet, rue Charles-Lindbergh, 17 m) :
+  le routeur passe par une voie voisine et la règle anti-boucle efface l'aller-retour vers le repère ;
+  rien ne se voit dans le rapport sauf les mètres « hors voies du texte ». Lister les composantes de la
+  voie (`ST_Dump(ST_LineMerge(...))`), et combler le trou par un segment droit (`("d", A, B)`).
+- **Une ancienne nationale déclassée se reconnaît à son nom collaboratif** (Cholet : la D160 porte
+  « RTE NAT 160 VERS MORTAGNE ») : chercher `nom_collaboratif_gauche` avant de douter du numéro.
+- **« Rue X non comprise », « rue Y comprise »** (Cholet 1973) : la limite est le bord de la rue, pas son
+  axe ; tracer l'axe et chiffrer la demi-largeur dans la note (souvent remplacé par les axes au texte
+  suivant).
+- **Contrôles hors de `pose_coupe`** : une ligne qui finit sur le croisement calculé d'une route et du
+  bord n'est pas nodée avec lui à 1e-9 près, et `ST_Polygonize` rend un morceau de moins. Découper par
+  `ST_Difference(cible, ST_Buffer(lignes, 0.05))`. `cible_ville()` d'une vingtaine de voisines prend
+  plus de cinq minutes : prendre `atom_geom` des voisines et le KNN (`<->`) pour les contacts.
+- **IRIS d'une ville COG** : le GeoJSON du WFS (`recupere_iris.interroge`) est déjà en Lambert 93 sans le
+  dire ; `ogr2ogr -a_srs EPSG:2154`, jamais `-t_srs`.
+- **Ne pas mettre de `timeout` sur une passe `--ecrire`** (Cholet : `timeout 1200` a tué la seconde
+  passe pendant `98`) : les CSV sont écrits avant `98`, qui tourne en une transaction (`-1`) et revient
+  en arrière. Lancer les passes en arrière-plan sans limite ; si une passe a été coupée, relire les
+  CSV puis rejouer `psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql` et lire la recette.

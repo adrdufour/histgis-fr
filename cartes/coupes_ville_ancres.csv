@@ -1016,3 +1016,43 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 21271#4738,canton Marmande-Ouest (point explicite),POINT(472000 6383000),,
 40317#4734,canton Villeneuve-sur-Lot-Nord (point explicite),POINT(519873.9 6373385.15),,
 40317#4739,canton Villeneuve-sur-Lot-Sud (point explicite),POINT(519791.6 6368656.75),,
+21932#4814,canton Mende (point explicite),POINT(739600 6380700),,
+21932#4825,canton Mende-Sud (point explicite),POINT(739680 6379950),,
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1964-01-28,1973-09-23
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(429559 6713878),1964-01-28,1973-09-23
+804#4903,canton Angers-Sud-Est (point explicite),POINT(431692 6711609),1964-01-28,1973-09-23
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1973-09-23,1975-10-19
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(434460 6714270),1973-09-23,1975-10-19
+804#4903,canton Angers-Sud-Est (point explicite),POINT(432950 6713350),1973-09-23,1975-10-19
+804#4936,canton Angers-Trélazé (point explicite),POINT(432950 6711800),1973-09-23,1975-10-19
+804#4937,canton Angers-Sud (point explicite),POINT(431692 6711609),1973-09-23,1975-10-19
+804#4938,canton Angers-Ouest (point explicite),POINT(429559 6713878),1973-09-23,1975-10-19
+804#4939,canton Angers-Nord (point explicite),POINT(432922 6717326),1973-09-23,1975-10-19
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1975-10-19,1982-03-14
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(434460 6714270),1975-10-19,1982-03-14
+804#4903,canton Angers-Sud-Est (point explicite),POINT(432950 6713350),1975-10-19,1982-03-14
+804#4936,canton Angers-Trélazé (point explicite),POINT(432950 6711800),1975-10-19,1982-03-14
+804#4937,canton Angers-Sud (point explicite),POINT(431692 6711609),1975-10-19,1982-03-14
+804#4938,canton Angers-Ouest (point explicite),POINT(429559 6713878),1975-10-19,1982-03-14
+804#4939,canton Angers-Nord (point explicite),POINT(432922 6717326),1975-10-19,1982-03-14
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1982-03-14,1985-03-10
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(434460 6714270),1982-03-14,1985-03-10
+804#4903,canton Angers-Sud-Est (point explicite),POINT(432950 6713350),1982-03-14,1985-03-10
+804#4936,canton Angers-Trélazé (point explicite),POINT(432950 6711800),1982-03-14,1985-03-10
+804#4937,canton Angers-Sud (point explicite),POINT(431692 6711609),1982-03-14,1985-03-10
+804#4938,canton Angers-Ouest (point explicite),POINT(429559 6713878),1982-03-14,1985-03-10
+804#4939,canton Angers-Nord (point explicite),POINT(432922 6717326),1982-03-14,1985-03-10
+804#4941,canton Angers-Nord-Ouest (point explicite),POINT(431190 6716140),1982-03-14,1985-03-10
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1985-03-10,2013-01-01
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(434460 6714270),1985-03-10,2013-01-01
+804#4903,canton Angers-Sud-Est (point explicite),POINT(432950 6713350),1985-03-10,2013-01-01
+804#4936,canton Angers-Trélazé (point explicite),POINT(434434 6712004),1985-03-10,2013-01-01
+804#4937,canton Angers-Sud (point explicite),POINT(431692 6711609),1985-03-10,2013-01-01
+804#4938,canton Angers-Ouest (point explicite),POINT(429559 6713878),1985-03-10,2013-01-01
+804#4939,canton Angers-Nord (point explicite),POINT(432922 6717326),1985-03-10,2013-01-01
+804#4941,canton Angers-Nord-Ouest (point explicite),POINT(431190 6716140),1985-03-10,2013-01-01
+9424#4935,canton Cholet  1er Canton (point explicite),POINT(404500 6670500),1961-08-10,1973-09-23
+9424#4912,canton Cholet (point explicite),POINT(407000 6670500),1961-08-10,1973-09-23
+9424#4935,canton Cholet  1er Canton (point explicite),POINT(404500 6670500),1973-09-23,2013-01-01
+9424#4912,canton Cholet (point explicite),POINT(407000 6670500),1973-09-23,2013-01-01
+9424#4940,canton Cholet  3e  Canton (point explicite),POINT(405500 6667500),1973-09-23,2013-01-01

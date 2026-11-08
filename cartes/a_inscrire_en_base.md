@@ -4721,3 +4721,92 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (8 novembre 2026) : `47323-1973-lot` (1973-09-23 → 2013-01-01), ancres non datées
   Nord `40317#4734=POINT(519873.9 6373385.15)`, Sud `40317#4739=POINT(519791.6 6368656.75)`.
   Fichiers : `cartes/sorties/decoupe_villeneuve/`.
+
+---
+
+## Mende (48095)
+
+### 170. Mende-Nord de 1982 à 1999 : l'unité 4814 garde le nom « Mende »
+
+- **Source** : décret n° 82-30 du 15 janvier 1982 (JO du 16 janvier 1982 ;
+  `jorf_txt/JORF_19820116_13_col.txt` l. 1354-1373) : « le canton de Mende est divisé en deux
+  cantons », Mende-Nord (Badaroux, imprimé « Baradoux », Le Born, Le Chastel-Nouvel, Pelouse + la
+  ville au nord du Lot et entre le Lot et les boulevards) et Mende-Sud (Balsièges, Brenoux,
+  Lanuéjols, Saint-Bauzile, Saint-Étienne-du-Valdonnez + le reste de la ville).
+- **Base** : fractions `21932#4814` et `#4825` du 1982-03-14 au 2013-01-01, communes rurales
+  conformes au décret. L'unité 4814 n'a pas de `unit_version` de 1941 à 1999 (versions : « Mende »
+  1815-1941, « Mende-Nord » 1999-2013) ; 4825 n'en a qu'à partir de 1999. Le repli affiche
+  « Mende » pour 4814 de 1982 à 1999. Même cas que Guéret (n° 114).
+- **À inscrire** : « Mende » (1941-1982) et « Mende-Nord » (1982-1999) pour 4814 ; « Mende-Sud »
+  (1982-1999) pour 4825. Le nom n'affecte pas le tirage.
+- **Déjà écrit** (8 novembre 2026) : `48095-1982-nord-sud` (1982-03-14 → 2013-01-01), ancres non
+  datées Nord `21932#4814=POINT(739600 6380700)`, Sud `21932#4825=POINT(739680 6379950)`.
+  Fichiers : `cartes/sorties/decoupe_mende/`.
+
+---
+
+## Angers (49007), suite
+
+### 171. Angers de 1964 à 1985 : trois fractions pour quatre, sept puis huit cantons
+
+- **Sources** : décret du 28 janvier 1964 (JO du 30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt`
+  l. 2234-2248 : Nord-Est remplacé par Nord et Est, sur plan ; Nord-Ouest et Sud-Est renommés Ouest et
+  Sud) ; décret 73-727 (JO du 25 juillet 1973, l. 2691-2790 : I, II, IV à VII ; art. 2 : Est → III) ;
+  décret 75-955 du 16 octobre 1975 (JO du 19 octobre 1975, `JORF_19751019_244`, l. 376-470) ; décret
+  82-61 (JO du 22 janvier 1982, l. 1089-1120 : VII → VII et VIII) ; décret 85-84 (JO du 24 janvier
+  1985, l. 1233-1290 : Sud, Centre, Trélazé ; I, II, VI, VII, VIII → Nord-Est, Est, Ouest, Nord,
+  Nord-Ouest).
+- **Base** : de 1964 à 1985, seulement `804#4901` (« Nord-Est », 1964-1985), `#4902` et `#4903`
+  (« Nord-Ouest », « Sud-Est ») ; en 1966, 4901 porte les communes du Nord de 1964 (Saint-Barthélemy,
+  Le Plessis-Grammoire, Sarrigné…), 4903 n'a qu'Andard. De 1973 à 1985, 4901 a les communes de I, 4936
+  celles de IV (Andard, Brain, Sarrigné, Trélazé), 4939 celles de VII ; Le Plessis-Grammoire et
+  Saint-Barthélemy (II), Beaucouzé et Bouchemaine (VI) n'ont pas de canton ; Avrillé reste en 4939
+  jusqu'en 1985 au lieu de VIII (4941) dès 1982. Les noms de 4901-4903 restent ceux de 1801 jusqu'en
+  1999.
+- **À inscrire** : 1964-1973 : Nord = 4901, Ouest = 4902, Sud = 4903, Est sans unité (créer, ou
+  reprendre 4903 « Centre » qui descend de III ?) ; 1973-1985 : fractions `804#4936` (IV), `#4937`
+  (V), `#4938` (VI), `#4939` (VII), et `#4941` (VIII) dès 1982-03-14 ; II = 4902, III = 4903 ; les
+  communes de II et VI ; noms I à VIII de 1973 à 1985.
+- **Déjà écrit** (8 novembre 2026) : cinq passes `49007-1964-*`, `-1973-*`, `-1975-*`, `-1982-*`,
+  `-1985-*`, ancres datées : Nord-Est / I / Nord (1964) `POINT(433928 6715479)`, Est / II
+  `POINT(434460 6714270)`, Centre / III `POINT(432950 6713350)`, IV `POINT(432950 6711800)`, Trélazé
+  `POINT(434434 6712004)`, Sud / V `POINT(431692 6711609)`, Ouest / VI `POINT(429559 6713878)`, Nord /
+  VII `POINT(432922 6717326)`, Nord-Ouest / VIII `POINT(431190 6716140)`. Fichiers :
+  `cartes/sorties/decoupe_angers/` (`passes.sh`, `notes.py`, `trace_angers.py`).
+- **Décision d'Adrien (8 novembre 2026)** : garder l'île Saint-Aubin au Nord-Est de 1801 à 1964 (ligne
+  `49007-1` inchangée). Conséquence : l'île (638 ha) passe du Nord-Est à l'Ouest en 1964 sans texte qui le
+  dise ; à revoir si le plan de 1964 ou Gaudillère montre autre chose. Contexte : Le texte de 1973 met la limite I / VII sur la Sarthe (île
+  à l'Ouest) ; la ligne `49007-1` de 1801-1964 la donnait au Nord-Est par la Mayenne (déduction de
+  l'entrée n° 57). Les lignes de 1964-1973 suivent la Sarthe. Le texte de 1973 confirme en revanche
+  l'attribution de l'entrée n° 57 pour C-D : l'Est (III) est à l'est de la ligne, et touche Trélazé.
+
+---
+
+## Cholet (49099)
+
+### 172. Cholet de 1961 à 1985 : la ville entière dans un seul canton, puis dans aucun
+
+- **Sources** : décret du 10 août 1961 portant création d'un nouveau canton à Cholet (JO du 15 août 1961,
+  p. 7659-7660, `jorf_txt/JORF_19610815_191_col.txt` l. 500-520 : Cholet-Ouest avec La Séguinière et
+  Saint-Christophe-du-Bois, Cholet-Est avec les dix autres communes, la ville coupée par la D20, les rues de
+  Lorraine, Sadi-Carnot, Nationale, le boulevard Gustave-Richard, la place de la République, le boulevard
+  Hérault et la V.O. n° 5) ; décret 73-727 du 23 juillet 1973 (`cantons/communes_coupees_1973_1984.csv`
+  l. 225-227 : Cholet-I, II, III) ; décret 75-955 du 16 octobre 1975 (JO du 19 octobre 1975,
+  `JORF_19751019_244`, l. 500-537 : mêmes cantons redécrits) ; décret du 26 juillet 1973 (JO p. 8428 :
+  Le Puy-Saint-Bonnet rattaché au canton de Cholet ; associé à Cholet le 1er septembre 1973).
+- **Base** : l'atome entier `9424` est dans 4912 (« Cholet ») jusqu'au 1er janvier 1968, puis dans 4935
+  (« Cholet 1er Canton ») jusqu'au 23 septembre 1973 ; de 1973 au 10 mars 1985, Cholet n'a **aucun** canton.
+  Les fractions `9424#4935` (I), `#4912` (II, nommée « Cholet » jusqu'en 1999) et `#4940` (III) n'existent
+  qu'à partir du 10 mars 1985. Les communes : le partage Ouest / Est (La Séguinière et Saint-Christophe en
+  4935) ne commence qu'en 1968 au lieu du 10 août 1961 ; La Tessoualle (49343) reste en 4912 jusqu'en 1985
+  au lieu de III dès 1973 ; Saint-Christophe (49269) reste en 4935 jusqu'au 7 mars 1976 (cantonales qui suivent le décret 75-955), puis
+  passe en 4940 ; III n'existe donc en base qu'à partir de 1976.
+- **À inscrire** : 1961-1973 : fractions `9424#4935` (Ouest) et `9424#4912` (Est) ; 1973-1985 : fractions
+  `9424#4935` (I), `#4912` (II), `#4940` (III), avec le Puy-Saint-Bonnet dans la cible ; Saint-Christophe et La Tessoualle à
+  4940 dès 1973 ; noms Cholet-Ouest / Cholet-Est (1961-1973) et Cholet-I / II / III (1973-1985, puis
+  « 1er », « 2e », « 3e Canton »).
+- **Déjà écrit** (8 novembre 2026) : lignes `49099-1961-OE` (1961-08-10 → 1973-09-23) et
+  `49099-1973-A`, `-B`, `-C` (1973-09-23 → 2013-01-01), ancres datées : Ouest / I (`9424#4935`)
+  `POINT(404500 6670500)`, Est / II (`9424#4912`) `POINT(407000 6670500)`, III (`9424#4940`)
+  `POINT(405500 6667500)`. Fichiers : `cartes/sorties/decoupe_cholet/` (`passes.sh`, `notes.py`,
+  `trace_cholet.py`).
