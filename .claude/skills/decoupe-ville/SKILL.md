@@ -1511,3 +1511,27 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   passe pendant `98`) : les CSV sont écrits avant `98`, qui tourne en une transaction (`-1`) et revient
   en arrière. Lancer les passes en arrière-plan sans limite ; si une passe a été coupée, relire les
   CSV puis rejouer `psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql` et lire la recette.
+- **Une fusion-association de communes de deux cantons, défaite en partie** (Jullouville, 9 novembre 2026 :
+  Bouillon et Saint-Pair à Granville, Saint-Michel-des-Loups et Carolles à Sartilly, 1973 ; Saint-Pair
+  repart en 1978, Carolles en 2000). Une ligne par état ANR de la cible (ici 1977 et 1999, un an avant le
+  COG) : la limite entre le groupe de chaque canton, prise sur les ANR 1790 des anciennes communes. Une
+  commune qui ne touche que son propre canton (Saint-Pair) ne change pas la ligne. `ST_Intersection` de
+  deux contours ANR peut ne rendre que des points là où les sommets diffèrent de quelques décimètres
+  (Bouillon / Carolles, 2 230 m) : prendre la partie du contour à moins de 0,5 m de l'autre, et retirer le
+  premier sommet du morceau ajouté s'il revient sur le bout du précédent (ligne non simple sinon).
+- **Une rue coupée par un boulevard posé sur un ancien faisceau ferré** (Cherbourg, 9 novembre 2026 :
+  rue du Président-Loubet de part et d'autre du bd Pierre-Mendès-France) : le routeur en couches ne
+  trouve pas de passage et fait un aller-retour par une chaussée jusqu'au carrefour suivant (ici le bout de
+  la rue Émile-Zola, que le décret cite justement avec une « rue Hélain » disparue). Couper la voie en deux
+  segments et franchir en droite (18 m) ; chiffrer la lecture par les rues voisines (1,44 ha).
+- **Une commune fusionnée dont le décret de fusion redéfinit un canton par « l'ancienne commune »**
+  (Cherbourg-Octeville 2000, art. 5) : la ligne est l'ancienne limite ANR, et la ligne de 1973 de l'autre
+  commune garde sa période entière, son bout sur l'ancien contour suffisant au raccord.
+- **Des limites de sections cadastrales de 1982 qui n'existent plus** (Saint-Lô, 9 novembre 2026 : AR, BM,
+  A1, A2, H1 ; sections actuelles 0D à DE, couche WFS `CADASTRALPARCELS.PARCELLAIRE_EXPRESS:feuille`) : le décret
+  de 2014 décrit la même portion par des rues ; les suivre et dire qu'aucun écart n'est mesurable. Une route
+  départementale que les deux textes nomment différemment (CD 88 en 1982, D86 en 2014), les deux atteignant la
+  commune voisine citée : suivre 1982 et chiffrer l'autre.
+- **Pour contrôler une découpe hors de `pose_coupe.py`** : `ST_Difference(cible, ST_Buffer(ligne, 0.05))` ne
+  coupe pas si les bouts ne sont pas exactement sur le bord ; ajouter `ST_ShortestLine` de chaque bout au bord
+  dans le `ST_Collect` (sinon la « part Ouest » est la commune entière).

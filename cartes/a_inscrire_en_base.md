@@ -4810,3 +4810,89 @@ extrait par quartier `75PQnn_*.geojson`.
   `POINT(404500 6670500)`, Est / II (`9424#4912`) `POINT(407000 6670500)`, III (`9424#4940`)
   `POINT(405500 6667500)`. Fichiers : `cartes/sorties/decoupe_cholet/` (`passes.sh`, `notes.py`,
   `trace_cholet.py`).
+
+## Jullouville (50066)
+
+### 173. Jullouville de 1973 à 1982 : aucune fraction, et les communes associées comptées deux fois
+
+- **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (mod 33) de Bouillon (50066, canton
+  de Granville), Saint-Michel-des-Loups (50526) et Carolles (50102), du canton de Sartilly, et
+  Saint-Pair-sur-Mer (50532), du canton de Granville, sous le nom de Jullouville ; rétablissement de
+  Saint-Pair le 1er janvier 1978 et de Carolles le 1er janvier 2000 (mod 21). Les cantons ne changent pas
+  (Wikipédia, article Jullouville : la commune à Granville, la commune associée de Saint-Michel-des-Loups
+  à Sartilly).
+- **Base** : l'atome entier `5135` est à Granville (5015) jusqu'au 23 septembre 1973, alors que sa cible ANR
+  contient déjà les quatre communes depuis 1972 (4 075 ha) ; rien du 1973-09-23 au 1982-03-14 ; les fractions
+  `5135#5015` (Granville) et `5135#5042` (Sartilly) seulement depuis le 1982-03-14. Saint-Pair (`33892`,
+  Granville) garde une appartenance de 1973 à 1977 et Carolles (`6971`, Sartilly) de 1973 à 1999 alors que
+  leur territoire est dans la cible de Jullouville : comptés deux fois. Les états ANR de `5135` basculent
+  au 1977-01-01 et au 1999-01-01, un an avant le COG (1978-01-01, 2000-01-01).
+- **À inscrire** : 1973-01-01 → 1982-03-14 : fractions `5135#5015` (Granville : Bouillon, plus Saint-Pair
+  jusqu'en 1978) et `5135#5042` (Sartilly : Saint-Michel-des-Loups, plus Carolles jusqu'en 2000) ; fin des
+  appartenances propres de Saint-Pair (1973-1978) et de Carolles (1973-2000) pendant l'association, ou
+  cible de Jullouville réduite d'autant ; dates de bascule ANR à aligner sur le COG.
+- **Déjà écrit** (9 novembre 2026) : lignes `50066-1973-anciennes` (1973-01-01 → 1999-01-01, Bouillon contre
+  Saint-Michel-des-Loups et Carolles, 6 810 m) et `50066-1999-anciennes` (1999-01-01 → 2013-01-01, Bouillon
+  contre Saint-Michel-des-Loups, 4 580 m), source `main`, ancres non datées : Granville (`5135#5015`)
+  `POINT(366150 6862235)`, Sartilly (`5135#5042`) `POINT(368105 6860386)`. Fichiers :
+  `cartes/sorties/decoupe_jullouville/` (`passes.sh`, notes, WKT).
+
+## Cherbourg-Octeville (50129)
+
+### 174. Cherbourg de 1973 à 1982 sans canton, et la part d'Octeville sans canton en 2000
+
+- **Sources** : décret 73-664 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
+  `cantons/communes_coupees_1973_1984.csv` l. 65-66) : Cherbourg-Nord-Ouest et Cherbourg-Sud-Est ; décret
+  du 23 février 2000 portant fusion de Cherbourg et d'Octeville (JO du 27 février 2000, art. 5) : le canton
+  d'Octeville devient Cherbourg-Octeville-Sud-Ouest, avec la partie de la commune correspondant à
+  l'ancienne Octeville ; effet de la fusion au 28 février 2000 (`insee_mvt`).
+- **Base** : l'atome `9198` est entier à 5011 (« Cherbourg ») jusqu'au 23 septembre 1973, puis sans canton
+  jusqu'au 14 mars 1982 ; les fractions `9198#5011` (Nord-Ouest) et `9198#5049` (Sud-Est) seulement depuis
+  le 1982-03-14. Octeville (`25437`) est à 5025 jusqu'au 2000-01-01 ; `9198#5025` (Sud-Ouest) seulement
+  depuis le 2001-01-01 : la part d'Octeville n'a aucun canton en 2000. Noms : 5011 et 5049 n'ont pas
+  d'`unit_version` avant 1999 (5011 s'affiche « Cherbourg », 5049 sans nom de 1982 à 1999). La cible ANR
+  bascule au 2000-01-01, la fusion est du 28 février.
+- **À inscrire** : `9198#5011` (Cherbourg-Nord-Ouest) et `9198#5049` (Cherbourg-Sud-Est) du 1973-09-23 au
+  1982-03-14 ; `9198#5025` au canton 5025 dès le 2000-02-28 ; noms Cherbourg-Nord-Ouest / Cherbourg-Sud-Est
+  pour 1973-1999.
+- **Déjà écrit** (9 novembre 2026) : lignes `50129-1973-nose` (1973-09-23 → 2013-01-01) et
+  `50129-2000-octeville` (2000-01-01 → 2013-01-01), ancres non datées : Nord-Ouest (`9198#5011`)
+  `POINT(365300 6958700)`, Sud-Est (`9198#5049`) `POINT(366700 6958000)`, Sud-Ouest (`9198#5025`)
+  `POINT(364240 6957173)`. Fichiers : `cartes/sorties/decoupe_cherbourg/` (`passes.sh`, `trace_nose.py`,
+  `route.py`, notes).
+
+## Saint-Lô (50502)
+
+### 175. Saint-Lô de 1973 à 1982 sans canton, et Saint-Lô-Est nommé « Saint-Lô » jusqu'en 1999
+
+- **Sources** : décret 82-31 du 15 janvier 1982 (JO du 16 janvier 1982, p. 285-286, `jorf_txt/JORF_19820116_13`) :
+  Saint-Lô-Est et Saint-Lô-Ouest.
+- **Base** : l'atome `32990` est entier à 5035 (« Saint-Lô ») jusqu'au 23 septembre 1973, puis sans canton
+  jusqu'au 14 mars 1982, alors que le canton de Saint-Lô existe jusqu'au décret de 1982 ; les fractions
+  `32990#5035` (Est) et `32990#5052` (Ouest) depuis le 1982-03-14. L'unité 5035 s'affiche « Saint-Lô » de 1982
+  à 1999 au lieu de Saint-Lô-Est.
+- **À inscrire** : `32990` entier à 5035 du 1973-09-23 au 1982-03-14 ; nom Saint-Lô-Est pour 5035 dès 1982.
+- **Déjà écrit** (9 novembre 2026) : ligne `50502-1982-eo` (1982-03-14 → 2013-01-01), ancres non datées :
+  Ouest (`32990#5052`) `POINT(399800 6897500)`, Est (`32990#5035`) `POINT(404000 6898000)`. Fichiers :
+  `cartes/sorties/decoupe_saint_lo/` (`passes.sh`, `trace_sl.py`, `route.py`, note).
+
+## Saint-Ovin (50531)
+
+### 176. Saint-Ovin : Saint-Osvin sans canton de 1941 à 1972, entier à Ducey en 1972-1973, aucune fraction avant 1982
+
+- **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (mod 33) de Saint-Osvin (50531, canton
+  d'Avranches), La Boulouze (50067) et Le Mesnil-Ozenne (50317), du canton de Ducey ; Le Mesnil-Ozenne rétabli
+  le 1er janvier 1985 (mod 21). Cantons inchangés (Wikipédia, articles La Boulouze et Canton de Ducey).
+- **Base** : l'atome `33887` est à Avranches (5001) jusqu'en 1941, puis **sans canton de 1941 à 1972** ; il est
+  **entier à Ducey (5013)** du 1972-01-01 au 1973-09-23, alors que Saint-Osvin était à Avranches ; rien de 1973
+  à 1982 ; les fractions `33887#5001` (Avranches) et `33887#5013` (Ducey) depuis le 1982-03-14. La Boulouze
+  (`18220`) à Ducey jusqu'en 1972. Le Mesnil-Ozenne (`22265`) garde son appartenance à Ducey de 1973 à 1985
+  alors que son territoire est dans la cible ANR de Saint-Ovin jusqu'en 1984 : compté deux fois. Les états
+  ANR de `33887` basculent au 1972-01-01 et au 1984-01-01, un an avant le COG.
+- **À inscrire** : `33887` à Avranches de 1941 à 1973 ; les fractions `33887#5001` (Saint-Osvin) et
+  `33887#5013` (La Boulouze, plus Le Mesnil-Ozenne jusqu'en 1985) du 1973-01-01 au 1982-03-14 ; fin de
+  l'appartenance propre du Mesnil-Ozenne pendant l'association.
+- **Déjà écrit** (10 novembre 2026) : lignes `50531-1973-anciennes` (1973-01-01 → 1984-01-01, 4 887 m) et
+  `50531-1984-anciennes` (1984-01-01 → 2013-01-01, 2 088 m), source `main`, ancres non datées : Avranches
+  (`33887#5001`) `POINT(386980 6850243)`, Ducey (`33887#5013`) `POINT(389746 6850073)`. Fichiers :
+  `cartes/sorties/decoupe_saint_ovin/`.
