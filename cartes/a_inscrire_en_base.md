@@ -4896,3 +4896,62 @@ extrait par quartier `75PQnn_*.geojson`.
   `50531-1984-anciennes` (1984-01-01 → 2013-01-01, 2 088 m), source `main`, ancres non datées : Avranches
   (`33887#5001`) `POINT(386980 6850243)`, Ducey (`33887#5013`) `POINT(389746 6850073)`. Fichiers :
   `cartes/sorties/decoupe_saint_ovin/`.
+
+## Vesly (50629)
+
+### 177. Vesly de 1973 à 1982 sans canton, et aucune fraction avant 1982
+
+- **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (mod 33) de Gerville-la-Forêt (50201, canton
+  de La Haye-du-Puits) à Vesly (50629, canton de Lessay) ; fusion simple au 1er janvier 2022 (mod 34). Cantons
+  inchangés (Wikipédia, articles Vesly (Manche), Canton de La Haye-du-Puits, Canton de Lessay).
+- **Base** : l'atome `39643` est à Lessay (5020) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1982-03-14** ;
+  les fractions `39643#5016` (La Haye-du-Puits) et `39643#5020` (Lessay) depuis le 1982-03-14. Gerville-la-Forêt
+  (`15405`) à La Haye-du-Puits (5016) jusqu'au 1973-09-23, alors que son territoire est dans la cible ANR de Vesly
+  depuis le 1972-01-01 : compté deux fois en 1972-1973. L'état ANR de `39643` bascule au 1972-01-01, un an avant
+  le COG.
+- **À inscrire** : les fractions `39643#5020` (ancienne Vesly) et `39643#5016` (Gerville-la-Forêt) du 1973-01-01
+  au 1982-03-14 ; fin de l'appartenance propre de `15405` au 1973-01-01.
+- **Déjà écrit** (11 novembre 2026) : ligne `50629-1973-anciennes` (1973-01-01 → 2013-01-01, 2 354 m), source
+  `main`, ancres non datées : Lessay (`39643#5020`) `POINT(372551 6913890)`, La Haye-du-Puits (`39643#5016`)
+  `POINT(373370 6917257)`. Fichiers : `cartes/sorties/decoupe_vesly/`.
+
+## Châlons-en-Champagne (51108)
+
+### 178. Châlons sans canton de 1973 à 1985, Saint-Memmie sans canton de 1982 à 1985, et Châlons-IV daté de 1982 dans la chronologie
+
+- **Sources** : décret 73-665 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
+  `cantons/communes_coupees_1973_1984.csv`) : cantons Châlons-sur-Marne-I, II, III ; décret 85-147 du
+  31 janvier 1985 (JO du 1er février 1985, p. 1381, `jorf_txt/JORF_19850201_27_col.txt`) : I et II remplacés
+  par I, II et IV, III inchangé.
+- **Base** : l'atome `7728` est à Châlons (5106) jusqu'au 1973-09-23, puis **sans canton jusqu'au
+  1985-03-10** ; les fractions `7728#5106`, `#5135`, `#5136`, `#5143` n'existent qu'à partir du 1985-03-10.
+  Saint-Memmie (`51506`) est à Châlons-II (5135) jusqu'au 1982-03-14, puis **sans canton jusqu'au
+  1985-03-10**, puis à Châlons-IV (5143). La fraction `7728#5106` s'appelle « Châlons » jusqu'en 1999 (pas
+  d'`unit_version` pour Châlons-I avant 1999).
+- **Chronologie** : `cantons/chronologie_cantonale.csv` date du 1982-01-15 la création de Châlons-4
+  (« division Châlons-1 et Châlons-2 ») ; le décret 82-32 de ce jour ne crée que Reims-IX. Châlons-IV vient
+  du décret 85-147 (Wikipédia, Liste des cantons de la Marne, le dit aussi).
+- **À inscrire** : les fractions `7728#5106` (I), `7728#5135` (II), `7728#5136` (III) du 1973-09-23 au
+  1985-03-10 ; Saint-Memmie à Châlons-II du 1982-03-14 au 1985-03-10 ; la date de Châlons-4 dans la
+  chronologie.
+- **Déjà écrit** (11 novembre 2026) : lignes `51108-1973-I-II` et `51108-1973-III` (1973-09-23 → 1985-03-10,
+  ancres datées), `51108-1985-III`, `51108-1985-I-II`, `51108-1985-I-IV` (1985-03-10 → 2013-01-01, ancres
+  datées). Ancres, aux deux régimes : I `POINT(800000 6873500)`, II `POINT(800300 6875500)`, III
+  `POINT(798700 6873500)` ; IV (1985) `POINT(800300 6872300)`. Fichiers : `cartes/sorties/decoupe_chalons/`.
+
+## Épernay (51230)
+
+### 179. Épernay sans canton de 1973 à 1985
+
+- **Sources** : décret 73-665 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
+  `cantons/communes_coupees_1973_1984.csv`) : cantons Épernay-I (partie de la ville) et Épernay-II (reste
+  de la ville, Chouilly, Damery, Fleury-la-Rivière, Mardeuil, Moussy, Pierry, Saint-Martin-d'Ablois,
+  Vauciennes, Venteuil, Vinay). Aucun texte ne les modifie avant 2015.
+- **Base** : l'atome `12717` est à Épernay (5111) jusqu'au 1973-09-23, puis **sans canton jusqu'au
+  1985-03-10** ; les fractions `12717#5111` (I) et `12717#5137` (II) n'existent qu'à partir du 1985-03-10.
+  La fraction `12717#5111` s'appelle « Épernay » jusqu'en 1999.
+- **À inscrire** : les fractions `12717#5111` et `12717#5137` du 1973-09-23 au 1985-03-10.
+- **Déjà écrit** (11 novembre 2026) : lignes `51230-1973-I-II` et `51230-1973-nord` (1973-09-23 →
+  2013-01-01), ancres non datées : I `POINT(769600 6882500)`, II `POINT(770923 6881787)` et
+  `POINT(771566 6883545)` (bande nord entre voie ferrée et Marne, et rive droite). Fichiers :
+  `cartes/sorties/decoupe_epernay/`.

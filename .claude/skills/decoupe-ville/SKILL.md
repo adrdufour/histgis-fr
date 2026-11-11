@@ -1535,3 +1535,34 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **Pour contrôler une découpe hors de `pose_coupe.py`** : `ST_Difference(cible, ST_Buffer(ligne, 0.05))` ne
   coupe pas si les bouts ne sont pas exactement sur le bord ; ajouter `ST_ShortestLine` de chaque bout au bord
   dans le `ST_Collect` (sinon la « part Ouest » est la commune entière).
+
+- **Une commune voisine en coin dans la ville** (Châlons-sur-Marne, 11 novembre 2026 : Saint-Memmie,
+  du canton II en 1973) : les premières voies des deux textes (avenue de Metz, rue des Vieilles-Postes,
+  avenue Roosevelt…) suivent la limite de cette commune ; elles bornent le canton, pas la ville. La
+  ligne interne commence où le texte QUITTE la limite communale (ici au milieu de la rue des
+  Quatre-Vents). Tracer d'abord le contour de la voisine sur la carte des voies citées.
+- **`cantons/chronologie_cantonale.csv` peut se tromper de décret** : il date Châlons-4 du 1982-01-15
+  (82-32, qui ne crée que Reims-IX) ; c'est 85-147 du 31 janvier 1985. Lire le décret avant de
+  dater, et chercher le numéro dans `TABLE_ANALYTIQUE_JORF_<année>` quand la date ne donne rien.
+- **Les étiquettes de `rendu_sans_ihm` ne s'affichent pas sur des voies multi-parties** : pour
+  reconstituer l'ordre d'un texte, `cartes/sorties/decoupe_chalons/carte_num.py` (matplotlib du python
+  système) dessine les voies citées numérotées, la voirie en gris et des couches SQL en vert
+  (`carte_num.py sortie.png liste.txt extra.sql xmin,xmax,ymin,ymax`, liste `n|nom BAN`).
+- **Deux limites de 1985 qui partagent une voie** (Châlons : le boulevard Léon-Blum, limite II / III
+  puis I / II sur 91 m) : faire partir la nouvelle ligne du point où elle QUITTE l'ancienne
+  (`ST_LineLocatePoint` du dernier point à moins de 1,5 m), sinon une lanière sans surface.
+- **Logements contre population, encore** : à Châlons les logements BD TOPO donnaient 34,5 % au canton
+  du centre contre 27,4 % légal ; la population IRIS 2012 répartie au prorata des logements, 28,4 %.
+  Pour une ville COG, `infra-population-2012.zip` est dans `cartes/sorties/decoupe_romans/insee/`.
+- **Un texte « côté par côté »** (Épernay, décret 73-665 : « rue Comte-de-Lambertye côté Nord, rue de
+  l'Hôpital côté Ouest, rue Comte-de-Lambertye côté Sud… ») décrit un périmètre de maisons, avec des
+  allers-retours d'une largeur de rue. Ramené aux axes, l'aller-retour disparaît ; ne pas chercher
+  l'orientation du canton dans les « côtés », ils se contredisent d'une rue à l'autre.
+- **Un périmètre qui finit sur une limite communale loin de son point de départ** (Épernay : « … puis
+  limite de Mardeuil », l'allée de la Forêt à 1 224 m de Mardeuil et à 391 m de Pierry) : le raccord
+  automatique de `98` irait à la voisine la plus proche, pas à celle que le texte nomme. Ajouter le
+  point de la limite nommée en tête de ligne, comparer les deux fermetures par la population, et
+  chiffrer l'écart en hectares.
+- **Population IRIS 2012 des départements 51 à 56** déjà extraite : `cartes/sorties/iris_pop2012_extrait.csv`
+  (`code_iris,com,pop2012`, point décimal) ; plus besoin de reconvertir le xls pour ces villes.
+
