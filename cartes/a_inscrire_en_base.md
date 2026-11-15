@@ -4955,3 +4955,1006 @@ extrait par quartier `75PQnn_*.geojson`.
   2013-01-01), ancres non datées : I `POINT(769600 6882500)`, II `POINT(770923 6881787)` et
   `POINT(771566 6883545)` (bande nord entre voie ferrée et Marne, et rive droite). Fichiers :
   `cartes/sorties/decoupe_epernay/`.
+
+## Vitry-le-François (51649)
+
+### 180. Vitry-le-François sans canton de 1973 à 1985, et Vitry-Est nommé « Vitry-le-François » jusqu'en 1999
+
+- **Sources** : décret 73-665 du 13 juillet 1973, art. 4 (JO du 17 juillet 1973, p. 7711-7712,
+  `jorf_txt/JORF_19730717_164`, `cantons/communes_coupees_1973_1984.csv`) : cantons Vitry-le-François-Est
+  (partie de la ville ; Ablancourt, Aulnay-l'Aître, Bignicourt-sur-Marne, Couvrot, Frignicourt,
+  La Chaussée-sur-Marne, Lisse, Luxémont-et-Villotte, Marolles, Merlaut, Saint-Amand-sur-Fion,
+  Saint-Lumier-en-Champagne, Saint-Quentin-les-Marais, Soulanges, Vitry-en-Perthois) et
+  Vitry-le-François-Ouest (reste de la ville ; Blacy, Courdemanges, Drouilly, Glannes, Huiron,
+  Loisy-sur-Marne, Maisons-en-Champagne, Pringy, Songy). Aucun texte ne les modifie avant 2015
+  (le décret 85-147 ne touche que Châlons et Reims).
+- **Base** : l'atome `40895` est à Vitry-le-François (5133) jusqu'au 1973-09-23, puis **sans canton
+  jusqu'au 1985-03-10** ; les fractions `40895#5133` (Est) et `40895#5134` (Ouest) n'existent qu'à partir
+  du 1985-03-10. L'unité 5133 porte le nom « Vitry-le-François » jusqu'au 1999-01-01, « Vitry-le-François-Est »
+  ensuite : le nom de 1973 est Vitry-le-François-Est.
+- **À inscrire** : les fractions `40895#5133` et `40895#5134` du 1973-09-23 au 1985-03-10 ; le nom
+  « Vitry-le-François-Est » de l'unité 5133 dès le 1973-09-23.
+- **Déjà écrit** (11 novembre 2026) : lignes `51649-1973-ilot` (fermée) et `51649-1973-sud`
+  (1973-09-23 → 2013-01-01), ancres non datées : Est `POINT(816400 6847850)` (îlot nord-ouest) et
+  `POINT(817300 6847400)` (bande sud), Ouest `POINT(816900 6848800)`. Fichiers :
+  `cartes/sorties/decoupe_vitry/`.
+
+## Chaumont (52121)
+
+### 181. Chaumont sans canton de 1973 à 1982, et Chaumont-Nord nommé « Chaumont » jusqu'en 1999
+
+- **Sources** : décret 73-816 du 16 août 1973, art. 2 (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`
+  l. 1919-1943) : cantons Chaumont-Nord (partie nord de la ville ; Euffigneix, Jonchery, Brethenay, Condes,
+  Riaucourt, Treix, Chamarandes-Choignes, Laville-aux-Bois, et les communes associées du Puits-des-Mèzes
+  (Biesles) et de Luzy-sur-Marne (Foulain)) et Chaumont-Sud (reste de la ville ; Buxières-lès-Villiers,
+  Villiers-le-Sec, Semoutiers-Montsaon, Verbiesles, Neuilly-sur-Suize, et les communes associées de Brottes
+  (Chaumont) et de Crenay (Foulain)). Aucun texte ne les modifie avant 2015.
+- **Base** : l'atome `8922` est à Chaumont (5207) jusqu'au 1973-09-23, puis **sans canton jusqu'au
+  1982-03-14** ; les fractions `8922#5207` (Nord) et `8922#5229` (Sud) n'existent qu'à partir du 1982-03-14.
+  L'unité 5207 s'appelle « Chaumont » jusqu'au 1999-01-01, « Chaumont-Nord » ensuite.
+- **À inscrire** : les fractions `8922#5207` et `8922#5229` du 1973-09-23 au 1982-03-14 ; le nom
+  « Chaumont-Nord » de l'unité 5207 dès le 1973-09-23. À vérifier en passant : Biesles (Le Puits-des-Mèzes
+  à Chaumont-Nord) et Foulain (Luzy-sur-Marne à Chaumont-Nord, Crenay à Chaumont-Sud), communes coupées
+  par leurs communes associées.
+- **Déjà écrit** (11 novembre 2026) : ligne `52121-1973-nord-sud` (1973-09-23 → 2013-01-01), ancres non
+  datées : Nord `POINT(859000 6782500)`, Sud `POINT(859000 6777000)`. Fichiers : `cartes/sorties/decoupe_chaumont/`.
+
+## Saint-Dizier (52448)
+
+### 182. Saint-Dizier sans canton de 1973 à 1982 ; Est (1973-1982) absent ; Centre nommé « Saint-Dizier » jusqu'en 1999
+
+- **Sources** : décret 73-816 du 16 août 1973, art. 1er (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`,
+  `cantons/communes_coupees_1973_1984.csv`) : Saint-Dizier-Centre (reste de la ville), Saint-Dizier-Est (partie de
+  la ville ; Bettancourt-la-Ferrée, Chamouilley, Chancenay, Roches-sur-Marne), Saint-Dizier-Ouest (deux portions de
+  la ville ; Éclaron, Hallignicourt, Humbécourt, Laneville-au-Pont, Moeslains, Perthes, Valcourt, Villiers-en-Lieu,
+  chef-lieu Éclaron). Décret 82-33 du 15 janvier 1982 (JO du 16 janvier 1982, `jorf_txt/JORF_19820116_13_col.txt`
+  l. 1541-1571) : Est divisé en Nord-Est (Bettancourt, Chancenay) et Sud-Est (Chamouilley, Roches-sur-Marne) ;
+  Centre et Ouest inchangés.
+- **Base** : l'atome `31223` est à Saint-Dizier (5225) jusqu'au 1973-09-23, puis **sans canton jusqu'au
+  1982-03-14** ; les fractions `31223#5225` (Centre, nommée « Saint-Dizier » jusqu'en 1999), `#5230` (Nord-Est),
+  `#5231` (Ouest), `#5232` (Sud-Est) n'existent qu'à partir du 1982-03-14. Le canton d'Est (1973-1982) n'existe pas
+  en base, ni ses communes rurales sous ce nom.
+- **À inscrire** : une unité Saint-Dizier-Est (1973-09-23 → 1982-03-14) avec Bettancourt-la-Ferrée, Chamouilley,
+  Chancenay, Roches-sur-Marne et une fraction de la ville ; les fractions Centre (5225, nom « Saint-Dizier-Centre »)
+  et Ouest (5231) dès le 1973-09-23 ; à vérifier : l'appartenance des communes rurales d'Ouest et d'Est avant 1982.
+- **Déjà écrit** (11 novembre 2026) : régime 1982-2013, lignes `52448-1982-ouest-nord`, `-ouest-sud`, `-ne`, `-se`,
+  `-ne-se`, ancres non datées Ouest `POINT(840500 6839500)` et `POINT(843500 6835500)`, Centre
+  `POINT(843000 6839300)`, Nord-Est `POINT(845000 6840300)`, Sud-Est `POINT(846300 6836500)` ; régime 1973-1982,
+  lignes `52448-1973-ouest-nord`, `-ouest-sud`, `-est`, écrites avec `--morceaux 4` sans ancre (à poser quand le
+  régime sera inscrit : Ouest aux deux mêmes points, Centre `POINT(843000 6839300)`, Est `POINT(846300 6836500)`).
+  Fichiers : `cartes/sorties/decoupe_saintdizier/` (`ETAT.md` résume les concordances).
+
+## Château-Gontier (53062)
+
+### 183. Château-Gontier sans canton de 1973 à 1992 ; Est et Ouest absents de 1985 à 1992
+
+- **Sources** : décret 84-1233 du 24 décembre 1984, art. 2 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`
+  l. 15070-15077) : Château-Gontier-Est (Azé, Fromentières, Ménil, Saint-Fort et « la portion de territoire de la
+  commune de Château-Gontier située à l'est de la rivière la Mayenne et au sud du ruisseau le Guéret ») ; le canton de
+  Château-Gontier devient Château-Gontier-Ouest. Bazouges, rattachée à Château-Gontier le 1er janvier 1990, n'est
+  pas nommée : elle reste à l'Ouest.
+- **Base** : l'atome `8652` est à Château-Gontier (5306) jusqu'au 1973-09-23, puis **sans canton jusqu'au
+  1992-03-22** (19 ans, deux régimes : canton unique 1973-1985, Est / Ouest 1985-1992) ; les fractions `8652#5306`
+  (Ouest, nommée « Château-Gontier » jusqu'en 1999) et `8652#5331` (Est) n'existent qu'à partir du 1992-03-22.
+  Vérifier aussi Bazouges (53024) de 1973 à 1990.
+- **À inscrire** : la ville entière à Château-Gontier (5306) du 1973-09-23 au 1985-03-10 ; les fractions 5306 et
+  5331 du 1985-03-10 au 1992-03-22 ; Azé, Fromentières, Ménil, Saint-Fort à 5331 dès le 1985-03-10 (à vérifier).
+- **Déjà écrit** (11 novembre 2026) : `53062-1985-est-ouest` (1985-03-10 → 1989-01-01, ancienne commune, `--morceaux 2`
+  sans ancre ; ancres à poser : Est `POINT(423500 6754200)`, Ouest `POINT(422300 6754300)`) ; `53062-1989-est`
+  (ligne fermée, 1989-01-01 → 2013-01-01), ancres non datées Est `POINT(423500 6754200)`, Ouest `POINT(420000 6755000)`.
+  Écart à l'INSEE : 9,6 ha et 574 habitants de l'ancienne Bazouges comptés à Est par l'IRIS. Fichiers :
+  `cartes/sorties/decoupe_chateaugontier/`.
+
+## Laval (53130)
+
+### 184. Laval : régimes de 1973, 1982 et 1985 absents de la base ; limite de 1872 non lue
+
+- **Sources** : loi du 31 mai 1872 (Bulletin des lois 1872, 1er semestre, p. 561, Gallica `bpt6k2100612/f581`,
+  bloqué à `curl`) : limite Laval-Est / Laval-Ouest redéfinie — **texte à lire** ; décret 73-666 du 13 juillet 1973
+  (JO du 17 juillet 1973) : Laval-Nord-Est, Nord-Ouest, Sud-Est, Sud-Ouest ; décret 82-34 du 15 janvier 1982
+  (JO du 16 janvier 1982) : Sud-Est divisé en Laval-Est et Laval-Saint-Nicolas ; décret 84-1233 du 24 décembre 1984
+  (JO du 30 décembre 1984) : création de Saint-Berthevin, nouvelles limites de Laval-Est, Nord-Ouest, Sud-Ouest.
+- **Base** : `18964#5317` « Laval-Est » et `18964#5318` « Laval-Ouest » de 1815 au 1992-03-22 ; les fractions
+  5317 Nord-Est, 5318 Nord-Ouest, 5328 Est, 5329 Sud-Ouest, 5330 Saint-Nicolas seulement à partir du 1992-03-22.
+- **À inscrire** : 1973-09-23 → 1982-03-14 : quatre fractions (5317 Nord-Est, 5318 Nord-Ouest, Sud-Est, 5329 Sud-Ouest) ;
+  1982-03-14 → 1985-03-10 : cinq (5317, 5318, 5328 Est, 5329, 5330 Saint-Nicolas) ; 1985-03-10 → 1992-03-22 : les cinq
+  de 1992 ; le Sud-Est de 1973 n'a pas de code. Communes rurales des cantons à vérifier sur les trois décrets.
+- **Déjà écrit** (11 novembre 2026) : passes `53130-1973-*` (3 lignes, `--morceaux 4`, ancres datées NE `POINT(420600 6782300)`,
+  NO `POINT(417500 6782000)`), `53130-1982-*` (4 lignes, `--morceaux 5`), `53130-1985-*` (6 lignes, ancres datées
+  1985-2013 : 5317 `POINT(420600 6782300)`, 5318 `POINT(417500 6782000)`, 5328 `POINT(420000 6780500)`,
+  5329 `POINT(417500 6779000)`, 5330 `POINT(421800 6779200)`). Points pour les régimes absents : Sud-Est 1973
+  `POINT(420000 6780500)`, Sud-Ouest `POINT(417500 6779000)`, Saint-Nicolas 1982 `POINT(421800 6779200)`.
+  Fichiers : `cartes/sorties/decoupe_laval/`.
+
+## Vandœuvre-lès-Nancy (54547)
+
+### 185. Vandœuvre-lès-Nancy sans canton de 1941 à 1998
+
+- **Sources** : décret du 2 août 1973 (création du canton de Vandœuvre-lès-Nancy, `cantons/chronologie_cantonale.csv`) ;
+  décret du 21 février 1997 (JO du 23 février 1997, `jorf_txt/JORF_19970223_46_col.txt` l. 1389-1413) : canton divisé en
+  Vandœuvre-lès-Nancy-Est et -Ouest.
+- **Base** : l'atome `38822` est à Nancy-Ouest jusqu'au **1941-01-01**, puis sans canton jusqu'au 1998-03-15 ; fractions
+  `38822#5436` (Est) et `#5444` (Ouest) à partir du 1998-03-15.
+- **À inscrire** : la commune à Nancy-Ouest de 1941 à 1973 (à vérifier), au canton de Vandœuvre-lès-Nancy du 1973 au
+  1998-03-15 (unité à créer ou à retrouver ; la commune entière, sans fraction).
+- **Déjà écrit** (11 novembre 2026) : ligne `54547-1998-est-ouest` (1998-03-15 → 2013-01-01), ancres non datées Est
+  `POINT(934800 6844800)`, Ouest `POINT(931500 6843800)`. Fichiers : `cartes/sorties/decoupe_vandoeuvre/`.
+
+## Bar-le-Duc (55029)
+
+### 186. Bar-le-Duc sans canton de 1973 à 1998, Nord nommé « Bar-le-Duc » jusqu'en 1999
+
+- **Sources** : décret 73-728 du 23 juillet 1973 (JO du 25 juillet 1973, `jorf_txt/JORF_19730725_171`) : Bar-le-Duc-Nord
+  (Longeville-en-Barrois, Fains-Véel, ville au nord de l'axe de l'Ornain) et Bar-le-Duc-Sud (Savonnières-devant-Bar,
+  Combles-en-Barrois, Trémont-sur-Saulx, Robert-Espagne, reste de la ville).
+- **Base** : l'atome `2763` est à Bar-le-Duc (5502) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1998-03-15** ;
+  fractions `2763#5502` (Nord, « Bar-le-Duc » jusqu'en 1999) et `#5529` (Sud) à partir du 1998-03-15.
+- **À inscrire** : les deux fractions du 1973-09-23 au 1998-03-15 ; le nom « Bar-le-Duc-Nord » de 5502 dès 1973.
+- **Déjà écrit** (11 novembre 2026) : ligne `55029-1973-ornain` (1973-09-23 → 2013-01-01), ancres non datées 5502 = nord,
+  5529 = sud. Fichiers : `cartes/sorties/decoupe_barleduc/`.
+
+## Verdun (55545)
+
+### 187. Verdun sans canton de 1973 à 1998 ; Est nommé « Verdun-sur-Meuse » jusqu'en 1999
+
+- **Sources** : décret 73-728 du 23 juillet 1973 (JO du 25 juillet 1973) : Verdun-Est / Verdun-Ouest par l'axe de la Meuse ;
+  décret du 26 janvier 1982 (JO du 28 janvier 1982, `jorf_txt/JORF_19820128_23_col.txt` l. 219-262) : Verdun-Ouest,
+  Verdun-Centre (Dugny, Belleray), Verdun-Est.
+- **Base** : l'atome `39383` est à Verdun-sur-Meuse (5526) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1998-03-15** ;
+  fractions `39383#5526` (Est, « Verdun-sur-Meuse » jusqu'en 1999), `#5530` (Ouest), `#5531` (Centre) à partir du 1998-03-15.
+- **À inscrire** : 1973-09-23 → 1982-03-14 : Est (5526) et Ouest (5530) ; 1982-03-14 → 1998-03-15 : les trois fractions.
+- **Déjà écrit** (11 novembre 2026) : `55545-1973-meuse` (`--morceaux 2`, sans ancre ; à poser : Est `POINT(876500 6897000)`,
+  Ouest `POINT(871433 6896325)`) ; `55545-1982-ouest-centre`, `-ouest-est`, `-centre-est` (1982-03-14 → 2013-01-01), ancres non
+  datées Ouest `POINT(871433 6896325)`, Centre `POINT(873500 6896500)`, Est `POINT(876500 6897000)`.
+  Fichiers : `cartes/sorties/decoupe_verdun/`.
+
+## Lorient (56121)
+
+### 188. Lorient : régime de 1982 inscrit seulement en 1985
+
+- **Sources** : décret 82-62 du 20 janvier 1982 (JO du 22 janvier 1982, `jorf_txt/JORF_19820122_18`) : Lorient-1 et Lorient-2
+  remplacés par Lorient-Centre, Lorient-Nord, Lorient-Sud et Ploemeur.
+- **Base** : `20024#5617` « Lorient-1 » et `#5618` « Lorient-2 » jusqu'en 1999 (noms Centre et Nord ensuite) ; `#5641` Lorient-Sud
+  à partir du **1985-03-10** seulement.
+- **À inscrire** : Lorient-Sud (5641) dès le 1982-03-14 ; les noms Lorient-Centre (5617) et Lorient-Nord (5618) dès le 1982-03-14 ;
+  la commune de Ploemeur au canton de Ploemeur dès 1982 (à vérifier).
+- **Déjà écrit** (11 novembre 2026) : `56121-1982-*` (1982-03-14 → 1985-03-10, `--morceaux 3`, Sud sans ancre) et `56121-1985-*`
+  (1985-03-10 → 2013-01-01), mêmes lignes, ancres datées 5617 `POINT(223600 6757300)`, 5618 `POINT(222500 6759600)`,
+  5641 `POINT(222059 6757265)`. Régime 1815-1982 non tracé (texte de l'an X non lu). Fichiers : `cartes/sorties/decoupe_lorient/`.
+
+## Vannes (56260)
+
+### 189. Vannes : Vannes-Centre inscrit en 1985 au lieu de 1982
+
+- **Sources** : décret 82-62 du 20 janvier 1982, art. 3 (JO du 22 janvier 1982, p. 341) : Vannes-Est et Vannes-Ouest remplacés par
+  Vannes-Centre, Vannes-Est, Vannes-Ouest.
+- **Base** : `38837#5637` (Est) et `#5638` (Ouest) continues ; `#5639` (Centre) à partir du **1985-03-10** seulement.
+- **À inscrire** : Vannes-Centre (5639) dès le 1982-03-14.
+- **Déjà écrit** (11 novembre 2026) : `56260-1982-ouest`, `-est` (1982-03-14 → 1985-03-10, `--morceaux 3`, Centre sans ancre) et
+  `56260-1985-ouest`, `-est` (1985-03-10 → 2013-01-01), ancres datées Est `POINT(270841 6744853)`, Ouest `POINT(266155 6743750)`,
+  Centre `POINT(267300 6744600)`. Régime 1815-1982 non tracé. Fichiers : `cartes/sorties/decoupe_vannes/`.
+
+## Thionville (57672)
+
+### 190. Thionville sans canton de 1973 à 1992 ; Ouest nommé « Thionville » jusqu'en 1999
+
+- **Sources** : décret 84-1235 du 24 décembre 1984, art. 4 (JO du 30 décembre 1984) : Thionville-Est (portion à l'est de la ligne
+  rue des Horticulteurs … route de Manom) ; le canton de Thionville devient Thionville-Ouest.
+- **Base** : l'atome `37479` est à Thionville (5732) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1992-03-22** ; fractions
+  `37479#5732` (Ouest, « Thionville » jusqu'en 1999) et `#5752` (Est) à partir du 1992-03-22.
+- **À inscrire** : la commune au canton de Thionville de 1973 à 1985 ; les deux fractions du 1985-03-10 au 1992-03-22.
+- **Déjà écrit** (11 novembre 2026) : ligne `57672-1985-est-ouest` (1985-03-10 → 2013-01-01), ancres non datées Est
+  `POINT(929409 6921068)`, Ouest `POINT(925167 6924516)` et `POINT(931971 6927002)` (exclave nord-est, mise à l'Ouest d'après
+  les populations légales). Fichiers : `cartes/sorties/decoupe_thionville/`.
+
+## Cosne-Cours-sur-Loire (58086)
+
+### 191. Cosne sans canton de 1973 à 1985 ; Sud nommé « Cosne » jusqu'en 1999
+
+- **Sources** : décret du 23 janvier 1985 (JO du 24 janvier 1985, p. 979-980, `jorf_txt/JORF_19850124_20_col.txt`) :
+  Cosne-Cours-sur-Loire-Nord (Annay, La Celle-sur-Loire, Myennes, Neuvy-sur-Loire et la ville au nord de la ligne) ; le canton de
+  Cosne devient Cosne-Cours-sur-Loire-Sud.
+- **Base** : l'atome `10418` est à Cosne (5807) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1985-03-10** ; fractions `#5807`
+  (Sud, « Cosne » jusqu'en 1999) et `#5831` (Nord) à partir du 1985-03-10.
+- **À inscrire** : la commune entière au canton de Cosne (5807) du 1973-09-23 au 1985-03-10 (à vérifier : fusion Cosne + Cours ?).
+- **Déjà écrit** (11 novembre 2026) : ligne `58086-1985-nord-sud` (1985-03-10 → 2013-01-01), ancres non datées 5831 = nord,
+  5807 = sud. Fichiers : `cartes/sorties/decoupe_cosne/`.
+
+## Nevers (58194)
+
+### 192. Nevers sans canton de 1973 à 1985 ; Centre nommé « Nevers » jusqu'en 1999
+
+- **Sources** : décret 73-817 du 16 août 1973 (JO du 17 août 1973) : Nevers-Centre, Nevers-Nord, Nevers-Rural, Nevers-Sud ; décret
+  du 23 janvier 1985 (JO du 24 janvier 1985) : création d'Imphy, Nevers-Rural renommé Nevers-Est.
+- **Base** : l'atome `24962` est à Nevers (5816) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1985-03-10** ; fractions `#5816`
+  (Centre, « Nevers » jusqu'en 1999), `#5828` (Nord), `#5829` (Est), `#5830` (Sud) à partir du 1985-03-10.
+- **À inscrire** : les quatre fractions dès le 1973-09-23 (5829 sous le nom « Nevers-Rural » jusqu'en 1985) et leurs communes
+  rurales.
+- **Déjà écrit** (11 novembre 2026) : lignes `58194-1973-centre-nord`, `-centre-sud`, `-centre-est`, `-nord-sud` (1973-09-23 →
+  2013-01-01), ancres non datées. Fichiers : `cartes/sorties/decoupe_nevers/`.
+
+## Villeneuve-d'Ascq (59009)
+
+### 193. Villeneuve-d'Ascq sans canton de 1982 à 1994
+
+- **Sources** : création du canton de Villeneuve-d'Ascq (division de Lannoy, 4 février 1982, `cantons/chronologie_cantonale.csv`) ;
+  décret de février 1991 (JO du 28 février 1991, `jorf_txt/JORF_19910228_51_col.txt`) : Villeneuve-d'Ascq-Nord et -Sud ; limites
+  retouchées avec Lille-Est en 1997 (JO du 28 février 1997).
+- **Base** : l'atome `696` est à Lille-Est jusqu'au 1982-03-14, puis **sans canton jusqu'au 1994-03-20** ; fractions `#5976` (Nord) et
+  `#5979` (Sud) à partir du 1994-03-20.
+- **À inscrire** : la commune entière au canton de Villeneuve-d'Ascq du 1982-03-14 jusqu'à la mise en œuvre du décret de 1991
+  (1992 ou 1994, à vérifier), puis les deux fractions.
+- **Déjà écrit** (11 novembre 2026) : ligne `59009-1994-nord-sud` (1994-03-20 → 2013-01-01), ancres non datées nord / sud.
+  Fichiers : `cartes/sorties/decoupe_villeneuvedascq/`.
+
+## Cambrai (59122)
+
+### 194. Cambrai : l'atome entier aussi à Cambrai-Ouest de 1968 à 1982
+
+- **Base** : en plus des fractions `6666#5913` (Est) et `#5914` (Ouest), continues de 1815 à 2013, l'atome `6666` (commune entière) a
+  une appartenance à Cambrai-Ouest (5914) de 1968 à 1982 ; à vérifier (Morenchies, rattachée le 1er février 1971 ?).
+- **Source de la limite** : Wikipédia seulement (articles des cantons, sans référence) ; texte primaire à trouver.
+- **Déjà écrit** (11 novembre 2026) : ligne `59122-1815-est-ouest` (1815-01-01 → 2013-01-01), ancres non datées Est `POINT(717033 7006743)`,
+  Ouest `POINT(717419 7008876)`. Fichiers : `cartes/sorties/decoupe_cambrai/`.
+
+## Seclin (59560)
+
+### 195. Seclin sans canton de 1982 à 1994
+
+- **Sources** : décret 91-216 du 27 février 1991, art. 2 (JO du 28 février 1991) : Seclin-Nord ; Seclin devient Seclin-Sud.
+- **Base** : l'atome `35807` est à Seclin (5957) jusqu'au 1982-03-14, puis **sans canton jusqu'au 1994-03-20** ; fractions `#5957` (Sud,
+  « Seclin » jusqu'en 1999) et `#5978` (Nord) à partir du 1994-03-20.
+- **À inscrire** : la commune entière à Seclin de 1982 à la mise en œuvre du décret de 1991.
+- **Déjà écrit** (11 novembre 2026) : ligne `59560-1994-nord-sud`, ancres nord / sud. Fichiers : `cartes/sorties/decoupe_seclin/`.
+
+## Compiègne (60159)
+
+### 196. Compiègne sans canton de 1973 à 1998
+
+- **Sources** : décret 73-668 du 13 juillet 1973 (Nord / Sud) ; décret 82-63 du 20 janvier 1982 (Sud divisé en Sud-Est et Sud-Ouest).
+- **Base** : l'atome `10039` est à Compiègne (6009) jusqu'au 1973-09-23, puis **sans canton jusqu'au 1998-03-15** ; fractions `#6009`
+  (Nord, « Compiègne » jusqu'en 1999), `#6037` (Sud-Est), `#6041` (Sud-Ouest) à partir du 1998-03-15.
+- **À inscrire** : 1973-1982 Nord (6009) et Sud (code à créer) ; 1982-1998 les trois fractions.
+- **Déjà écrit** (11 novembre 2026) : `60159-1973-nord-sud` (`--morceaux 2`), `60159-1982-nord` et `60159-1982-se-so` (1982-2013), ancres
+  non datées. Fichiers : `cartes/sorties/decoupe_compiegne/`.
+
+## Alençon (61001)
+
+### 197. Alençon-Est absent de 1941 à 1982
+
+- **Sources** : décret 82-64 du 20 janvier 1982 (JO du 22 janvier 1982, p. 341-342) : Alençon-Ouest renommé Alençon-I ; Alençon-Est divisé
+  en Alençon-II et Alençon-III.
+- **Base** : `397#6102` (Ouest) continue ; `397#6101` (Est) a une appartenance de 1870 à 1941 puis seulement à partir du 1982-03-14 :
+  **rien de 1941 à 1982**.
+- **À inscrire** : la fraction Est (6101) du 1941-01-01 au 1982-03-14.
+- **Déjà écrit** (11 novembre 2026) : `61001-1815-est-ouest` (1815-1982), `61001-1982-i-ii` et `-ii-iii` (1982-2013), ancres datées.
+  Fichiers : `cartes/sorties/decoupe_alencon/`.
+
+## Argentan (61006)
+
+### 198. Argentan sans canton de 1941 à 1982
+
+- **Sources** : décret 82-64 du 20 janvier 1982, art. 3 (JO du 22 janvier 1982) : Argentan-Est et Argentan-Ouest.
+- **Base** : l'atome `1192` est à Argentan (6103) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6103` (Est,
+  « Argentan » jusqu'en 1999) et `#6139` (Ouest) à partir du 1982-03-14.
+- **À inscrire** : la commune entière au canton d'Argentan du 1941 au 1982.
+- **Déjà écrit** (11 novembre 2026) : ligne `61006-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupe_argentan/`.
+
+## Flers (61169)
+
+### 199. Flers sans canton de 1941 à 1982
+
+- **Sources** : décret 82-64 du 20 janvier 1982, art. 5 (JO du 22 janvier 1982) : Flers-Nord et Flers-Sud.
+- **Base** : l'atome `13986` est à Flers (6115) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6115`
+  (Nord, « Flers » jusqu'en 1999) et `#6140` (Sud) à partir du 1982-03-14.
+- **À inscrire** : la commune entière au canton de Flers du 1941 au 1982.
+- **Déjà écrit** (11 novembre 2026) : ligne `61169-1982-nord-sud`, ancres non datées. Fichiers : `cartes/sorties/decoupe_flers/`.
+
+## L'Aigle (61214)
+
+### 200. L'Aigle sans canton de 1941 à 1982
+
+- **Sources** : décret 82-64 du 20 janvier 1982, art. 4 (JO du 22 janvier 1982) : L'Aigle-Est et L'Aigle-Ouest.
+- **Base** : l'atome `18354` est à Laigle (6118) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6118`
+  (Est, « Laigle » jusqu'en 1999) et `#6137` (Ouest) à partir du 1982-03-14.
+- **À inscrire** : la commune entière au canton de L'Aigle du 1941 au 1982.
+- **Déjà écrit** (11 novembre 2026) : ligne `61214-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupe_laigle/`.
+
+## Arras (62041)
+
+### 201. Arras-Ouest dès 1982, pas 1992
+
+- **Sources** : décret 82-35 du 15 janvier 1982, art. 1er (JO du 16 janvier 1982, `jorf_txt/JORF_19820116_13_col.txt`) : Arras-Sud
+  divisé en Arras-Ouest et Arras-Sud ; Wikipédia (Canton d'Arras-Ouest) : créé en 1982, Léon Fatous élu en 1982.
+- **Base** : fraction `1348#6258` (Arras-Ouest) seulement à partir du **1992-03-22** ; de 1982 à 1992, Arras n'a que Nord (`#6203`) et
+  Sud (`#6204`).
+- **À inscrire** : Arras-Ouest (6258) à partir du 1982-03-14, avec l'ancre déjà prête.
+- **Déjà écrit** (11 novembre 2026) : lignes `62041-1982-voie-ferree`, `62041-1982-ouest-nord` (1982-1992, morceau ouest sans ancre,
+  AIRE PERDUE à la recette) et `62041-1992-*` (1992-2013). Ancre Ouest à reposer pour 1982 : `1348#6258=POINT(682182 7021844)`.
+- **Question** : avant 1982, aucun texte pour la limite Nord / Sud. Arras-Nord n'étant pas modifié en 1982, la limite de 1981 est
+  celle du Nord avec Ouest + Sud (voie ferrée à l'est de la place Foch, puis rue Gambetta … rue Méaulens) ; reste à dater depuis quand.
+  Fichiers : `cartes/sorties/decoupe_arras/`.
+
+## Béthune (62119)
+
+### 202. Béthune sans canton de 1973 à 1992 ; Verquigneul et Beuvry associées
+
+- **Sources** : décret 73-818 du 16 août 1973, art. 1er (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`) : Béthune-Nord
+  et Béthune-Sud (Verquigneul au Sud) ; décret 91-216 du 25 février 1991, art. 10 (JO du 28 février 1991,
+  `jorf_txt/JORF_19910228_51_col.txt`) : Béthune-Est, -Nord, -Sud.
+- **Base** :
+  - l'atome `4023` n'a **aucun canton du 1973-09-23 au 1992-03-22** ; fractions `#6212` (Nord, « Béthune » jusqu'en 1999),
+    `#6253` (Sud) et `#6270` (Est) à partir du 1992-03-22 ;
+  - Verquigneul (atome `39532`, associée à Béthune de 1990 à 2008) est au canton 6212 de 1973 à 1992 alors que le décret 73-818
+    la met à Béthune-Sud, puis à Béthune-Nord de 1992 à 2008 alors qu'elle est à l'est de la ligne de 1991 (morceau Est) ;
+  - Beuvry (atome `4099`, associée de 1994 à 1997) reste à Nœux-les-Mines, mais la cible ANR de Béthune l'englobe
+    (`atom_geom_anr` 1993-1997 : 2 999 ha) : le morceau Est la couvre.
+- **À inscrire** : Béthune-Nord (`#6212`) et Béthune-Sud (`#6253`) de 1973-09-23 à 1992-03-22 ; Verquigneul à vérifier (Sud
+  1973-1992, Est 1992-2008 d'après les textes) ; décider si la cible 1993-1997 doit englober Beuvry.
+- **Déjà écrit** (12 novembre 2026) : `62119-1973-nord-sud` (sans ancre ; Nord = morceau nord, ancre à poser
+  `4023#6212=POINT(674141 7048627)`, Sud `4023#6253=POINT(673784 7046952)`), `62119-1992-voie-ferree-verquin`,
+  `62119-1992-est-nord` (ancres non datées). Fichiers : `cartes/sorties/decoupe_bethune/`.
+
+## Bruay-la-Buissière (62178)
+
+### 203. Bruay sans canton de 1973 à 1992
+
+- **Sources** : décret 91-216 du 25 février 1991, art. 4 (JO du 28 février 1991, `jorf_txt/JORF_19910228_51_col.txt`) : les cantons
+  de Bruay-la-Buissière et de Houdain sont remplacés par Divion, Bruay-la-Buissière (nord de la ville) et Houdain (sud de la ville).
+- **Base** : l'atome `6106` est au canton 6247 jusqu'au 1973-09-23, puis **sans canton jusqu'au 1992-03-22** ; fractions `#6247`
+  (Bruay-la-Buissière) et `#6228` (Houdain) à partir du 1992-03-22. Labuissière, fusionnée en 1987, n'est pas distinguée.
+- **À inscrire** : la commune au canton de Bruay(-en-Artois, puis -la-Buissière) de 1973 à 1992 ; vérifier le canton de Labuissière
+  avant 1987 (si elle était à Houdain, la ville est coupée de 1987 à 1992 par l'ancienne limite communale).
+- **Déjà écrit** (12 novembre 2026) : ligne `62178-1992-bruay-houdain`, ancres non datées. Fichiers : `cartes/sorties/decoupe_bruay/`.
+
+## Calais (62193)
+
+### 204. Calais : cantons de 1973 et de 1985 absents de la base
+
+- **Sources** : décret 73-818 du 16 août 1973, art. 2 (JO du 17 août 1973) : Calais-Sud-Est divisé en Calais-Est et
+  Calais-Centre ; décret 84-1236 du 24 décembre 1984, art. 7 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`) :
+  Calais-Est, Calais-Sud-Est, Calais-Centre, Calais-Nord-Ouest « en remplacement » des trois cantons de 1973.
+- **Base** : de 1973 à 1992, seulement `34088#6215` (Nord-Ouest) et `34088#6216` (« Calais-Sud-Est ») ; `#6254` (Est) et `#6266`
+  (Sud-Est) seulement à partir du 1992-03-22 ; `#6216` nommé Calais-Centre en 1999.
+- **À inscrire** : 1973-1985 : Nord-Ouest, Est, Centre (l'unité 6216 vaut Centre) ; 1985-1992 : les quatre cantons du décret
+  84-1236, avec les ancres déjà prêtes : Est `34088#6254=POINT(621696 7096954)`, Sud-Est `34088#6266=POINT(622416 7094226)`.
+- **Déjà écrit** (12 novembre 2026) : lignes `62193-1985-*` (1985-1992, morceaux Est et Sud-Est sans ancre, AIRE PERDUE à la
+  recette) et `62193-1992-*` (1992-2013). **Question** : pas de texte pour la limite Nord-Ouest / Sud-Est de 1887-1941 et 1968-1973,
+  ni pour Nord-Ouest / Centre en 1973-1985 (le décret 73-818 ne décrit que Calais-Est). Fichiers : `cartes/sorties/decoupe_calais/`.
+
+## Hénin-Beaumont (62427)
+
+### 205. Hénin-Beaumont sans canton de 1973 à 1992
+
+- **Sources** : décret 91-216 du 25 février 1991, art. 2 (JO du 28 février 1991, `jorf_txt/JORF_19910228_51_col.txt`) : les
+  cantons d'Hénin-Beaumont et de Leforest remplacés par Hénin-Beaumont, Leforest et Montigny-en-Gohelle.
+- **Base** : l'atome `16935` est au canton 6248 jusqu'au 1973-09-23, puis **sans canton jusqu'au 1992-03-22** ; fractions `#6248`
+  (Hénin-Beaumont) et `#6274` (Montigny-en-Gohelle) à partir du 1992-03-22.
+- **À inscrire** : la commune au canton d'Hénin-Beaumont de 1973 à 1992 (vérifier qu'elle n'y était pas déjà coupée).
+- **Déjà écrit** (12 novembre 2026) : ligne `62427-1992-henin-montigny`, ancres non datées. Fichiers : `cartes/sorties/decoupe_henin/`.
+
+## Liévin (62510)
+
+### 206. Liévin-Sud dès 1982 ; « Lens-Ouest » de 1973 à 1992
+
+- **Sources** : décret 82-35 du 15 janvier 1982, art. 2 (JO du 16 janvier 1982, `jorf_txt/JORF_19820116_13_col.txt`) : le canton de
+  Liévin est divisé en Liévin-Nord et Liévin-Sud.
+- **Base** : une seule fraction de 1968 à 1992, `19510#6232`, au canton « Lens-Ouest » ; `#6260` (Liévin-Sud) seulement à partir du
+  1992-03-22 ; `#6232` nommée Liévin-Nord en 1999.
+- **À inscrire** : le canton de Liévin avant 1982 (vérifier depuis quand, et si Lens-Ouest avait encore une part de Liévin) ;
+  Liévin-Nord et Liévin-Sud à partir du 1982-03-14 (ancre Sud prête : `19510#6260=POINT(684679 7035883)`).
+- **Question** : le fossé Sigier n'est pas dans la BD TOPO ; il est pris sur la limite IRIS sud du quartier Saint-Albert, d'après
+  la population (Nord 13 515 contre 14 348 légal ; 11 907 avec un fossé tiré droit au nord).
+- **Déjà écrit** (12 novembre 2026) : `62510-1982-nord-sud` (AIRE PERDUE à la recette) et `62510-1992-nord-sud`.
+  Fichiers : `cartes/sorties/decoupe_lievin/`.
+
+## Idron (64269)
+
+### 207. Idron-(Lée-)Ousse-Sendets : fractions jusqu'en 2002, cible jusqu'en 2000
+
+- **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (Idron, Lée, Ousse, Sendets), Lée rétablie le 1er janvier
+  1989, Ousse et Sendets le 11 mars 2001.
+- **Base** : fractions `17449#6423` (Morlaàs) et `#6431` (Pau-Ouest, Pau-Est en 1999) du 1982-03-14 au **2002-01-01** ; la cible
+  ANR de l'atome `17449` est de 2 314 ha (1972-1988), 2 013 ha (1988-2000) puis **776 ha à partir du 2000-01-01** (Idron seule) ;
+  l'atome `17449` lui-même n'a de canton que de 1973 à 1976 (Pau-Ouest) et à partir de 2002.
+- **À inscrire** : fin des fractions au 2001-03-11 (défusion) et Idron entière à Pau-Est ensuite ; la commune fusionnée de 1973
+  à 1982 (sans fraction en base, alors que Sendets est à Morlaàs et les trois autres à Pau).
+- **Déjà écrit** (12 novembre 2026) : `64269-1982-sendets` (1982-1988) et `64269-1988-sendets` (1988-2000), ancres datées.
+  Fichiers : `cartes/sorties/decoupe_idron/`.
+
+## Lacq (64300)
+
+### 208. Lacq et Audéjos sans canton de 1973 à 1982
+
+- **Sources** : `insee_mvt` : Audéjos (canton d'Arthez) associée à Lacq (canton de Lagor) du 1er septembre 1972 au 21 mars 2014.
+- **Base** : atomes `1721` (Audéjos) et `18261` (Lacq) aux cantons d'Arthez et de Lagor jusqu'au 1973-09-23, puis **sans canton
+  jusqu'au 1982-03-14** ; fractions `18261#6403` (Arthez) et `#6415` (Lagor) à partir du 1982-03-14.
+- **À inscrire** : les deux fractions dès le 1973-09-23 (ou dès l'association, 1972-09-01).
+- **Déjà écrit** (12 novembre 2026) : `64300-1982-audejos`, ancres non datées. Fichiers : `cartes/sorties/decoupe_lacq/`.
+
+## Nay (64417)
+
+### 209. Nay coupée depuis 1863 (ancienne Clarac), pas seulement de 1982 à 2013
+
+- **Sources** : décret du 11 février 1863 (Bulletin des lois, 1863, 1er semestre, p. 248, d'après Wikipédia) : Clarac réunie à
+  Nay ; canton de Clarac → Nay-Est, canton de Nay → Nay-Ouest. `insee_mvt` : Bourdettes (Nay-Ouest) associée à Nay de 1973 à 1997.
+  Populations légales 2011 : Nay-Est 1 349, Nay-Ouest 1 819 dans la seule ville de Nay.
+- **Base** : l'atome `24637` est entier à Nay-Est de 1968 à 1973, sans canton de 1973 à 1982 ; fractions `#6425` (Est) et `#6426`
+  (Ouest) du 1982-03-14 au 2013-01-01 (juste).
+- **À inscrire** : les deux fractions dès 1863 (au moins dès 1968 à la place de Nay entière à Nay-Est) et de 1973 à 1982.
+- **Déjà écrit** (12 novembre 2026) : `64417-1982-clarac` (1982-2013), ancres non datées. Fichiers : `cartes/sorties/decoupe_nay/`.
+
+## Oloron-Sainte-Marie (64422)
+
+### 210. Oloron-Sainte-Marie : fractions avant la réunion de 1858
+
+- **Sources** : loi du 18 mai 1858 (Bulletin des lois, 1858, 1er semestre, p. 1032, d'après Wikipédia) : Oloron et Sainte-Marie
+  réunies ; cantons d'Oloron et de Sainte-Marie renommés Oloron-Sainte-Marie-Est et -Ouest.
+- **Base** : fractions `25530#6427` (Est) et `#6428` (Ouest) dès le **1815-01-01**, alors que l'ANR de `25530` n'est que l'ancienne
+  Oloron (4 681 ha) jusqu'au 1858-01-01.
+- **À inscrire** : avant 1858, Oloron entière au canton d'Oloron (6427) et Sainte-Marie, commune distincte, au canton de
+  Sainte-Marie (6428) ; les fractions seulement à partir de 1858.
+- **Déjà écrit** (12 novembre 2026) : `64422-1858-est-ouest` (1858-2013), ancres non datées. Fichiers :
+  `cartes/sorties/decoupe_oloron/`.
+
+## Lourdes (65286)
+
+### 211. Lourdes sans fractions de 1973 à 1982
+
+- **Sources** : décret 73-729 du 23 juillet 1973 (JO du 25 juillet 1973) : Lourdes-Est et Lourdes-Ouest ; limite réécrite par le
+  décret 74-769 du 2 septembre 1974 (JO du 11 septembre 1974, `jorf_txt/JORF_19740911_213_col.txt`).
+- **Base** : fractions `20141#6512` (« Lourdes », Lourdes-Est en 1999) et `#6527` (Lourdes-Ouest) seulement à partir du 1982-03-14.
+- **À inscrire** : les deux fractions dès 1973 ; la ligne de 1974 est déjà écrite pour 1982-2013 (le décret de 1973 en différait
+  un peu, à relire si l'on veut 1973-1976).
+- **Déjà écrit** (12 novembre 2026) : `65286-1982-est-ouest`, ancres non datées (deux pour l'Ouest, dont l'enclave nord-ouest).
+  Fichiers : `cartes/sorties/decoupe_lourdes/`.
+
+## Colmar (68066)
+
+### 212. Colmar-Sud nommé « Delle » ; fractions dès 1958
+
+- **Sources** : décret du 26 février 1958 (JO du 27 février 1958, p. 2117, `jorf_txt/JORF_19580227_49_col.txt`) : canton de Colmar
+  divisé en Colmar-Nord et Colmar-Sud.
+- **Base** : fractions `9899#6804` (« Colmar », Colmar-Nord en 1999) et `#6828` du 1968-01-01 au 2013-01-01 ; l'unité 6828 porte
+  le nom **« Delle »** jusqu'en 1999 (Delle est un canton du Territoire de Belfort) ; rien de 1958 à 1968.
+- **À inscrire** : le nom Colmar-Sud pour 6828 ; les fractions dès 1958.
+- **Déjà écrit** (12 novembre 2026) : `68066-1958-nord-sud` (1968-2013), ancres non datées. Fichiers : `cartes/sorties/decoupe_colmar/`.
+
+## Mulhouse (68224)
+
+### 213. Mulhouse : quatre cantons dès 1958, noms « Fontaine » et « Giromagny »
+
+- **Sources** : décret du 26 février 1958 (JO du 27 février 1958, p. 2118, `jorf_txt/JORF_19580227_49_col.txt`) : Mulhouse-Nord,
+  -Est, -Ouest, -Sud (et Wittenheim).
+- **Base** : de 1968 à 1988, seulement `12088#6816` (Nord) et `#6829` ; `#6817` (Sud) et `#6830` à partir du 1988-09-25 ; 6829 et
+  6830 nommées **« Fontaine »** et **« Giromagny »** (cantons du Territoire de Belfort) jusqu'en 1999 ; rien de 1958 à 1968.
+- **À inscrire** : les noms Mulhouse-Est (6829) et Mulhouse-Ouest (6830) ; les quatre fractions dès 1958, avec les ancres prêtes :
+  Sud `12088#6817=POINT(1023350 6745949)`, Ouest `12088#6830=POINT(1022604 6747268)`.
+- **Déjà écrit** (12 novembre 2026) : `68224-1968-*` (morceaux Ouest et Sud sans ancre, AIRE PERDUE) et `68224-1988-*`.
+  Fichiers : `cartes/sorties/decoupe_mulhouse/`.
+
+## Villeurbanne (69266)
+
+### 214. Villeurbanne-Nord absent avant 1985
+
+- **Sources** : décret 82-66 du 20 janvier 1982, art. 6 (JO du 22 janvier 1982) : Villeurbanne-Nord, -Centre, -Sud « en
+  remplacement des cantons de Villeurbanne-Nord et de Villeurbanne-Sud ».
+- **Base** : de 1968 à 1985, une seule fraction, `40608#6934` (Sud) ; `#6933` (Nord, « Villeurbanne » jusqu'en 1999) et `#6947`
+  (Centre) à partir du 1985-03-10.
+- **À inscrire** : la fraction Nord de 1968 à 1985 (texte de la limite Nord / Sud d'avant 1982 à trouver).
+- **Question** : écart de population Nord / Centre d'environ 3 000 habitants (grande-rue des Charpennes introuvable).
+- **Déjà écrit** (12 novembre 2026) : `69266-1985-nord`, `69266-1985-centre-sud`. Fichiers : `cartes/sorties/decoupe_villeurbanne/`.
+
+## Adelans-et-le-Val-de-Bithaine (70004)
+
+### 215. Fractions avant la fusion de 1994
+
+- **Sources** : `insee_mvt` : fusion d'Adelans (Lure-Nord) et de Bithaine-et-le-Val (Saulx) le 1er janvier 1994.
+- **Base** : fractions `125#7023` (Saulx) et `#7031` (Lure-Nord) dès le **1985-03-10**, et l'atome `125` entier à Lure-Nord de 1985 à
+  1999 en même temps ; Bithaine (`4357`) à Saulx jusqu'au 1993-01-01.
+- **À inscrire** : les fractions à partir de 1994 seulement ; Adelans entière à Lure-Nord avant.
+- **Déjà écrit** (12 novembre 2026) : `70004-1993-bithaine` (1993-2013). Fichiers : `cartes/sorties/decoupe_adelans/`.
+
+## Haute-Saône : Héricourt (70285), Lure (70310), Vesoul (70550)
+
+### 216. Fractions de 1973 à 1985 et dès le décret de 1985
+
+- **Sources** : décret 73-672 du 13 juillet 1973 (Vesoul-Est / -Ouest) ; décret 85-150 du 31 janvier 1985 (JO du 1er février 1985,
+  `jorf_txt/JORF_19850201_27_col.txt`) : Héricourt-Est et Lure-Nord.
+- **Base** : Vesoul, fractions `39644#7026` / `#7029` seulement à partir du 1985-03-10 (rien de 1973 à 1985) ; Héricourt, une seule
+  fraction `16993#7011` de 1968 à 1985, et une fraction `16993#7016` à vérifier ; Lure, fractions à partir du 1985-03-10 (juste).
+- **À inscrire** : Vesoul coupée dès 1973 ; vérifier ce que vaut `16993#7016` et la fraction unique d'Héricourt avant 1985.
+- **Déjà écrit** (12 novembre 2026) : `70285-1985-est-ouest`, `70310-1985-nord-sud`, `70550-1985-est-ouest`.
+
+## Saône-et-Loire : Autun (71014), Le Creusot (71153), Montceau-les-Mines (71306)
+
+### 217. Villes coupées dès 1973, fractions en base seulement en 1985
+
+- **Sources** : décret 73-769 du 2 août 1973 (JO du 4 août 1973, `jorf_txt/JORF_19730804_180_col.txt`) : Autun-Nord / -Sud,
+  Le Creusot-Ouest / -Est, Montceau-les-Mines-Sud / -Nord.
+- **Base** : fractions de ces trois villes seulement à partir du 1985-03-10.
+- **À inscrire** : les fractions dès 1973 (septembre 1973, renouvellement suivant le décret).
+- **Déjà écrit** (12 novembre 2026) : `71306-1985-nord-sud`, `71153-1985-voie-ferree`, `71153-1985-rues`. Autun (14 novembre 2026) : `71014-1973-nord-sud` (2 morceaux sans ancre ; points Nord POINT(798626 6653869), Sud POINT(800287 6648276)) et `71014-1985-nord-sud` (2 ancres).
+
+## Mâcon (71270)
+
+### 218. Mâcon-Centre dès 1973
+
+- **Sources** : décret 73-769 du 2 août 1973, art. 5 (JO du 4 août 1973) : Mâcon-Centre, -Nord, -Sud « en remplacement » de Nord et Sud.
+- **Base** : `20502#7126` (Nord) et `#7127` (Sud) de 1815 à 2013 ; `#7155` (Centre) seulement à partir du 1985-03-10.
+- **À inscrire** : Mâcon-Centre dès le 1973-09-23 (ancre prête : `20502#7155=POINT(840784 6580463)`). La limite Nord / Sud d'avant
+  1973 reste sans texte.
+- **Déjà écrit** (12 novembre 2026) : `71270-1973-*` (Centre sans ancre, AIRE PERDUE) et `71270-1985-*`. Fichiers :
+  `cartes/sorties/decoupe_macon/`.
+
+## Albertville (73011)
+
+### 219. Albertville coupée dès 1973
+
+- **Sources** : décret 73-770 du 2 août 1973, art. 4 (JO du 4 août 1973) : Albertville-Nord et -Sud.
+- **Base** : fractions `10140#7305` (« Albertville », Nord en 1999) et `#7330` (Sud) seulement à partir du 1985-03-10.
+- **À inscrire** : les fractions dès le 1973-09-23.
+- **Déjà écrit** (12 novembre 2026) : `73011-1985-nord-sud`. Fichiers : `cartes/sorties/decoupe_albertville/`.
+
+## Annecy (74010)
+
+### 220. Annecy sans fractions de 1973 à 1998
+
+- **Sources** : décret 73-820 du 16 août 1973, art. 4 (JO du 17 août 1973) : Annecy-Nord-Est, -Nord-Ouest, -Centre (et Annecy-le-Vieux,
+  Seynod) « en remplacement » d'Annecy-Nord et Annecy-Sud.
+- **Base** : aucune fraction avec canton au 1985-01-01 ; `891#7403` et `#7404` nommées « Annecy-Nord » et « Annecy-Sud » jusqu'en
+  1999 (puis Centre et Nord-Est) ; `#7429` (Nord-Ouest) à partir du 1998-03-15.
+- **À inscrire** : Centre (7403), Nord-Est (7404), Nord-Ouest (7429) dès le 1973-09-23, avec les ancres prêtes.
+- **Déjà écrit** (12 novembre 2026) : `74010-1973-*` (régime absent) et `74010-1998-*`. Fichiers : `cartes/sorties/decoupe_annecy/`.
+
+## Annemasse (74012)
+
+### 221. Annemasse sans fractions de 1973 à 1998
+
+- **Sources** : décret 73-820 du 16 août 1973, art. 1er (JO du 17 août 1973) : Annemasse-Nord et -Sud.
+- **Base** : fractions `894#7405` (« Annemasse », Nord en 1999) et `#7431` (Sud) seulement à partir du 1998-03-15.
+- **À inscrire** : les fractions dès le 1973-09-23 (ancres prêtes : Nord `894#7405=POINT(949117 6570975)`, Sud
+  `894#7431=POINT(949962 6570557)`).
+- **Déjà écrit** (12 novembre 2026) : `74012-1973-nord-sud` (régime absent) et `74012-1998-nord-sud`.
+
+## Seine-Maritime : Dieppe (76217), Grand-Quevilly (76322), Saint-Étienne-du-Rouvray (76575), Sotteville-lès-Rouen (76681)
+
+### 222. Cantons du décret 82-97 absents de la base avant 1992
+
+- **Sources** : décret 82-97 du 27 janvier 1982 (JO du 28 janvier 1982, `jorf_txt/JORF_19820128_23_col.txt`), art. 1er, 2 et 11 ;
+  art. 12 : entrée en vigueur au prochain renouvellement des conseillers généraux.
+- **Base** : fractions de ces quatre villes seulement à partir du 1992-03-22.
+- **À inscrire** : les fractions dès le renouvellement suivant le décret (1982 ou 1985 selon la série de chaque canton).
+- **Déjà écrit** (12 novembre 2026) : `76217-1992-est-ouest`, `76322-1992-grand-couronne`, `76575-1992-sotteville-est`, `76681-1992-est-ouest`.
+
+## Chelles (77108)
+
+### 223. Chelles coupée dès 1976
+
+- **Sources** : décret 75-1033 du 28 octobre 1975, art. 2 (JO du 9 novembre 1975, `jorf_txt/JORF_19751109_261_col.txt`) : cantons
+  de Chelles et de Vaires-sur-Marne (premier conseiller de Vaires élu en 1976, Wikipédia).
+- **Base** : fractions `9090#7730` (Chelles) et `#7736` (Vaires-sur-Marne) seulement à partir du 1994-03-20.
+- **À inscrire** : les fractions dès mars 1976.
+- **Déjà écrit** (12 novembre 2026) : `77108-1994-chelles-vaires`. Fichiers : `cartes/sorties/decoupe_chelles/`.
+
+## Yvelines : Poissy (78498), Saint-Germain-en-Laye (78551)
+
+### 224. Villes coupées dès 1967, fractions en base seulement en 1994
+
+- **Sources** : décret 67-594 du 20 juillet 1967 (JO du 22 juillet 1967, `jorf_txt/JORF_19670722_169_col.txt`) : Poissy-Nord /
+  -Sud et Saint-Germain-en-Laye-Nord / -Sud.
+- **Base** : fractions de ces deux villes seulement à partir du 1994-03-20.
+- **À inscrire** : les fractions dès les élections de 1967.
+- **Déjà écrit** (12 novembre 2026) : `78498-1994-nord-sud`. (14 novembre 2026) Saint-Germain : `78551-1967-nord-sud` et `78551-1976-nord-sud` (2 morceaux sans ancre), `78551-1994-nord-sud` ; la limite change au décret 76-57 du 15 janvier 1976 (JO du 22 janvier 1976 p. 596, art. 2) : fractions à inscrire 1968-1976 (ancres Nord POINT(634115 6871917), Sud POINT(632315 6866272)) et 1976-1994 (Nord POINT(633397 6871400), Sud POINT(631409 6867510)).
+
+## Tarn : Carmaux (81060), Castres, Mazamet, Albi
+
+### 225. Villes coupées dès 1973, fractions en base seulement en 1998
+
+- **Sources** : décret 73-675 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164_col.txt`) : Albi, Carmaux,
+  Castres, Mazamet divisées ; décret 84-1238 (JO du 30 décembre 1984) : Albi-Nord-Est.
+- **Base** : Carmaux, Castres, Mazamet : fractions seulement à partir du 1998-03-15.
+- **À inscrire** : les fractions dès le 1973-09-23 (et 1985 pour Albi-Nord-Est).
+- **Déjà écrit** (12 novembre 2026) : `81060-*` et `81163-*` (1973 régime absent, 1998). Castres (14 novembre 2026) : `81065-1973-*` (3 morceaux sans ancre ; points Nord POINT(636541 6281641), Est POINT(642442 6278835), Sud POINT(639231 6275991)) et `81065-1998-*` (4 ancres).
+- **Albi (15 novembre 2026)** : la base met Albi entière au canton d'Albi (8102) jusqu'au 1955-01-01, puis **aucune appartenance de 1955 au 1998-03-15**, puis six fractions 390#8102 (Albi-Centre), #8137 (Nord-Ouest), #8138 (Sud), #8143 (Nord-Est), #8144 (Est), #8145 (Ouest). À inscrire : 1) Albi au canton d'Albi de 1955 au 1973-09-23 (vérifier pourquoi l'appartenance s'arrête en 1955) ; 2) régime 1973-1985 (décret 73-675) : Albi-Nord (+ Arthès, Lescure, Le Garric, Cagnac-les-Mines, Castelnau-de-Lévis, Sainte-Croix, Mailhoc, Villeneuve-sur-Vère, Milhavet), Albi-Centre (Albi seule), Albi-Sud (+ Fréjairolles, Puygouzon, Saliès, Carlus, Le Séquestre, Rouffiac, Terssac, Marssac-sur-Tarn) ; 3) régime 1985-1998 (décret 84-1238 du 24 décembre 1984, JO du 30 décembre 1984 p. 4152, `jorf_txt/JORF_19841230_305_col.txt`) : Albi-Nord-Est (+ Arthès, Le Garric, Lescure-d'Albigeois) détaché d'Albi-Nord, renommé Albi-Nord-Ouest ; 4) le décret du 21 février 1997 (JO du 23 février 1997, `jorf_txt/JORF_19970223_46_col.txt`) qui crée Est et Ouest à partir des cantonales de mars 1998 : la base est juste à cette date. Déjà écrit : `81004-1973-*` (Tarn, Centre/Sud ; 3 morceaux sans ancre : Nord POINT(631062 6316972) 900,8 ha, Centre POINT(631874 6314969) 1 883,1 ha, Sud POINT(631406 6312587) 1 710,8 ha), `81004-1985-*` (4 morceaux sans ancre : Nord-Ouest POINT(630824 6317086) 749,3 ha, Nord-Est POINT(632243 6316408) 151,5 ha, Centre et Sud comme en 1973) et `81004-1998-*` (6 ancres).
+
+## Tarn-et-Garonne : Montauban (82121)
+
+### 226. Montauban : régime 1973-1992 absent, noms 1992-1999 faux, Ouest perdu en 1941
+
+- **Sources** : décret 73-676 du 13 juillet 1973 (JO du 17 juillet 1973 p. 7717, `jorf_txt/JORF_19730717_164_col.txt`) :
+  Montauban-Est et -Ouest remplacés par Montauban-I (+ Lamothe-Capdeville, Villemade), -II (+ Léojac-Bellegarde), -III et
+  -IV ; décret 91-220 du 27 février 1991 (JO du 28 février 1991 p. 2906, `jorf_txt/JORF_19910228_51_col.txt`) : six cantons
+  Montauban-I à -VI à partir de mars 1992.
+- **Base** : 23155#8215 « Montauban-Est » de 1815 au 1999-01-01 (puis « 1er canton ») ; 23155#8216 « Montauban-Ouest » de 1815
+  au 1941-01-01, puis rien jusqu'au 1992-03-22, puis « Montauban-Ouest » jusqu'en 1999 (= 2e canton) ; 8227 à 8230 (3e à 6e)
+  à partir du 1992-03-22. De 1941 à 1973, une seule fraction (Est) ; de 1973 à 1992, toujours Est seule, au lieu des quatre
+  cantons I à IV.
+- **À inscrire** : 1) Montauban-Ouest de 1941 à 1973 (vérifier pourquoi l'appartenance s'arrête en 1941) ; 2) les unités
+  Montauban-I à -IV et leurs fractions du 1973-09-23 au 1992-03-22 ; 3) les noms Montauban-I (8215) et -II (8216) de 1992
+  à 1999 à la place de Est / Ouest.
+- **Déjà écrit** (12 novembre 2026) : le régime 1992-2013 (six lignes `82121-1`… ; ancres I 8215, II 8216, III 8227,
+  IV 8228, V 8229, VI 8230). Le régime 1973 n'est pas tracé : `decoupe_montauban/ETAT.md`.
+
+## Var : Hyères (83069)
+
+### 227. Hyères coupée dès 1973, fractions en base seulement en 1998
+
+- **Sources** : décret 73-771 du 2 août 1973 (JO du 4 août 1973, `jorf_txt/JORF_19730804_180_col.txt`) : canton de La Crau
+  créé avec la partie nord d'Hyères ; décret 97-21 du 13 janvier 1997 (JO du 15 janvier 1997,
+  `jorf_txt/JORF_19970115_12_col.txt`) : Hyères-Ouest et Hyères-Est.
+- **Base** : 17134 au canton d'Hyères jusqu'au 1973-09-23, puis aucune appartenance jusqu'au 1998-03-15 ; fractions
+  Crau (8336), Hyères (8315, « Hyères-Est » à partir de 1999) et Hyères-Ouest (8343) à partir du 1998-03-15.
+- **À inscrire** : les fractions Crau et Hyères du 1973-09-23 au 1998-03-15 ; le nom Hyères-Est de 1998 à 1999.
+- **Déjà écrit** (12 novembre 2026) : `83069-1973-crau` (2 morceaux sans ancre), `83069-1998-crau`, `83069-1998-ouest-est`.
+
+## Vaucluse : Avignon (84007)
+
+### 228. Avignon : quatre cantons dès 1973, pas en 1985
+
+- **Sources** : décret 73-772 du 2 août 1973 (JO du 4 août 1973 p. 8541, `jorf_txt/JORF_19730804_180_col.txt`) :
+  Avignon-Nord et -Sud remplacés par Avignon-Nord (+ Le Pontet), -Est (+ Morières-lès-Avignon), -Sud et -Ouest ; décret
+  85-152 du 31 janvier 1985 (JO du 1er février 1985, `jorf_txt/JORF_19850201_27_col.txt`) : deux retouches de limites.
+- **Base** : Nord (8402) et Sud (8403) seulement de 1973 à 1985 ; Est (8423) et Ouest (8424) à partir du 1985-03-10.
+- **À inscrire** : Est et Ouest (et leurs communes rurales : Morières à Est, Le Pontet à Nord) dès le 1973-09-23.
+- **Déjà écrit** (12 novembre 2026) : `84007-1973-*` (4 morceaux ; ancres Nord 847822 6318573 et Sud 846450 6316275 ;
+  Est et Ouest sans ancre, points à poser : Est 850270 6315256, Ouest 845214 6319088) et `84007-1985-*`.
+
+## Vienne : Châtellerault (86066)
+
+### 229. Châtellerault coupée dès 1973, fractions en base seulement en 1982
+
+- **Sources** : décret 73-677 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164_col.txt`) :
+  Châtellerault-Nord (+ Thuré) et -Sud (+ Targé associée, Colombiers, Naintré, Saint-Sauveur, Senillé) ; décret du
+  26 janvier 1982 (JO du 28 janvier 1982, `jorf_txt/JORF_19820128_23_col.txt`) : Nord, Ouest, Sud.
+- **Base** : 8760 au canton de Châtellerault jusqu'au 1973-09-23, rien jusqu'au 1982-03-14, puis 8603 (« Châtellerault »
+  jusqu'en 1999, Nord ensuite), 8638 (Ouest), 8632 (Sud).
+- **À inscrire** : les fractions Nord et Sud du 1973-09-23 au 1982-03-14 ; le nom Châtellerault-Nord de 1982 à 1999.
+- **Déjà écrit** (12 novembre 2026) : `86066-1973-nord-sud` (2 morceaux sans ancre ; points : Nord 513024 6639762, Sud
+  513784 6636394) et `86066-1982-*`.
+
+## Haute-Vienne : Saint-Junien (87154)
+
+### 230. Saint-Junien coupée dès 1973, fractions en base seulement en 1988
+
+- **Sources** : décret 73-821 du 16 août 1973 (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`, art. 2) :
+  Saint-Junien-Ouest (+ Chaillac, Saillat) et -Est (+ Javerdat, Oradour-sur-Glane, Saint-Martin-de-Jussac, Saint-Brice,
+  Saint-Victurnien).
+- **Base** : 32730 au canton de Saint-Junien jusqu'au 1973-09-23, rien jusqu'au 1988-09-25, puis 8724 (« Saint-Junien »,
+  Est à partir de 1999) et 8738 (Ouest).
+- **À inscrire** : les deux fractions dès le 1973-09-23 ; le nom Saint-Junien-Est de 1988 à 1999.
+- **Déjà écrit** (12 novembre 2026) : `87154-1973-ouest-est` (2 morceaux sans ancre ; points : Ouest 534274 6535515, Est
+  539386 6534776) et `87154-1988-ouest-est`.
+
+## Vosges : Épinal (88160)
+
+### 231. Épinal coupée dès 1973, fractions en base seulement en 1982
+
+- **Sources** : décret du 13 juillet 1973 (JO du 17 juillet 1973 p. 7718, `jorf_txt/JORF_19730717_164_col.txt`) :
+  Épinal-Ouest créé (rive gauche de la Moselle), l'ancien canton devient Épinal-Est.
+- **Base** : 12739 au canton d'Épinal jusqu'au 1973-09-23, rien jusqu'au 1982-03-14, puis 8812 (« Épinal », Est à partir
+  de 1999) et 8830 (Ouest).
+- **À inscrire** : les deux fractions dès le 1973-09-23 ; le nom Épinal-Est de 1982 à 1999.
+- **Déjà écrit** (12 novembre 2026) : `88160-1973-moselle` (2 morceaux sans ancre) et `88160-1982-moselle`.
+
+## Vosges : Saint-Dié-des-Vosges (88413)
+
+### 232. Saint-Dié-Ouest nommé « Saales » de 1982 à 1999
+
+- **Source** : décret 82-37 du 15 janvier 1982 (JO du 16 janvier 1982, `jorf_txt/JORF_19820116_13_col.txt`) : Saint-Dié-Ouest
+  et Saint-Dié-Est.
+- **Base** : 31211#8831 porte le nom « Saales » du 1982-03-14 au 1999-01-01 (Saint-Dié-Ouest ensuite) ; 31211#8824 porte
+  « Saint-Dié » (Est ensuite).
+- **À inscrire** : les noms Saint-Dié-Ouest (8831) et Saint-Dié-Est (8824) dès 1982.
+- **Déjà écrit** (12 novembre 2026) : `88413-1982-ouest-est`.
+
+## Essonne : Corbeil-Essonnes (91174), Évry (91228), Massy (91377), Savigny-sur-Orge (91589)
+
+### 233. Villes coupées dès 1985, fractions en base seulement en 1998
+
+- **Source** : décret du 23 janvier 1985 (JO du 24 janvier 1985, `jorf_txt/JORF_19850124_20_col.txt`, art. 2 et 3) :
+  Corbeil-Essonnes-Est créé (le reste devient Corbeil-Essonnes-Ouest) ; Évry-Nord créé (avec Courcouronnes) ; Massy-Est (art. 4) ; Juvisy-sur-Orge (avec une partie de Savigny, art. 7).
+- **Base** : Corbeil-Essonnes, Évry et Massy sans appartenance de 1976 au 1998-03-15, puis fractions 9106 / 9137, 9110 / 9139
+  9115 / 9142 et 9126 / 9141 (Savigny / Juvisy).
+- **À inscrire** : les fractions dès le 1985-03-10 (et l'appartenance des quatre communes entières de 1976 à 1985).
+- **Déjà écrit** (12 novembre 2026) : `91174-1985-est-ouest`, `91174-1998-est-ouest`, `91228-1985-nord-sud`,
+  `91228-1998-nord-sud`, `91377-1985-est-ouest`, `91377-1998-est-ouest`, `91589-1985-savigny-juvisy`,
+  `91589-1998-savigny-juvisy`.
+
+## Hauts-de-Seine : Châtenay-Malabry (92019), Clamart (92023)
+
+### 234. Fractions en base seulement en 1998
+
+- **Sources** : décret du 20 juillet 1967 (JO du 22 juillet 1967, `jorf_txt/JORF_19670722_169_col.txt`, n° 38-40) : Clamart
+  coupée entre les cantons de Clamart et du Plessis-Robinson ; décret 84-1241 du 24 décembre 1984 (JO du 30 décembre 1984,
+  `jorf_txt/JORF_19841230_305_col.txt`, art. 3) : canton de Châtenay-Malabry (partie sud de la commune), le nord reste
+  au canton de Sceaux.
+- **Base** : Clamart (9588) entière au Plessis-Robinson (9232) de 1968 à 1985, sans canton de 1985 à 1998, puis 9212 /
+  9232 ; Châtenay-Malabry (8777) sans fractions avant 1998, puis 9241 / 9236.
+- **À inscrire** : la fraction Clamart (9212) dès 1968 et les deux fractions de 1985 à 1998 ; Châtenay-Malabry coupée dès
+  le 1985-03-10.
+- **Déjà écrit** (12 novembre 2026) : `92023-1968-clamart-plessis` (ancre Plessis seule, point Clamart 645475 6856105),
+  `92023-1998-clamart-plessis`, `92019-1985-chatenay-sceaux`, `92019-1998-chatenay-sceaux`.
+
+## Hauts-de-Seine : Colombes (92025)
+
+### 235. Colombes sans appartenance avant 1998
+
+- **Sources** : décret du 20 juillet 1967 (JO du 22 juillet 1967, n° 9-10) : Colombes-Nord / -Sud ; décret 84-1241 (JO du
+  30 décembre 1984, art. 5) : Colombes-Nord-Est détaché de Colombes-Nord (qui devient Nord-Ouest).
+- **Base** : aucune appartenance cantonale de Colombes (9911) avant le 1998-03-15 ; ensuite 9214 (Nord-Ouest), 9215 (Sud),
+  9242 (Nord-Est), sans nom de 1998 à 1999.
+- **À inscrire** : Nord et Sud de 1968 à 1985, les trois fractions de 1985 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `92025-1968-nord-sud` (2 morceaux sans ancre), `92025-1985-*` (3 morceaux sans
+  ancre), `92025-1998-*` (ancres Nord-Ouest 643861 6868922, Sud 645339 6869060, Nord-Est 645347 6870287).
+
+## Hauts-de-Seine : Courbevoie (92026)
+
+### 236. Courbevoie entière à Courbevoie-Nord de 1968 à 1985
+
+- **Source** : décret du 20 juillet 1967 (JO du 22 juillet 1967, n° 11-12) : Courbevoie-Nord / -Sud.
+- **Base** : 10602 entière à 9216 (Nord) de 1968 à 1985, sans canton de 1985 à 1998, fractions 9216 / 9217 ensuite.
+- **À inscrire** : la fraction Sud (9217) dès 1968 et les deux fractions de 1985 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `92026-1968-nord-sud` (ancre Nord seule ; point Sud 645162 6866359),
+  `92026-1998-nord-sud`.
+
+### 237. Gennevilliers coupée dès 1985, fractions en base seulement en 1998
+
+- **Source** : décret 84-1241 (JO du 30 décembre 1984, art. 1er) : Gennevilliers-Sud créé.
+- **Base** : 15302 entière à 9220 jusqu'en 1985, sans canton de 1985 à 1998, puis 9220 (Nord) / 9244 (Sud).
+- **À inscrire** : les deux fractions de 1985 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `92036-1985-nord-sud`, `92036-1998-nord-sud`.
+
+### 238. Levallois-Perret sans appartenance avant 1998
+
+- **Source** : décret du 20 juillet 1967 (JO du 22 juillet 1967, n° 14-15) : Levallois-Perret-Nord (avec le sud-ouest de Clichy) / -Sud.
+- **Base** : aucune appartenance cantonale de Levallois-Perret (19362) avant le 1998-03-15 ; ensuite 9223 (Nord) / 9224 (Sud).
+- **À inscrire** : les deux fractions dès 1968.
+- **Déjà écrit** (12 novembre 2026) : `92044-1968-nord-sud` (2 morceaux sans ancre), `92044-1998-nord-sud`.
+
+### 239. Nanterre entière à Nanterre-Sud de 1968 à 1985
+
+- **Sources** : décret du 20 juillet 1967 (n° 1-2) : Nanterre-Nord / -Sud ; décret 84-1241 (art. 2) : Nanterre-Sud-Ouest détaché de Nanterre-Sud (qui devient Sud-Est).
+- **Base** : 24555 entière à 9229 de 1968 à 1985, sans canton de 1985 à 1998, puis 9228 (Nord), 9229 (Sud-Est), 9245 (Sud-Ouest).
+- **À inscrire** : la fraction Nord (9228) dès 1968 ; les trois fractions de 1985 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `92050-1968-nord-sud` (ancre Sud seule ; point Nord 641237 6867402), `92050-1985-*`, `92050-1998-*`.
+
+### 240. Rueil-Malmaison entière au canton de Garches de 1968 à 1985
+
+- **Source** : décret du 20 juillet 1967 (n° 20-21) : Rueil-Malmaison coupée entre les cantons de Rueil-Malmaison et de Garches.
+- **Base** : 30003 entière à 9218 (Garches) de 1968 à 1985, sans canton de 1985 à 1998, puis 9218 / 9234 (Rueil-Malmaison).
+- **À inscrire** : la fraction Rueil-Malmaison (9234) dès 1968 ; les deux fractions de 1985 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `92063-1968-rueil-garches` (ancre Garches seule ; point Rueil 640096 6864768), `92063-1998-rueil-garches`.
+
+## Seine-Saint-Denis
+
+### 241. Villes coupées dès 1967, fractions en base seulement en 1998
+
+- **Source** : décret du 20 juillet 1967 fixant les cantons de la Seine-Saint-Denis (JO du 22 juillet 1967, `jorf_txt/JORF_19670722_169_col.txt`).
+- **Base** : Aubervilliers (1642) sans appartenance avant le 1998-03-15, puis 9301 (Est) / 9302 (Ouest) ; Aulnay-sous-Bois
+  (1823) entière à 9303 (Nord) de 1968 à 1976, sans canton de 1976 à 1998, puis 9303 / 9304.
+- **À inscrire** : les fractions dès 1968.
+- **Déjà écrit** (12 novembre 2026) : `93001-1968-est-ouest` (2 morceaux sans ancre), `93001-1998-est-ouest`,
+  `93005-1968-nord-sud` (ancre Nord seule ; point Sud 663180 6869960), `93005-1998-nord-sud`.
+
+### 242. Bondy : Nord-Ouest absent de 1976 à 1998
+
+- **Sources** : décret 67-591 (n° 20-21) : Bondy coupée entre Bondy et Les Pavillons-sous-Bois ; décret 76-76 du 20 janvier 1976 (JO du 29 janvier 1976, `jorf_txt/JORF_19760129_24_col.txt`, art. 6-7) : Bondy Nord-Ouest / Bondy Sud-Est.
+- **Base** : 1968-1976 juste (9308 / 9322) ; 1976-1998 : 9308 seule ; 1998 : 9308 (Sud-Est) / 9335 (Nord-Ouest).
+- **À inscrire** : la fraction Nord-Ouest (9335) de 1976 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `93010-1968-bondy-pavillons`, `93010-1976-no-se` (ancre Sud-Est seule ; points Nord-Ouest 661967 6867609 et 661505 6865846), `93010-1998-no-se`.
+
+### 243. Drancy entière au canton de Drancy de 1968 à 1976
+
+- **Source** : décret 67-591 (n° 22-23) : Drancy coupée entre les cantons de Drancy et du Bourget.
+- **Base** : 15963 entière à 9311 de 1968 à 1976, sans canton de 1976 à 1998, puis 9311 / 9309 (Le Bourget).
+- **À inscrire** : la fraction du Bourget (9309) dès 1968 ; les deux fractions de 1976 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `93029-1968-drancy-bourget` (ancre Drancy seule ; point Bourget 659772 6869695), `93029-1998-drancy-bourget`.
+
+### 244. Montreuil : trois cantons dès 1968, rien en base de 1976 à 1998
+
+- **Sources** : décret 67-591 (n° 14-16) : Montreuil-Ouest, Montreuil-Est et une partie au canton de Romainville ; décret 76-76 (art. 4-5) : Montreuil-Nord, -Ouest, -Est (Romainville réduit à sa commune).
+- **Base** : 23806 entière à 9316 (Est) de 1968 à 1976, sans canton de 1976 à 1998, puis 9316 (Est), 9317 (Ouest), 9336 (Nord).
+- **À inscrire** : Ouest et la partie de Romainville de 1968 à 1976 ; les trois fractions de 1976 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `93048-1968-*` (ancre Est seule ; points Ouest 658308 6862073, Romainville 659026 6863595), `93048-1976-*` (3 morceaux sans ancre), `93048-1998-*`.
+
+### 245. Pantin : Pantin-Ouest absent de 1976 à 1998
+
+- **Sources** : décret 67-591 (n° 11-12) ; décret 76-76 (art. 2-3) : Pantin Ouest / Pantin Est.
+- **Base** : 1968-1976 juste (9321 / 9323) ; 1976-1998 : 9321 seule ; 1998 : 9321 (Est) / 9338 (Ouest).
+- **À inscrire** : la fraction Pantin-Ouest (9338) de 1976 à 1998.
+- **Déjà écrit** (12 novembre 2026) : `93055-1968-pantin-pre`, `93055-1976-ouest-est` (ancre Est seule ; point Ouest 656442 6866041), `93055-1998-ouest-est`.
+
+## Val-de-Marne
+
+### 246. Alfortville coupée dès 1985, fractions en base seulement en 1994
+
+- **Source** : décret 84-1242 du 24 décembre 1984 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`, art. 4) : Alfortville-Sud créé, Alfortville devient Alfortville-Nord.
+- **Base** : 408 entière à 9401 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9401 (Nord) / 9440 (Sud).
+- **À inscrire** : la commune entière à 9401 de 1976 à 1985, les deux fractions de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94002-1985-nord-sud` (2 morceaux sans ancre), `94002-1994-nord-sud`.
+
+### 247. Créteil coupée dès 1976, fractions en base seulement en 1994
+
+- **Sources** : décret 76-77 (art. 1er) : Créteil-Nord / -Sud ; décret 84-1242 (art. 5) : Créteil-Nord, -Ouest, -Sud.
+- **Base** : 11051 entière à 9410 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9410 (Nord), 9436 (Sud), 9443 (Ouest).
+- **À inscrire** : Nord et Sud de 1976 à 1985, les trois fractions de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94028-1976-nord-sud`, `94028-1985-*` (morceaux sans ancre), `94028-1994-*`.
+
+### 248. Fontenay-sous-Bois sans appartenance de 1976 à 1994
+
+- **Sources** : décret 76-77 (art. 5-6) : Fontenay-sous-Bois-Est, le reste partagé entre Vincennes-Fontenay-Nord et -Sud ; décret 84-1242 (art. 10) : Fontenay-sous-Bois-Ouest.
+- **Base** : 14286 entière à 9411 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9411 (Est) / 9430 (Ouest).
+- **À inscrire** : les trois parts de 1976 à 1985, Est et Ouest de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94033-1985-est-ouest` (2 morceaux sans ancre), `94033-1994-est-ouest`. Le régime 1976-1985 n'est pas tracé.
+
+### 249. Ivry-sur-Seine sans appartenance avant 1994
+
+- **Source** : décret 67-592 (n° 10-11) : Ivry-sur-Seine-Est / -Ouest.
+- **Base** : aucune appartenance d'Ivry (17684) avant le 1994-03-20, puis 9413 (Est) / 9414 (Ouest).
+- **À inscrire** : les deux fractions dès 1968.
+- **Déjà écrit** (12 novembre 2026) : `94041-1968-est-ouest` (2 morceaux sans ancre), `94041-1994-est-ouest`.
+
+### 250. Saint-Maur-des-Fossés entière au canton de Bonneuil de 1968 à 1976
+
+- **Sources** : décret 67-592 (n° 19-21) : Saint-Maur-Ouest, -Centre et partie sud-est au canton de Bonneuil-sur-Marne ; décret 84-1242 (art. 8) : cette partie forme le canton de Saint-Maur-La Varenne.
+- **Base** : 33527 entière à 9403 (Bonneuil) de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9423 (Centre), 9424 (Ouest), 9445 (La Varenne).
+- **À inscrire** : Ouest et Centre dès 1968 ; les trois parts de 1976 à 1994 (Bonneuil jusqu'en 1985, La Varenne ensuite).
+- **Déjà écrit** (12 novembre 2026) : `94068-1968-*` (3 morceaux sans ancre : la fraction 33527#9403 n'existe pas, l'ancre posée le 12 novembre a été retirée le 14 ; points Bonneuil 663799 6854857, Centre 662528 6855367, Ouest 662075 6856290), `94068-1994-*`.
+
+### 251. Villejuif sans appartenance de 1976 à 1994
+
+- **Sources** : décret 76-77 (art. 2) : Villejuif partagée entre les cantons de Villejuif, du Kremlin-Bicêtre, de L'Haÿ-les-Roses et d'Ivry-sur-Seine-Ouest ; décret 84-1242 (art. 3) : Villejuif-Est / -Ouest.
+- **Base** : 40231 entière à 9427 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9427 (Est) / 9448 (Ouest).
+- **À inscrire** : les quatre parts de 1976 à 1985, Est et Ouest de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94076-1985-est-ouest` (2 morceaux sans ancre), `94076-1994-est-ouest`. Le régime 1976-1985 n'est pas tracé.
+
+### 252. Villeneuve-Saint-Georges sans appartenance de 1976 à 1994
+
+- **Source** : décret 84-1242 (art. 6) : une partie de Villeneuve-Saint-Georges au canton de Valenton.
+- **Base** : 40371 entière à 9429 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9429 / 9447 (Valenton).
+- **À inscrire** : la commune entière à 9429 de 1976 à 1985, les deux fractions de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94078-1985-vsg-valenton` (2 morceaux sans ancre), `94078-1994-vsg-valenton`.
+
+### 253. Vincennes-Est absent de 1976 à 1994
+
+- **Sources** : décret 67-592 (n° 26-27) ; décret 76-77 (art. 5-6) : partie est partagée entre Vincennes-Fontenay-Nord et -Sud ; décret 84-1242 (art. 10) : Vincennes-Est rétabli.
+- **Base** : 9430 (Est) / 9431 (Ouest) de 1968 à 1976 ; 9431 seule de 1976 à 1994 ; 9431 / 9439 (Est) ensuite.
+- **À inscrire** : les parts Vincennes-Fontenay-Nord et -Sud de 1976 à 1985, Vincennes-Est de 1985 à 1994.
+- **Déjà écrit** (12 novembre 2026) : `94080-1968-est-ouest`, `94080-1976-est-ouest` (ancre Ouest seule), `94080-1994-est-ouest`.
+
+### 254. Vitry-sur-Seine-Nord absent de 1985 à 1994
+
+- **Sources** : décret 67-592 (n° 12-13) : Est / Ouest ; décret 76-77 (art. 4) : nouvelle limite Est / Ouest ; décret 84-1242 du 24 décembre 1984 (art. 3, JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt` l. 15789-15821) : Est, Ouest et Nord.
+- **Base** : 40890#9432 (Est) et #9433 (Ouest) du 1968-01-01 au 2013-01-01 ; #9449 (Nord) seulement à partir du 1994-03-20.
+- **À inscrire** : la fraction Vitry-sur-Seine-Nord (9449) de 1985-03-10 à 1994-03-20, ancre prête : `40890#9449=POINT(655136 6855606)`.
+- **Déjà écrit** (12 novembre 2026, file d'écriture 97) : `94081-1967-est-ouest`, `94081-1976-est-ouest`, `94081-1985-est` et `94081-1985-ouest-nord` (3 morceaux, Nord sans ancre, `--vides-admis 1`), `94081-1994-est` et `94081-1994-ouest-nord`.
+
+### 255. Argenteuil sans appartenance de 1964 à 1985
+
+- **Sources** : décret du 28 janvier 1964 (Seine-et-Oise, JO du 30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt` l. 2042-2058, art. 14) : Argenteuil-Nord / Argenteuil-Sud (avec Bezons) ; décret 67-593 du 20 juillet 1967 (n° 14-16) : Argenteuil-Nord, Argenteuil-Centre et une part d'Argenteuil au canton de Bezons ; décret 76-78 du 22 janvier 1976 (art. 9) : Argenteuil-Est (ex-Nord), Argenteuil-Centre, Argenteuil-Bezons ; décret 85-153 du 31 janvier 1985 (art. 1er) : Nord, Est, Ouest (Bezons redevient la seule commune de Bezons).
+- **Base** : atome 1196 entier à 7801 (Argenteuil) jusqu'au 1964-03-08, puis aucun canton jusqu'au 1985-03-10 ; ensuite 1196#9501 (Nord), #9502 (Est), #9536 (Ouest).
+- **À inscrire** : 1964-1968 deux fractions (Nord, Sud) ; 1968-1976 trois fractions (Nord, Centre, part du canton de Bezons) ; 1976-1985 trois fractions (Est, Centre, part d'Argenteuil-Bezons). Points pour les ancres : 1968-1976 Nord POINT(644537 6873312), Centre POINT(645161 6872115), Bezons POINT(643458 6871389) ; 1976-1985 Est POINT(646151 6872621), Centre POINT(643434 6873064), Bezons POINT(643284 6871153).
+- **Déjà écrit** (12 novembre 2026, file d'écriture 98) : `95018-1967-nord` et `95018-1967-bezons`, `95018-1976-est` et `95018-1976-bezons` (3 morceaux sans ancre), `95018-1985-est` et `95018-1985-nord` (3 ancres). Le régime 1964-1968 n'est pas tracé (voir `cartes/sorties/decoupe_argenteuil/ETAT.md`).
+
+### 256. Cergy sans appartenance de 1976 à 1985
+
+- **Sources** : décret 76-78 du 22 janvier 1976 (Val-d'Oise, JO du 29 janvier 1976 p. 724, `jorf_txt/JORF_19760129_24_col.txt` l. 604-606, art. 1er) : Cergy, Neuville-sur-Oise, Boisemont, Menucourt, Jouy-le-Moutier, Courdimanche et Vauréal forment le nouveau canton de Cergy ; décret 85-153 (art. 5) : Cergy-Nord / Cergy-Sud.
+- **Base** : atome 7488 entier à 9519 (Pontoise) jusqu'au 1976-03-07, sans canton du 1976-03-07 au 1985-03-10, puis 7488#9529 (Nord) / #9537 (Sud).
+- **À inscrire** : la commune entière au canton de Cergy (unité à créer) de 1976-03-07 à 1985-03-10 ; pas de ligne à tracer.
+- **Déjà écrit** (12 novembre 2026, file d'écriture 99) : `95127-1985-nord-sud`.
+
+### 257. Garges-lès-Gonesse sans appartenance de 1976 à 1985
+
+- **Sources** : décret 76-78 du 22 janvier 1976 (Val-d'Oise, art. 6, `jorf_txt/JORF_19760129_24_col.txt` l. 651-656) : le canton de Garges-lès-Gonesse comprend les communes de Garges-lès-Gonesse et Bonneuil-en-France ; décret 85-153 (art. 3) : Garges-lès-Gonesse-Est (avec Bonneuil) / -Ouest.
+- **Base** : atome 15089 entier à 9512 (nommée « Garges-lès-Gonesse-Ouest ») de 1968 à 1976, sans canton du 1976-03-07 au 1985-03-10, puis 15089#9512 (Ouest) / #9538 (Est).
+- **À inscrire** : la commune entière à 9512 de 1976-03-07 à 1985-03-10 (pas de ligne à tracer) ; le nom de 9512 avant 1985 est « Garges-lès-Gonesse ».
+- **Déjà écrit** (14 novembre 2026) : `95268-1985-est-ouest`.
+
+### 258. Pau sans fraction de 1973 à 1982 ; noms des fractions avant 1999
+
+- **Sources** : décret 73-669 du 13 juillet 1973, art. 1er (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164_col.txt` l. 2800-2860) : Pau-I-Centre, -II-Est, -III-Sud, -IV-Ouest et part au canton de Jurançon ; décret 82-95 du 27 janvier 1982, art. 1er (JO du 28 janvier 1982, `jorf_txt/JORF_19820128_23_col.txt` l. 495-526) : Pau-Centre, -Est, -Nord.
+- **Base** : 26299 entier à Pau-Ouest de 1968 à 1973, aucune fraction de 1973 au 1982-03-14 ; de 1982 à 2013 : #6430, #6431, #6446, #6447, #6448, #6449, nommées Pau-Centre, Pau-Est, Jurançon, Pau-Sud, Pau-Ouest, Pau-Nord seulement à partir de 1999 (avant : nom de circonscription).
+- **À inscrire** : les cinq fractions de 1973 à 1982 ; les noms des six fractions de 1982 à 1999.
+- **Déjà écrit** (14 novembre 2026) : `64445-1982-*` (9 lignes, limites d'IRIS nommés d'après les cantons, ancres de 1999) ; `64445-1973-*` (7 lignes, 5 morceaux sans ancre ; points Est POINT(428010 6253742), Centre POINT(426845 6250793), Sud POINT(428300 6250402), Ouest POINT(425746 6250323), Jurançon POINT(425530 6249575)).
+
+### 259. Champigny-sur-Marne sans fraction de 1968 à 1994
+
+- **Sources** : décret 67-592 (n° 30-32) : centre au canton de Champigny, parts aux cantons de Joinville et de Bry ; décret 76-77 (art. 7-8) : part de Bry, Ouest, Est ; décret 84-1242 (art. 9) : Centre, Est, Ouest, part de Bry.
+- **Base** : fractions 7959#9404 (Bry), #9406 (Ouest), #9435 (Est), #9441 (Centre) seulement à partir du 1994-03-20.
+- **À inscrire** : 1976-1985 trois fractions (Bry, Ouest, Est) ; 1985-1994 les quatre fractions de 1994. Points pour les ancres : 1976-1985 Bry POINT(662859 6858621), Ouest POINT(663620 6857357), Est POINT(666057 6857281).
+- **Déjà écrit** (14 novembre 2026) : `94017-1976-*` (3 morceaux sans ancre), `94017-1985-*` (4 morceaux sans ancre), `94017-1994-*` (4 ancres) ; `94017-1967-*` (3 morceaux sans ancre ; points Champigny POINT(665765 6857203), Bry POINT(662744 6858344), Joinville POINT(662705 6857366)).
+
+### 260. La Seyne-sur-Mer sans fraction de 1973 à 1998
+
+- **Source** : décret 73-771 du 2 août 1973 (JO du 4 août 1973, `jorf_txt/JORF_19730804_180_col.txt` l. 3509-3541) : canton de La Seyne (partie nord) et canton de Saint-Mandrier (le reste).
+- **Base** : 36275 au canton de La Seyne jusqu'au 1973-09-23, rien de 1973 à 1998, puis 36275#8324 (La Seyne) et #8338 (Saint-Mandrier).
+- **À inscrire** : les deux fractions de 1973-09-23 à 1998-03-15 (points : La Seyne POINT(933811 6227311), Saint-Mandrier POINT(933941 6224093)).
+- **Déjà écrit** (14 novembre 2026) : `83126-1973-nord-sud` (2 morceaux sans ancre), `83126-1998-nord-sud`.
+
+### 261. Biarritz sans fraction de 1973 à 1982
+
+- **Source** : décret 73-669 du 13 juillet 1973, art. 3 (JO du 17 juillet 1973) : Biarritz-Ouest / Biarritz-Est ; inchangés en 1982.
+- **Base** : atome 4174 au canton de Biarritz (6408) jusqu'au 1973-09-23, sans canton jusqu'au 1982-03-14, puis #6408 (Est, nommée « Biarritz » avant 1999) et #6444 (Ouest).
+- **À inscrire** : les deux fractions de 1973-09-23 à 1982-03-14 (points : Ouest POINT(331146 6274913), Est POINT(331849 6273705)).
+- **Déjà écrit** (14 novembre 2026) : `64122-1973-ouest-est` (2 morceaux sans ancre), `64122-1982-ouest-est`.
+
+## Bas-Rhin : Strasbourg (67482)
+
+### 262. Strasbourg : huit cantons dès 1962, dix dès 1973, la base ne les a qu'en 1992
+
+- **Sources** : décret du 22 janvier 1962 (JO du 27 janvier 1962 p. 918, `jorf_txt/JORF_19620127_22_col.txt` l. 898-990) : les
+  quatre cantons de Strasbourg (Est, Nord, Ouest, Sud) remplacés par les cantons 1 à 8 ; décret 73-670 du 13 juillet 1973,
+  art. 5 et 6 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164_col.txt` l. 2971-2998) : cantons 9 (pris au 6) et 10 (pris au
+  7 et au 8). Aucun texte ultérieur trouvé jusqu'en 2015.
+- **Base** : fractions Est, Nord, Ouest, Sud (6727 à 6730) de 1815 à 1941 ; Ouest et Sud seuls de 1941 à 1968 ; Ouest, Sud et
+  « 8e canton » (6739) de 1968 au 1992-03-22 ; les dix fractions (6727 à 6730 nommées Est / Nord / Ouest / Sud jusqu'en 1999,
+  puis 1er à 4e ; 6736 à 6741 = 5e à 10e) seulement à partir du 1992-03-22.
+- **À inscrire** : 1) les huit cantons 1 à 8 du 1962 (cantonales de 1964 ?) au 1973-09-23 ; 2) les dix cantons du 1973-09-23 au
+  1992-03-22 ; 3) les noms 1er à 4e canton (6727 à 6730) de 1962 à 1999 à la place de Est / Nord / Ouest / Sud ; 4) vérifier
+  l'absence d'Est et de Nord de 1941 à 1962.
+- **Déjà écrit** (15 novembre 2026) : `67482-1992-*` (dix lignes A, W, H, K, V, C, M, S78, S69, S810 ; ancres 6727 POINT(1050055
+  6842701), 6728 POINT(1049291 6841641), 6729 POINT(1051361 6841560), 6730 POINT(1051957 6842584), 6736 POINT(1054071 6846061),
+  6737 POINT(1047510 6842937), 6738 POINT(1050259 6839134), 6739 POINT(1051666 6840433), 6740 POINT(1047326 6840570), 6741
+  POINT(1052781 6837677)). Les mêmes lignes valent depuis 1973 ; pour 1962-1973, ôter S69 et S810 (8 morceaux).
+- **Écart à expliquer** : les populations 2011 du 7e (25 534), du 8e (27 758) et du 10e (26 173) ne s'accordent pas avec le texte
+  de 1973 (IRIS 2012 : 32 077, 17 191, 29 745) ; un décret modificatif non trouvé pourrait avoir rendu au 8e Neudorf Est Sud et
+  Centre-Est (pris au 10e) et Neudorf Sud Sud et Sud Sud-Ouest (pris au 7e).
+
+## Somme : Amiens (80021)
+
+### 263. Amiens : rien de 1941 à 1985
+
+- **Sources** : décret 73-674 du 13 juillet 1973, art. 1er (JO du 17 juillet 1973 p. 7715-7716,
+  `jorf_txt/JORF_19730717_164_col.txt` l. 3225-3340) : Amiens-I-Ouest à VII-Sud-Ouest ; décret de janvier 1985 (JO du
+  23 janvier 1985 p. 933-934, `jorf_txt/JORF_19850123_19_col.txt` l. 3686-3711) : Fossé-Mancel (I → VII), CD 7 / rue
+  Saint-Fuscien / rue Paul-Sautai (V → VI), création d'Amiens-VIII-Nord.
+- **Base** : aucune appartenance cantonale d'Amiens de 1941 au 1985-03-10 ; huit fractions 659#8007 à #8010 et #8042 à #8045
+  à partir du 1985-03-10 (noms Amiens-1 à -4 sans direction jusqu'en 1999).
+- **À inscrire** : les sept cantons I à VII du 1973-09-23 au 1985-03-10 (avec leurs communes rurales : Dreuil-lès-Amiens et
+  Saveuse au I ; Allonville, Argœuves, Poulainville, Saint-Sauveur au II ; Rivery au III ; Camon et Longueau au IV ; Cagny au V ;
+  Pont-de-Metz au VII) ; avant 1973, les cantons d'Amiens de 1941 à 1973 (texte non cherché).
+- **Déjà écrit** (15 novembre 2026) : `80021-1973-*` (onze lignes, 7 morceaux sans ancre : II POINT(648870 6980884), I
+  POINT(646656 6978121), V POINT(650769 6974991), III POINT(650423 6978598), VI POINT(648808 6975733), VII POINT(648141 6976341), IV
+  POINT(651810 6976032)) et `80021-1985-*` (douze lignes, 8 ancres). Le Fossé-Mancel est lu comme la Basse Selle (à confirmer).
+
+## Territoire de Belfort : Belfort (90010)
+
+### 264. Belfort : quatre cantons dès 1967, cinq dès 1982, la base ne les a qu'en 1985
+
+- **Sources** : décret du 10 août 1967 (JO du 10 août 1967, `jorf_txt/JORF_19670810_185_col.txt`) : Centre, Est, Ouest, Nord ;
+  décret 82-85 du 25 janvier 1982 (JO du 26 janvier 1982, `jorf_txt/JORF_19820126_21_col.txt`) : Centre redéfini, Ouest divisé
+  en Ouest-I et Ouest-II.
+- **Base** : 3469#9001 (« Belfort », Centre) et #9007 (Est) de 1970 à 1985 ; Centre, Est, Nord (#9008), Ouest (#9009), Sud
+  (#9014) à partir du 1985-03-10.
+- **À inscrire** : Nord et Ouest de 1967 (cantonales) au 1982-03-14 ; les cinq cantons dès le 1982-03-14 (Ouest-I = #9009,
+  Ouest-II = #9014) ; nom Belfort-Centre pour #9001 avant 1999.
+- **Déjà écrit** (15 novembre 2026) : `90010-1985-*` (lignes NC, CE, NO, OO, FER ; ancres #9001 POINT(989311 6734050), #9007
+  POINT(990739 6733983), #9008 POINT(987046 6735859), #9009 POINT(988143 6733777), #9014 POINT(988986 6732402)). Pour 1967-1982,
+  les mêmes lignes sans OO, la limite Centre/Ouest suivant alors le quartier Hatry, le boulevard Dubail et l'avenue Leclerc à
+  l'est de la voie ferrée (non tracé).
+
+## Moselle : Saint-Avold (57606)
+
+### 265. Saint-Avold : sans canton de 1973 à 1992, deux fractions dès 1985
+
+- **Source** : décret 84-1235 du 24 décembre 1984, art. 3 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`
+  l. 15189-15209) : Saint-Avold-I (+ Altviller, Diesen, Folschviller, Porcelette, Valmont) au sud-ouest de l'ancienne voie
+  romaine en forêt de Zang ; Saint-Avold-II (+ Carling, Hombourg-Haut, L'Hôpital, Lachambre, Macheren).
+- **Base** : 30616 au canton de Saint-Avold jusqu'au 1973-09-23, sans canton jusqu'au 1992-03-22, puis #5727 (I) et #5749 (II).
+- **À inscrire** : Saint-Avold de 1973 à 1985 (canton de Saint-Avold, texte de 1973 à chercher) ; les deux fractions du
+  1985-03-10 au 1992-03-22.
+- **Déjà écrit** (15 novembre 2026) : `57606-1985-zang` (2 morceaux sans ancre : I POINT(971684 6897675), II POINT(974126 6901466))
+  et `57606-1992-zang` (2 ancres). La voie romaine est approchée par la limite IRIS Cité Arcadia / ZAC Nord (à confirmer).
+
+## Moselle : Forbach (57227)
+
+### 266. Forbach : deux fractions dès 1985, la base ne les a qu'en 1992
+
+- **Source** : décret 84-1235 du 24 décembre 1984, art. 2 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`
+  l. 15168-15180) : la portion nord de Forbach (CD 32 B, voie ferrée du puits Simon, chemin du château d'eau) au canton de
+  Stiring-Wendel.
+- **Base** : 14339#5712 (Forbach) et #5751 (Stiring-Wendel) à partir du 1992-03-22 seulement.
+- **À inscrire** : les deux fractions du 1985-03-10 au 1992-03-22.
+- **Déjà écrit** (15 novembre 2026) : `57227-1985-nord` (2 morceaux sans ancre : Forbach POINT(983726 6905813), Stiring-Wendel
+  POINT(983697 6907801)) et `57227-1992-nord` (2 ancres). Ligne schématique (aucun logement au nord, population légale nulle).

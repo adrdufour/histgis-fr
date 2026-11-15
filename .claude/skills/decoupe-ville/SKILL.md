@@ -285,6 +285,10 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 
 ## Pièges déjà rencontrés
 
+- **Une ancre sur une fraction qui n'existe pas** (`33527#9403`, Saint-Maur 1968, 14 novembre 2026) : `pose_coupe.py` l'accepte à blanc et l'écrit dans `coupes_ville_ancres.csv`, mais `98` échoue ensuite sur la clé étrangère `coupe_ville_ancre_atom_id_fkey`, et TOUTES les écritures suivantes échouent avec elle (huit villes en une journée) — le journal dit CONFORME plus haut, l'ERROR est plus bas. Un régime absent de la base se pose en `--morceaux N` SANS ancre ; n'ancrer que des `atom_id` présents dans `atom`. Après une file d'écriture, `grep -l ERROR cartes/sorties/decoupe_*/ecriture*.log`.
+- **Deux écritures en même temps** (Albi et Strasbourg, 15 novembre 2026) : `pose_coupe.py --ecrire` réécrit `coupes_ville.csv` en quelques secondes puis joue `98` (un quart d'heure). Deux écritures lancées à des moments différents ont survécu, mais deux réécritures simultanées du CSV perdraient des lignes : mettre les passes en file (une boucle `for`), jamais deux `--ecrire` en parallèle ; après coup, compter les lignes de la ville dans le CSV et dans `coupe_ville`.
+- **Un cours d'eau seul** : `trace_mixte(insee, [("eau", "Tarn")])` plante (IndexError) ; une traversée de rivière se trace par `trace_eau(insee, "le Tarn", date)`.
+- **Les canaux portent un seul nom sur tout leur réseau** : à Strasbourg, « Canal du Rhône au Rhin » couvre aussi les bassins et quais de la ville (bassin des Remparts, Dusuzeau, port de la Porte-de-l'Hôpital). Une limite décrite par les quais d'une rive se trace mieux sur l'axe du canal (une ligne au lieu de deux lamelles parallèles) ; le dire dans la note. Et dessiner les lignes en tirets d'une autre palette que les cours d'eau, sinon l'image trompe.
 - **Les limites internes qu'un texte ne donne pas** (un texte de circonscription ne donne que les
   limites entre circos) : chercher d'abord dans `cantons/communes_coupees_1973_1984.csv` — le JO
   intégral des décrets 1973-1984 pour chaque commune coupée —, et dans `jorf_txt/*_col.txt` quand la
@@ -1566,3 +1570,78 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 - **Population IRIS 2012 des départements 51 à 56** déjà extraite : `cartes/sorties/iris_pop2012_extrait.csv`
   (`code_iris,com,pop2012`, point décimal) ; plus besoin de reconvertir le xls pour ces villes.
 
+- **Un périmètre qui se croise en un nœud** (Vitry-le-François, décret 73-665 : « avenue du Colonel-Moll,
+  …, voie ferrée vers l'Est jusqu'à la rue du Passage-Supérieur, rue de la Pépinière, …, voie ferrée vers
+  l'Ouest jusqu'à l'avenue du Colonel-Moll ») : le canton est en DEUX morceaux qui se touchent au nœud.
+  Une ligne fermée pour l'îlot (première = dernière coordonnée) et une ligne de bord à bord qui passe par
+  le même nœud ; une ancre par morceau, même atome.
+- **Un élément qui commence au milieu de la commune** (Chaumont : « ligne S.N.C.F. depuis le viaduc ») :
+  vérifier sur l'ANR que le point cité n'est pas une ancienne limite communale ; sinon prolonger le même
+  élément jusqu'au bord et chiffrer l'autre fermeture (droite au point triple des voisines).
+- **Les routes nationales de 1973 traversaient les villes** : la RN d'un décret n'est presque jamais la
+  déviation actuelle (`cpx_numero` N4 de Saint-Dizier). La reconstituer par les ponts (`position_par_rapport_au_sol`
+  = 1) et les noms (« Route nationale 4 », avenues renommées après 1973 : Benoît-Frachon, Edgard-Pisani).
+  Un « pont enjambant la ligne » peut être devenu passage à niveau sur une voie déclassée en voie de service :
+  remettre ce tronçon dans le `fer` local.
+- **`trace_mixte` ne cherche que `nom_voie_ban`** : pour un nom qui n'existe qu'en `nom_collaboratif_gauche`
+  (« FRM BELLE MAISON »), copier `<insee>_voies.geojson` dans un `voirie/` local et y ajouter ces tronçons
+  sous un nom. De même, `("eau", "marne")` prend aussi le « Canal de la Marne à la Saône » : filtrer l'eau
+  locale sur le toponyme exact.
+- **Quartier rénové (ZUP), rues disparues** (Vert-Bois de Saint-Dizier : rues des Marc, des Hervé, des
+  Camille) : chercher si une limite d'IRIS suit le reste du texte (ici le boulevard Henri-Dunant et le
+  contour du groupe scolaire, 669 m sur 1 073) et la prendre ; la population le confirme (Nord-Est 4 559
+  par la rue voisine, 3 460 par l'IRIS, 3 066 légaux).
+- **Population par morceau avant d'écrire** : `cartes/sorties/decoupe_saintdizier/pop_morceaux.sql`
+  (`-v lignes="l1#l2#…"`) découpe comme `pose_coupe` (`raccorde_ligne`, calage, `ST_Polygonize`) et rend
+  hectares, logements et population IRIS 2012 de chaque morceau ; tables `public.<ville>_bat`, `_iris`, `_pop`.
+- **« À l'est de la rivière et au sud du ruisseau »** (Château-Gontier, 84-1233) : situer chaque élément
+  avant de lire « et » ; le ruisseau le Guéret coule sur l'autre rive, la portion est donc une RÉUNION.
+  Un ruisseau absent des toponymes hydrographiques se retrouve par le lieu-dit (`BDTOPO_V3:zone_d_habitation`,
+  `toponyme ILIKE`).
+- **Commune fusionnée après le décret** (Bazouges dans Château-Gontier, 1990) : le texte parle de
+  l'ancienne commune ; après la fusion la portion devient une enclave fermée par l'ancienne limite ANR
+  (`atom_geom_anr` de la période d'avant) ; deux passes, la coupure à la date de bascule de l'ANR.
+- **Deux IRIS qui font exactement la population légale d'une fraction** (Château-Gontier-Est = Faubourg
+  + Route d'Angers = 3 944) : l'INSEE a compté la fraction par IRIS ; l'écart entre l'IRIS et le texte
+  (ici 574 habitants de l'ancienne Bazouges) est à chiffrer, pas à suivre.
+- **Deux lignes qui se rejoignent à moins d'un mètre sans se toucher** (Laval, 11 novembre 2026 : la
+  ligne de la rue Hydouze partait à 0,86 m du début de la Mayenne sud) : `raccorde_ligne` ne les a pas
+  soudées et deux cantons sont sortis d'un seul morceau. Mettre le premier point de l'une EXACTEMENT
+  sur l'autre (`ST_SetPoint(l, 0, ST_StartPoint(m))`).
+- **Une rivière qui touche la limite communale puis rentre** (la Mayenne contre L'Huisserie) : finir la
+  ligne à la SORTIE définitive de la rivière, pas au premier contact, sinon une poche de l'autre rive
+  soude deux cantons.
+- **Enchaîner des écritures : un seul script séquentiel**, jamais des boucles `while pgrep -f "<motif>"`
+  lancées en parallèle (11 novembre 2026) : la ligne de commande de chaque boucle contient son propre
+  motif, `pgrep -f` la trouve, et toutes attendent sans fin. Écrire la file dans un `.sh` du scratchpad
+  et le lancer une fois en arrière-plan.
+- **Ne jamais écrire dans un fichier de `decoupe_X/voirie/` qui est un lien** (Bayonne, 12 novembre 2026) : la copie
+  filtrée d'eau, écrite par-dessus le lien symbolique, a écrasé `cartes/sorties/voirie/64102_eau.geojson` (1 264 tronçons
+  réduits à 86). Faire `rm` du lien AVANT d'écrire la copie filtrée ; en cas d'accident, relancer `recupere_voirie.py`.
+- **Une voie ferrée déposée** (Bruay-la-Buissière, ligne Bully - Brias) : chercher l'emprise réutilisée dans la BD TOPO —
+  voie de bus (`reserve_aux_bus`), voie verte (`cpx_toponyme_voie_verte`) — et la page Wikipédia de la ligne, qui dit ce que
+  l'emprise est devenue. Les bouts tombés aux points triples (Houdain/Divion, Houdain/Haillicourt) confirment la lecture.
+- **Un sens que le texte ne donne pas** (« la voie ferrée jusqu'à la limite », « par la rivière de la Risle », la « rocade
+  Ouest » de Calais) : tracer les deux lectures et garder celle dont les morceaux font les populations légales 2011 par
+  fraction ; l'autre reste dans le dossier (`variante_*.wkt`) et dans la note, chiffrée.
+- **Un numéro de route impossible** (« route nationale 813 » à L'Aigle : la RN 813 est Caen-Honfleur) : coquille du JO ou de
+  l'OCR ; la page Wikipédia « Route nationale NNN » dit où elle passait et en quoi elle a été déclassée (RN 818 → D918).
+- **Les noms qui ne sont que collaboratifs dans la BD TOPO** (boulevard du BAB, avenue Pierre-Mendès-France, pont George-V) :
+  les ajouter à une copie locale de `voies.geojson` (MultiLineString des tronçons qui portent le nom), `trace_mixte` ne lit que
+  `nom_voie_ban`.
+- **Une commune associée pendant la période** (Béthune : Verquigneul 1990-2008, Beuvry 1994-1997) : éprouver la découpe à une
+  date de chaque contour de la cible ANR ; si les bouts restent sur le contour extérieur, une seule passe suffit, et l'associée
+  tombe dans le morceau voisin (à dire dans `a_inscrire_en_base.md` si la base la met ailleurs).
+- **Une fraction que l'INSEE compte par IRIS** (Liévin-Nord = Calonne + Marichelles + Saint-Albert, 14 623 contre 14 348) :
+  sert à placer un élément introuvable (le fossé Sigier) quand le texte le laisse ouvert ; ne pas en conclure que toute la
+  limite suit les IRIS (68 % au sud, 3 % sur la rue Lampin).
+- **Un canton renommé à la réunion de deux communes** (Oloron-Sainte-Marie 1858, Nay 1863 : « le canton de Clarac devient
+  Nay-Est … parce que Clarac est réunie à Nay ») : la ville est coupée sur l'ancienne limite communale, que l'ANR garde
+  (`atom_geom_anr` d'avant la réunion). Lire l'historique de la « Liste des cantons » du département avant de prendre une
+  association des années 1970 (Bourdettes) pour la limite : à Nay, c'était la mauvaise. La différence des deux ANR laisse des
+  lanières le long du contour : ne garder que la partie intérieure principale. Les populations légales 2011 par fraction
+  (Oloron 4 104 / 4 097) confirment.
+- **`sed '/…/a\ …'` et l'apostrophe** (12 novembre 2026) : écrire `d’\''après` dans le texte d'un `a\` donne `d’\après`, que
+  sed lit comme `\a` = caractère BEL ; le xlsx régénéré devient illisible (`ParseError: not well-formed`) et toutes les
+  régénérations suivantes échouent. Ajouter les `REMARQUES` par un petit script Python, ou vérifier après coup qu'aucun
+  caractère de contrôle n'est entré dans `tableau_villes.py`.
