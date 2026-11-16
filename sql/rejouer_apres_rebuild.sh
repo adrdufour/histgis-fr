@@ -1067,6 +1067,19 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/143_menton_tende.sql" > "$RACINE/build/p143.log" 2>&1 \
     || { echo "  143 refusé — voir build/p143.log" >&2; exit 1; }
 
+# Ajouté le 15 novembre 2026. `144` inscrit le cinquième lot de
+# `cartes/a_inscrire_en_base.md` (122 entrées en tout ou partie) : fractions
+# des villes sur le régime de leur décret, communes rurales rangées contre le
+# décret, fractions fantômes du COG de 1968, 188 noms. Ne crée ni unité ni
+# atome. Ses garde-fous ont été écrits sur la base d'après `143` : il passe
+# après lui. Comme pour `140`, les ancres datées de `98` ne jouent qu'au
+# tirage ; la recette de `98`, jouée plus haut, dit « RÉGIME ABSENT DE LA
+# BASE » pour les lignes qui attendent `144` (Strasbourg 1973-1992…).
+etape "144 — villes : cinquième lot de a_inscrire_en_base.md"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/144_villes_lot_4.sql" > "$RACINE/build/p144.log" 2>&1 \
+    || { echo "  144 refusé — voir build/p144.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

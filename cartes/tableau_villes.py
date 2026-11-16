@@ -248,7 +248,7 @@ REMARQUES = {
     "64300": "Commune associée d’Audéjos (1972-2014) : ancien contour d’Audéjos (Arthez) contre Lacq (Lagor). Base, pas texte.",
     "64417": "Ancienne limite de Nay et de Clarac (réunies en 1863 : Clarac à Nay-Est, Nay à Nay-Ouest), d’après l’ANR ; Bourdettes associée (1973-1997) tombe à l’Ouest. Logements : Est 694, Ouest 1 215 ; population légale 1 349 / 1 819.",
     "64422": "Ancienne limite d’Oloron et de Sainte-Marie, réunies en 1858 (ANR) ; population : Est 4 104 / 4 097, Ouest 6 573 / 6 757.",
-    "65286": "Décret 74-769 (1982-2013 en base) : D95 depuis Julos, voie ferrée jusqu’à la gare, rues Philadelphe-de-Gerde … boulevard de Soum-de-Lanne ; l’enclave nord-ouest à l’Ouest. Population : Ouest 7 876 / 7 027, Est 6 589 / 7 255.",
+    "65286": "Décret 73-729 (1973-1976) : voie ferrée Tarbes-Lourdes, rues Philadelphe-de-Gerde et Capdevielle (raccord de 563 m) puis le tracé de 1974 ; décret 74-769 (1976-2013) : D95 depuis Julos, voie ferrée jusqu’à la gare, rues Philadelphe-de-Gerde … boulevard de Soum-de-Lanne ; l’enclave nord-ouest à l’Ouest. Population : Ouest 7 876 / 7 027, Est 6 589 / 7 255.",
     "68066": "Décret du 26 février 1958 : route de Neuf-Brisach, rues Vauban, des Clefs, Kléber, Stanislas, du Logelbach (deux côtés au Nord, ligne à l’axe). Population : Nord 24 713 / 26 720, Sud 42 542 / 40 689.",
     "68224": "Décret du 26 février 1958 : rue d’Illzach … avenue de la 1re-Division-Blindée (Est) ; rues de Pfastatt … boulevard Roosevelt (Nord|Ouest) ; canal du Rhône au Rhin, voie ferrée, rue de Belfort (Ouest|Sud). Ouest et Sud absents de la base avant 1988. Population : Nord 32 772 / 32 713, Est 29 398 / 29 137, Ouest 26 207 / 26 681, Sud 22 379 / 21 820.",
     "69259": "Décret 82-66 (1985-2013) : rue Gabriel-Péri … rue Pierre-Timbaud, quinze voies, d’un bord à l’autre. Population : Nord 29 995 / 28 971, Sud 31 188 / 31 188.",
@@ -336,7 +336,7 @@ REMARQUES = {
 # Remarques de REMARQUES révisées après coup (la ville a été reprise) : elles
 # remplacent celle du fichier. N'y mettre que des remarques écrites par ce
 # script, jamais une remarque d'Adrien.
-REVISEES = {"49007", "44109", "43157", "42218", "41018", "03185", "03190", "37261", "30007", "31555", "30189", "22278", "21231", "53147", "60057", "62160", "79191", "19272", "65440", "66136", "49328", "72181", "10387", "14258", "15014", "16015", "28085", "34032", "35238", "34172"}
+REVISEES = {"65286", "49007", "44109", "43157", "42218", "41018", "03185", "03190", "37261", "30007", "31555", "30189", "22278", "21231", "53147", "60057", "62160", "79191", "19272", "65440", "66136", "49328", "72181", "10387", "14258", "15014", "16015", "28085", "34032", "35238", "34172"}
 
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 NSR = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"

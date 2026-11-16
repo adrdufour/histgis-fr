@@ -27,8 +27,10 @@ fractions ont une géométrie GEOFLA ; il écartait les 196 villes dont les frac
 Corrigé le 26 septembre 2026. Deux conséquences : la trame IRIS (`iris_ville`) ne couvre que les
 119 — une ville COG a 0 IRIS, on trace sur la seule BD TOPO ; et le tableau de suivi
 `cartes/sorties/villes_decoupage_cantonal.xlsx` (état par ville : faite, partielle, à faire)
-compte les 315. Il se régénère par `python3 cartes/tableau_villes.py` (deux minutes : il joue la
-recette de `98` à blanc) ; la colonne « Remarques » est recopiée de l'ancien fichier, et une ville
+compte les 315. Il se régénère par `python3 cartes/tableau_villes.py` (un quart d'heure en
+novembre 2026 : il joue la recette de `98` à blanc ; le lancer en arrière-plan, sans délai — un
+`timeout` qui tue le script laisse sa requête tourner dans PostgreSQL, à arrêter par
+`pg_cancel_backend`, et le relancer derrière l'attend) ; la colonne « Remarques » est recopiée de l'ancien fichier, et une ville
 nouvellement tracée prend la remarque du dictionnaire `REMARQUES` du script, à compléter à
 chaque ville.
 
