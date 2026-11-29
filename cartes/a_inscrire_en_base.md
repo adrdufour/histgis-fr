@@ -1058,6 +1058,9 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 71. Évreux : décret 82-56, à inscrire dès 1982
 
 - **Inscrit par `sql/114_villes_lot_2.sql` (13 octobre 2026)** : Nord et Sud de 1941 à 1968, les quatre fractions de 1982 à 1992. Reste : rien.
+- **16 novembre 2026 : plan de 1889 fourni par Adrien** (Quettier, annoté d'après les almanachs des AD de l'Eure,
+  `cartes/sorties/decoupe_evreux/plan_quettier_1889_annote.jpg`) : il suit les mêmes rues que `27229-1`. La ligne
+  vaut désormais de 1815 (début des fractions en base) à 2013. Rien à inscrire en base.
   Ce qui suit est l'entrée d'avant l'inscription.
 
 - **Sources** : Gaudillère, Évreux 1863-1870 ; décret n° 82-56 du 20 janvier 1982 (JO du
@@ -2070,6 +2073,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 96. Les deux fractions de 1982 commencent en 1998 dans la base ; 1973-1982 est vide
 
 - **Inscrit par `sql/114_villes_lot_2.sql` (13 octobre 2026)** : la ville entière dans 1440 (Caen-IV) de 1973 à 1982, les deux fractions de 1982 à 1998, les noms. Reste : le décret 82-132 dans `communes_coupees`.
+- **Communes rurales de la banlieue de Caen inscrites par `sql/145_correctifs_reste_a_faire.sql` (16 novembre 2026)**, cas E : Bretteville-sur-Odon, Louvigny, Carpiquet, Authie, Saint-Contest, Épron, Mondeville, Ifs, Fleury-sur-Orne et Cormelles-le-Royal, de 1973 à 1998, sur les décrets 73-763 et 82-132 (lu dans `sources/JORF/JORF_19820206_31.pdf`). Le décret 82-132 n'est toujours pas dans `cantons/communes_coupees_1973_1984.csv`.
   Ce qui suit est l'entrée d'avant l'inscription.
 
 - **Source** : décret n° 82-132 du 5 février 1982 (JO du 6 février 1982, p. 489-490,

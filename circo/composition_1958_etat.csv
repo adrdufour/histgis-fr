@@ -82,7 +82,7 @@ dep,departement,depuis,jusqu,circos,cantons_base,posable,raison,atlas_sans_unite
 80,Somme,1958,1986,5,40,oui,,"Amiens-Nord-Est, Amiens-Sud-Ouest, Amiens-Sud-Est"
 81,Tarn,1958,1986,3,36,oui,,
 82,Tarn-et-Garonne,1958,1986,2,24,oui,,
-83,Var,1958,1986,4,30,non,"en base, absents de la lecture : Toulon-Est, Toulon-Ouest",
+83,Var,1958,1986,4,30,oui,,
 84,Vaucluse,1958,1986,3,22,oui,,
 85,Vendée,1958,1986,3,30,oui,,
 86,Vienne,1958,1986,3,31,oui,,

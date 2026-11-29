@@ -400,3 +400,14 @@ ne partagent pas une série.*
 * Recensement de 1954, *Population de la France. Départements, arrondissements,
   cantons et communes*, INSEE — domaine public,
   <https://www.bnsp.insee.fr/ark:/12148/bc6p06z8sm1>, page 758 pour la Seine
+
+## `seine_second_empire.csv` : un doublon, pas une transcription perdue (16 novembre 2026)
+
+`RESTE_A_FAIRE.md` § 4 bis le disait « lu par rien ». Comparé ligne à ligne à
+`paris_decoupage.csv`, que la chaîne charge : **32 circonscriptions sur 33 ont
+exactement les mêmes quartiers** (noms normalisés), et la 33ᵉ (1857-1863, 3ᵉ)
+ne diffère que par l'orthographe « Montmarte » pour Montmartre. Ses deux
+colonnes propres, `hors_paris` et `orientation_probable`, sont reprises et
+datées commune par commune dans `seine_annexees_circo.csv`, que `91` lit.
+Rien n'y manque donc à la base. **Supprimé le 16 novembre 2026, à la demande
+d'Adrien** ; il reste dans l'historique git (`git show e1e54c1:circo/seine_second_empire.csv`).

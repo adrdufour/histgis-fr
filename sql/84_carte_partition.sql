@@ -59,6 +59,12 @@
 --    les cinq autres disparaissaient de la carte à somme conservée. Le § 4 bis
 --    porte la mesure et le § 8-7 l'histoire.
 --
+--    DEPUIS LE 17 NOVEMBRE 2026 (§ 4 ter, décision d'Adrien), la reprise ne
+--    sert plus que les communes RÉTABLIES. Une fille que ANR fait naître après
+--    la date n'est plus dessinée : son sol reste à sa mère jusqu'à sa
+--    naissance. `SET histgis.sol_avant_naissance = 'fille'` rend l'ancienne
+--    règle.
+--
 --    C'est la lecture symétrique de R1 : ANR écrit la fin du polygone de la
 --    mère et le début de celui de la fille sur le même millésime. Deux
 --    polygones datés, une soustraction, et une frontière d'époque au lieu
@@ -195,6 +201,7 @@ DROP FUNCTION IF EXISTS carte_partition(date, text, text);
 DROP FUNCTION IF EXISTS carte_partition_atome(date, text);
 DROP FUNCTION IF EXISTS partition_un_dep(date, text);
 DROP FUNCTION IF EXISTS partition_reprise(date, text);
+DROP FUNCTION IF EXISTS partition_a_naitre(date, text);
 DROP FUNCTION IF EXISTS partition_reprise_morceau(date, text);
 DROP FUNCTION IF EXISTS partition_voisinage(date, text);
 DROP FUNCTION IF EXISTS check_partition(date, text);
@@ -621,7 +628,57 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 COMMENT ON FUNCTION partition_reprise(date, text) IS
-    'La reprise : territoire(fille, D) = (voisin(D) − voisin(Y′)) ∩ repli(fille), le reliquat allant à la sœur au plus long bord. Règle en vigueur depuis le 5 septembre 2026.';
+    'La reprise : territoire(fille, D) = (voisin(D) − voisin(Y′)) ∩ repli(fille), le reliquat allant à la sœur au plus long bord. Depuis le 17 novembre 2026, ne sert plus que les communes RÉTABLIES : les filles pas encore nées sont rendues à leur mère (partition_a_naitre).';
+
+-- ---------------------------------------------------------------------------
+-- § 4 ter. LE SOL RENDU À LA MÈRE — décision d'Adrien du 16 novembre 2026
+--          (RETOUR_23_NOVEMBRE.md § 4, point 9 : « 9 oui »).
+--
+--      La reprise donnait à une fille reportée en arrière par `11_scission` le
+--      sol qu'elle aurait plus tard, dès avant sa naissance : bonne
+--      ATTRIBUTION (le pari de `11`, contrôlé par ANR, 357 dates sur 359),
+--      mauvaise IDENTITÉ — le sol était dessiné sous le nom d'une commune qui
+--      n'existait pas encore (JOURNAL, 6 septembre : 367 atomes, 4 572 km²).
+--
+--      DÉSORMAIS : un atome non-fraction que la base fait vivre à la date et
+--      dont le PREMIER polygone ANR commence après elle n'est pas dessiné. Son
+--      sol reste à celui que ANR dessine à la date — la mère — et suit le
+--      canton de la mère. La fille garde ses appartenances : `membership`
+--      n'est pas touchée, seul le dessin change.
+--
+--      CE QUI N'EST PAS RENDU : la commune RÉTABLIE (un polygone ANR avant la
+--      date, un trou, un polygone après). Elle existait avant ; la reprise la
+--      sert comme avant, et l'arbitrage d'Adrien du 13 octobre (les fusionnées
+--      gardent leur appartenance et leur dessin) reste intact. Ni l'atome
+--      qu'ANR ne pourvoit à aucune date : rien ne dit quand il naît, il reste
+--      en repli.
+--
+--      RÉVERSIBLE SANS REJOUER : `SET histgis.sol_avant_naissance = 'fille'`
+--      rend l'ensemble vide, donc la règle du 5 septembre mot pour mot. C'est
+--      aussi ce qui permet de mesurer l'écart sur la même base.
+--
+--      Mesuré le 17 novembre 2026 : 381 atomes concernés à une date au moins,
+--      379 vivants au 1870-12-01, 140 au 1900-12-01, 23 au 1930-12-01, aucun
+--      après 1960 ; 74 départements.
+-- ---------------------------------------------------------------------------
+CREATE FUNCTION partition_a_naitre(p_date date, p_dep text DEFAULT NULL)
+RETURNS TABLE (atom_id text, naissance date)
+LANGUAGE sql STABLE AS $$
+    SELECT v.atom_id, min(lower(g.periode))
+    FROM  (SELECT DISTINCT m.atom_id
+             FROM membership m
+             JOIN atom a ON a.atom_id = m.atom_id
+            WHERE m.periode @> p_date AND NOT a.fraction
+              AND (p_dep IS NULL OR m.atom_id IN
+                   (SELECT x.atom_id FROM partition_voisinage(p_date, p_dep) x))) v
+    JOIN   atom_geom_anr g ON g.atom_id = v.atom_id
+    WHERE  coalesce(current_setting('histgis.sol_avant_naissance', true), '') <> 'fille'
+    GROUP  BY v.atom_id
+    HAVING min(lower(g.periode)) > p_date;
+$$;
+
+COMMENT ON FUNCTION partition_a_naitre(date, text) IS
+    'Les filles pas encore nées chez ANR à la date : non dessinées, leur sol reste à la mère (décision d''Adrien du 16 novembre 2026). Vide si histgis.sol_avant_naissance = ''fille''.';
 
 -- ---------------------------------------------------------------------------
 -- § 4-5. Le treillis, l'arbitrage, le comblement.
@@ -705,6 +762,14 @@ BEGIN
     CREATE INDEX ON t84_rep (atom_id);
     CREATE INDEX ON t84_rep (mere_id);
 
+    -- § 4 ter : les filles pas encore nées ne sont pas dessinées, et leur
+    -- reprise est retirée AVANT que la mère soit réduite : la mère garde
+    -- alors tout son polygone ANR de la date. Les rétablies restent servies.
+    DROP TABLE IF EXISTS t84_nait;
+    CREATE TEMP TABLE t84_nait ON COMMIT DROP AS
+    SELECT * FROM partition_a_naitre(p_date, p_dep);
+    DELETE FROM t84_rep r USING t84_nait n WHERE r.atom_id = n.atom_id;
+
     -- (a) La source : ANR, la reprise, le repli — un polygone par atome.
     DROP TABLE IF EXISTS t84_src;
     CREATE TEMP TABLE t84_src ON COMMIT DROP AS
@@ -751,7 +816,8 @@ BEGIN
         WHERE  x.atom_id = v.atom_id AND NOT v.fraction
           AND  upper(x.periode) <= p_date
         ORDER  BY upper(x.periode) DESC LIMIT 1) gc ON ga.atom_id IS NULL AND r.atom_id IS NULL
-    LEFT   JOIN atom_geom ag ON ag.atom_id = v.atom_id;
+    LEFT   JOIN atom_geom ag ON ag.atom_id = v.atom_id
+    WHERE  NOT EXISTS (SELECT 1 FROM t84_nait n WHERE n.atom_id = v.atom_id);
 
     -- Le second verrou de la même trappe, et il ne fait pas double emploi : le
     -- `HAVING` de `partition_reprise` écarte les vides QU'ELLE produit, celui-ci
@@ -1094,16 +1160,28 @@ BEGIN
     -- Les valeurs par département datent d'avant et sont signalées comme
     -- telles : elles n'ont pas été rejouées une à une.
     SELECT 'atomes dessinés', count(*)::numeric,
-           'France 38 142 au 5 sept. 2026 (38 129 avant la mosaïque) ; av. mosaïque 01 : 458 · 12 : 306 · 78 : 692'
+           'France 38 142 au 5 sept. 2026 (38 129 avant la mosaïque) ; av. mosaïque 01 : 458 · 12 : 306 · 78 : 692. Depuis le 17 nov. 2026 (§ 4 ter), moins les filles rendues : 01 : 451 au 1870-12-01'
     FROM   t84_chk
     UNION ALL
     SELECT 'dont repris par différence', count(*)::numeric,
-           'France 447 au 5 sept. 2026, contre 433 avant la mosaïque ; av. mosaïque 01 : 7 · 12 : 19 · 78 : 7'
+           'France 447 au 5 sept. 2026, contre 433 avant la mosaïque ; av. mosaïque 01 : 7 · 12 : 19 · 78 : 7. Depuis le 17 nov. 2026, les rétablies seules : 01 : 0'
     FROM   t84_chk WHERE source = 'reprise'
     UNION ALL
     SELECT 'dont repli GEOFLA résiduel', count(*)::numeric,
            'France 83 au 5 sept. 2026, contre 84 avant la mosaïque. Les nommer : § 8'
     FROM   t84_chk WHERE source = 'repli'
+    UNION ALL
+    -- § 4 ter. Vivants en base, non dessinés : leur sol est à la mère.
+    SELECT 'filles rendues à la mère (non dessinées)', count(*)::numeric,
+           'France 379 au 1870-12-01, 140 au 1900-12-01, 23 au 1930-12-01 (17 nov. 2026) ; 0 si histgis.sol_avant_naissance = ''fille'''
+    FROM   partition_a_naitre(p_date, p_dep) n
+    WHERE  p_dep IS NULL
+       OR  EXISTS (SELECT 1 FROM membership m
+                   JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
+                   WHERE m.atom_id = n.atom_id AND m.periode @> p_date AND u.dep = p_dep)
+    UNION ALL
+    SELECT 'filles rendues mais dessinées (attendu 0)', count(*)::numeric, '0'
+    FROM   t84_chk c JOIN partition_a_naitre(p_date, p_dep) n ON n.atom_id = c.atom_id
     UNION ALL
     SELECT 'recouvrement hors fraction, km²',
            round((coalesce(sum(s.aire) FILTER (WHERE s.meme_dep), 0)

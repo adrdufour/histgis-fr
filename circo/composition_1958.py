@@ -73,6 +73,14 @@ ALIAS = {
     ("71", "Chalon-Nord"): ["Chalon-sur-Saône-Nord"],
     ("71", "Chalon-Sud"): ["Chalon-sur-Saône-Sud"],
     ("73", "Pont-de-Beauvoisin"): ["Le Pont-de-Beauvoisin"],
+    # Ajoutés le 16 novembre 2026, décision d'Adrien. Toulon a deux cantons
+    # (Est, Ouest) jusqu'en 1901, puis quatre numérotés (loi du 8 juillet
+    # 1901) ; la base garde les unités d'avant : 8327 « Toulon-Est » devient
+    # « Toulon 1er canton », 8328 « Toulon-Ouest » le « 2e canton ». L'atlas et
+    # Wikipédia (« Troisième » et « Quatrième circonscription du Var », JO des
+    # 14-15 octobre 1958) rangent Toulon-I dans la 4e, Toulon-II à IV dans la 3e.
+    ("83", "Toulon-1"): ["Toulon-Est"],
+    ("83", "Toulon-2"): ["Toulon-Ouest"],
     # Les jalons de 1954 et 1968 rangent sept communes au sud de Brive sous
     # l'unité de 1999 « Brive-la-Gaillarde-Sud-Est » ; `120` la fait vivre de
     # 1955 à 1968. Brive-Nord et Brive-Sud sont dans la même circonscription.

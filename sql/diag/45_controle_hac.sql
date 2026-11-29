@@ -178,7 +178,11 @@ SELECT v.dep, v.annee, coalesce(v.nom_fille, v.insee_geofla) AS fille,
 SELECT v.insee_geofla, coalesce(v.nom_fille, '?') AS fille, v.niveau,
        v.unite_posee, v.unite_mere, v.nom_mere_hac, v.verdict
   FROM ctrl_hac_verdict v
- WHERE v.insee_geofla IN ('37390', '08447', '36437', '77454', '17501', '17191')
+ -- Houat et Hœdic sont 56085 et 56086 (16 novembre 2026) : '17191' et
+ -- '17501', écrits ici jusque-là, sont leurs identifiants d'ATOME, et le
+ -- filtre ne trouvait rien. HAC n'a aucune ligne pour eux (`hac_filiation`) :
+ -- le verdict attendu est « hors_hac », le pari reste à trancher sur pièces.
+ WHERE v.insee_geofla IN ('37390', '08447', '36437', '77454', '56085', '56086')
  ORDER BY v.insee_geofla, v.niveau;
 
 \echo ''

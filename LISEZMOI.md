@@ -138,9 +138,18 @@ ne suffit donc pas à rejouer la chaîne : il faut retélécharger. Les DOI sont
 
 **Contrainte de licence, qui commande tout le reste** : le projet alimente
 Wikipédia et Wikidata. Toute source doit être **CC BY-SA ou Licence Ouverte /
-Etalab, et vérifiable par une URL publique**. Cela exclut l'ODbL (quartiers de la
-Ville de Paris, ALPAGE-Vasserot) et le CC BY-NC-SA (Cassini-Geopeuple), même
-quand la donnée serait parfaite.
+Etalab, et vérifiable par une URL publique**. Le CC BY-NC-SA (Cassini-Geopeuple)
+est exclu, même quand la donnée serait parfaite.
+
+**L'ODbL, tranchée par Adrien** (21 août 2026 pour ALPAGE-Vasserot, 25 octobre
+pour l'ISPF ; `JOURNAL.md` à ces dates) : elle distingue la base (partage à
+l'identique), les contenus (DbCL) et les **œuvres produites**. Une carte rendue
+est une œuvre produite (§ 4.5), publiable en CC BY-SA sur Commons avec le crédit
+de la source ; ALPAGE fixe d'ailleurs la licence de ses cartes à CC BY-SA 2.0,
+crédit nominatif « © ALPAGE : Anne-Laure Bethe ». Ce qui reste exclu, c'est
+la **base dérivée** : elle serait ODbL, donc incompatible avec Wikidata (CC0),
+et le projet ne la diffuse pas. OpenStreetMap reste hors du projet : la voirie
+vient de la BD TOPO (Licence Ouverte).
 
 ---
 

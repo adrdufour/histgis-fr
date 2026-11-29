@@ -144,6 +144,10 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (139, '139_toulon_yzeure_moulins_est.sql', 'p139_trace', 'Toulon-sur-Allier et Yzeure : Moulins-Est 1941-1973, Toulon à Moulins-Sud 1973-1985'),
   (140, '140_blois_1973_1992.sql', 'p140_trace', 'Blois 1973-1992 : fractions III, IV, V, noms Blois-I à V, Saint-Claude et Vineuil à Blois-II'),
   (144, '144_villes_lot_4.sql', 'p144_trace', 'villes, cinquième lot de a_inscrire_en_base.md : 122 entrées (après 143)'),
+  (145, '145_correctifs_reste_a_faire.sql', 'p145_trace', 'correctifs sourcés de RESTE_A_FAIRE.md : Bourg 1985, Han-devant-Pierrepont, 29 trous de 137, Seine-et-Oise 1964-1968, banlieue de Caen 1973-1998 (après 144)'),
+  (146, '146_toulon_1958_doublons.sql', 'p146_trace', 'Toulon-Est et Toulon-Ouest dans les circonscriptions de 1958 ; doublons 13413 et 20324 de 82 retirés (après 145)'),
+  (147, '147_circo_1958_jura_haute_saone.sql', 'p147_trace', 'Jura et Haute-Saône : circonscriptions 1958-1986, 4 unités, 1 176 appartenances (après 146)'),
+  (148, '148_nord_1982_1994.sql', 'p148_trace', 'Nord, décret 82-128 du 1982-03-14 au 1994-03-20 : six cantons, 1 unité neuve, 18 rattachements coupés (après 147)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

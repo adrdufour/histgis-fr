@@ -22,8 +22,14 @@
 --        Larche, Meyronnes, Saint-Paul à Barcelonnette ; Blieux et Senez à
 --        Barrême, Majastres à Mézel ; cantons de Saint-Paul et de Senez
 --        supprimés. Pas de cantonales avant celles du 25 septembre 1988 : la
---        base fait jouer l'acte au premier tour qui suit, comme les décrets
---        n° 88-514 et 88-891 (non lus) qui reprennent la même suppression.
+--        base fait jouer la suppression au premier tour qui suit.
+--      n° 88-514 du 5 mai 1988, `jorf_txt/JORF_19880506_106_col.txt`
+--        l. 2586 : 86-251 est RETIRÉ, « les cantons de Senez et de Saint-Paul
+--        […] sont maintenus en l'état » ;
+--      n° 88-891 du 24 août 1988, `jorf_txt/JORF_19880825_198_col.txt`
+--        l. 2160 : la même suppression, refaite à l'identique (art. 1er et 2).
+--    Lus le 29 novembre 2026 : la borne du 1988-09-25 tient, mais elle vient
+--    de 88-891 et non de 86-251, qui n'a jamais joué.
 --    Saint-Martin-les-Eaux est réunie à Manosque du 1975-01-01 au 1980-06-12
 --    (COG) : rien pendant ce temps-là, comme toute commune absorbée.
 --    Les circonscriptions suivent celles de 1958 jusqu'au 1986-11-24.

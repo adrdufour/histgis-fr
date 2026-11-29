@@ -1,6 +1,6 @@
 # État de la base `histgis`
 
-**Dernière mise à jour : 11 octobre 2026** — § 1 (les couches posées depuis le
+**Dernière mise à jour : 16 novembre 2026** — § 5 (ce qui bloque) réécrit, titre du § 2.1 bis corrigé. Avant : 11 octobre 2026 — § 1 (les couches posées depuis le
 24 septembre) et § 2.3 (les JO lus, leurs tables, `110` et `111`). Le reste du
 fichier est celui du 2 septembre, après le chargement d'ANR-COMMUNES et la
 réécriture de `export_web.py` : chaque tableau porte sa date de mesure.
@@ -136,7 +136,9 @@ Cassini de `atom.cassini`. 99,91 % des atomes non-fraction retrouvés, 99,66 %
 d'accord sur les noms. Cinq règles de sélection, aucune n'arbitrant une
 frontière, dans `extraction/anr/anr_regles.py` et `sql/82_anr_geom.sql`.
 
-### 2.1 bis Trame nettoyée — écrite, mesurée hors base, PAS ENCORE JOUÉE
+### 2.1 bis Trame nettoyée — jouée : c'est la trame de la carte web depuis septembre
+
+*Titre corrigé le 16 novembre 2026 ; le texte ci-dessous est celui de la rédaction d'avant le premier passage.*
 
 `sql/84_carte_partition.sql` rend une trame **sans trou et sans superposition**
 hors fractions. Couche dérivée, lue à la demande : `atom_geom`, `atom_geom_anr`
@@ -150,6 +152,33 @@ restants. Deux polygones datés, une soustraction, aucun seuil, et une frontièr
 d'époque au lieu d'une frontière de 2011. Les frontières sont ensuite nouées et
 polygonisées : une face, un propriétaire, donc **recouvrement impossible par
 construction** plutôt que corrigé après coup.
+
+**Depuis le 17 novembre 2026 : le sol est rendu à la mère jusqu'à la naissance
+de la fille** (décision d'Adrien du 16 novembre, `84` § 4 ter). Une commune que
+`11` fait vivre avant qu'ANR ne la fasse naître n'est plus dessinée : son sol
+reste à la commune que ANR dessine à la date, et suit le canton de celle-ci. La
+reprise ne sert plus que les communes **rétablies** (un polygone ANR avant la
+date, un trou, un polygone après). `membership` n'est pas touchée : la fille
+garde ses rattachements, seul le dessin change. `SET
+histgis.sol_avant_naissance = 'fille'` rend l'ancienne règle, sans rejouer.
+
+Mesuré à 1870-12-01 sur les 74 départements concernés
+(`sql/diag/diag_rendu_mere.sql`, les deux règles sur la même base) :
+
+| | |
+|---|---|
+| filles rendues à leur mère | **378** (379 en France ; 140 en 1900, 23 en 1930, 0 après 1960) |
+| sol réattribué | **4 832,7 km²** — l'identité change, le canton presque jamais |
+| emprise | **identique** dans les 74 départements |
+| recouvrement hors fraction | **0,000 km²** |
+| sol qui change de canton | **32,7 km², 8 filles** : Aboën (8,4, vers Saint-Rambert), Charantonnay (5,9, Saint-Jean-de-Bournay), Saint-Joseph (5,1, Bricquebec), La Talaudière (4,8, Saint-Héand), Enval (3,7, Riom-Est), Jungholtz (2,9, Soultz), Les Quatre-Routes (1,4, Martel), une fille de Briey (0,5, Thionville) |
+| sol qui gagne un canton | **272,4 km²** : Saint-Martin-de-Crau (215,1) et Port-Saint-Louis-du-Rhône (57,4), que `11` avait reportées sans canton, sont maintenant dessinées dans Arles et ses deux cantons |
+
+Les huit changements de canton sont le cœur de la décision : une fille née de
+plusieurs mères de cantons différents était reportée en bloc dans un seul ; son
+sol suit maintenant chaque mère. Avignon/Le Pontet (10,7 km²) et Issoudun/Les
+Bordes (8,4 km²) sortent aussi de la mesure, mais à tort : l'atome de la ville
+entière n'a que la circonscription, ses fractions portent les cantons.
 
 Mesuré par `sql/bancs/banc_84.py` sur la vraie géométrie de l'export :
 
@@ -912,24 +941,28 @@ Renvois vers `METHODE.md` § 6, où chacune est détaillée et mesurée.
 
 ## 5. Ce qui bloque encore
 
-1. **La frontière nationale, pour l'extension avant 1870.** ANR **dessine la
-   France actuelle à toute date** : la Savoie et les Alpes-Maritimes y sont
-   françaises en 1815 (769 communes, 14 899 km²), l'Alsace-Moselle en 1900
-   (1 701 communes, 14 575 km²). Sans effet sur 1870-1940, où `membership`
-   décide seul de ce qui s'affiche — mais poser 1815 depuis ANR sans rien faire
-   d'autre, c'est annexer la Savoie quarante-cinq ans trop tôt. **La frontière
-   devra venir de la nomenclature d'époque, département par département.**
-2. **1986-1989 : 37 actes, aucun texte en clair, aucun dépouillé.** C'est le
-   vrai mur de la période récente, et c'est aussi la fenêtre des 48 cantons
-   créés entre 1986 et 1999, nommés et non datés.
-3. **Les villes à découper** — 119 communes, 214 coupes, rien de tracé.
-   La trame d'accrochage est en base (`iris_ville`, 4 219 IRIS, 211 coupes sur
-   214 pourvues) ; le travail de digitalisation dans QGIS reste entier.
-   Marseille est le cas d'école, protocole dans
-   `docs/gaudillere/protocole_georeferencement.md`.
-4. **Six départements que le report ne rattrape pas** — 94, 95, 62, 77, 29, 91 :
-   trop d'actes intercalés pour se résoudre contre 1999. Il leur faudrait un
-   jalon intermédiaire, un recensement ou un acte que le registre ignore.
+*Réécrit le 16 novembre 2026. Les quatre points d'avant étaient tous levés ou
+périmés : la frontière d'avant 1870 est faite par `membership` (`105`-`107` :
+rien dans les 73, 74 et 06 avant 1860) ; le « mur » 1986-1989 n'est plus le
+cœur du trou (65 atomes sans canton en 1987) ; les villes sont tracées
+(234 faites sur 326) ; les six départements que le report ne rattrapait pas
+ont été comblés par `95`, `120` et `137`. La file détaillée est dans
+`RESTE_A_FAIRE.md`.*
+
+1. **Des sources qu'on n'a pas.** Les planches du Jura et de la Haute-Saône
+   (1958-1986, ~1 150 atomes sans circonscription), de la Mayenne 1852-1870, de
+   Versailles (Gaudillère p. 618) ; douze numéros du JO de 1960-1989 (vingt
+   actes) ; les fascicules du recensement de 1962, derrière la vérification
+   anti-robot de Gallica.
+2. **Des unités qui n'existent pas.** Les cantons urbains de 1973-1985 que la
+   base ne connaît pas (Angers-II à VIII, Brest-I et VII, Rennes, Laval,
+   Saint-Dizier-Est, Compiègne-Sud, Ajaccio 1973…) : les créer est une
+   décision d'Adrien, comme pour `117`.
+3. **Ce qui est blanc sur la carte faute de pouvoir être tranché** : treize
+   communes sans circonscription de 1986 à 2012 (sept arrondissements de
+   Marseille, Lyon 2ᵉ, 8ᵉ, 9ᵉ, Cappelle-la-Grande, Saint-Pol-sur-Mer), que la
+   source laisse indéterminées et que la carte ne marque pas encore comme
+   telles.
 
 ---
 

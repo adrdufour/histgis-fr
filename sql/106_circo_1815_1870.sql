@@ -97,7 +97,8 @@
 --     1852-1870, les Vosges 1820-1824 et 1828-1831 : `<dep>-D@<millésime>`,
 --     une unité, provisoire. Table `t106_college` ci-dessous ; `-v
 --     sans_college=1` pour ne pas les poser.
---   * RIEN pour la Mayenne 1852-1870 : la carte n'a pas été photographiée.
+--   * la Mayenne 1852-1870 depuis le 29 novembre 2026 (planche photographiée
+--     par Adrien ; elle manquait jusque-là).
 --
 -- REFUSÉS
 -- =======

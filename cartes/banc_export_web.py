@@ -198,6 +198,35 @@ verifie("communes et contours partagent l'expression de snap",
         E.geom_snap("coalesce(ga.geom, ag.geom)") in c_anr, True)
 
 # ---------------------------------------------------------------------------
+print("\n§ 7 bis. LA FILLE RENDUE À LA MÈRE — `84` § 4 ter, 17 novembre 2026")
+# ---------------------------------------------------------------------------
+# Une fille pas encore née chez ANR arrive de `part_dep` avec une géométrie
+# NULLE (`rendu_mere`) : un blanc, jamais son repli, et un seul blanc de suite.
+v = E.construit_versions_partition(
+    [(1815, 'rendu_mere', None, None, False),
+     (1850, 'rendu_mere', None, None, False),
+     (1880, 'anr', geo(1), pt(1), False)], [1815, 1850, 1880])
+verifie("blanc jusqu'à la naissance, puis la forme ANR",
+        resume(v), [(1815, "vide"), (1880, "anr")])
+verifie("le blanc n'est pas marqué repli", v[0]["r"], 0)
+# Vivante en base à partir de 1870 seulement : un seul blanc, remonté à 1815.
+v = E.construit_versions_partition(
+    [(1870, 'rendu_mere', None, None, False),
+     (1897, 'anr', geo(1), pt(1), False)], [1815, 1870, 1897])
+verifie("un seul blanc quand la vie commence après 1815",
+        resume(v), [(1815, "vide"), (1897, "anr")])
+# Une commune rétablie (forme, blanc, forme) garde ses trois versions.
+v = E.construit_versions_partition(
+    [(1815, 'anr', geo(1), pt(1), False),
+     (1850, 'rendu_mere', None, None, False),
+     (1880, 'reprise', geo(1), pt(1), False)], [1815, 1850, 1880])
+verifie("forme, blanc, forme", resume(v), [(1815, "anr"), (1850, "vide"), (1880, "anr")])
+# Et le contour cantonal ne retombe jamais sur le repli d'une fille rendue.
+c_part, _ = E.sql_par_date(True, partition=True)
+verifie("le contour lit `rendu_mere` comme « rien »",
+        "cp.source = 'rendu_mere' THEN NULL" in c_part, True)
+
+# ---------------------------------------------------------------------------
 print("\n§ 8. OUTRE-MER — l'export de bout en bout, sur un faux curseur")
 # ---------------------------------------------------------------------------
 # Ce paragraphe ne ressemble pas aux sept précédents, et il faut dire pourquoi.

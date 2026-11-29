@@ -31,6 +31,26 @@ SET search_path TO histgis, public;
 \echo ''
 \echo '--- Calcul de la partition (une seule fois, plusieurs minutes) ----------'
 
+-- DÉPARTEMENT PAR DÉPARTEMENT, depuis le 16 novembre 2026. L'appel national
+-- `carte_partition_atome(date)` échouait le 23 octobre sur `could not open
+-- relation with OID` après 25 minutes (la boucle de `99` enchaîne DROP et
+-- CREATE de `t99_*` et `t84_*` dans une seule transaction) ; non reproduit
+-- sur un ou deux départements. Une instruction par département, comme
+-- l'export : chacune est sa propre transaction (`\gexec` en autocommit).
+-- C'est le contournement de `build/diag/couture_par_dep.sql`, porté ici.
+DROP TABLE IF EXISTS d84_brut;
+CREATE TEMP TABLE d84_brut (atom_id text, geom geometry(MultiPolygon, 2154),
+                            source text, motif text);
+
+SELECT format('INSERT INTO d84_brut SELECT c.atom_id, c.geom, c.source, c.motif '
+              'FROM carte_partition_atome(%L::date, %L) c', :'date', d)
+FROM  (SELECT DISTINCT u.dep AS d
+       FROM   membership m
+       JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
+       WHERE  m.periode @> :'date'::date
+       ORDER  BY 1) s
+\gexec
+
 DROP TABLE IF EXISTS d84;
 CREATE TEMP TABLE d84 AS
 SELECT DISTINCT ON (c.atom_id)
@@ -40,7 +60,7 @@ SELECT DISTINCT ON (c.atom_id)
           FROM membership m
           JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
          WHERE m.atom_id = c.atom_id AND m.periode @> :'date'::date) AS dep
-FROM   carte_partition_atome(:'date'::date) c
+FROM   d84_brut c
 JOIN   atom a ON a.atom_id = c.atom_id
 ORDER  BY c.atom_id, c.source;
 
@@ -151,7 +171,14 @@ SELECT 'vivants ABSENTS DU RÉSULTAT de la partition (≠ sans géométrie)',
        count(DISTINCT m.atom_id)
 FROM   membership m
 WHERE  m.periode @> :'date'::date
-  AND  NOT EXISTS (SELECT 1 FROM d84 d WHERE d.atom_id = m.atom_id);
+  AND  NOT EXISTS (SELECT 1 FROM d84 d WHERE d.atom_id = m.atom_id)
+UNION ALL
+-- Depuis le 17 novembre 2026 (`84` § 4 ter) : les filles pas encore nées
+-- chez ANR sont absentes VOLONTAIREMENT, leur sol est à la mère. Elles sont
+-- comptées dans la ligne du dessus ; celle-ci les en sépare.
+SELECT '  dont filles rendues à la mère (voulu, 84 § 4 ter)', count(*)
+FROM   partition_a_naitre(:'date'::date) n
+WHERE  NOT EXISTS (SELECT 1 FROM d84 d WHERE d.atom_id = n.atom_id);
 
 \echo ''
 \echo '=== 6. Emprise, comparée à la trame brute à la même date ================'
@@ -232,6 +259,8 @@ JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
 LEFT   JOIN noms_geofla n ON n.insee = a.insee_geofla
 WHERE  m.periode @> :'date'::date
   AND  NOT EXISTS (SELECT 1 FROM d84 d WHERE d.atom_id = m.atom_id)
+  AND  NOT EXISTS (SELECT 1 FROM partition_a_naitre(:'date'::date) n
+                    WHERE n.atom_id = m.atom_id)          -- voulues, § 4 ter
 GROUP  BY m.atom_id, a.insee_geofla, a.fraction, 4
 ORDER  BY 5, 4
 LIMIT  20;

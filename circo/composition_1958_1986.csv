@@ -2835,15 +2835,15 @@ dep,departement,depuis,jusqu,reference,circonscription,canton_atlas,canton_id,ca
 83,Var,1958,1986,1958-12-01,2,Collobrières,8307,Collobrières,
 83,Var,1958,1986,1958-12-01,2,Hyères,8315,Hyères,
 83,Var,1958,1986,1958-12-01,3,Solliès-Pont,8325,Solliès-Pont,
+83,Var,1958,1986,1958-12-01,3,Toulon-2,8328,Toulon-Ouest,
 83,Var,1958,1986,1958-12-01,3,Toulon-3,8329,Toulon-3,
 83,Var,1958,1986,1958-12-01,3,Toulon-4,8330,Toulon-4,
 83,Var,1958,1986,1958-12-01,4,Le Beausset,8303,Le Beausset,
 83,Var,1958,1986,1958-12-01,4,Ollioules,8318,Ollioules,
+83,Var,1958,1986,1958-12-01,4,Toulon-1,8327,Toulon-Est,
 83,Var,1958,1986,1958-12-01,1,Comps,8308,Comps-sur-Artuby,préfixe
 83,Var,1958,1986,1958-12-01,1,Saint-Maximin,8321,Saint-Maximin-la-Sainte-Baume,préfixe
-83,Var,1958,1986,1958-12-01,3,Toulon-2,,,sans unité en base
 83,Var,1958,1986,1958-12-01,4,La Seyne,8324,La Seyne-sur-Mer,préfixe
-83,Var,1958,1986,1958-12-01,4,Toulon-1,,,sans unité en base
 84,Vaucluse,1958,1986,1958-12-01,1,Avignon-Nord,8402,Avignon-Nord,
 84,Vaucluse,1958,1986,1958-12-01,1,Avignon-Sud,8403,Avignon-Sud,
 84,Vaucluse,1958,1986,1958-12-01,1,L'Isle-sur-la-Sorgue,8413,L'Isle-sur-la-Sorgue,

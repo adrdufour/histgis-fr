@@ -286,14 +286,13 @@ if [ -f "$MARS_GPKG" ]; then
     etape "32 — géométrie des cantons de Marseille"
     $PSQL -1 -f "$ICI/32_marseille_geom.sql"
 else
-    echo "  docs/gaudillere/marseille_cantons.gpkg absent — 32 sauté." >&2
-    echo "  C'est un chantier de SAISIE, pas un fichier égaré : géoréférencer" >&2
-    echo "  et digitaliser dans QGIS, protocole dans" >&2
-    echo "  docs/gaudillere/protocole_georeferencement.md (RESTE_A_FAIRE § 2)." >&2
-    echo "  Conséquence, connue et déclarée : les douze atomes-fractions de" >&2
-    echo "  Marseille gardent le polygone de la ville entière, d'où 1 176 km²" >&2
-    echo "  comptés en trop en 1870 et 2 587 en 1940 — le premier poste du" >&2
-    echo "  double comptage de \`12\`." >&2
+    # Message revu le 16 novembre 2026 : le chantier de saisie n'a plus
+    # d'objet. Les cantons de Marseille sont découpés au tirage par `98`,
+    # sur les quinze lignes `13055-1` à `13055-15` de `cartes/coupes_ville.csv`
+    # (1801-1973, tracées sur le texte de Gaudillère, recette CONFORME). `32`
+    # ne reste ici que pour le jour où un GeoPackage serait saisi.
+    echo "  docs/gaudillere/marseille_cantons.gpkg absent — 32 sauté, sans" >&2
+    echo "  conséquence : Marseille est découpée par 98 (lignes 13055-1 à 15)." >&2
 fi
 
 # --- outre-mer --------------------------------------------------------------
@@ -1079,6 +1078,49 @@ etape "144 — villes : cinquième lot de a_inscrire_en_base.md"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/144_villes_lot_4.sql" > "$RACINE/build/p144.log" 2>&1 \
     || { echo "  144 refusé — voir build/p144.log" >&2; exit 1; }
+
+# Ajouté le 16 novembre 2026. `145` porte les petits correctifs sourcés tirés
+# de `RESTE_A_FAIRE.md` : Montagnat, Saint-Just et Saint-Denis-lès-Bourg à
+# Péronnas et Viriat dès 1985 (décret 84-1222, que `38` § 6 ignorait),
+# Han-devant-Pierrepont dans la Meuse jusqu'au 1er janvier 1997 (décret
+# 96-709), et 29 communes des trous de `137` dont le canton était mal lu
+# (« Bemay-Est », « Hénin-Liétard », « Bruay-en-Artois »…), Argenteuil,
+# Sarcelles et Corbeil dans leur circonscription de 1958 jusqu’en 1968, la
+# banlieue de Caen de 1973 à 1998 (décrets 73-763 et 82-132). Il borne des
+# lignes de `38` et comble des trous laissés par `137` et `144` : il passe
+# après eux.
+etape "145 — correctifs sourcés de RESTE_A_FAIRE.md"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/145_correctifs_reste_a_faire.sql" > "$RACINE/build/p145.log" 2>&1 \
+    || { echo "  145 refusé — voir build/p145.log" >&2; exit 1; }
+
+# Ajouté le 16 novembre 2026. `146` pose Toulon-Est et Toulon-Ouest dans leur
+# circonscription de 1958 (décision d'Adrien ; l'alias est aussi dans
+# `circo/composition_1958.py`, et `113` les posera lui-même au rebuild : `146`
+# ne pose alors rien) et retire les appartenances des deux atomes doublons de
+# `82` (13413, 20324). Après `137` et `145`.
+etape "146 — Toulon 1958 et doublons de 82"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/146_toulon_1958_doublons.sql" > "$RACINE/build/p146.log" 2>&1 \
+    || { echo "  146 refusé — voir build/p146.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `147` crée 39-01, 39-02, 70-01 et 70-02@1958 et
+# pose les circonscriptions 1958-1986 du Jura et de la Haute-Saône par le
+# canton de 1958 (Wikipédia, confirmé par les planches de Gaudillère p. 324
+# et 530 ; accord d'Adrien du 29 novembre). Après `146`.
+etape "147 — Jura et Haute-Saône, circonscriptions 1958-1986"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/147_circo_1958_jura_haute_saone.sql" > "$RACINE/build/p147.log" 2>&1 \
+    || { echo "  147 refusé — voir build/p147.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `148` fait jouer le décret n° 82-128 (Nord) du
+# 1982-03-14 au 1994-03-20 : Anzin, Lomme, Grande-Synthe, Coudekerque-Branche,
+# Roubaix-Centre, et Villeneuve-d'Ascq d'un seul tenant (unité neuve
+# C59-Villeneuve-d-Ascq, accord d'Adrien du 29 novembre). Après `147`.
+etape "148 — Nord, décret 82-128, 1982-1994"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/148_nord_1982_1994.sql" > "$RACINE/build/p148.log" 2>&1 \
+    || { echo "  148 refusé — voir build/p148.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit

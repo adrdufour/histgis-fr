@@ -747,7 +747,7 @@ CREATE TEMP TABLE part_dep (
     atom_id  text NOT NULL,
     source   text NOT NULL,
     motif    text,
-    geom     geometry(MultiPolygon, 2154) NOT NULL
+    geom     geometry(MultiPolygon, 2154)     -- NULL : fille rendue à la mère
 )
 """
 
@@ -756,6 +756,21 @@ INSERT INTO part_dep (an, atom_id, source, motif, geom)
 SELECT %(an)s, c.atom_id, c.source, c.motif, c.geom
 FROM   carte_partition_atome(%(d)s::date, %(dep)s) c
 WHERE  c.geom IS NOT NULL
+"""
+
+# LES FILLES RENDUES À LA MÈRE (`84` § 4 ter, décision d'Adrien du 16 novembre
+# 2026). Une commune que la base fait vivre avant que ANR ne la fasse naître
+# n'est plus dessinée : son sol est à sa mère. `carte_partition_atome` ne la
+# rend donc pas — et sans cette ligne, `GEOM_PARTITION` la ferait retomber sur
+# son polygone GEOFLA de 2011, posé sur sa mère : exactement la superposition
+# que `84` existe pour lever. On l'inscrit avec une géométrie NULLE et la
+# source `rendu_mere`, que `GEOM_PARTITION` lit comme « ne rien dessiner ».
+SQL_PART_RENDUS = """
+INSERT INTO part_dep (an, atom_id, source, motif, geom)
+SELECT %(an)s, n.atom_id, 'rendu_mere', NULL, NULL
+FROM   partition_a_naitre(%(d)s::date, %(dep)s) n
+WHERE  NOT EXISTS (SELECT 1 FROM part_dep p
+                    WHERE p.an = %(an)s AND p.atom_id = n.atom_id)
 """
 
 
@@ -770,9 +785,17 @@ def prepare_partition(cur, dep, annees_geom):
     échec silencieux, le pire de tous.
     """
     cur.execute(SQL_PART_CREE)
+    # `partition_a_naitre` vient de `84` du 17 novembre 2026 ; une base plus
+    # ancienne exporte comme avant.
+    cur.execute("SELECT to_regprocedure("
+                "'histgis.partition_a_naitre(date, text)') IS NOT NULL")
+    rendus = cur.fetchone()[0]
     for an in annees_geom:
         cur.execute(SQL_PART_REMPLIT,
                     {"an": an, "d": date_ref(an), "dep": dep})
+        if rendus:
+            cur.execute(SQL_PART_RENDUS,
+                        {"an": an, "d": date_ref(an), "dep": dep})
     cur.execute("CREATE INDEX ON part_dep (an, atom_id)")
     cur.execute("ANALYZE part_dep")
 
@@ -829,7 +852,8 @@ GEOM_DATEE = geom_snap("coalesce(ga.geom, ag.geom)")   # ANR quand il parle (R5)
 # non pas qu'il doive servir, mais parce qu'un atome que `carte_partition_atome`
 # ne rendrait pas doit rester dessiné plutôt que disparaître sans un mot.
 # Si ce repli-là se met à servir, c'est `84` qu'il faut regarder, pas la carte.
-GEOM_PARTITION = geom_snap("coalesce(cp.geom, ga.geom, ag.geom)")
+GEOM_PARTITION = geom_snap("CASE WHEN cp.source = 'rendu_mere' THEN NULL "
+                           "ELSE coalesce(cp.geom, ga.geom, ag.geom) END")
 
 # La jointure datée qui accompagne `GEOM_DATEE` dans les requêtes par date.
 JOINT_DATE = ("LEFT   JOIN atom_geom_anr ga "
@@ -1479,9 +1503,16 @@ def nettoie(sortie, deps, tous):
 
     cibles = []
     if tous:
-        cibles.append(sortie / "dep")
-        if (sortie / "index.json").exists():
-            cibles.append(sortie / "index.json")
+        # Un export COMPLET est métropolitain : il efface les départements à
+        # deux caractères (01…95, 2A, 2B), jamais `dep/97x` ni `dep/98x`.
+        # Jusqu'au 16 novembre 2026 il effaçait `dep/` en entier, et l'index
+        # racine refait sans fusion : l'export complet du 28 octobre a ôté
+        # l'outre-mer et le Pacifique de la carte, sans un mot, pendant trois
+        # semaines. L'index racine n'est plus effacé non plus : il est réécrit
+        # à la fin, fusionné avec ce qui reste sur le disque (plus bas).
+        if (sortie / "dep").is_dir():
+            cibles += [p for p in (sortie / "dep").iterdir()
+                       if p.is_dir() and len(p.name) == 2]
     else:
         cibles += [sortie / "dep" / d for d in deps]
 
@@ -1587,6 +1618,13 @@ def construit_versions_partition(par_annee, annees_geom):
     versions = []
     for an, source, gj, pt, idem in par_annee:
         repli = 1 if source == 'repli' else 0
+        if gj is None:
+            # Fille rendue à la mère : un blanc, écrit comme tel (la page tient
+            # la version en vigueur jusqu'à la suivante), et un seul de suite.
+            if not versions or versions[-1]["g"] is not None:
+                versions.append({"a": an, "k": None, "c": None,
+                                 "g": None, "r": 0})
+            continue
         if versions and idem and versions[-1]["r"] == repli:
             continue
         versions.append({
@@ -1600,8 +1638,11 @@ def construit_versions_partition(par_annee, annees_geom):
     # doit commencer par un blanc, pas par sa forme reportée en arrière : le
     # curseur ne doit jamais la montrer avant que la base ne la fasse vivre.
     if versions and versions[0]["a"] > AN_MIN and annees_geom:
-        versions.insert(0, {"a": AN_MIN, "k": None, "c": None,
-                            "g": None, "r": 0})
+        if versions[0]["g"] is None:          # déjà un blanc : il remonte
+            versions[0]["a"] = AN_MIN
+        else:
+            versions.insert(0, {"a": AN_MIN, "k": None, "c": None,
+                                "g": None, "r": 0})
     return versions
 
 
@@ -2355,7 +2396,7 @@ def main():
     # workers vont écrire, et le faire pendant qu'ils écrivent serait une course.
     #
     # `tous` EST FAUX EN OUTRE-MER MÊME SANS LISTE DE DÉPARTEMENTS, et c'est la
-    # ligne la plus dangereuse de ce bloc. `tous=True` efface `dep/` en entier.
+    # ligne la plus dangereuse de ce bloc. `tous=True` efface tous les départements métropolitains.
     # Un `--outremer` sans argument aurait donc emporté les 95 départements
     # métropolitains pour en réécrire 5 — un export complet détruit par une
     # commande qui a l'air d'en ajouter. L'outre-mer est toujours un export
@@ -2434,7 +2475,12 @@ def main():
     # sélecteur alors que leurs fichiers sont intacts sur le disque. C'est le
     # même raisonnement que pour `nettoie()` ci-dessus, et la même cause : un
     # export d'outre-mer est PARTIEL par nature, jamais complet.
-    if args.deps or args.outremer:
+    # Et un export COMPLET aussi, depuis le 16 novembre 2026 : il ne réécrit
+    # que la métropole, et l'outre-mer resté sur le disque doit rester dans le
+    # sélecteur. Un département métropolitain disparu de la base (le 99 de
+    # 2026) n'y revient pas : `nettoie()` a effacé son dossier, et la fusion
+    # ne garde que ce dont l'`index.json` existe encore.
+    if True:
         ancien = args.sortie / "index.json"
         if ancien.exists():
             try:

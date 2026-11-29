@@ -302,8 +302,6 @@ PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),
 21387#1324,canton Marseille-12 (point explicite),POINT(899026 6250455),1901-01-01,1973-09-23
 8537#2807,canton Chartres-Nord (point explicite),POINT(590688 6818227),1870-01-01,1973-09-23
 8537#2808,canton Chartres-Sud (point explicite),POINT(589846 6816676),1870-01-01,1973-09-23
-13353#2716,canton Évreux-Nord (point explicite),POINT(563431 6883277),,
-13353#2717,canton Évreux-Sud (point explicite),POINT(565375 6880291),,
 13353#2737,canton Évreux-Est (point explicite),POINT(566113 6882399),,
 13353#2738,canton Évreux-Ouest (point explicite),POINT(563499 6880383),,
 347#3003,canton Alès-Ouest (point explicite),POINT(785000 6336500),1858-05-18,1973-09-23
@@ -1441,3 +1439,5 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 32095#7820,canton 7820 Saint-Germain-en-Laye-Nord (point explicite),POINT(634115 6871917),1968-01-01,1976-03-07
 32095#7821,canton 7821 Saint-Germain-en-Laye-Sud (point explicite),POINT(632315 6866272),1968-01-01,1976-03-07
 659#8044,canton 8044 Amiens-VII-Sud-Ouest 1973-1985 (point explicite),POINT(648141 6976341),1973-09-23,1985-03-10
+13353#2716,canton Évreux-Nord (point explicite),POINT(563431 6883277),,
+13353#2717,canton Évreux-Sud (point explicite),POINT(565375 6880291),,

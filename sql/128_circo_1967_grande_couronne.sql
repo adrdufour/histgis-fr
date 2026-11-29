@@ -47,9 +47,16 @@
 --
 -- VERSAILLES n'a aucun canton de 1964 à 1994 (la ville découpée en quatre
 -- cantons en 1964 n'est pas tracée). Elle est posée par ses trois fractions
--- d'avant 1964 : Nord en 5e, Ouest et Sud en 6e. APPROXIMATION : la partie
--- Nord-Ouest de 1964 (5e) n'a pas d'atome à elle, et la limite Nord / Ouest
--- de 1941 n'est pas celle de 1967.
+-- d'avant 1964 : Nord et Ouest en 5e, Sud en 6e. Gaudillère p. 618
+-- (planche « 1967-1986 », photographiée par Adrien le 29 novembre 2026) :
+-- « Limite : route de Saint-Cyr, rue de l'Indépendance américaine, avenue de
+-- Paris », c'est-à-dire la ligne A-D de 1801-1964, que la base a déjà
+-- (`coupes_ville.csv`, 78646-1). Au nord, Nord-Ouest et Nord (5e) ; au sud,
+-- Ouest (de 1964) et Sud (6e). L'ancien canton Ouest est au NORD d'A-D : il
+-- est en 5e. Jusqu'au 29 novembre 2026, ce fichier le mettait en 6e, sur la
+-- foi du nom (le Versailles-Ouest de 1964 n'est pas celui de 1941). La limite
+-- des deux circonscriptions est donc exacte ; seuls les cantons de 1964
+-- restent à tracer.
 --
 -- Bornes et choix des atomes : ceux de `125` — [1968-01-01, 1986-11-24),
 -- atomes qui ont un canton à la date, sinon ceux de la circonscription de
@@ -182,7 +189,7 @@ INSERT INTO t128_nomme VALUES
 DROP TABLE IF EXISTS t128_versailles;
 CREATE TEMP TABLE t128_versailles (atom_id text, unite text);
 INSERT INTO t128_versailles VALUES
-('39569#7838','78-05'), ('39569#7839','78-06'), ('39569#7840','78-06');
+('39569#7838','78-05'), ('39569#7839','78-05'), ('39569#7840','78-06');
 
 -- La composition : commune -> unité, sur sa fenêtre
 DROP TABLE IF EXISTS t128_lu;

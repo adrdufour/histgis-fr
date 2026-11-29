@@ -1647,3 +1647,10 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   sed lit comme `\a` = caractère BEL ; le xlsx régénéré devient illisible (`ParseError: not well-formed`) et toutes les
   régénérations suivantes échouent. Ajouter les `REMARQUES` par un petit script Python, ou vérifier après coup qu'aucun
   caractère de contrôle n'est entré dans `tableau_villes.py`.
+- **Un plan ancien annoté qui confirme une ligne déjà posée** (Évreux, 16 novembre 2026 : plan Quettier de
+  1889, limite Nord / Sud en vert, nord à GAUCHE) : dessiner la ligne posée sur la voirie BD TOPO tournée comme
+  le plan (`(x, y) -> (-y, x)` pour un nord à gauche, matplotlib du python système, noms BAN en petit) et
+  comparer rue par rue avec les noms de l'époque (rue Saint-Léger = Maréchal-Joffre, rue de la Préfecture =
+  Verdun, avenue de Cambolle = Foch). Sans écart visible, ne pas retoucher la géométrie : citer le plan dans la
+  note et étendre la PÉRIODE si le plan la dit plus longue que le texte (ici 1815 au lieu de 1870,
+  `--date-test 1850-06-01`). Copier le plan dans `decoupe_<ville>/`.

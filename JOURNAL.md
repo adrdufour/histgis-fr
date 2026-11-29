@@ -11333,3 +11333,382 @@ On a cherché le même défaut sur tous les mouvements INSEE depuis 1943, c'est-
 Posé : 11 rattachements donnés aux mères, 22 retirés aux fractions (12 morceaux reposés), 10 pour les trois communes neuves. `143` est réversible (`p143_trace`) et s'ajoute dans `rejouer_apres_rebuild.sh` après `142`. Réexportés : 06, 13, 17, 29, 89.
 
 Pas traité, parce que ce n'est pas mécanique : environ 230 villes coupées entre 1968 et 1998 (Brest, Aubervilliers…) où une fraction a sa circonscription et où aucun atome de la ville n'a de canton. La mère perd son canton à la division, et les fractions ne le reçoivent qu'au relais de `95` ou de `24`. Entre les deux, le découpage est à tracer (`coupes_ville.csv`), et il a souvent changé en route (Brest : 1973, puis 1985). Pas traités non plus : les doublons mère/fractions de Bagnolet (1968-1976), Vienne (1968-1973) et Adelans-et-le-Val-de-Bithaine (1985-1999), où la mère et les fractions tiennent la même couche en même temps.
+
+## Du 2 au 15 novembre 2026 — les villes, dans l'ordre du tableau
+
+Pas d'entrée datée pour ces deux semaines : le travail est dans `git log`
+(de 2d5441b à 7141ebf) et dans `cartes/a_inscrire_en_base.md`. 120 villes
+découpées dans l'ordre de `villes_decoupage_cantonal.xlsx` (Vitry-le-François à
+Forbach), puis le lot `144` le 15 novembre : 122 entrées de
+`a_inscrire_en_base.md` inscrites en tout ou partie (479 appartenances posées,
+174 changées d'unité, 51 bornées, 48 retirées, 188 noms), 34 lignes de coupe
+avancées à la date de leur décret, 20 ancres datées. Le tableau compte
+326 villes : 234 faites, 60 partielles, 32 à faire.
+
+## 16 novembre 2026 — l'audit de `RESTE_A_FAIRE.md`, `145`, l'outre-mer rendu à la carte
+
+Adrien, absent jusqu'au 23 : « avance sur le document reste à faire ». Le
+fichier datait du 23 octobre. Quatre lectures indépendantes, une par groupe de
+sections, l'ont confronté à ce journal, à `git log` et à la base (SELECT
+seulement). Environ un tiers des lignes était fait, périmé ou faux ; le fichier
+est réécrit en entier (la version d'avant : `git show 6a259f4:RESTE_A_FAIRE.md`).
+
+### L'outre-mer avait disparu de la carte depuis le 28 octobre
+
+L'export complet du 28-29 octobre (`build/export_138.log`) a vidé `dep/` en
+entier, outre-mer et Pacifique compris, puis réécrit l'index racine sans eux.
+Aucun `--outremer` n'a tourné ensuite. Trois semaines sans les DOM ni le
+Pacifique, et rien ne le disait. Réexporté (`build/export_om_2026-11-16.log` :
+7 départements, 28,6 Mo ; index racine à 104 départements, trame `mixte`).
+
+**La cause est corrigée dans `export_web.py`** : un export complet n'efface plus
+que les dossiers à deux caractères (la métropole) et ne supprime plus l'index
+racine ; la fusion de l'index, réservée jusque-là aux exports partiels, vaut
+aussi pour l'export complet, si bien que l'outre-mer resté sur le disque reste
+dans le sélecteur. Éprouvé sur un faux dossier (`01`, `2A` effacés ; `971`, `987`
+et l'index gardés). Le banc `banc_export_web.py` a un échec au § 8 (« et de la
+trame GEOFLA 2015 ») qui existait AVANT cette modification (vérifié par
+`git stash`) ; non instruit.
+
+*Un export qui « remplace tout » remplace aussi ce qu'il n'a jamais su écrire.*
+
+### Huit départements dont la carte était plus vieille que leurs lignes
+
+Comparaison de la date de chaque ligne de `coupes_ville.csv` (`git blame`, et
+l'heure d'écriture pour les lignes du jour) avec celle de
+`dep/<code>/index.json` : 08 (Charleville 1973-1982), 40 (une ligne écrite deux
+heures après l'export du 28 octobre), 46 (Cahors, Figeac), 48 (Mende), 65
+(Lourdes 1973-1976), 79, 85, 89 (lot du 15 novembre). Réexportés en arrière-plan
+(`build/export_8deps_2026-11-16.log`), parallélisme de requête coupé
+(`PGOPTIONS='-c max_parallel_workers_per_gather=0'`) : le backend 2719214, bloqué
+depuis le 15 en `BgWorkerShutdown`, ne cède ni à `pg_cancel_backend` ni à
+`pg_terminate_backend`. Il faut redémarrer PostgreSQL.
+
+### `145` — six correctifs sourcés, réversibles
+
+`sql/145_correctifs_reste_a_faire.sql`, sur le modèle de `144` : à blanc par
+défaut, trace `p145_trace`, garde-fous (la ligne à borner existe une fois, la
+place à poser est libre une fois les bornes faites, l'unité existe), recette lue
+en base. Trois gestes : borner, poser, changer d'unité. 125 lignes en trace.
+
+* **A. Bourg-en-Bresse, 1985.** `38` § 6 laissait Montagnat et Saint-Just à
+  Bourg-Est, Saint-Denis-lès-Bourg à Bourg-Sud jusqu'en 1999. Le décret 84-1222
+  crée Péronnas et Viriat, et la base y met déjà les autres communes du décret
+  dès le 1985-03-10 : les trois suivent.
+* **B. Han-devant-Pierrepont.** Rien de 1973 à 1998 au canton, une
+  circonscription de Meurthe-et-Moselle dès 1986 pour une commune meusienne
+  jusqu'en 1997 (décret 96-709, effet au 1er janvier 1997). Spincourt jusqu'au
+  1997-01-01, Longuyon ensuite ; 2e de la Meuse (1958 puis 1986) jusqu'en 1997.
+  Réserve dite dans le fichier : aucun texte ne dit où Han a voté en mai 1997.
+* **C. Les noms de canton mal lus de `137`.** « Bemay-Est », « Lisieux-Il »,
+  « Hénin-Liétard », « Bruay-en-Artois », « Champs-sur-Mame » appariés à la
+  main ; la règle de `137` appliquée telle quelle. Le décret 62-5 crée Bruay et
+  Hénin en 1964, la base ne les faisait naître qu'en 1968 : leurs communes, TOUTES
+  vides de 1955 à 1968, sont posées. **`p137_reste` date du 26 octobre** : deux
+  lignes prévues ont été refusées par le garde-fou (Saint-Memmie, la suite de
+  Villars), comblées depuis par `144`. *Une table de reste ne se met pas à jour
+  seule.* Circonscriptions de ces communes : la liste de 1945, puis celle de
+  1958 de leur canton de 1958 (Carvin 62-14, Lagny 77-02). Le canton de Houdain
+  n'a AUCUNE circonscription en base de 1958 à 1986 : ses dix communes n'ont reçu
+  que 1955-1958.
+* **D. Argenteuil, Sarcelles, Corbeil, 1964-1968.** Les décrets de 1964
+  redécoupent les cantons, pas les circonscriptions de 1958 : chacune garde la
+  sienne jusqu'à la loi de 1966 (en base au 1968-01-01). Versailles, partagée
+  entre trois circonscriptions, n'est pas touchée.
+* **E. La banlieue de Caen, 1973-1998.** `sources/JORF/JORF_19820206_31.pdf`
+  était sur le disque depuis le 7 octobre, avec sa couche texte, et personne ne
+  l'avait lu : il porte 82-132 (Caen, dix cantons), 82-133 (Tours), 82-134
+  (Vannes), 82-135. Avec 73-763 (`acte_composition`), dix communes rurales
+  reçoivent leurs cantons de 1973 à 1998. Les unités se lisent par le rang
+  (I 1408 … X 1446), et le rang se vérifie : chaque commune porte en 1998
+  l'unité que 82-132 lui donne. **Carpiquet** : la base la mettait à Caen-II
+  dès 1973, le décret à Caen-I jusqu'en 1982 ; le texte fait foi.
+* **F. Orgerus.** La table analytique du JO de 1970 : « au canton de Houdain,
+  d. 9 déc. 1970 ». La base suivait le COG, à Montfort-l'Amaury jusqu'en 1994.
+  Règle C de `110` (rattachement : lendemain de la publication) → 1970-12-17.
+
+Ajouté à `rejouer_apres_rebuild.sh` après `144` et à `diag_passages.sql`.
+Départements touchés, à réexporter : 01, 14, 27, 42, 54, 55, 62, 77, 78, 91, 95.
+
+### Les 14 actes de 1986-1988 dont le JO était sur le disque
+
+Lus un par un : **aucun ne fait changer une commune de canton** — cessions et
+échanges de parcelles, une rectification de limite (Wittenheim/Ruelisheim).
+Fondements rédigés dans `cantons/acte_sans_effet_1986_1988_a_verser.csv`, PAS
+versés dans `acte_sans_effet.csv` : ce fichier pèse sur `95`, `120` et `137` au
+prochain rebuild, et c'est à Adrien de le décider.
+
+### Petites corrections
+
+`45` § 5 cherchait Houat et Hœdic sous leurs identifiants d'atome (17191,
+17501) ; corrigé en 56085 et 56086 (HAC n'a rien pour eux). Le message de la
+chaîne pour `32` (Marseille) annonçait encore 1 176 km² en double : Marseille
+est découpée par `98` depuis octobre. `circo/seine_second_empire.csv`, « lu par
+rien » : doublon de `paris_decoupage.csv` (32 circonscriptions sur 33
+identiques, une coquille), noté dans `circo/note_seine.md`. `cog1954/note_1954.md`
+porte un encadré qui corrige « 161 pages muettes » et « quatre départements
+absents ». `ETAT.md` § 5 (« ce qui bloque ») réécrit : ses quatre points étaient
+levés.
+
+*Un fichier de tâches qu'on ne relit pas devient un journal de ce qu'on
+craignait il y a un mois.*
+
+### Les 318 atomes de 1870, recomptés : 61, et tout leur sol repris
+
+`diag_partition.sql` ne passait plus en un appel national depuis le 23 octobre
+(`could not open relation with OID`). Il appelle maintenant
+`carte_partition_atome(date, dep)` département par département, par `\gexec`,
+dans une table `d84_brut`. Passe complète à 1870-12-01 sans erreur : 89
+départements, 2 h 20, 38 385 atomes pourvus
+(`build/diag/sol_des_absents_2026-11-16.log`).
+
+Puis la question du § 6 de `diag_sans_geometrie.sql`, dans la même session :
+**61** vivants absents du résultat, contre 318 le 5 septembre. 52 sont des
+fractions, 9 des non-fractions, dont 6 corses parmi les vingt premières
+nommées. Personne n'a perdu de sol : 834,97 km² à eux, 835,09 km² repris par
+les faces voisines, aucun repris à moins de 95 %. La carte n'a pas de trou à
+cet endroit ; ce qui manque, c'est de dire en légende qu'un atome peut exister à
+une date sans y avoir de face propre.
+
+La couture du § 9 liste 7 872 paires de départements, mais la plus lourde pèse
+moins de 50 m², et les trois paires `reprise / reprise` sont nulles. La
+requête liste tout ce qui se touche (`ST_Intersects`, sans seuil d'aire) : en
+arbitrage par département, chaque bord commun en fait partie.
+
+Exports : 08, 40, 46, 48, 65, 79, 85, 89 réécrits (rc 0, 637,7 Mo), puis les
+11 départements de `145` (rc 0, 913,5 Mo) ; l'index
+racine a gardé ses 104 départements.
+
+*Un nombre qu'on cite deux mois sans le recompter finit par décrire la
+précaution qu'on avait prise, plus la carte.*
+
+### Les décisions d'Adrien, le soir du 16 novembre
+
+Réponse au § 4 de `RETOUR_23_NOVEMBRE.md` : « 3 oui 4 retire les doublons 5 oui
+6 ? 7 on suit mes consignes 8 non 9 oui 10 supprime », puis, pour les deux
+premiers points, « regarde d'abord ce que tu peux trouver sur wikipédia ».
+
+* **Toulon 1958.** Wikipédia (« Troisième » et « Quatrième circonscription du
+  Var », d'après le JO des 14-15 octobre 1958) : Toulon-I dans la 4e, Toulon-II
+  à IV dans la 3e. La base garde les unités d'avant 1901 : 8327 « Toulon-Est »
+  devient le 1er canton, 8328 « Toulon-Ouest » le 2e. Alias dans
+  `circo/composition_1958.py`, lignes du Var reportées seules dans les deux CSV
+  de composition. Les circonscriptions de 1958 du Var venaient de `137` § 8, sans
+  trace de `113` : `113` refuserait de reposer le Var sur la base vivante. D'où
+  **`sql/146`**, cas A : #8327 → 83-04@1958, #8328 → 83-03@1958, 1958-1986. Au
+  prochain rebuild, `113` les posera lui-même et `146` ne posera rien.
+* **La composition de 1958 a dérivé.** Régénérée en entier pour l'occasion, elle
+  aurait fait passer à « non posable » la Corse, le Bas-Rhin, la Seine-et-Marne et
+  la Seine-et-Oise, et gagner des cantons à dix départements. Le rebuild rejoue
+  les CSV du dépôt et ne régénère pas : rien ne casse, mais on ne peut plus
+  régénérer sans traiter ces quatre cas (`RESTE_A_FAIRE.md` § 0, point 6).
+* **Les doublons 13413 et 20324** : `146` cas B retire leurs 24 appartenances,
+  toutes couvertes par la même unité chez 14327 et 36152. Rejoué deux fois sans
+  écart.
+* **Les 14 actes de 1986-1988** : versés dans `cantons/acte_sans_effet.csv`
+  (46 actes) et chargés dans `acte_sans_effet`.
+* **Banc de `84` clos ; séparateur de 1954 abandonné ;
+  `circo/seine_second_empire.csv` supprimé ; `LISEZMOI.md`** dit maintenant
+  qu'une carte tirée d'une source ODbL est une œuvre produite, publiable avec le
+  crédit, et que seule la base dérivée est exclue.
+* **Les cantons urbains « sans unité »** : un agent a lu 15 listes
+  départementales et 92 pages de cantons (`docs/cantons_sans_unite_wikipedia.md`).
+  Dix cas ont déjà une unité (Angers-II à VIII, Cholet-Ouest, Brest-I,
+  La Rochelle-VIII, Limoges-XII, Albi-Nord) ; sept se rangent sous une unité
+  existante ; Vandœuvre et Villeneuve-d'Ascq demandent une unité neuve ; quatre
+  restent incertains. Rien n'est inscrit.
+
+### Évreux : le plan Quettier de 1889
+
+Adrien envoie un plan de la ville (Quettier, 1889) annoté de la limite Nord / Sud,
+« de 1801 jusqu'au milieu des années 1980 », compilée d'après les almanachs des
+Archives de l'Eure. Le tracé suit, rue pour rue, la ligne `27229-1` posée le
+13 octobre sur Gaudillère : la géométrie ne bouge pas. La période, oui : les
+fractions Nord et Sud sont en base dès 1815, la ligne y remonte (1815-2013,
+CONFORME au 1850-06-01). Image de comparaison, nord à gauche comme le plan :
+`cartes/sorties/decoupe_evreux/comparaison_plan_1889.png`.
+
+*Une source qui confirme ne change pas le trait ; elle change la date à partir
+de laquelle on a le droit de le tirer.*
+
+**17 novembre, exports.** 20, 2B, 57 et 83 réexportés pour `146` (rc 0,
+266,4 Mo, 1 h 22 de mur), puis 27 pour Évreux (rc 0, 77,1 Mo). Le tableau des
+villes est régénéré : 326 villes, 235 faites, 59 partielles, 1 378 lignes.
+La carte web est à jour de `146` et de la ligne d'Évreux prolongée.
+
+## 17 novembre 2026 — le sol rendu à la mère (décision 9)
+
+Adrien, le 16 au soir : « 9 oui » ; le 17 : « fait tout les tests et toutes
+les actions nécessaires ». Le défaut avait été nommé le 6 septembre : la
+reprise de `84` dessinait sous le nom d'une fille pas encore née le sol
+qu'elle aurait plus tard. Bonne attribution, mauvaise identité.
+
+**La règle.** `partition_a_naitre(date, dep)` (`84` § 4 ter) liste les atomes
+non-fraction que la base fait vivre à la date et dont le PREMIER polygone ANR
+commence après elle. `partition_un_dep` les retire de la source et retire leur
+reprise avant de réduire la mère : la mère garde tout son polygone ANR de la
+date. Les communes RÉTABLIES (ANR avant, trou, ANR après) ne sont pas
+concernées : elles existaient, la reprise les sert comme avant, et
+l'arbitrage du 13 octobre sur les fusionnées tient. `membership` n'est pas
+touchée. Réversible sans rejouer : `SET histgis.sol_avant_naissance = 'fille'`.
+
+**La mesure** (`sql/diag/diag_rendu_mere.sql`, les deux règles sur la même
+base, 74 départements, 1870-12-01, quatre passes parallèles d'environ une
+heure) :
+
+    filles rendues ................ 378
+    sol réattribué ................ 4 832,7 km²
+    emprise ....................... identique partout
+    recouvrement hors fraction .... 0,000 km²
+    sol qui change de canton ...... 32,7 km², 8 filles
+    sol qui gagne un canton ....... 272,4 km² (Saint-Martin-de-Crau, Port-Saint-Louis)
+
+Les huit : Aboën, Charantonnay, Saint-Joseph, La Talaudière, Enval,
+Jungholtz, Les Quatre-Routes, une fille de Briey. Chacune est née de
+plusieurs communes de cantons différents, et `11` l'avait reportée en bloc
+dans un seul. Deux faux positifs de la mesure, vérifiés à la main : Avignon et
+Le Pontet, Issoudun et Les Bordes. L'atome de la ville entière n'a que la
+circonscription, et la fraction qui porte le canton (2184#8402, 17656#3612)
+reprend le même canton. Les deux filles des Bouches-du-Rhône, que `11` avait
+reportées avec une circonscription mais sans canton, étaient un blanc de
+272 km² sur la carte cantonale de 1870 à 1925. Elles sont maintenant dans
+Arles et ses deux cantons.
+
+**L'export.** Sans retouche, `GEOM_PARTITION` (`coalesce(cp.geom, ga.geom,
+ag.geom)`) aurait fait retomber la fille rendue sur son repli GEOFLA de 2011,
+posé sur sa mère : exactement la superposition que `84` lève. `part_dep`
+accepte maintenant une géométrie nulle (`source = 'rendu_mere'`, rangée par
+`SQL_PART_RENDUS`), lue comme « rien » par le contour et comme un blanc par
+`construit_versions_partition`. Le banc a quatre cas de plus (§ 7 bis).
+L'essai sur l'Ain dans un dossier jetable a donné Villieu-Loyes-Mollon blanche
+jusqu'en 1897, Mijoux jusqu'en 1910. Il a aussi montré deux blancs de suite,
+fusionnés depuis. Les 74 départements sont réexportés
+(`build/export_rendu_mere_2026-11-17.log`) : rc 0, 74 lignes, 6 648 Mo,
+59 208 s de mur (16 h 27) sur 6 processus ; l'index racine garde ses 97
+départements en partition. Dans le 42, les douze filles rendues ont une
+première version blanche à 1815 (Aboën jusqu'en 1871, La Tuilière jusqu'en
+1925), un seul blanc chacune.
+
+Contrôle national le 18 novembre, `diag_partition.sql` à 1870-12-01
+(`build/diag_partition_1870_2026-11-18.log`) : 38 444 atomes vivants, 38 007
+dans le résultat (38 385 le 16 novembre, moins les 378 filles). 437 absents :
+379 filles rendues (`diag_rendu_mere` en compte 378 parce qu'il ne garde que
+les filles qui avaient une face sous l'ancienne règle : la 379e n'en avait
+déjà pas) et 58 autres, contre 61. Le § 8 ne nomme plus aucune fille.
+81 replis GEOFLA (54 fractions, 27 jamais pourvus par ANR). Emprise 548 576
+km², contre 548 525 pour la trame ANR brute. Couture : 7 812 paires, toutes
+sous 50 m².
+
+Un faux départ : le premier lancement de l'export n'a rien écrit, parce que
+zsh ne découpe pas une variable non citée. Il faut écrire `${=DEPS}`.
+L'export a dit « aucune unité, ignoré » pour un « département » fait des 74
+codes collés, et rendu 0.
+
+*Un défaut d'identité se corrige en renommant. Ici, renommer revenait à ne
+plus dessiner, et le contrôle qui le garantit est l'emprise : elle n'a pas
+bougé d'un km².*
+
+**17 novembre, le Jura et la Haute-Saône de 1958 : prêts, pas posés.** En
+cherchant la cause de la dérive de composition (RESTE_A_FAIRE, point 6),
+le compte des atomes à canton sans circonscription en 1960 et 1980 a remis
+sous les yeux les 577 + 580 atomes de ces deux départements. Wikipédia a la
+composition 1958-1986, comme pour Toulon, d'après le JO des 14-15 octobre
+1958. Les 60 cantons de la base s'y rangent tous, une fois. La page de la 2e
+de Haute-Saône est anachronique : elle cite les cantons d'après 1973, mais
+ils sont exactement le complément de la 1re. `sql/147` est prêt (à blanc,
+trois règles nommées, 1 176 appartenances). Essayé dans une transaction
+annulée, il donne 0 atome sans circonscription en 1960 et en 1980. Il n'est
+pas appliqué, parce qu'il crée quatre unités, et il n'est pas déclaré dans
+`rejouer_apres_rebuild.sh`, où il s'appliquerait au prochain rebuild.
+Question posée dans RETOUR § 4, point 11.
+
+## 29 novembre 2026 — les planches photographiées
+
+Adrien a photographié cinq pages de Gaudillère : le Jura (p. 324), la
+Haute-Saône (p. 530), la Mayenne (1852-1870 et 1876-1885) et Versailles
+(p. 617-618).
+
+- **Mayenne 1852-1870.** La planche donne trois circonscriptions. La 1re :
+  Ernée, Chailland, Laval-Est et -Ouest, Argentré, Montsûrs, Bais, Évron,
+  Sainte-Suzanne, Meslay. La 2e : Landivy, Gorron, Ambrières, Lassay,
+  Couptrain, Pré-en-Pail, Le Horps, Villaines, Mayenne-Est et -Ouest. La 3e :
+  Loiron, Cossé, Saint-Aignan, Craon, Château-Gontier, Bierné,
+  Grez-en-Bouère. Les 27 cantons sont dans `circo/composition_1815_1870.csv`
+  (fins de ligne CRLF conservées). `64` a été rechargé et `106` rejoué pour
+  le 53 : 1 352 rattachements de 1815 à 1870, 272 atomes en 1852-1870, aucun
+  doublon dans toute la France. Les 4 fractions sans date de naissance
+  restent sans circonscription, comme à toutes les autres divisions.
+- **Jura et Haute-Saône 1958-1986.** L'atlas confirme les listes de `147`
+  (`docs/circo_1958_jura_haute_saone.md`). `147` n'est toujours pas appliqué :
+  il crée quatre unités, ce qui attend l'accord d'Adrien.
+- **Versailles.** La planche « 1958-1967 » trace les trois anciens cantons en
+  trois circonscriptions : Ouest en 4e, Nord en 5e, Sud en 6e. `145` D les
+  prolonge du 1964-03-08 au 1968-01-01, ce qui comble le trou. La planche
+  « 1967-1986 » met la limite entre la 5e et la 6e sur la route de Saint-Cyr,
+  la rue de l'Indépendance-Américaine et l'avenue de Paris, c'est-à-dire la
+  ligne A-D déjà tracée. L'ancien canton Ouest, au nord d'A-D, appartient
+  donc à la 5e, alors que `128` le mettait en 6e en se fiant au nom.
+  Corrigé dans `128`, et en base par un UPDATE d'un seul rattachement
+  (`39569#7839`, 1968-1986, de `78-06@1967` à `78-05@1967`). Pourquoi pas en
+  rejouant `128` : rejoué seul, il échoue sur `membership_unit_fk`, parce que
+  des fichiers postérieurs ont posé des rattachements sur ses unités. Dans la
+  chaîne complète, il passe avant eux.
+- Les quatre cantons de Versailles de 1964 restent à tracer. Le décret les
+  définit par des plans en couleur, et la planche n'en donne que l'allure.
+- **`147` appliqué** le même jour, avec l'accord d'Adrien : 4 unités et
+  1 176 appartenances. La recette ne laisse aucun atome à canton sans
+  circonscription. Le fichier est déclaré dans `rejouer_apres_rebuild.sh`
+  (après `146`) et dans `diag_passages.sql`. Les cartes 39 et 70 ne sont pas
+  encore réexportées.
+
+## 29 novembre 2026 — les JO qui manquaient
+
+Adrien a déposé les numéros demandés par `RESTE_A_FAIRE.md` (« Les JO qui
+manquent ») ; rangés dans `sources/JORF/`, texte dans `jorf_txt/`, colonnes
+dépliées par `cantons/jorf_colonnes.py` (`*_col.txt`). 11 numéros sur 12 :
+**le JO du 22 août 1960 manque encore** (Nord, rattachement d'une commune,
+JORFTEXT000000305239). Les 19 actes lisibles :
+
+- **15 échanges de parcelles**, aucune commune ne change de canton : Aube et
+  Haute-Saône (1984-12-22, numéro complémentaire), Nord et Val-de-Marne
+  (1988-03-04), Moselle (09-30), Var (12-20), Eure ×2, Mayenne, Essonne
+  (1989-08-10), Nord ×2, Haute-Savoie (10-07), Oise, Bas-Rhin (10-24).
+  Versés dans `cantons/acte_sans_effet.csv`, passage cité, et insérés dans la
+  table `acte_sans_effet` (46 → 61). Les deux paires de même département et
+  même jour (Eure, Nord 1989) ne se distinguent pas au JO : chaque ligne
+  renvoie à l'autre, le verdict est le même.
+- **88-514** (5 mai 1988) **retire** 86-251 : Senez et Saint-Paul « maintenus
+  en l'état ». **88-891** (24 août 1988) refait la même suppression, mêmes
+  communes, mêmes cantons d'accueil. La borne du 1988-09-25 posée par `134`
+  est donc juste, mais elle vient de 88-891 ; commentaire de `134` corrigé.
+- **88-474** (Réunion) réécrit le chapeau de l'art. 2 de 88-400 (trois
+  cantons « en remplacement des cantons du Tampon I et du Tampon II ») et
+  fixe l'effet au 1er septembre 1988. Sans effet sur le modèle : Le Tampon y
+  est une ville à plusieurs cantons non découpée (`om_snapshot`).
+- **82-128** (Nord, JO du 5 février 1982) divise Haubourdin (→ Lomme),
+  Lannoy (→ Villeneuve-d'Ascq), Roubaix-Est (→ Roubaix-Centre),
+  Valenciennes-Nord (→ Anzin) et remplace Dunkerque-Est et -Ouest par quatre
+  cantons (Grande-Synthe, Dunkerque-Ouest, Coudekerque-Branche,
+  Dunkerque-Est), ville coupée par ses rues. **La base ne connaît ces
+  cantons qu'à partir du 1994-03-20** (unités 5971-5976, 5979) : de 1982 à
+  1994, Anzin reste à Valenciennes-Nord, Lomme et ses voisines à Haubourdin,
+  Grande-Synthe à Dunkerque-Ouest, Coudekerque-Branche à Dunkerque-Est ;
+  Villeneuve-d'Ascq (`696`) n'a aucun canton. (Dunkerque, lui, en a : ses
+  fractions `12297#5925` et `#5926` courent depuis 1941 ; seule la commune
+  entière s'arrête en 1982.)
+- **`148` appliqué** le même jour, avec l'accord d'Adrien : sur
+  [1982-03-14, 1994-03-20), 18 communes passent à Anzin, Lomme,
+  Grande-Synthe et Coudekerque-Branche ; les fractions `12297#5972`,
+  `#5973` et `29736#5975` sont prolongées en arrière jusqu'en 1982 ;
+  Villeneuve-d'Ascq entière va dans une unité neuve,
+  `C59-Villeneuve-d-Ascq` (provisoire). Recette au 1985-01-01 : les douze
+  cantons touchés ont exactement la composition des articles 1er à 5.
+  Circonscriptions comblées là seulement où l'atome n'en avait pas (`696`,
+  les trois fractions, jusqu'au 1986-11-24 ; `696` en 59-02@1986 ensuite).
+  Restent : `29736#5975` sans circonscription de 1986 à 2012 (avant comme
+  après) ; Lomme (`19872`) sans circonscription après 1986 ; les coupes de
+  Roubaix et de Dunkerque pour 1982-1994 (le décret donne les rues) ; avant
+  1982, la base met Villeneuve-d'Ascq à Lille-Est, alors que 82-128 la tire
+  de Lannoy. Déclaré dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`.
+  Cartes du 59 non réexportées. Défaire : `-v defaire=1` (essayé dans une
+  transaction annulée).
