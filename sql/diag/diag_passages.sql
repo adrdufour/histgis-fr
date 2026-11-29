@@ -148,6 +148,9 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (146, '146_toulon_1958_doublons.sql', 'p146_trace', 'Toulon-Est et Toulon-Ouest dans les circonscriptions de 1958 ; doublons 13413 et 20324 de 82 retirés (après 145)'),
   (147, '147_circo_1958_jura_haute_saone.sql', 'p147_trace', 'Jura et Haute-Saône : circonscriptions 1958-1986, 4 unités, 1 176 appartenances (après 146)'),
   (148, '148_nord_1982_1994.sql', 'p148_trace', 'Nord, décret 82-128 du 1982-03-14 au 1994-03-20 : six cantons, 1 unité neuve, 18 rattachements coupés (après 147)'),
+  (149, '149_ordonnance_58_945.sql', 'p149_trace', 'circonscriptions de 1958 confrontées à l''ordonnance 58-945 : 17 cantons reclassés, 46 comblés (après 148)'),
+  (150, '150_meyzieu_1968.sql', 'p150_trace', 'Décines-Charpieu, Genas, Jons au canton rhodanien de Meyzieu, 1968-1982 (après 149)'),
+  (151, '151_circo_1958_unites_absentes.sql', 'p151_trace', 'treize circonscriptions de 1958 créées (Bordeaux, Tours, Lille 2e, Strasbourg, Lyon, Vendée 4e) ; 31 poses, 74 reclassements (après 150)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

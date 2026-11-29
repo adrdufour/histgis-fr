@@ -1,0 +1,798 @@
+dep,canton,ecart,detail,note
+01,Lliuis,jo_seul,JO 2,
+01,Trellort,jo_seul,JO 1,
+01,Lhuis,atlas_seul,atlas 2,
+01,Treffort,atlas_seul,atlas 1,
+02,la Fèrc,jo_seul,JO 4,
+02,Ilirson,jo_seul,JO 3,
+02,Moy-de-I’Aisne,jo_seul,JO 2,
+02,La Fère,atlas_seul,atlas 4,
+02,Hirson,atlas_seul,atlas 3,
+02,Moy,atlas_seul,atlas 2,
+04,14 Octobre CO MP 0 SITI ON,jo_seul,JO 2,
+04,Sa in f-EI i e n n e-1 es-Orsni es,jo_seul,JO 2,
+04,Saint-Étienne-les-Orgues,atlas_seul,atlas 2,
+05,l’Argenlière-la-Bessée,jo_seul,JO 2,
+05,le Monêlier-les-Bains,jo_seul,JO 2,
+05,L'Argentière,atlas_seul,atlas 2,
+05,Le Monêtier,atlas_seul,atlas 2,
+06,iNioe-IV,jo_seul,JO 2,
+06,Nice-II,jo_seul,JO 1,
+06,Nice-V,circo_differente,"JO 2, atlas 1",
+06,Nice-VI,jo_seul,JO 3,
+06,Pug Tin é>e,jo_seul,JO 3,
+06,L'Escarène,atlas_seul,atlas 4,
+06,Lantosque,atlas_seul,atlas 4,
+06,Menton,atlas_seul,atlas 4,
+06,Nice-2,atlas_seul,atlas 1,
+06,Nice-3,atlas_seul,atlas 1,
+06,Nice-4,atlas_seul,atlas 2,
+06,Nice-5,atlas_seul,atlas 2,
+06,Nice-6,atlas_seul,atlas 3,
+06,Puget-Théniers,atlas_seul,atlas 3,
+06,Roquebillière,atlas_seul,atlas 4,
+06,Roquestéron,atlas_seul,atlas 3,
+06,Saint-Étienne-de-Tinée,atlas_seul,atlas 3,
+06,Saint-Martin-Vésubie,atlas_seul,atlas 4,
+06,Saint-Sauveur,atlas_seul,atlas 3,
+07,La Voulte,atlas_seul,atlas 1,
+08,Alligny,jo_seul,JO 3,
+08,Jtaucourt-et-Flaba,jo_seul,JO 3,
+08,Octobre,jo_seul,JO 3,
+08,Attigny,atlas_seul,atlas 3,
+08,Raucourt,atlas_seul,atlas 3,
+09,Fois,jo_seul,JO 1,
+09,Foix,atlas_seul,atlas 1,
+10,Dhuys,jo_seul,JO 1,
+10,Seine,jo_seul,JO 2,
+10,Troyes-II,circo_differente,"JO 3, atlas 1",
+10,Estissac,atlas_seul,atlas 2,
+10,Mussy-sur-Seine,atlas_seul,atlas 2,
+10,Troyes-2,atlas_seul,atlas 3,
+10,Troyes-3,atlas_seul,atlas 2,
+11,Linaoux,jo_seul,JO 3,
+11,Limoux,atlas_seul,atlas 3,
+12,Mareillac-Vallon,jo_seul,JO 1,
+12,Saint-Serbln-sur-Rance,jo_seul,JO 3,
+12,Marcillac,atlas_seul,atlas 1,
+12,Saint-Sernin,atlas_seul,atlas 3,
+13,,compte,"annoncé 11, lu 6",
+13,les,jo_seul,JO 6,
+13,Aix-Nord,jo_seul,JO 4,
+13,Aix-Sud,jo_seul,JO 4,
+13,Arles-tEs.t,circo_differente,"JO 6, atlas 11",
+13,Arles-Ouest,circo_differente,"JO 6, atlas 11",
+13,Châteaurenard,circo_differente,"JO 6, atlas 11",
+13,Eyguièrcs,circo_differente,"JO 4, atlas 9",
+13,Tstres,circo_differente,"JO 6, atlas 11",
+13,Lambesc,circo_differente,"JO 4, atlas 9",
+13,Orgon,circo_differente,"JO 4, atlas 9",
+13,Pprt-Sainl-Louis-dü-Rliône,jo_seul,JO 6,
+13,reyrolles-cn-Provence,jo_seul,JO 4,
+13,Roquevaire,circo_differente,"JO 2, atlas 8",
+13,Sainles-Marie-de-la-Mer,circo_differente,"JO 6, atlas 11",
+13,Saint-Rémy-de-Provence,circo_differente,"JO 6, atlas 11",
+13,Tarascon-sur-Rhône,circo_differente,"JO 6, atlas 11",
+13,Trels,circo_differente,"JO 4, atlas 9",
+13,Aix-en-Provence-Nord,atlas_seul,atlas 9,"circo(s) non simple(s) au JO : 1,3,5"
+13,Aix-en-Provence-Sud,atlas_seul,atlas 9,"circo(s) non simple(s) au JO : 1,3,5"
+13,Aubagne,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,3,5"
+13,Berre-l'Étang,atlas_seul,atlas 10,"circo(s) non simple(s) au JO : 1,3,5"
+13,La Ciotat,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,3,5"
+13,commune:Allauch,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,3,5"
+13,commune:Plan-de-Cuques,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 1,3,5"
+13,Gardanne,atlas_seul,atlas 10,"circo(s) non simple(s) au JO : 1,3,5"
+13,Martigues,atlas_seul,atlas 10,"circo(s) non simple(s) au JO : 1,3,5"
+13,Peyrolles,atlas_seul,atlas 9,"circo(s) non simple(s) au JO : 1,3,5"
+13,Port-Saint-Louis,atlas_seul,atlas 11,"circo(s) non simple(s) au JO : 1,3,5"
+13,Salon-de-Provence,atlas_seul,atlas 10,"circo(s) non simple(s) au JO : 1,3,5"
+14,Saint-Scter-Caivados,jo_seul,JO 5,
+14,Blangy,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Bretteville,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Cambremer,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Dozulé,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Falaise-Nord,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Falaise-Sud,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Honfleur,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Lisieux-2,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Lisieux-1,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Livarot,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Mézidon,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Morteaux-Coulibœuf,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Orbec,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Pont-l'Évêque,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Saint-Pierre-sur-Dives,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,3"
+14,Saint-Sever,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 2,3"
+14,Troarn,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+14,Trouville,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,3"
+15,Salvetat,jo_seul,JO 1,
+16,Angoulême-2,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Angoulême-1,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Aubeterre,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Blanzac,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Chalais,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Confolens-Nord,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 1
+16,Montbron,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Montmoreau,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+16,Villebois,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+17,? Ars-en-Ré,jo_seul,JO 1,
+17,Ars,atlas_seul,atlas 1,
+18,14 Octobre,jo_seul,JO 3,
+19,Aycn,jo_seul,JO 2,
+19,Brive-la-Gaillarde-Nord,jo_seul,JO 2,
+19,Brive-la-Gaillarde-Sud,jo_seul,JO 2,
+19,Ayen,atlas_seul,atlas 2,
+19,Brive-Nord,atlas_seul,atlas 2,
+19,Brive-Sud,atlas_seul,atlas 2,
+20,l'He-Roussc,jo_seul,JO 1,
+20,SanLorenzo,jo_seul,JO 3,
+20,L'Île-Rousse,atlas_seul,atlas 1,
+20,Saint-Laurent,atlas_seul,atlas 3,
+21,Saint-Scinc-l’Abbaye,jo_seul,JO 4,
+21,Saint-Seine,atlas_seul,atlas 4,
+22,Pldlan-le-Petit,jo_seul,JO 2,
+22,Pleslin-Ies-Crôves,jo_seul,JO 5,
+22,Plélan,atlas_seul,atlas 2,
+22,Plestin,atlas_seul,atlas 5,
+23,Aliun,jo_seul,JO 1,
+23,Chaielus-MaLval e ix,jo_seul,JO 1,
+23,Dun-le-PaLestel,jo_seul,JO 2,
+23,Ahun,atlas_seul,atlas 1,
+23,Châtelus,atlas_seul,atlas 1,
+23,Dun,atlas_seul,atlas 2,
+24,Dcaumont,jo_seul,JO 2,
+24,Monlpon-sur-l’Isle,jo_seul,JO 1,
+24,Saint-Pardonx la-Riviëre,jo_seul,JO 3,
+24,Beaumont,atlas_seul,atlas 2,
+24,Montpont,atlas_seul,atlas 1,
+24,Saint-Pardoux,atlas_seul,atlas 3,
+25,Montibéliard,jo_seul,JO 2,
+25,Morlcau,jo_seul,JO 3,
+25,Picrrcfonlairic-les-Varans,jo_seul,JO 3,
+25,Montbéliard (2 cantons),atlas_seul,atlas 2,
+25,Morteau,atlas_seul,atlas 3,
+25,Pierrefontaine,atlas_seul,atlas 3,
+26,■ -r,jo_seul,JO 3,
+26,Tain-1 ’Ilermilage Octobre 1958 DÉSIGNATION,jo_seul,JO 3,
+26,Tain-l'Hermitage,atlas_seul,atlas 3,
+27,Vemon,jo_seul,JO 4,
+27,Vernon,atlas_seul,atlas 4,
+28,trou,jo_seul,JO 3,
+28,Nogent-le-Rotrou,atlas_seul,atlas 3,
+29,Briec,circo_differente,"JO 7, atlas 1",
+29,Nogent-le-Ro»,jo_seul,JO 8,
+29,Plogaslel-Saint-Germain,jo_seul,JO 7,
+29,Slzurt,jo_seul,JO 5,
+29,Brest-2,atlas_seul,atlas 2,
+29,Brest-3,atlas_seul,atlas 2,
+29,Plogastel,atlas_seul,atlas 7,
+29,Sizun,atlas_seul,atlas 5,
+30,Mmes-II,jo_seul,JO 1,
+30,Nimes-III,jo_seul,JO 1,
+30,Saint-Ilippolyte-du Fort,jo_seul,JO 4,
+30,Nîmes-2,atlas_seul,atlas 1,
+30,Nîmes-3,atlas_seul,atlas 1,
+30,Saint-Hippolyte,atlas_seul,atlas 4,
+31,Villelranche-de-Lauragais,jo_seul,JO 5,
+31,Villefranche,atlas_seul,atlas 5,
+32,sance,jo_seul,JO 1,
+32,Yalcnce-sur-Baïse,jo_seul,JO 2,
+32,Valence,atlas_seul,atlas 2,
+33,Bordeaux-VII,jo_seul,JO 4,
+33,Branne,circo_differente,"JO 8, atlas 9",
+33,Blanquefort,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Castelnau,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,commune:Bègles,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,commune:Bruges,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Lesparre,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Mérignac,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Pauillac,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Pessac,atlas_seul,atlas 6,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Saint-Laurent,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+33,Saint-Vivien,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 1,2,3,5,6"
+34,Agde,circo_differente,"JO 4, atlas 3",
+34,Bèziers-II,circo_differente,"JO 5, atlas 4",
+34,Montpellier-III,circo_differente,"JO 2, atlas 1",
+34,la Salve lat-sur-Agout,jo_seul,JO 5,
+34,Béziers-2,atlas_seul,atlas 5,
+34,Montpellier-2,atlas_seul,atlas 1,
+34,Montpellier-3,atlas_seul,atlas 2,
+34,La Salvetat,atlas_seul,atlas 5,
+35,Litïré,jo_seul,JO 1,
+35,Liffré,atlas_seul,atlas 1,
+37,Saint-Pierre-des-Corps),circo_differente,"JO 3, atlas 1",
+37,Flic-Bouchard,jo_seul,JO 4,
+37,munes rurales),jo_seul,JO 2,
+37,Tours-Est (communes rurales sauf Saint-Avertin,jo_seul,JO 3,
+37,Tours-Nord (com­,jo_seul,JO 2,
+37,Tours-Ouest (communes rurales),jo_seul,JO 4,
+37,commune:Saint-Avertin,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+37,L'Île-Bouchard,atlas_seul,atlas 4,circo(s) non simple(s) au JO : 1
+37,reste:Tours-Est,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 1
+37,reste:Tours-Nord,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 1
+37,reste:Tours-Ouest,atlas_seul,atlas 4,circo(s) non simple(s) au JO : 1
+37,Tours-Centre,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+37,Tours-Sud,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+37,ville:Tours-Est,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+37,ville:Tours-Nord,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+37,ville:Tours-Ouest,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+38,Sainl-Gcoirc-en-Yaldaine,jo_seul,JO 7,
+38,Saïnt-Elienne-de-Saint-Geoirs,jo_seul,JO 6,
+38,Vienne-Sud,jo_seul,JO 6,
+38,Grenoble-Nord,circo_differente,"JO 4, atlas 2",
+38,reste:Grenoble-Nord,atlas_seul,atlas 4,
+38,reste:Vienne-Sud,atlas_seul,atlas 6,
+38,Saint-Étienne,atlas_seul,atlas 6,
+38,Saint-Geoire,atlas_seul,atlas 7,
+38,ville:Vienne-Sud,atlas_seul,atlas 5,
+39,,absent_gaudillere,,
+40,Airé-strrd’Adoar,jo_seul,JO 3,
+40,Aire-sur-l'Adour,atlas_seul,atlas 3,
+41,BotnoranUn,jo_seul,JO 2,
+41,Sainl-Amand-dc-VendOme,jo_seul,JO 3,
+41,Romorantin,atlas_seul,atlas 2,
+41,Saint-Amand-Longpré,atlas_seul,atlas 3,
+42,Bourg-Argental,circo_differente,"JO 4, atlas 2",
+42,Octobre,jo_seul,JO 7,
+42,Relmont-de-la-Loire,jo_seul,JO 6,
+42,Saint-Genesl-MaîUaux,jo_seul,JO 4,
+42,Saint-Ilaon-le-Châtel,jo_seul,JO 5,
+42,Saint-lldand,jo_seul,JO 3,
+42,Belmont,atlas_seul,atlas 6,
+42,Saint-Genest-Malifaux,atlas_seul,atlas 2,
+42,Saint-Haon,atlas_seul,atlas 5,
+42,Saint-Héand,atlas_seul,atlas 3,
+43,Bas-en-Basset,jo_seul,JO 1,
+43,Hetoumuc,jo_seul,JO 1,
+43,Bas,atlas_seul,atlas 1,
+43,Retournac,atlas_seul,atlas 1,
+44,,compte,"annoncé 8, lu 6",
+44,Aigrcfeuille-surAlaine-,jo_seul,JO 6,
+44,Ancenis,circo_differente,"JO 3, atlas 4",
+44,Blain,circo_differente,"JO 4, atlas 5",
+44,Bourgneuf-en-Retz,circo_differente,"JO 6, atlas 8",
+44,Canions de,jo_seul,JO 3,
+44,Carquefou,circo_differente,"JO 3, atlas 4",
+44,la Chapelle-sur-Erdre,circo_differente,"JO 3, atlas 4",
+44,Chaleaubriant,circo_differente,"JO 4, atlas 5",
+44,Clisson,circo_differente,"JO 3, atlas 4",
+44,Le Croisie,circo_differente,"JO 5, atlas 7",
+44,Derval,circo_differente,"JO 4, atlas 5",
+44,Guéméné-Penfao,circo_differente,"JO 4, atlas 5",
+44,Guérande,circo_differente,"JO 5, atlas 7",
+44,Ilerbignae,jo_seul,JO 5,
+44,Legé,circo_differente,"JO 6, atlas 8",
+44,Ligné,circo_differente,"JO 3, atlas 4",
+44,le Loroux-Botlereau,circo_differente,"JO 3, atlas 4",
+44,Machecoui,circo_differente,"JO 6, atlas 8",
+44,Moisdon-la-Rivière,circo_differente,"JO 4, atlas 5",
+44,Nantes-I,jo_seul,JO 1,
+44,Nantes-II,jo_seul,JO 1,
+44,Nantes-III,jo_seul,JO 1,
+44,Nantes-IV,jo_seul,JO 3,
+44,Nantes-VI,jo_seul,JO 2,
+44,Nantes-YII,jo_seul,JO 2,
+44,Nontes-V,jo_seul,JO 2,
+44,Nort-sur-Erdre,circo_differente,"JO 3, atlas 4",
+44,Nozay,circo_differente,"JO 4, atlas 5",
+44,Paimbœul,circo_differente,"JO 6, atlas 8",
+44,le Pellerin,circo_differente,"JO 6, atlas 8",
+44,Pontchâteau,circo_differente,"JO 5, atlas 7",
+44,Pornic,circo_differente,"JO 6, atlas 8",
+44,Piaillé,circo_differente,"JO 3, atlas 4",
+44,Bougé,circo_differente,"JO 4, atlas 5",
+44,Canions de: Saint-Etienne-de-Montluc,circo_differente,"JO 4, atlas 6",
+44,Saint-Gildas-des-Bois,circo_differente,"JO 5, atlas 7",
+44,Saint-Julien-de-Vouvanles,circo_differente,"JO 4, atlas 5",
+44,Saint-Mars-la-Jaille,circo_differente,"JO 4, atlas 5",
+44,Saint-Nazaire,circo_differente,"JO 4, atlas 6",
+44,Saint-Nicolas-de Redon,circo_differente,"JO 5, atlas 7",
+44,Saint-Pèreen-Relz,circo_differente,"JO 6, atlas 8",
+44,Saint-Philbert-de-Grand-Lieu,circo_differente,"JO 6, atlas 8",
+44,Savenay,circo_differente,"JO 4, atlas 6",
+44,Vallet,circo_differente,"JO 3, atlas 4",
+44,Varadcs,circo_differente,"JO 3, atlas 4",
+44,Aigrefeuille,atlas_seul,atlas 8,
+44,Herbignac,atlas_seul,atlas 7,
+46,Lahaslide-Marat,jo_seul,JO 1,
+46,Mcnlcuq,jo_seul,JO 1,
+46,Labastide-Murat,atlas_seul,atlas 1,
+46,Montcuq,atlas_seul,atlas 1,
+47,Yiilcneuve-sur-Lot,jo_seul,JO 3,
+47,Agen-2,atlas_seul,atlas 1,
+47,Villeneuve-sur-Lot,atlas_seul,atlas 3,
+48,Yillelort,jo_seul,JO 1,
+48,Aumont,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,La Canourgue,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Chanac,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Fournels,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Le Malzieu,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Marvejols,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Le Massegros,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Meyrueis,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Nasbinals,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Saint-Alban,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Saint-Chély-d'Apcher,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Saint-Germain-du-Teil,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+48,Villefort,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 2
+49,Angers-Sud-Est,circo_differente,"JO 2, atlas 1",
+49,Beaulort-en-Vallée,jo_seul,JO 3,
+49,Beaufort,atlas_seul,atlas 3,
+50,3®,jo_seul,JO 2,
+50,Eglise,jo_seul,JO 4,
+50,Sainte-Mère-,circo_differente,"JO 5, atlas 4",
+50,Yillcdieu-les-Poëles,jo_seul,JO 1,
+50,Villedieu,atlas_seul,atlas 1,
+51,4® ',jo_seul,JO 3,
+51,Dommartin-sur-Yèvre,jo_seul,JO 3,
+51,Reims-II,jo_seul,JO 2,
+51,Reims-IV,jo_seul,JO 2,
+51,Saint-Rémyen-Bouzemont-Saint-Genest-et-Isâon,jo_seul,JO 3,
+51,Ay,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Châtillon-sur-Marne,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Fismes,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Givry-en-Argonne,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 1
+51,Reims-2,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 1
+51,Reims-3,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Reims-4,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 1
+51,Reims-1,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Saint-Rémy-en-Bouzemont,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 1
+51,Verzy,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+51,Ville-en-Tardenois,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+52,Laferté-sur-Amance,jo_seul,JO 1,
+52,Nogent-en-Bassigny,jo_seul,JO 1,
+52,La Ferté,atlas_seul,atlas 1,
+52,Nogent-le-Roi,atlas_seul,atlas 1,
+53,Amhrières-le-Grand,jo_seul,JO 3,
+53,le Ilorps,jo_seul,JO 3,
+53,Ambrières,atlas_seul,atlas 3,
+53,Le Horps,atlas_seul,atlas 3,
+54,14 Octobre,jo_seul,JO 7,
+55,Vigneulies-lès-Hattonchâtel,jo_seul,JO 1,
+55,Vigneulles,atlas_seul,atlas 1,
+56,,compte,"annoncé 6, lu 5",
+56,'Cantons de: Cléguérec,jo_seul,JO 5,
+56,le Faouët,circo_differente,"JO 5, atlas 6",
+56,Gourin,circo_differente,"JO 5, atlas 6",
+56,Guéméné-snr-Scorff,circo_differente,"JO 5, atlas 6",
+56,Hennebont,circo_differente,"JO 5, atlas 6",
+56,Plouay,circo_differente,"JO 5, atlas 6",
+56,>£TA,jo_seul,JO 4,
+56,Cléguérec,atlas_seul,atlas 6,
+56,Lorient-2,atlas_seul,atlas 5,
+57,Rëehicourl-le-ChAleau,jo_seul,JO 8,
+57,Ars-sur-Moselle,atlas_seul,atlas 1,"circo(s) non simple(s) au JO : 1,2"
+57,Metz-Campagne,atlas_seul,atlas 1,"circo(s) non simple(s) au JO : 1,2"
+57,Metz-Ville,atlas_seul,atlas 1,"circo(s) non simple(s) au JO : 1,2"
+57,Pange,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 1,2"
+57,Réchicourt,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 1,2"
+57,Verny,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 1,2"
+57,Vigy,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 1,2"
+58,9376                              JOURNAL OFFICIEL DE LA REPUBLIQUE FRANÇAISE des                                        COMPOSITION         DES,jo_seul,JO 3,
+58,La Charilé-sur-Loire,jo_seul,JO 2,
+58,Luzv,jo_seul,JO 3,
+58,Pouiliy-sur-Loire,jo_seul,JO 2,
+58,Puisaye,jo_seul,JO 2,
+58,La Charité,atlas_seul,atlas 2,
+58,Luzy,atlas_seul,atlas 3,
+58,Pouilly,atlas_seul,atlas 2,
+59,Citry,jo_seul,JO 17,
+59,14 Octobre,jo_seul,JO 23,
+59,Lille-Centre,circo_differente,"JO 1, atlas 2",
+59,Lille-Est,circo_differente,"JO 4, atlas 3",
+59,Lille-Sud-Ouest,circo_differente,"JO 2, atlas 5",
+59,Douai-Nord,circo_differente,"JO 14, atlas 8",
+59,Clary,atlas_seul,atlas 17,
+59,Douai-Est,atlas_seul,atlas 14,
+60,Mouy,circo_differente,"JO 5, atlas 3",
+62,,compte,"annoncé 14, lu 18",
+62,Aire,circo_differente,"JO 10, atlas 8",
+62,Ardres,circo_differente,"JO 8, atlas 6",
+62,Aubigny-en-Artois,circo_differente,"JO 4, atlas 3",
+62,Audruicq,circo_differente,"JO 9, atlas 7",
+62,Auxi-le-Château,circo_differente,"JO 4, atlas 3",
+62,Béthune,circo_differente,"JO 11, atlas 9",
+62,Boulogne-Nord,circo_differente,"JO 8, atlas 6",
+62,Boulogne-Sud,circo_differente,"JO 7, atlas 5",
+62,Calais-Nord-Ouest,circo_differente,"JO 9, atlas 7",
+62,Calais-3ud-Est,circo_differente,"JO 9, atlas 7",
+62,Cambrin,circo_differente,"JO 14, atlas 11",
+62,Campagne-lès-ITesdin,circo_differente,"JO 6, atlas 4",
+62,Carvin,circo_differente,"JO 18, atlas 14",
+62,Cauchy-à-la-Tour,jo_seul,JO 10,
+62,Desvres,circo_differente,"JO 7, atlas 5",
+62,Eleu-dit-Leauwette,jo_seul,JO 1,
+62,Etaples,circo_differente,"JO 6, atlas 4",
+62,Fauquembergues,circo_differente,"JO 10, atlas 8",
+62,Fouquières-lès-Lens,jo_seul,JO 14,
+62,Fruges,circo_differente,"JO 6, atlas 4",
+62,Gavrelle,jo_seul,JO 1,
+62,Guines,circo_differente,"JO 8, atlas 6",
+62,Ileuchin,circo_differente,"JO 4, atlas 3",
+62,Hucqueliers,circo_differente,"JO 6, atlas 4",
+62,Ilesdin,jo_seul,JO 6,
+62,Izel-lès-Equerchin,jo_seul,JO 1,
+62,Laventie,circo_differente,"JO 14, atlas 11",
+62,Lens,jo_seul,JO 14,
+62,Lens (moins communes de: Billy-Montigny,jo_seul,JO 14,
+62,Liévin,circo_differente,"JO 15, atlas 12",
+62,Lillers,circo_differente,"JO 11, atlas 9",
+62,Loison-sous* Lens,jo_seul,JO 14,
+62,Lozinghem),jo_seul,JO 10,
+62,Marquise,circo_differente,"JO 8, atlas 6",
+62,Montreuil,circo_differente,"JO 6, atlas 4",
+62,Neuvireuil,jo_seul,JO 1,
+62,Norrent-Fontes (moins communes de: Auchel,jo_seul,JO 10,
+62,Noyelles-sous-Lens,jo_seul,JO 14,
+62,Oppy,jo_seul,JO 1,
+62,le Parcq,circo_differente,"JO 4, atlas 3",
+62,Pas-en-Artois,jo_seul,JO 2,
+62,Quiéry-la-Motte),jo_seul,JO 1,
+62,Saint-Omer-Nord,circo_differente,"JO 10, atlas 8",
+62,Saint-Omer-Sud,circo_differente,"JO 10, atlas 8",
+62,Saint-Pol-sur-Ternoise,circo_differente,"JO 4, atlas 3",
+62,Sallaumines),jo_seul,JO 14,
+62,Samer,circo_differente,"JO 7, atlas 5",
+62,Vimy (moins communes de: Avion,jo_seul,JO 1,
+62,"communes:Houdain:Beugin,Calonne,Camblain,Caucourt,Divion,Estrée,Gauchin,Hermin,Houdain,Ourton,Ranchicourt,Rebreuve",atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,"communes:Lens:Billy,Fouquières,Lens,Loison,Noyelles,Sallaumines",atlas_seul,atlas 13,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,"communes:Norrent-Fontes:Auchel,Cauchy,Lozinghem",atlas_seul,atlas 9,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,"communes:Vimy:Avion,Éleu",atlas_seul,atlas 12,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,"communes:Vimy:Gavrelle,Izel,Neuvireuil,Oppy,Quiéry",atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,Hesdin,atlas_seul,atlas 4,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,Pas,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,reste:Houdain,atlas_seul,atlas 10,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,reste:Lens,atlas_seul,atlas 11,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,reste:Norrent-Fontes,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+62,reste:Vimy,atlas_seul,atlas 1,"circo(s) non simple(s) au JO : 3,5,12,13,16,17"
+63,Ariane,jo_seul,JO 4,
+63,Clermont-Est,jo_seul,JO 1,
+63,Clermont-Nord,jo_seul,JO 2,
+63,Clermont-Sud,jo_seul,JO 1,
+63,14 Octobre DE LA REPUBLIQUE FRANÇAISE,jo_seul,JO 5,
+63,Lalour-d’Auvergne,jo_seul,JO 3,
+63,Saint-Dier-d’Auvergne,circo_differente,"JO 1, atlas 4",
+63,Yic-le-Çpmte,jo_seul,JO 3,
+63,Arlanc,atlas_seul,atlas 4,
+63,Clermont-Ferrand-Est,atlas_seul,atlas 1,
+63,Clermont-Ferrand-Nord,atlas_seul,atlas 2,
+63,Clermont-Ferrand-Sud,atlas_seul,atlas 1,
+63,Latour,atlas_seul,atlas 3,
+63,Vic-le-Comte,atlas_seul,atlas 3,
+64,"""-Ï-- '",jo_seul,JO 1,
+65,Argéiès-Gazost,jo_seul,JO 2,
+65,la Barthe-de-Neste,jo_seul,JO 1,
+65,Luz-Saint-Sauveur,jo_seul,JO 2,
+65,Saint-Pd-de-Bigorre,jo_seul,JO 2,
+65,Argelès,atlas_seul,atlas 2,
+65,Labarthe,atlas_seul,atlas 1,
+65,Luz,atlas_seul,atlas 2,
+65,Saint-Pé,atlas_seul,atlas 2,
+66,dette,jo_seul,JO 2,
+66,Latour-de-France,jo_seul,JO 2,
+66,Olette,atlas_seul,atlas 2,
+66,La Tour,atlas_seul,atlas 2,
+67,9380                             JOURNAL OFFICIEL DE LA REPUBLIQUE FRANÇAISE des                                      COMPOSITION         DES       CIRCONSCRIPTIONS,jo_seul,JO 8,
+67,Nierderbronndes-Bains,jo_seul,JO 7,
+67,Strasbourg-Est,jo_seul,JO 2,
+67,Strasbourg-Nord,jo_seul,JO 1,
+67,Strasbourg-Ouest,jo_seul,JO 2,
+67,Strasbourg-Sud,jo_seul,JO 1,
+67,Niederbronn,atlas_seul,atlas 7,
+68,Colmar,circo_differente,"JO 1, atlas 2",
+68,Ilabshcim,jo_seul,JO 5,
+68,Mulhouse-Nord (moins communes rurales),circo_differente,"JO 5, atlas 4",
+68,Mulhouse-Sud,circo_differente,"JO 4, atlas 5",
+68,Soullz-IIaut-Rhin,jo_seul,JO 2,
+68,Colmar-Nord,atlas_seul,atlas 1,
+68,Habsheim,atlas_seul,atlas 5,
+68,Mulhouse-Est,atlas_seul,atlas 4,
+68,Mulhouse-Ouest,atlas_seul,atlas 4,
+68,Soultz,atlas_seul,atlas 2,
+68,Wittenheim,atlas_seul,atlas 4,
+69,29                      Caillons de : Lyon-11,jo_seul,JO 1,
+69,Limonest,circo_differente,"JO 6, atlas 7",
+69,Lyon-I,jo_seul,JO 1,
+69,Lyon-III,jo_seul,JO 2,
+69,Lyon-IV,jo_seul,JO 2,
+69,Lyon-lX,jo_seul,JO 4,
+69,Lyon-V,jo_seul,JO 1,
+69,Lyon-VI,jo_seul,JO 1,
+69,Lyon-VIlI,jo_seul,JO 3,
+69,Lyon-v'll,jo_seul,JO 3,
+69,Lyon-X,jo_seul,JO 4,
+69,Lyon-XI,jo_seul,JO 3,
+69,Lyon-XII,jo_seul,JO 1,
+69,Neuville-sur-Saône,circo_differente,"JO 6, atlas 7",
+69,Saint-Genis-Lavaï,circo_differente,"JO 6, atlas 8",
+69,Tliizy,jo_seul,JO 9,
+69,Villeurbanne,circo_differente,"JO 5, atlas 6",
+69,L'Arbresle,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,commune:Tassin,atlas_seul,atlas 7,"circo(s) non simple(s) au JO : 7,8"
+69,Condrieu,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,Givors,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,Mornant,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,reste:Vaugneray,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,Saint-Symphorien-sur-Coise,atlas_seul,atlas 8,"circo(s) non simple(s) au JO : 7,8"
+69,Thizy,atlas_seul,atlas 9,"circo(s) non simple(s) au JO : 7,8"
+70,,absent_gaudillere,,
+71,,compte,"annoncé 5, lu 4",
+71,Autun,circo_differente,"JO 2, atlas 3",
+71,Beaurepaire-en-Bresse,circo_differente,"JO 4, atlas 5",
+71,Buxy,circo_differente,"JO 3, atlas 4",
+71,Chagny,circo_differente,"JO 3, atlas 4",
+71,Chalon-sur-Saône-Nord,circo_differente,"JO 4, atlas 5",
+71,Chalon-sur-Saône-Sud,jo_seul,JO 3,
+71,Charolles,circo_differente,"JO 1, atlas 2",
+71,Chauffailles,circo_differente,"JO 1, atlas 2",
+71,la Clayette,circo_differente,"JO 1, atlas 2",
+71,Couches-les-Mines,circo_differente,"JO 2, atlas 3",
+71,le Creusot,circo_differente,"JO 2, atlas 3",
+71,Epinac-les-Mines,circo_differente,"JO 2, atlas 3",
+71,Gantons de : Bourbon-Lancy,jo_seul,JO 1,
+71,Givry,circo_differente,"JO 3, atlas 4",
+71,Gueugnon,circo_differente,"JO 1, atlas 2",
+71,la Guiche,circo_differente,"JO 1, atlas 2",
+71,Issy-l’Evêque,circo_differente,"JO 2, atlas 3",
+71,JOigoin,jo_seul,JO 1,
+71,Louhins,circo_differente,"JO 4, atlas 5",
+71,Marcigny,circo_differente,"JO 1, atlas 2",
+71,Monlpont* en-Bresse Saint-Gengoux le-Nalional,jo_seul,JO 1,
+71,Mont ceau-les-Mines,circo_differente,"JO 3, atlas 4",
+71,Montcenis,circo_differente,"JO 2, atlas 3",
+71,Montchanin-les-Mines,circo_differente,"JO 3, atlas 4",
+71,Montret,circo_differente,"JO 4, atlas 5",
+71,Mont-Saint-,circo_differente,"JO 3, atlas 4",
+71,Palingcs,circo_differente,"JO 1, atlas 2",
+71,Paray-le-Monial,circo_differente,"JO 1, atlas 2",
+71,Pierre,circo_differente,"JO 4, atlas 5",
+71,Saint-Bonnet-de-Joux,circo_differente,"JO 1, atlas 2",
+71,Saint-Gerraain-du-Bois,circo_differente,"JO 4, atlas 5",
+71,Saint-1 Germain-du-Plain,circo_differente,"JO 4, atlas 5",
+71,Saint-Léger-sous-Beuvray,circo_differente,"JO 2, atlas 3",
+71,Saint-Martin en-Bresse,circo_differente,"JO 4, atlas 5",
+71,Sc.mur-enBrionnais,jo_seul,JO 1,
+71,Sennecey-le-Grand,circo_differente,"JO 3, atlas 4",
+71,Toulon-sur-Arroux,circo_differente,"JO 1, atlas 2",
+71,Yerdun-sur-le-Doubs,circo_differente,"JO 4, atlas 5",
+71,Vincent,jo_seul,JO 3,
+71,Bourbon-Lancy,atlas_seul,atlas 2,
+71,Chalon-Sud,atlas_seul,atlas 4,
+71,Digoin,atlas_seul,atlas 2,
+71,Montpont,atlas_seul,atlas 1,
+71,Saint-Gengoux-le-National,atlas_seul,atlas 1,
+71,Semur,atlas_seul,atlas 2,
+72,le Mans-II,jo_seul,JO 4,
+72,le Mans-III,jo_seul,JO 2,
+72,May et,jo_seul,JO 3,
+72,Bonnétable,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,La Ferté-Bernard,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,La Fresnaye,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Fresnay-sur-Sarthe,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Mamers,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Le Mans-2,atlas_seul,atlas 4,circo(s) non simple(s) au JO : 5
+72,Le Mans-3,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 5
+72,Marolles-les-Braults,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Mayet,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 5
+72,Montmirail,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Saint-Paterne,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Tuffé,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+72,Vibraye,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 5
+73,Chambéry-Sud,circo_differente,"JO 3, atlas 1",
+73,Iluflieux,jo_seul,JO 1,
+73,llgine,jo_seul,JO 2,
+73,Ruffieux,atlas_seul,atlas 1,
+73,Ugine,atlas_seul,atlas 2,
+74,DÉSIGNATION Octobre,jo_seul,JO 3,
+74,Genevois,jo_seul,JO 1,
+74,Sainl-Gervais-les* Bains,jo_seul,JO 3,
+74,Saint-Gervais,atlas_seul,atlas 3,
+75,,compte,"annoncé 55, lu 24",
+75,,absent_gaudillere,,
+76,,compte,"annoncé 10, lu 11",
+76,Argueil,circo_differente,"JO 11, atlas 10",
+76,Aumale,circo_differente,"JO 11, atlas 10",
+76,Bacqueville-en-Caux,circo_differente,"JO 9, atlas 8",
+76,Bellencombre,circo_differente,"JO 11, atlas 10",
+76,Blangy,circo_differente,"JO 11, atlas 10",
+76,Buchy,circo_differente,"JO 11, atlas 10",
+76,Cany-Barville,circo_differente,"JO 9, atlas 8",
+76,Criquetol-l’Esneval,jo_seul,JO 5,
+76,Dieppe,circo_differente,"JO 10, atlas 9",
+76,Doudeville,circo_differente,"JO 9, atlas 8",
+76,Envermeu,circo_differente,"JO 10, atlas 9",
+76,Eu,circo_differente,"JO 10, atlas 9",
+76,Fauville-en-Caux,circo_differente,"JO 9, atlas 8",
+76,Fontaine-le-Dun,circo_differente,"JO 9, atlas 8",
+76,Forges-les-Eaux,circo_differente,"JO 11, atlas 10",
+76,Gon* Irevillc-l’Orcher),jo_seul,JO 6,
+76,Gournay-en-Bray,circo_differente,"JO 11, atlas 10",
+76,le Havrc-V,jo_seul,JO 6,
+76,Le Havre-HI,jo_seul,JO 7,
+76,■■■■■' Le Havre-I,jo_seul,JO 6,
+76,le Ilavre-II,jo_seul,JO 6,
+76,le llavre-iy,jo_seul,JO 7,
+76,Londinières,circo_differente,"JO 11, atlas 10",
+76,Longueville-sur-Scie,circo_differente,"JO 10, atlas 9",
+76,Montivillicrs (moins communes de Gainneville,jo_seul,JO 6,
+76,Neufchl-tel-en-Bray,circo_differente,"JO 11, atlas 10",
+76,Otîranville,circo_differente,"JO 10, atlas 9",
+76,Ourville-en-Caux,circo_differente,"JO 9, atlas 8",
+76,Rouen-YI,circo_differente,"JO 3, atlas 1",
+76,Saint-Saëns,circo_differente,"JO 11, atlas 10",
+76,Saint-Valery-en-Caux,circo_differente,"JO 9, atlas 8",
+76,Sotteviile-lès-Rouen,jo_seul,JO 3,
+76,Tôles,circo_differente,"JO 9, atlas 8",
+76,le Uavxp.-VI,jo_seul,JO 6,
+76,Valmont,circo_differente,"JO 9, atlas 8",
+76,Yerville,circo_differente,"JO 9, atlas 8",
+76,Yvetot,circo_differente,"JO 9, atlas 8",
+76,"communes:Montivilliers:Gainneville,Gonfreville",atlas_seul,atlas 7,circo(s) non simple(s) au JO : 8
+76,Criquetot,atlas_seul,atlas 5,circo(s) non simple(s) au JO : 8
+76,partie:Le Havre,atlas_seul,atlas 7,circo(s) non simple(s) au JO : 8
+76,reste:Montivilliers,atlas_seul,atlas 6,circo(s) non simple(s) au JO : 8
+76,Sotteville,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 8
+77,Dammarlin-en-Goële,jo_seul,JO 2,
+77,Dammartin,atlas_seul,atlas 2,
+78,,compte,"annoncé 18, lu 21",
+78,Arpajon,circo_differente,"JO 16, atlas 14",
+78,9®              •            Canton de: Aulnay-sous-Bois,circo_differente,"JO 10, atlas 9",
+78,Boissy-Saint-Léger,circo_differente,"JO 18, atlas 16",
+78,Bonnières-sur-Seine,circo_differente,"JO 21, atlas 18",
+78,Chevreuse,circo_differente,"JO 20, atlas 17",
+78,Corbeil-Essonnes (moins communes de Corbeil-Essonnes,jo_seul,JO 16,
+78,Dourdan-Nord,circo_differente,"JO 20, atlas 17",
+78,Dourdan-Sud,circo_differente,"JO 20, atlas 17",
+78,Ecouen,circo_differente,"JO 11, atlas 10",
+78,Etampes,circo_differente,"JO 16, atlas 14",
+78,Etiolles,jo_seul,JO 16,
+78,la Ferté-Alais,circo_differente,"JO 16, atlas 14",
+78,Gonesse,circo_differente,"JO 11, atlas 10",
+78,Houdan,circo_differente,"JO 21, atlas 18",
+78,L’Isle-Adam,circo_differente,"JO 10, atlas 8",
+78,14 Octobre,jo_seul,JO 10,
+78,Limay,circo_differente,"JO 21, atlas 18",
+78,Lipnours,circo_differente,"JO 20, atlas 17",
+78,Longjumeau (moins communes de Ablon,jo_seul,JO 17,
+78,Luzarches,circo_differente,"JO 11, atlas 10",
+78,Magny-en-Vexin,circo_differente,"JO 21, atlas 18",
+78,Maisons-Laffitte,circo_differente,"JO 1, atlas 2",
+78,Mantes-la-Jolie,circo_differente,"JO 21, atlas 18",
+78,Marines,circo_differente,"JO 10, atlas 8",
+78,Mérdville,circo_differente,"JO 16, atlas 14",
+78,Meulan,circo_differente,"JO 9, atlas 7",
+78,Milly-la-Forét,circo_differente,"JO 16, atlas 14",
+78,Montfort-l’Amaury,circo_differente,"JO 20, atlas 17",
+78,Montmorency,circo_differente,"JO 13, atlas 12",
+78,Morsang-sur-Seine,jo_seul,JO 16,
+78,Palaiseau,circo_differente,"JO 8, atlas 6",
+78,Poissy,circo_differente,"JO 9, atlas 7",
+78,Pontoise,circo_differente,"JO 10, atlas 8",
+78,Le Raincy,circo_differente,"JO 12, atlas 11",
+78,Rambouillet,circo_differente,"JO 20, atlas 17",
+78,Villeneuve-Saint-Georges),circo_differente,"JO 14, atlas 13",
+78,Saint-Pierre-du-Perray,jo_seul,JO 16,
+78,Saintry-sur-Seine,jo_seul,JO 16,
+78,SajnfGermain-lôs-Corbeil,jo_seul,JO 16,
+78,Sèvres,circo_differente,"JO 5, atlas 4",
+78,Soisy-sur-Seine,jo_seul,JO 16,
+78,Taverny,circo_differente,"JO 13, atlas 12",
+78,Tigery),jo_seul,JO 16,
+78,Versailles-Ouest (moins communes rurales),jo_seul,JO 5,
+78,Versailles-Sud,circo_differente,"JO 8, atlas 6",
+78,Villeneuve-le-Roi),jo_seul,JO 17,
+78,Villeneuve-Saint-Georges (moins communes de Valenton,jo_seul,JO 14,
+78,"communes:Argenteuil:Argenteuil,Bezons,Sannois",atlas_seul,atlas 1,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,"communes:Corbeil:Corbeil,Étiolles,Morsang,Saint-Germain,Saint-Pierre,Saintry,Soisy,Tigery",atlas_seul,atlas 13,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,"communes:Longjumeau:Ablon,Villeneuve-le-Roi",atlas_seul,atlas 16,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,communes:Marly:Rueil,atlas_seul,atlas 3,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,"communes:Versailles-Ouest:Versailles,Le Chesnay",atlas_seul,atlas 4,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,"communes:Villeneuve-Saint-Georges:Valenton,Villeneuve",atlas_seul,atlas 16,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,reste:Argenteuil,atlas_seul,atlas 2,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,reste:Corbeil,atlas_seul,atlas 14,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,reste:Longjumeau,atlas_seul,atlas 15,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,reste:Marly,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,reste:Versailles-Ouest,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+78,Versailles-Nord,atlas_seul,atlas 5,"circo(s) non simple(s) au JO : 2,4,6,7,15,19"
+79,Niort-II,jo_seul,JO 1,
+79,S»int-Maixent-l’Ecole-II,jo_seul,JO 2,
+79,Niort-2,atlas_seul,atlas 1,
+79,Prahecq,atlas_seul,atlas 1,
+79,Saint-Maixent-2,atlas_seul,atlas 2,
+80,9386                               JOURNAL OFFICIEL DE LA REPUBLIQUE FRANÇAISE des                                                   COMPOSITION                                            DES,jo_seul,JO 5,
+80,Ailly-sur-Noye) Boves,jo_seul,JO 2,
+80,Villers-Bocage,circo_differente,"JO 2, atlas 1",
+80,Ailly-sur-Noye,atlas_seul,atlas 2,
+80,Boves,atlas_seul,atlas 2,
+80,Crécy-en-Ponthieu,atlas_seul,atlas 4,
+81,Monlredon-Labessonnie,jo_seul,JO 2,
+81,tarn-et-garonne,jo_seul,JO 3,
+81,Vieimur-sur-Agout,jo_seul,JO 3,
+81,Alban,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Albi,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Carmaux,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Monestiés,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Montredon,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 1
+81,Pampelonne,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Réalmont,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Valderiès,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Valence,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+81,Vielmur,atlas_seul,atlas 3,circo(s) non simple(s) au JO : 1
+81,Villefranche-d'Albigeois,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,■                                                                                                     VAR,jo_seul,JO 2,
+82,Caussade,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Caylus,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Lafrançaise,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Molières,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Monclar-de-Quercy,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Montauban-Est,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Montauban-Ouest,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Montpezat-de-Quercy,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Nègrepelisse,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Saint-Antonin,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+82,Villebrumier,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 1
+83,Solliès-Pont,circo_differente,"JO 2, atlas 3",
+83,Toulon-IIT,jo_seul,JO 3,
+83,Toulon-2,atlas_seul,atlas 3,
+83,Toulon-3,atlas_seul,atlas 3,
+83,Toulon-4,atlas_seul,atlas 3,
+84,Pemes-les-Fontaines,jo_seul,JO 2,
+84,Orange-Est,atlas_seul,atlas 3,
+84,Orange-Ouest,atlas_seul,atlas 3,
+84,Pernes,atlas_seul,atlas 2,
+84,Vaison-la-Romaine,atlas_seul,atlas 3,
+85,la Châtaigneraie,circo_differente,"JO 1, atlas 2",
+85,Les Essarts,circo_differente,"JO 4, atlas 1",
+85,les Herbiers,circo_differente,"JO 4, atlas 1",
+85,Monlaigu,circo_differente,"JO 4, atlas 1",
+85,Morlagne-sur-Sôvre,jo_seul,JO 4,
+85,Orange-Est,jo_seul,JO 4,
+85,Orange-Ouest,jo_seul,JO 4,
+85,Palluau,circo_differente,"JO 4, atlas 1",
+85,le Poiré-sur-Vie,circo_differente,"JO 4, atlas 1",
+85,Pouzauges,circo_differente,"JO 1, atlas 2",
+85,Rocheservièrc,circo_differente,"JO 4, atlas 1",
+85,Saint-Fuleent,circo_differente,"JO 4, atlas 1",
+85,Saint-IIilaire-dcs-Loges,jo_seul,JO 2,
+85,Vaison-la-Romaine,jo_seul,JO 4,
+85,Mortagne,atlas_seul,atlas 1,
+85,Saint-Hilaire,atlas_seul,atlas 2,
+86,Côuhd-Verac,jo_seul,JO 3,
+86,—.j,jo_seul,JO 3,
+86,Sainl-Georges-les-Baillargcaux,jo_seul,JO 1,
+86,la Yilledieu-du-Clain,jo_seul,JO 1,
+86,Couhé,atlas_seul,atlas 3,
+86,Saint-Georges,atlas_seul,atlas 1,
+86,La Villedieu,atlas_seul,atlas 1,
+87,ChâteauneuHa-Foî-êt,jo_seul,JO 1,
+87,■ i,jo_seul,JO 3,
+87,Mézicres-sur-issoire,jo_seul,JO 3,
+87,Saiiit-Sulpice-les-Feuilles,jo_seul,JO 3,
+87,Châteauneuf-la-Forêt,atlas_seul,atlas 1,
+87,Mézières,atlas_seul,atlas 3,
+87,Saint-Sulpice,atlas_seul,atlas 3,
+88,Bains-les-Bains,circo_differente,"JO 4, atlas 3",
+88,ClwUenpis,jo_seul,JO 4,
+88,Provenchôres-sur-Fave,jo_seul,JO 2,
+88,Xertigny,circo_differente,"JO 4, atlas 3",
+88,Châtenois,atlas_seul,atlas 4,
+88,Provenchères,atlas_seul,atlas 2,
+89,Carrières,jo_seul,JO 1,
+89,pEs^r,jo_seul,JO 3,
+89,Yermenton Vdzela>\,jo_seul,JO 2,
+89,Auxerre-Est,atlas_seul,atlas 1,
+89,Vermenton,atlas_seul,atlas 2,
+89,Vézelay,atlas_seul,atlas 2,
+90,Belfort,jo_seul,JO 1,
+90,Canlons de: TIpUp Fnntninp,jo_seul,JO 1,
+90,Cravanche,jo_seul,JO 1,
+90,Essert,jo_seul,JO 1,
+90,Girnmn^nv Ronnpp.mont-lfi-P.hAtpaii _■,jo_seul,JO 1,
+90,moins les communes de Bavilliers,jo_seul,JO 1,
+90,Salbert,jo_seul,JO 1,
+90,"communes:Belfort:Bavilliers,Cravanche,Essert,Salbert",atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+90,Delle,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+90,Fontaine,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+90,Giromagny,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2
+90,reste:Belfort,atlas_seul,atlas 1,circo(s) non simple(s) au JO : 2
+90,Rougemont-le-Château,atlas_seul,atlas 2,circo(s) non simple(s) au JO : 2

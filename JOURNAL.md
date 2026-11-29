@@ -11712,3 +11712,59 @@ JORFTEXT000000305239). Les 19 actes lisibles :
   de Lannoy. Déclaré dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`.
   Cartes du 59 non réexportées. Défaire : `-v defaire=1` (essayé dans une
   transaction annulée).
+
+## 29 novembre 2026 — l'ordonnance 58-945 et le décret 68-168
+
+**68-168** (21 février 1968, `jorf_txt/JORF_19680222_44_col.txt` l. 887) ne
+parle que de cantons et d'arrondissements : Genay, Sathonay-Camp et -Village,
+Rillieux, Crépieux-la-Pape, Montanay à l'arrondissement de Lyon ; Toussieu et
+Saint-Pierre-de-Chandieu au canton de Saint-Symphorien-d'Ozon ; le canton de
+Meyzieu reçoit les deux Mure et comprend Décines-Charpieu, Chassieu, Meyzieu,
+Genas, Pusignan, Jonage et Jons. **Rien sur les circonscriptions**, pas plus
+que la loi 67-1205 (lue dans `JORF_19671230_303_col.txt`). Le trou de
+Rillieux et de ses voisines (circonscription de 1968 à 1973) n'est donc pas
+comblé par ce décret ; RESTE_A_FAIRE le disait à tort.
+- **`150` appliqué** : Décines-Charpieu, Genas et Jons, que la base laissait au
+  canton ISÉROIS de Meyzieu jusqu'en 1982, passent au canton rhodanien
+  (6937) du 1968-01-01 au 1982-03-14. Recette : 9 communes en 1970.
+- Non tranché : Rillieux, Sathonay et Crépieux sont dans le canton de
+  Rillieux-la-Pape dès le 1967-12-31, alors que Genay et Montanay restent à
+  Trévoux (Ain) jusqu'au 1969-04-20 ; 68-168 ne crée aucun canton, c'est le
+  décret du 12 avril 1969 (JO du 19, absent du disque) qui le ferait.
+
+**58-945** (JO du 14 octobre 1958, tableau l. 490-3990). `circo/ordonnance_58_945.py`
+découpe le tableau (`circo/ordonnance_58_945.csv`) et le confronte à la
+lecture de l'atlas (`ordonnance_58_945_ecarts.csv`) ; le compte annoncé est
+retrouvé dans 82 départements sur 90. Pièges : numéros de circonscription
+illisibles (on compte les « Cantons de »), en-têtes de département perdus
+(Tarn-et-Garonne, Var : restitués par l'ordre alphabétique) ou placés après
+l'annonce (Côte-d'Or), « Caillons de » pour « Cantons de » (Rhône), une
+« Commune de » qui prolonge une circonscription (Tassin), numéros de canton
+romains au JO et arabes en base.
+- **`149` appliqué** (liste relue : `circo/ordonnance_58_945_poses.csv`) :
+  17 cantons que la base rangeait d'après l'atlas dans une autre
+  circonscription que le JO, 306 rattachements reportés (Briec, Branne, Agde,
+  Bourg-Argental, Saint-Genest-Malifaux, Angers-Sud-Est, Sainte-Mère-Église,
+  Lille-Est, Mouy, Saint-Dier, Saint-Genis-Laval, Chambéry-Sud,
+  Villers-Bocage, La Châtaigneraie, Pouzauges, Bains-les-Bains, Xertigny) ;
+  46 cantons comblés là où des atomes n'avaient aucune circonscription
+  (253 périodes), jusqu'au régime suivant (1973 dans l'Isère et le Rhône,
+  1978 en Corse, 1986 ailleurs). Meyzieu et Saint-Symphorien-d'Ozon,
+  nommés dans l'Isère 5e, y restent jusqu'au 1973-01-01 malgré leur passage
+  au Rhône. Recette vide en 1960. Atomes à canton sans circonscription au
+  1965-01-01 : Isère 55 → 1, Seine-et-Marne 58 → 0.
+- Restent, faute d'unité (création à décider) : 85-04 (huit cantons du
+  bocage que la base met en 85-01), 59-02 (Lille-Sud, -Sud-Ouest), 69-01 à
+  05 (Lyon), 67-01 et 02 (Strasbourg), 37-01 (Tours), 33-01 à 03
+  (Bordeaux). Et les départements à composition complexe, non traités : 13,
+  44, 56, 62 (136 atomes sans circonscription en 1965), 71, 75, 76, 78, et
+  06, 57 (Metz), 68, 83, 90.
+- **`151` appliqué** le même jour, avec l'accord d'Adrien : les treize
+  unités absentes sont créées d'après le texte du JO (33-01 à 03, 37-01,
+  59-02, 67-01 et 02, 69-01 à 05 jusqu'au 1973-01-01, 85-04). Les huit
+  cantons du bocage vendéen passent de 85-01 à 85-04 (74 atomes) ; les
+  fractions de Bordeaux, Tours, Lille, Strasbourg et Lyon, Talence,
+  Saint-Avertin et Saint-Pierre-des-Corps sont posées, avec Bruges (33-05) et
+  Bègles (33-06), que le JO nomme et que la base laissait sans
+  circonscription (31 poses). Recette vide en 1960. Manquent encore en base
+  les fractions de 1958 de Lyon-1, 5 et 10 et de Strasbourg-Nord et -Est.

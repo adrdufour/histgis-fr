@@ -1122,6 +1122,29 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/148_nord_1982_1994.sql" > "$RACINE/build/p148.log" 2>&1 \
     || { echo "  148 refusé — voir build/p148.log" >&2; exit 1; }
 
+# Ajouté le 29 novembre 2026. `149` confronte la couche 1958-1986 au tableau de
+# l'ordonnance n° 58-945 (JO du 14 octobre 1958) : 17 cantons reclassés,
+# 46 cantons comblés, d'après circo/ordonnance_58_945_poses.csv. Après `148`.
+etape "149 — ordonnance 58-945, circonscriptions de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/149_ordonnance_58_945.sql" > "$RACINE/build/p149.log" 2>&1 \
+    || { echo "  149 refusé — voir build/p149.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `150` : Décines-Charpieu, Genas et Jons au canton
+# rhodanien de Meyzieu de 1968 à 1982 (loi 67-1205, décret 68-168). Après `149`.
+etape "150 — Meyzieu 1968-1982"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/150_meyzieu_1968.sql" > "$RACINE/build/p150.log" 2>&1 \
+    || { echo "  150 refusé — voir build/p150.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `151` crée les treize circonscriptions de
+# l'ordonnance 58-945 absentes de la base (33-01 à 03, 37-01, 59-02, 67-01 et
+# 02, 69-01 à 05, 85-04 ; accord d'Adrien du 29 novembre) et les peuple. Après `150`.
+etape "151 — circonscriptions de 1958 absentes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/151_circo_1958_unites_absentes.sql" > "$RACINE/build/p151.log" 2>&1 \
+    || { echo "  151 refusé — voir build/p151.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
