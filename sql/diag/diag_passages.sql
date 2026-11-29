@@ -151,6 +151,8 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (149, '149_ordonnance_58_945.sql', 'p149_trace', 'circonscriptions de 1958 confrontées à l''ordonnance 58-945 : 17 cantons reclassés, 46 comblés (après 148)'),
   (150, '150_meyzieu_1968.sql', 'p150_trace', 'Décines-Charpieu, Genas, Jons au canton rhodanien de Meyzieu, 1968-1982 (après 149)'),
   (151, '151_circo_1958_unites_absentes.sql', 'p151_trace', 'treize circonscriptions de 1958 créées (Bordeaux, Tours, Lille 2e, Strasbourg, Lyon, Vendée 4e) ; 31 poses, 74 reclassements (après 150)'),
+  (152, '152_lens_lievin_houdain_1941_1968.sql', 'p152_trace', 'Liévin et sept communes du bassin de Lens sans canton 1941/1955-1968 ; 20 poses (après 151)'),
+  (153, '153_pas_de_calais_circo_1958.sql', 'p153_trace', 'Pas-de-Calais 1958 : 62-10, 12, 13@1958 créées ; 167 poses (après 152)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

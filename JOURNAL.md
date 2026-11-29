@@ -11768,3 +11768,28 @@ romains au JO et arabes en base.
   Bègles (33-06), que le JO nomme et que la base laissait sans
   circonscription (31 poses). Recette vide en 1960. Manquent encore en base
   les fractions de 1958 de Lyon-1, 5 et 10 et de Strasbourg-Nord et -Est.
+
+**Pas-de-Calais, 1958-1986** (29 novembre). Le tableau de 58-945 (l. 2444-2530)
+divise quatre cantons : Vimy (1re, sauf Avion et Éleu en 12e et cinq communes
+en 2e), Houdain (douze communes en 3e, dix-neuf en 10e), Norrent-Fontes (8e,
+sauf Auchel, Cauchy-à-la-Tour, Lozinghem en 9e), Lens (11e, sauf six
+communes en 13e). Il nomme les cantons « Lens » et « Liévin » : en base, 6231
+Lens-Est et 6232 Lens-Ouest, dont le chef-lieu est passé à Liévin par le
+décret du 28 juin 1949 (`cog1954/tableau_a_1954.csv`). La base n'avait pas
+de canton pour Liévin de 1941 à 1968, ni pour Aix-Noulette, Bully,
+Bouvigny-Boyeffles, Gouy-Servins, Hersin-Coupigny, Sains, Servins de 1955 à
+1968 (la passe `c54` ne les avait pas rattachés). Le décret n° 62-5 du 10
+janvier 1962 (JO du 11, l. 598 sq.), qui remplace Carvin, Houdain, Lens et
+Liévin par neuf cantons, donne leur composition « actuelle » et la suivante ;
+la chronologie de 1975 (« Liévin-N.O. devient Bully-les-Mines ») montre que
+6251 est Liévin-Nord-Ouest.
+- **`152` appliqué** : 20 périodes de canton (Liévin 1941-1964 ; Aix, Bully
+  en 6232 et les cinq communes en Houdain 1955-1964 ; tout ce groupe en 6251
+  de 1964 à 1968 ; les fractions de Lens et de Liévin de 62-5 de 1964 à 1968).
+- **`153` appliqué**, avec l'accord d'Adrien : 62-10, 62-12, 62-13@1958 créées,
+  167 périodes, dont sept sur des atomes sans canton (Avion, Mazingarbe,
+  Méricourt, Cucq, Le Touquet après 1973 ; Calais de 1958 à 1968). Aucune
+  circonscription déjà en base ne contredisait le JO. Recette : un seul atome
+  à canton sans circonscription, Boulogne #6265 (1985-1986, côté à lire).
+  Au 1960-01-01, 62-12 = 9 communes, 62-13 = 6, 62-10 = 19.
+

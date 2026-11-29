@@ -1145,6 +1145,24 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/151_circo_1958_unites_absentes.sql" > "$RACINE/build/p151.log" 2>&1 \
     || { echo "  151 refusé — voir build/p151.log" >&2; exit 1; }
 
+# Ajouté le 29 novembre 2026. `152` : Liévin, Aix-Noulette, Bully, Bouvigny,
+# Gouy-Servins, Hersin, Sains, Servins et les fractions de Lens et Liévin sans
+# canton de 1941/1955 à 1968 (décret du 28 juin 1949, recensement de 1954,
+# décret 62-5). Après `151`.
+etape "152 — Lens, Liévin, Houdain 1941-1968"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/152_lens_lievin_houdain_1941_1968.sql" > "$RACINE/build/p152.log" 2>&1 \
+    || { echo "  152 refusé — voir build/p152.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `153` : les circonscriptions de 1958 du
+# Pas-de-Calais (ordonnance 58-945), cantons divisés de Vimy, Houdain,
+# Norrent-Fontes, Lens ; crée 62-10, 62-12, 62-13@1958 (accord d'Adrien du
+# 29 novembre). Après `152`.
+etape "153 — Pas-de-Calais, circonscriptions de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/153_pas_de_calais_circo_1958.sql" > "$RACINE/build/p153.log" 2>&1 \
+    || { echo "  153 refusé — voir build/p153.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
