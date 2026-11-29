@@ -154,6 +154,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (152, '152_lens_lievin_houdain_1941_1968.sql', 'p152_trace', 'Liévin et sept communes du bassin de Lens sans canton 1941/1955-1968 ; 20 poses (après 151)'),
   (153, '153_pas_de_calais_circo_1958.sql', 'p153_trace', 'Pas-de-Calais 1958 : 62-10, 12, 13@1958 créées ; 167 poses (après 152)'),
   (154, '154_seine_maritime_circo_1958.sql', 'p154_trace', 'Seine-Maritime 1958 : 76-03, 06, 07@1958 créées ; 55 poses (après 153)'),
+  (155, '155_moselle_circo_1958.sql', 'p155_trace', 'Moselle 1958 : Metz-III en 2e (2 reclassements), Metz-Campagne par rive, Forbach 1955-1985 ; 60 poses (après 154)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

@@ -1172,6 +1172,15 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/154_seine_maritime_circo_1958.sql" > "$RACINE/build/p154.log" 2>&1 \
     || { echo "  154 refusé — voir build/p154.log" >&2; exit 1; }
 
+# Ajouté le 29 novembre 2026. `155` : les circonscriptions de 1958 de la
+# Moselle (ordonnance 58-945) ; Metz-III reclassée en 2e, Metz-Campagne
+# partagée entre les deux rives, Forbach remis dans son canton 1955-1985.
+# Après `154`.
+etape "155 — Moselle, circonscriptions de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/155_moselle_circo_1958.sql" > "$RACINE/build/p155.log" 2>&1 \
+    || { echo "  155 refusé — voir build/p155.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

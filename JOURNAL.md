@@ -11809,3 +11809,17 @@ Sud, Est », mais les ancres de la coupe 76351 donnent l'ordre (#7627 = 1er
   vivante sans circonscription de 1958 à 1986 : Senneville-sur-Fécamp, sans
   canton de 1941 à 1992 (polygones croisés d'ANR, déjà signalé).
 
+**Moselle, 1958-1986** (29 novembre). Tableau de 58-945 l. 2186-2225, huit
+circonscriptions ; un canton divisé, Metz-Campagne, « partie située sur la
+rive gauche de la Moselle » en 1re, rive droite en 2e. Metz-III est en 2e :
+la lecture de l'atlas (« Metz-Ville », 1re) la mettait en 1re.
+- **`155` appliqué** : Metz-III reclassée (2 rattachements des fractions
+  #5719) ; Metz-Campagne posée par rive — répartition GÉOGRAPHIQUE, faute de
+  source qui nomme les communes : rive droite Montigny-lès-Metz, Augny, La
+  Maxe, Hauconcourt, Saint-Julien, Chieulles, Vantoux, Vany, Mey, Borny,
+  Vallières ; les 26 autres en 1re (à confirmer par Gaudillère) ; Metz après
+  1973 par fraction de canton ; Forbach, sans canton en base de 1955 à 1985
+  (passe `c54`), remis dans le sien ; Saint-Avold, Desseling, Roncourt,
+  Vergaville posés hors vie cantonale après 1973. 60 poses. Recette vide ;
+  plus aucune commune vivante sans circonscription de 1958 à 1986.
+
