@@ -11888,3 +11888,10 @@ compte annoncé par l'ordonnance.
   Charleville-Mézières, Toulon, Chalon-sur-Saône, Sélestat, Bordeaux (1982),
   Jullouville, Vesly.
 
+
+**Réexport des cartes touchées par `147`-`163`** (lancé le 29 novembre) :
+84 départements (tous ceux dont une appartenance a été posée ou reportée par
+ces fichiers, plus 20 et 75), `cartes/export_web.py … --partition --role
+histgis_carte -j 6`, log `build/export_circo_148_163_2026-11-29.log`. Durée
+attendue : une vingtaine d'heures (16 h 27 pour 74 départements le 17
+novembre).
