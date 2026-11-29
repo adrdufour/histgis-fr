@@ -155,6 +155,14 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (153, '153_pas_de_calais_circo_1958.sql', 'p153_trace', 'Pas-de-Calais 1958 : 62-10, 12, 13@1958 créées ; 167 poses (après 152)'),
   (154, '154_seine_maritime_circo_1958.sql', 'p154_trace', 'Seine-Maritime 1958 : 76-03, 06, 07@1958 créées ; 55 poses (après 153)'),
   (155, '155_moselle_circo_1958.sql', 'p155_trace', 'Moselle 1958 : Metz-III en 2e (2 reclassements), Metz-Campagne par rive, Forbach 1955-1985 ; 60 poses (après 154)'),
+  (156, '156_circo_1958_nantes_mulhouse_belfort_marseille.sql', 'p156_trace', '44, 68, 90, 13 en 1958 : 44-01, 44-02, 68-04, 90-01@1958 créées ; 63 poses, 32 reclassements (après 155)'),
+  (157, '157_trous_c54_1955_1968.sql', 'p157_trace', 'trous de la passe c54 1955-1968 : 4 cantons sûrs, circonscription du canton de 1954 ; 71 poses (après 156)'),
+  (158, '158_circo_1958_restes.sql', 'p158_trace', 'derniers restes lisibles de 58-945 (71, 81, 20, 69, 38, Brest, Aix-les-Bains, Annecy) ; 2 reclassements (après 157)'),
+  (159, '159_circo_comble_par_commune.sql', 'p159_trace', 'comblement national par la circonscription unique de la commune ; 281 poses (après 158)'),
+  (160, '160_circo_comble_par_canton_1958.sql', 'p160_trace', 'fractions de ville d avant 1973 par leur canton de 1958 ; 18 poses (après 159)'),
+  (161, '161_circo_isere_rhone_1973_corse_1978.sql', 'p161_trace', 'Isère/Rhône 1973 (loi 72-522), Corse 1978 (loi de 1975) ; 8 unités créées, 448 poses, 3 reports (après 160)'),
+  (162, '162_paris_quartiers_1958.sql', 'p162_trace', 'Paris : 5 cantons de quartier entier retirés (doublons des fractions), Épinettes en #24 (après 161)'),
+  (163, '163_circo_fractions_par_recoupement.sql', 'p163_trace', 'fractions de ville post-1958 par recoupement avec la coupe de 1958, seuil 90 % (après 162)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

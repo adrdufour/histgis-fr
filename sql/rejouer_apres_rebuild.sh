@@ -1181,6 +1181,65 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/155_moselle_circo_1958.sql" > "$RACINE/build/p155.log" 2>&1 \
     || { echo "  155 refusé — voir build/p155.log" >&2; exit 1; }
 
+# Ajouté le 29 novembre 2026. `156` : Loire-Atlantique, Haut-Rhin, Territoire de Belfort, Bouches-du-Rhône
+# (ordonnance 58-945) ; crée 44-01, 44-02, 68-04, 90-01@1958 (accord d'Adrien du
+# 29 novembre) ; Mulhouse-Sud rural reclassé en 4e. Après `155`.
+etape "156 — Nantes, Mulhouse, Belfort, Marseille 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/156_circo_1958_nantes_mulhouse_belfort_marseille.sql" > "$RACINE/build/p156.log" 2>&1 \
+    || { echo "  156 refusé — voir build/p156.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `157` : communes laissées sans canton par la passe c54 (1955-1968) : canton sûr
+# (Belfort, Dole, Feytiat...) et circonscription de 1958 du canton de 1954. Après `156`.
+etape "157 — trous c54 1955-1968"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/157_trous_c54_1955_1968.sql" > "$RACINE/build/p157.log" 2>&1 \
+    || { echo "  157 refusé — voir build/p157.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `158` : Le Creusot, Montceau, Albi, Bastia, Vaugneray/Tassin, Saint-Vérand,
+# Brest, Aix-les-Bains, Annecy, Champforgeuil. Après `157`.
+etape "158 — derniers restes de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/158_circo_1958_restes.sql" > "$RACINE/build/p158.log" 2>&1 \
+    || { echo "  158 refusé — voir build/p158.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `159` : atomes à canton sans circonscription 1958-1986 : la circonscription
+# unique de leur commune dans le régime. Après `158`.
+etape "159 — comblement par commune"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/159_circo_comble_par_commune.sql" > "$RACINE/build/p159.log" 2>&1 \
+    || { echo "  159 refusé — voir build/p159.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `160` : fractions de ville d'avant 1973 : la circonscription unique de leur
+# canton de 1958. Après `159`.
+etape "160 — comblement par canton de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/160_circo_comble_par_canton_1958.sql" > "$RACINE/build/p160.log" 2>&1 \
+    || { echo "  160 refusé — voir build/p160.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `161` : l'Isère et le Rhône 1973-1986 (loi n° 72-522) et la Corse
+# 1978-1986 (loi de 1975), lus par OCR des textes du Sénat ; crée 38-02,
+# 69-01 à 06@1973 et 2A-02@1978 (accord d'Adrien du 29 novembre). Après `160`.
+etape "161 — Isère, Rhône 1973 et Corse 1978"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/161_circo_isere_rhone_1973_corse_1978.sql" > "$RACINE/build/p161.log" 2>&1 \
+    || { echo "  161 refusé — voir build/p161.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `162` : six quartiers de Paris : canton du quartier entier retiré là
+# où ses fractions de 1958 le portent, Épinettes en V1958_1986#24. Après `161`.
+etape "162 — Paris, quartiers coupés de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/162_paris_quartiers_1958.sql" > "$RACINE/build/p162.log" 2>&1 \
+    || { echo "  162 refusé — voir build/p162.log" >&2; exit 1; }
+
+# Ajouté le 29 novembre 2026. `163` : fractions de ville postérieures à 1958
+# rattachées par recoupement avec la coupe de 1958 (carte_coupe_ville, seuil
+# 90 %). Lent (~4 min). Après `162`.
+etape "163 — fractions par recoupement avec 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/163_circo_fractions_par_recoupement.sql" > "$RACINE/build/p163.log" 2>&1 \
+    || { echo "  163 refusé — voir build/p163.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

@@ -11823,3 +11823,68 @@ la lecture de l'atlas (« Metz-Ville », 1re) la mettait en 1re.
   Vergaville posés hors vie cantonale après 1973. 60 poses. Recette vide ;
   plus aucune commune vivante sans circonscription de 1958 à 1986.
 
+**Tous les départements, 1958-1986** (29 novembre). Relevé national : atomes à
+canton sans circonscription et unités de 1958 manquantes par rapport au
+compte annoncé par l'ordonnance.
+- **`156`** (accord d'Adrien) : 44-01, 44-02, 68-04, 90-01@1958 créées.
+  Nantes-I à III en 1re, V à VII en 2e ; Haut-Rhin posé par commune (la base
+  applique dès le 1958-04-20 la réforme des cantons de Colmar et de Mulhouse,
+  l'ordonnance d'octobre parle des anciens) : Mulhouse entière et Mulhouse-Sud
+  en 4e (huit communes rurales reclassées de la 5e), rurales de Mulhouse-Nord
+  en 5e ; Belfort sauf Bavilliers, Cravanche, Essert, Salbert en 1re ;
+  Allauch, Plan-de-Cuques, Saintes-Maries-de-la-Mer.
+- **`157`** : la passe `c54` a laissé sans canton de 1955 à 1968 ou 1973
+  quelque 70 atomes (Belfort, Dole, Trélazé, Jeumont, banlieues de Caen et de
+  Chalon, Corse...). Canton remis là où il est sûr (Belfort, Dole, Feytiat,
+  55138) ; ailleurs, circonscription du canton de 1954 jusqu'au premier
+  canton de la commune.
+- **`158`** : Le Creusot (3e) et Montceau (5e), Albi, Bastia, Vaugneray (8e,
+  Tassin 7e), Saint-Vérand (rattaché à tort à Meylan, remis à
+  Saint-Marcellin), Brest, Aix-les-Bains, Annecy, Champforgeuil (villes sans
+  canton en base sur une partie de la période, entières dans une seule
+  circonscription).
+- **`159`** : partout, un atome à canton sans circonscription reçoit la
+  circonscription UNIQUE que sa commune porte dans le même régime (281
+  poses, 65 départements). **`160`** : les fractions de ville d'avant 1973,
+  celle de leur canton de 1958 (18 poses).
+- **Restes, faute de source ou de coupe** : Marseille (12 fractions de
+  canton ; le JO découpe par arrondissements et bureaux de vote) ; six
+  quartiers de Paris coupés par une rue (Picpus, Grenelle, Plaine-Monceau,
+  Clignancourt...) ; l'Isère et le Rhône de 1973 à 1986 (le redécoupage de
+  1972 n'est pas sur le disque ; dans l'Isère la numérotation change, la
+  propagation de 1958 serait fausse) ; la Corse de 1978 à 1986 (2A/2B, unités
+  @1978 presque vides) ; les fractions des villes partagées créées en 1973,
+  1982, 1985 (Nice, Toulouse, Strasbourg, Limoges, Nantes, Montpellier...),
+  qu'on ne peut rattacher sans recouper la coupe de 1958.
+
+**Suite du même jour : les textes manquants et les villes.**
+- **`161`** (accord d'Adrien pour 38-02, 69-01 à 06@1973 et 2A-02@1978) :
+  loi n° 72-522 du 29 juin 1972 et loi de 1975 sur la Corse, téléchargées du
+  site du Sénat (textes définitifs n° 107 de 1971-1972 et n° 104 de
+  1974-1975, scans) et lues par OCR (`circo/loi_72_522_ocr.txt`,
+  `circo/loi_1975_corse_ocr.txt`). Isère 5e à 7e et Rhône 6e à 8e, 11e à 13e
+  redessinées, les autres inchangées depuis 1958 ; Corse en quatre
+  circonscriptions de cantons de 1973. 448 poses, 3 reports (les fractions de
+  Grenoble, que la base mettait en 38-05@1973, ce que la loi exclut).
+  Ajaccio, Bastia, Prunelli et la commune 38158 posés hors canton (trous
+  1973-1982 et 1955-1985). Plus aucun atome à canton sans circonscription
+  dans 38, 69, 20, 2A, 2B.
+- **`162`** : Paris. Les cinq quartiers coupés en 1958 avaient leurs fractions
+  (`101`), mais l'atome du quartier entier gardait AUSSI le canton : retiré.
+  Épinettes, entière dans la 24e d'après le JO, posée. Paris complet.
+- **Marseille** : la page du JO (`sources/JORF/JORF_19581014_241.pdf`, p. 7)
+  relue en image donne les numéros que l'OCR avait perdus (1re 1er arr. et
+  bureaux du 6e ; 2e 8e, 9e et bureaux du 6e ; 3e 2e, 7e ; 4e 14e-16e ; 5e 5e,
+  10e ; 6e 11e, Aubagne, La Ciotat, Allauch ; 7e 3e et bureaux du 4e ; 8e 12e,
+  13e, bureaux du 4e, Roquevaire, Plan-de-Cuques). Mais les cantons de
+  Marseille de 1965, recoupés avec les arrondissements (IRIS), en
+  chevauchent tous plusieurs de circonscriptions différentes : il faut des
+  fractions par arrondissement, et les plans des bureaux de vote des 4e et
+  6e. Rien posé.
+- **`163`** : fractions de ville postérieures à 1958 rattachées par
+  recoupement de `carte_coupe_ville` à la date de la fraction et au
+  1965-01-01 (seuil 90 %). Restent les villes sans coupe tracée à l'une des
+  deux dates : Nice, Strasbourg, Limoges, Le Mans, Clermont-Ferrand, Reims,
+  Charleville-Mézières, Toulon, Chalon-sur-Saône, Sélestat, Bordeaux (1982),
+  Jullouville, Vesly.
+
