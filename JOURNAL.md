@@ -11793,3 +11793,19 @@ la chronologie de 1975 (« Liévin-N.O. devient Bully-les-Mines ») montre que
   à canton sans circonscription, Boulogne #6265 (1985-1986, côté à lire).
   Au 1960-01-01, 62-12 = 9 communes, 62-13 = 6, 62-10 = 19.
 
+**Seine-Maritime, 1958-1986** (29 novembre). Tableau de 58-945 l. 3300-3350 :
+un seul canton divisé, Montivilliers (6e, sauf Gainneville et
+Gonfreville-l'Orcher en 7e) ; Rouen-II, IV, V en 1re, Rouen-I, III, VI et
+Sotteville en 3e ; Le Havre-I, II, V, VI en 6e, III et IV en 7e. Les cantons
+du Havre sont numérotés depuis 1888 ; la base nomme encore 7627-7629 « Nord,
+Sud, Est », mais les ancres de la coupe 76351 donnent l'ordre (#7627 = 1er
+... #7632 = 6e).
+- **`154` appliqué**, avec l'accord d'Adrien : 76-03, 76-06, 76-07@1958
+  créées, 55 périodes (Dieppe, Grand-Quevilly, Montivilliers, Sotteville,
+  Sainte-Adresse, les fractions de Rouen et du Havre). Le Havre n'a aucun
+  canton en base après le 1964-01-28 : ses six fractions de 1888 portent la
+  circonscription jusqu'en 1986, hors vie cantonale. Recette vide ; au
+  1960-01-01, 76-03 = 4 communes, 76-06 = 15, 76-07 = 3. Seule commune
+  vivante sans circonscription de 1958 à 1986 : Senneville-sur-Fécamp, sans
+  canton de 1941 à 1992 (polygones croisés d'ANR, déjà signalé).
+

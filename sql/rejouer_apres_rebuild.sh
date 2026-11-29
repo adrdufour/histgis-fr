@@ -1163,6 +1163,15 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/153_pas_de_calais_circo_1958.sql" > "$RACINE/build/p153.log" 2>&1 \
     || { echo "  153 refusé — voir build/p153.log" >&2; exit 1; }
 
+# Ajouté le 29 novembre 2026. `154` : les circonscriptions de 1958 de la
+# Seine-Maritime (ordonnance 58-945) ; Rouen et Le Havre par fractions,
+# Montivilliers divisé ; crée 76-03, 76-06, 76-07@1958 (accord d'Adrien du
+# 29 novembre). Après `153`.
+etape "154 — Seine-Maritime, circonscriptions de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/154_seine_maritime_circo_1958.sql" > "$RACINE/build/p154.log" 2>&1 \
+    || { echo "  154 refusé — voir build/p154.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
