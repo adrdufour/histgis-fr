@@ -994,6 +994,12 @@ WHERE  ag.atom_id = ANY(%(atomes)s)
 #
 # *Deux dessins identiques peuvent avoir deux empreintes ; c'est l'égalité
 # géométrique qu'il faut demander, pas l'égalité des octets.*
+# L'ORDRE DES ATOMES DANS `ST_Collect` (30 novembre 2026). Sans `ORDER BY`,
+# l'ordre d'entrée suit le plan d'exécution, et `ST_UnaryUnion` rend les mêmes
+# lignes dans un autre ordre : même dessin, autre empreinte de fichier, et deux
+# années identiques ne sont plus fusionnées (76 : 60 fichiers de circonscription
+# au lieu de 59 après l'accélération de `84`, segments tous identiques). Trier
+# les atomes rend la sortie déterministe.
 SQL_VERSIONS_PARTITION = f"""
 SELECT p.atom_id,
        p.an,
@@ -1198,7 +1204,7 @@ SELECT u.unit_id,
        array_agg(m.atom_id ORDER BY m.atom_id)           AS atomes,
        ST_AsGeoJSON(
            ST_Transform(
-               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom}))), 4326),
+               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom} ORDER BY m.atom_id))), 4326),
            %(prec)s)                                     AS gj
 FROM   membership m
 JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1212,7 +1218,7 @@ GROUP  BY u.unit_id, coalesce(uv.nom, u.nom, u.unit_id), u.code, u.regime, u.pro
 SQL_CONTOUR = """
 SELECT ST_AsGeoJSON(
            ST_Transform(
-               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom}))), 4326),
+               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom} ORDER BY m.atom_id))), 4326),
            %(prec)s)
 FROM   membership m
 JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1433,7 +1439,7 @@ SELECT u.unit_id,
        0                                                 AS n_repris,
        array_agg(m.atom_id ORDER BY m.atom_id)           AS atomes,
        ST_AsGeoJSON(
-           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')}))),
+           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')} ORDER BY m.atom_id))),
            %(prec)s)                                     AS gj
 FROM   om_membership m
 JOIN   om_unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1463,7 +1469,7 @@ WHERE  a.dep = %(dep)s
 
 SQL_OM_CONTOUR = f"""
 SELECT ST_AsGeoJSON(
-           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')}))),
+           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')} ORDER BY g.atom_id))),
            %(prec)s)
 FROM   om_atom_geom g
 JOIN   om_atom a ON a.atom_id = g.atom_id

@@ -163,6 +163,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (161, '161_circo_isere_rhone_1973_corse_1978.sql', 'p161_trace', 'Isère/Rhône 1973 (loi 72-522), Corse 1978 (loi de 1975) ; 8 unités créées, 448 poses, 3 reports (après 160)'),
   (162, '162_paris_quartiers_1958.sql', 'p162_trace', 'Paris : 5 cantons de quartier entier retirés (doublons des fractions), Épinettes en #24 (après 161)'),
   (163, '163_circo_fractions_par_recoupement.sql', 'p163_trace', 'fractions de ville post-1958 par recoupement avec la coupe de 1958, seuil 90 % (après 162)'),
+  (164, '164_grenoble_1973_senneville.sql', 'p164_trace', 'Grenoble IV-VI hors de la 5e (voisinage, à confirmer), #3815 nettoyé ; Senneville-sur-Fécamp Valmont puis Fécamp (après 163)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

@@ -201,7 +201,9 @@ DROP FUNCTION IF EXISTS carte_partition(date, text, text);
 DROP FUNCTION IF EXISTS carte_partition_atome(date, text);
 DROP FUNCTION IF EXISTS partition_un_dep(date, text);
 DROP FUNCTION IF EXISTS partition_reprise(date, text);
+DROP FUNCTION IF EXISTS partition_reprise_parmi(date, text, text[]);
 DROP FUNCTION IF EXISTS partition_a_naitre(date, text);
+DROP FUNCTION IF EXISTS partition_a_naitre_parmi(date, text, text[]);
 DROP FUNCTION IF EXISTS partition_reprise_morceau(date, text);
 DROP FUNCTION IF EXISTS partition_voisinage(date, text);
 DROP FUNCTION IF EXISTS check_partition(date, text);
@@ -273,13 +275,13 @@ COMMENT ON TABLE p84_trace IS
 CREATE FUNCTION partition_voisinage(p_date date, p_dep text DEFAULT NULL)
 RETURNS TABLE (atom_id text)
 LANGUAGE sql STABLE AS $$
-    WITH dedans AS (
+    WITH dedans AS MATERIALIZED (
         SELECT DISTINCT m.atom_id
         FROM   membership m
         JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
         WHERE  u.dep = p_dep AND m.periode @> p_date
     ),
-    socle AS (
+    socle AS MATERIALIZED (
         SELECT ag.geom
         FROM   dedans d
         JOIN   atom_geom ag ON ag.atom_id = d.atom_id
@@ -289,23 +291,40 @@ LANGUAGE sql STABLE AS $$
         FROM   dedans d
         JOIN   atom_geom_anr an ON an.atom_id = d.atom_id
                                AND an.periode @> p_date
+    ),
+    -- L'anneau. La jointure part de `socle`, qui est petit, et sonde l'index
+    -- gist par boîte : quelques centaines de recherches indexées au lieu d'un
+    -- balayage des 38 000 polygones du pays.
+    --
+    -- 30 NOVEMBRE 2026 — LE TEST EXACT APRÈS L'EXCLUSION, ET PAS AVANT. Les
+    -- candidats de la boîte sont presque tous des atomes du département, déjà
+    -- rendus par `dedans`. Le planificateur évaluait pourtant `ST_DWithin` (sur
+    -- les polygones ANR, très denses) AVANT l'anti-jointure : 1 500 sondes à
+    -- 4,7 ms, 8,4 s pour la Seine-Maritime, et la fonction est appelée trois
+    -- fois par partition. Les candidats sont donc MATÉRIALISÉS hors du
+    -- département, et le test exact ne porte que sur eux : 0,8 s, même
+    -- ensemble d'atomes (vérifié sur 76 en 1973).
+    cand_geofla AS MATERIALIZED (
+        SELECT v.atom_id, v.geom AS vg, s.geom AS sg
+        FROM   socle s
+        JOIN   atom_geom v ON v.geom && ST_Expand(s.geom, 100)
+        WHERE  NOT EXISTS (SELECT 1 FROM dedans d WHERE d.atom_id = v.atom_id)
+    ),
+    -- Et les voisins d'époque, par l'index gist de `atom_geom_anr`.
+    cand_anr AS MATERIALIZED (
+        SELECT v.atom_id, v.geom AS vg, s.geom AS sg
+        FROM   socle s
+        JOIN   atom_geom_anr v ON v.geom && ST_Expand(s.geom, 100)
+                              AND v.periode @> p_date
+        WHERE  NOT EXISTS (SELECT 1 FROM dedans d WHERE d.atom_id = v.atom_id)
     )
     -- Le département lui-même, y compris les atomes sans polygone GEOFLA que
     -- le test de voisinage ne pourrait pas trouver.
     SELECT d.atom_id FROM dedans d
     UNION
-    -- Puis l'anneau. La jointure part de `socle`, qui est petit, et sonde
-    -- l'index gist de `atom_geom` : quelques centaines de recherches indexées
-    -- au lieu d'un balayage des 38 000 polygones du pays.
-    SELECT v.atom_id
-    FROM   socle s
-    JOIN   atom_geom v ON ST_DWithin(v.geom, s.geom, 100)
+    SELECT c.atom_id FROM cand_geofla c WHERE ST_DWithin(c.vg, c.sg, 100)
     UNION
-    -- Et les voisins d'époque, par l'index gist de `atom_geom_anr`.
-    SELECT v.atom_id
-    FROM   socle s
-    JOIN   atom_geom_anr v ON ST_DWithin(v.geom, s.geom, 100)
-                          AND v.periode @> p_date;
+    SELECT c.atom_id FROM cand_anr c WHERE ST_DWithin(c.vg, c.sg, 100);
 $$;
 
 COMMENT ON FUNCTION partition_voisinage(date, text) IS
@@ -517,11 +536,17 @@ COMMENT ON FUNCTION partition_reprise_morceau(date, text) IS
 --      déterministe et déjà déclaré. *Une règle qui produit des prétentions n'a
 --      pas à les départager quand l'étape suivante est faite pour ça.*
 -- ---------------------------------------------------------------------------
-CREATE FUNCTION partition_reprise(p_date date, p_dep text DEFAULT NULL)
+-- LE VOISINAGE EN ARGUMENT — 30 novembre 2026. `partition_voisinage` coûtait
+-- autant que tout le reste, et la partition d'une date la calculait trois
+-- fois (reprise, filles à naître, sources). Les variantes `…_parmi` reçoivent
+-- la liste déjà calculée ; `partition_un_dep` la calcule une fois. Les
+-- signatures `(date, text)` restent, enveloppes des variantes : l'export et
+-- les diagnostics les testent par `to_regprocedure`.
+CREATE FUNCTION partition_reprise_parmi(p_date date, p_dep text, p_proches text[])
 RETURNS TABLE (atom_id text, geom geometry, mere_id text, an_reprise int,
                fratrie int)
 LANGUAGE sql STABLE AS $$
-    WITH proches AS (SELECT atom_id FROM partition_voisinage(p_date, p_dep)),
+    WITH proches AS (SELECT unnest(p_proches) AS atom_id),
     vivant AS (
         SELECT DISTINCT m.atom_id, a.fraction
         FROM   membership m
@@ -627,6 +652,15 @@ LANGUAGE sql STABLE AS $$
                ST_UnaryUnion(ST_Collect(t.g)), 3));
 $$;
 
+CREATE FUNCTION partition_reprise(p_date date, p_dep text DEFAULT NULL)
+RETURNS TABLE (atom_id text, geom geometry, mere_id text, an_reprise int,
+               fratrie int)
+LANGUAGE sql STABLE AS $$
+    SELECT * FROM partition_reprise_parmi(p_date, p_dep,
+        CASE WHEN p_dep IS NOT NULL
+             THEN ARRAY(SELECT x.atom_id FROM partition_voisinage(p_date, p_dep) x) END);
+$$;
+
 COMMENT ON FUNCTION partition_reprise(date, text) IS
     'La reprise : territoire(fille, D) = (voisin(D) − voisin(Y′)) ∩ repli(fille), le reliquat allant à la sœur au plus long bord. Depuis le 17 novembre 2026, ne sert plus que les communes RÉTABLIES : les filles pas encore nées sont rendues à leur mère (partition_a_naitre).';
 
@@ -661,7 +695,7 @@ COMMENT ON FUNCTION partition_reprise(date, text) IS
 --      379 vivants au 1870-12-01, 140 au 1900-12-01, 23 au 1930-12-01, aucun
 --      après 1960 ; 74 départements.
 -- ---------------------------------------------------------------------------
-CREATE FUNCTION partition_a_naitre(p_date date, p_dep text DEFAULT NULL)
+CREATE FUNCTION partition_a_naitre_parmi(p_date date, p_dep text, p_proches text[])
 RETURNS TABLE (atom_id text, naissance date)
 LANGUAGE sql STABLE AS $$
     SELECT v.atom_id, min(lower(g.periode))
@@ -669,12 +703,19 @@ LANGUAGE sql STABLE AS $$
              FROM membership m
              JOIN atom a ON a.atom_id = m.atom_id
             WHERE m.periode @> p_date AND NOT a.fraction
-              AND (p_dep IS NULL OR m.atom_id IN
-                   (SELECT x.atom_id FROM partition_voisinage(p_date, p_dep) x))) v
+              AND (p_dep IS NULL OR m.atom_id = ANY (p_proches))) v
     JOIN   atom_geom_anr g ON g.atom_id = v.atom_id
     WHERE  coalesce(current_setting('histgis.sol_avant_naissance', true), '') <> 'fille'
     GROUP  BY v.atom_id
     HAVING min(lower(g.periode)) > p_date;
+$$;
+
+CREATE FUNCTION partition_a_naitre(p_date date, p_dep text DEFAULT NULL)
+RETURNS TABLE (atom_id text, naissance date)
+LANGUAGE sql STABLE AS $$
+    SELECT * FROM partition_a_naitre_parmi(p_date, p_dep,
+        CASE WHEN p_dep IS NOT NULL
+             THEN ARRAY(SELECT x.atom_id FROM partition_voisinage(p_date, p_dep) x) END);
 $$;
 
 COMMENT ON FUNCTION partition_a_naitre(date, text) IS
@@ -728,7 +769,16 @@ COMMENT ON FUNCTION partition_a_naitre(date, text) IS
 CREATE FUNCTION partition_un_dep(p_date date, p_dep text)
 RETURNS TABLE (atom_id text, geom geometry(MultiPolygon, 2154),
                source text, motif text, dedans boolean)
-LANGUAGE plpgsql VOLATILE AS $$
+LANGUAGE plpgsql VOLATILE
+-- 30 NOVEMBRE 2026 — LES PLANS GÉNÉRIQUES. PL/pgSQL garde le plan de chaque
+-- requête de la fonction ; au sixième appel dans une même session, il peut
+-- passer à un plan GÉNÉRIQUE, établi sans connaître la date ni le
+-- département. Mesuré sur 76 en 1973 : 4,6 s aux cinq premiers appels, 38 s à
+-- partir du sixième. Or l'export appelle la partition des centaines de fois
+-- par session : il tournait presque tout entier sur les plans lents. Le
+-- réglage vaut pour la durée de l'appel, fonctions appelées comprises.
+SET plan_cache_mode = force_custom_plan
+AS $$
 -- `RETURNS TABLE` déclare `atom_id`, `geom`, `source`, `motif` et `dedans`
 -- comme des VARIABLES PL/pgSQL, et les tables temporaires ci-dessous portent
 -- des colonnes des mêmes noms. Sans cette directive, la moindre référence non
@@ -742,8 +792,9 @@ LANGUAGE plpgsql VOLATILE AS $$
 -- que le contourner à chaque ligne.*
 #variable_conflict use_column
 DECLARE
-    n_pose bigint;
-    tour   int := 0;
+    n_pose  bigint;
+    tour    int := 0;
+    proches_dep text[];
 BEGIN
     -- Le garde-fou qui manquait. Sans lui, un `NULL` égaré ici rebâtit le
     -- treillis national et la session semble bloquée sans un mot.
@@ -757,8 +808,11 @@ BEGIN
     -- coûteuse, et le § 4 en a besoin deux fois — pour donner à la fille, puis
     -- pour retrancher de la mère.
     DROP TABLE IF EXISTS t84_rep;
+    -- Le voisinage, UNE fois (voir `partition_reprise_parmi`).
+    proches_dep := ARRAY(SELECT x.atom_id FROM partition_voisinage(p_date, p_dep) x);
+
     CREATE TEMP TABLE t84_rep ON COMMIT DROP AS
-    SELECT * FROM partition_reprise(p_date, p_dep);
+    SELECT * FROM partition_reprise_parmi(p_date, p_dep, proches_dep);
     CREATE INDEX ON t84_rep (atom_id);
     CREATE INDEX ON t84_rep (mere_id);
 
@@ -767,13 +821,13 @@ BEGIN
     -- alors tout son polygone ANR de la date. Les rétablies restent servies.
     DROP TABLE IF EXISTS t84_nait;
     CREATE TEMP TABLE t84_nait ON COMMIT DROP AS
-    SELECT * FROM partition_a_naitre(p_date, p_dep);
+    SELECT * FROM partition_a_naitre_parmi(p_date, p_dep, proches_dep);
     DELETE FROM t84_rep r USING t84_nait n WHERE r.atom_id = n.atom_id;
 
     -- (a) La source : ANR, la reprise, le repli — un polygone par atome.
     DROP TABLE IF EXISTS t84_src;
     CREATE TEMP TABLE t84_src ON COMMIT DROP AS
-    WITH proches AS (SELECT atom_id FROM partition_voisinage(p_date, p_dep)),
+    WITH proches AS (SELECT unnest(proches_dep) AS atom_id),
     -- `dedans` sépare le département demandé de son anneau de contexte : le
     -- contexte tient la topologie et ne sort jamais du résultat.
     vivant AS (
@@ -854,9 +908,16 @@ BEGIN
       AND  NOT ST_IsEmpty(g.geom)
       AND  g.geom && (SELECT ST_Extent(s.geom) FROM t84_src s WHERE s.dedans)
       AND  NOT EXISTS (SELECT 1 FROM t84_src s WHERE s.atom_id = g.atom_id)
-      AND  NOT EXISTS (SELECT 1 FROM membership m
-                        WHERE (m.atom_id = g.atom_id OR m.atom_id LIKE g.atom_id || '#%')
-                          AND m.periode @> p_date)
+      -- Ni l'atome ni aucune de ses fractions n'a de rattachement. Par
+      -- `atom.cassini` (l'entier et ses fractions `X#…` partagent la même
+      -- valeur, X) et non par `m.atom_id LIKE g.atom_id || '#%'` : un motif qui
+      -- change à chaque ligne ne se sert d'aucun index, et `membership` était
+      -- relue pour chaque polygone candidat — 43 s sur 68 pour la
+      -- Seine-Maritime en 1973, 0,3 s ainsi (30 novembre 2026 ; sortie
+      -- identique sur 76, 02, 38, et les 74 muets de Belfort en 1900).
+      AND  NOT EXISTS (SELECT 1 FROM atom f
+                        JOIN   membership m ON m.atom_id = f.atom_id
+                        WHERE  f.cassini = g.atom_id AND m.periode @> p_date)
       AND  NOT EXISTS (SELECT 1 FROM t84_src s
                         WHERE s.geom && g.geom AND ST_Intersects(s.geom, g.geom)
                           AND ST_Area(ST_Intersection(s.geom, g.geom)) > 0.05 * ST_Area(g.geom));
@@ -1012,7 +1073,16 @@ COMMENT ON FUNCTION partition_un_dep(date, text) IS
 CREATE FUNCTION carte_partition_atome(p_date date, p_dep text DEFAULT NULL)
 RETURNS TABLE (atom_id text, geom geometry(MultiPolygon, 2154),
                source text, motif text, dedans boolean)
-LANGUAGE plpgsql VOLATILE AS $$
+LANGUAGE plpgsql VOLATILE
+-- 30 NOVEMBRE 2026 — LES PLANS GÉNÉRIQUES. PL/pgSQL garde le plan de chaque
+-- requête de la fonction ; au sixième appel dans une même session, il peut
+-- passer à un plan GÉNÉRIQUE, établi sans connaître la date ni le
+-- département. Mesuré sur 76 en 1973 : 4,6 s aux cinq premiers appels, 38 s à
+-- partir du sixième. Or l'export appelle la partition des centaines de fois
+-- par session : il tournait presque tout entier sur les plans lents. Le
+-- réglage vaut pour la durée de l'appel, fonctions appelées comprises.
+SET plan_cache_mode = force_custom_plan
+AS $$
 #variable_conflict use_column
 DECLARE
     d      text;

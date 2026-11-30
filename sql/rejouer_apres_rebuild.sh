@@ -1240,6 +1240,15 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/163_circo_fractions_par_recoupement.sql" > "$RACINE/build/p163.log" 2>&1 \
     || { echo "  163 refusé — voir build/p163.log" >&2; exit 1; }
 
+# Ajouté le 30 novembre 2026. `164` : Grenoble-IV, V, VI retirés de la 5e de
+# l'Isère (posée par `159` d'après la fraction fantôme #3815) et rattachés par
+# voisinage (à confirmer) ; Senneville-sur-Fécamp, Valmont puis Fécamp
+# (décret du 24 août 1953). Après `163`.
+etape "164 — Grenoble 1973, Senneville-sur-Fécamp"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/164_grenoble_1973_senneville.sql" > "$RACINE/build/p164.log" 2>&1 \
+    || { echo "  164 refusé — voir build/p164.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

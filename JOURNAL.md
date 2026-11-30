@@ -11895,3 +11895,78 @@ ces fichiers, plus 20 et 75), `cartes/export_web.py … --partition --role
 histgis_carte -j 6`, log `build/export_circo_148_163_2026-11-29.log`. Durée
 attendue : une vingtaine d'heures (16 h 27 pour 74 départements le 17
 novembre).
+Terminé le 30 novembre à 10 h 43, code de retour 0, aucune erreur au log :
+84 départements écrits, 7 409 Mo, 65 445 s de mur (18 h 11) pour 386 785 s
+de travail cumulé (×5,9 sur 6 processus). Trame hybride : 1 242 atomes sur
+35 699 (3,5 %) retombent sur `atom_geom` au moins une année.
+
+**Grenoble 1973-1986, Senneville-sur-Fécamp** (30 novembre, `164`). Grenoble
+portait la 5e de l'Isère sur ses cantons IV, V (1973) et VI (1985) : `159`
+l'avait recopiée de la fraction fantôme 16147#3815, sans canton, à laquelle
+`137` avait posé 38-05 de 1968 au 1973-09-23. Or la ville n'est dans la 5e à
+aucune date (58-945 : Est en 1re, Sud en 2e, Nord en 4e ; la loi 72-522 ne
+touche que les 5e à 7e). Les six lignes sont retirées. Le décret 73-766 ne dit
+pas d'où vient chaque nouveau canton : rattachement par voisinage, À CONFIRMER
+sur Gaudillère — V (touche Saint-Martin-le-Vinoux et Saint-Égrève, du Nord) et
+IV (enclavé entre II et V) en 4e, VI (touche Échirolles, du Sud) en 2e.
+Senneville-sur-Fécamp, sans canton de 1941 à 1992 : la note (1) de la page 774
+du recensement de 1954 donne le décret du 24 août 1953 qui la fait passer de
+Valmont à Fécamp. Posés : Valmont jusqu'au 1955-01-01 (jalon de `c54`), Fécamp
+jusqu'en 1992, L7601@1945 et 76-05@1958. Recettes : Grenoble en 38-01, 02, 04
+seulement ; Senneville pleine aux quatre jalons.
+
+Le Havre après le 1964-01-28 : le décret du 28 janvier 1964 (JO du 30,
+`jorf_txt/JORF_19640130_25_col.txt` l. 2176 sq.) remplace les 3e à 6e cantons
+par Le Havre-III à VII, délimités par des TEINTES sur un « plan annexé » que le
+JO ne publie pas. Rien à poser sans ce plan ; les circonscriptions du Havre,
+posées hors canton par `154`, ne dépendent pas de ces cantons.
+Réexport de 38 et 76 après `164` : terminé le 30 novembre, code 0, 7 585 s de
+mur sur 2 processus (log `build/export_164_2026-11-30.log`).
+
+**La partition trois à huit fois plus rapide** (30 novembre, `84`). Un appel de
+`carte_partition_atome` (Seine-Maritime, 1973) se chronométrait ainsi : reprise
+8 s, filles à naître 7 s, sources 7,5 s, MUETS 43 s, treillis et comblement 2 s.
+Deux défauts, deux corrections, sans toucher à la logique :
+- les muets testaient `m.atom_id LIKE g.atom_id || '#%'` : un motif qui change à
+  chaque ligne ne se sert d'aucun index, et `membership` était relue pour chaque
+  polygone candidat. Réécrit par `atom.cassini` (l'entier et ses fractions
+  partagent la même valeur, sans exception en base) : 43 s → 0,3 s ;
+- `partition_voisinage`, appelée trois fois par partition (et une quatrième par
+  l'export, via `partition_a_naitre`), passait `ST_DWithin` sur les polygones ANR
+  AVANT d'écarter les atomes du département lui-même : 1 500 sondes à 4,7 ms.
+  Candidats matérialisés hors du département, test exact ensuite : 8,4 s → 0,8 s.
+Bancs, en alternant les deux versions sur une machine libre : 76 en 1973,
+64-78 s → 6-20 s ; 38 en 1980, 92-103 s → 12-23 s ; 13 en 1965, 34-44 s → 22 s.
+Sorties identiques, empreinte de chaque polygone comprise (76, 02, 38, 90, 13),
+et les 74 muets de Belfort en 1900 les mêmes. Export réel de 90, ancienne puis
+nouvelle version : 219 s → 81 s, fichiers identiques (`diff -r`). Déployé en
+base par `CREATE OR REPLACE` des deux fonctions seulement (rejouer `84` entier
+recréerait `p84_trace`).
+
+Puis deux corrections encore, le même jour :
+- le voisinage calculé UNE fois par partition : `partition_reprise_parmi` et
+  `partition_a_naitre_parmi` reçoivent la liste ; les signatures `(date, text)`
+  restent, enveloppes (l'export et les diagnostics les testent par
+  `to_regprocedure`). Sorties identiques (les cinq cas, `partition_a_naitre`
+  nationale en 1900, la reprise de la Manche en 1900) ;
+- LES PLANS GÉNÉRIQUES, le vrai coupable. PL/pgSQL garde le plan de chaque
+  requête et, au sixième appel dans une session, peut passer à un plan
+  générique, établi sans la date ni le département : 76 en 1973, 4,6 s aux cinq
+  premiers appels, 38 s ensuite. L'export appelle la partition des centaines de
+  fois par session : il tournait presque tout entier sur les plans lents (c'est
+  aussi pourquoi les bancs du matin variaient du simple au triple).
+  `SET plan_cache_mode = force_custom_plan` sur `partition_un_dep` et
+  `carte_partition_atome` : 4,5 s stables.
+Export réel de 90 : 219 s (ancienne version) → 81 s → 45 s, fichiers
+identiques à chaque fois.
+Seine-Maritime : 4 754 s ce matin → 592 s. Le dessin est identique segment par
+segment, mais les fichiers ne l'étaient pas : l'ordre des lignes que rend
+`ST_UnaryUnion` suit l'ordre d'entrée de `ST_Collect`, que rien ne fixait, et le
+plan plus rapide l'avait changé. Même dessin, autre empreinte : 1888 n'était plus
+fusionné avec 1885 (60 fichiers de circonscription au lieu de 59).
+`cartes/export_web.py` trie maintenant les atomes (`ST_Collect(… ORDER BY
+m.atom_id)`, quatre requêtes, outre-mer compris). Deux exports successifs de 76 :
+identiques à l'octet. Et la fusion y gagne : des années de même contenu que
+l'ordre séparait se rejoignent — 57 → 50 configurations cantonales, 60 → 43 de
+circonscription, 141 → 122 Mo, pour les mêmes segments aux 198 années (et
+`contours.json`). L'export publié de 76 est remplacé par celui-ci.
