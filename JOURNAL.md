@@ -11970,3 +11970,222 @@ identiques à l'octet. Et la fusion y gagne : des années de même contenu que
 l'ordre séparait se rejoignent — 57 → 50 configurations cantonales, 60 → 43 de
 circonscription, 141 → 122 Mo, pour les mêmes segments aux 198 années (et
 `contours.json`). L'export publié de 76 est remplacé par celui-ci.
+
+Export complet de la métropole avec le code accéléré et déterministe (96
+départements, `-j 6`, sortie à part `build/export_complet_2026-11-30`) :
+code 0, 7 952 Mo, 10 171 s de mur pour 60 592 s de travail cumulé, contre
+65 445 s de travail pour les seuls 84 départements ce matin. Les 96 dossiers
+publiés sont remplacés par ceux-là. L'outre-mer (971-988) n'est pas touché, et
+l'index racine est fusionné à la main : il garde `trame: mixte` et `trames`, et
+seules les entrées métropolitaines de `departements` ainsi que `genere`
+changent. Le dossier 76 est identique à l'octet à celui publié une heure plus
+tôt. Les anciens dossiers sont gardés dans `build/publie_avant_2026-11-30`
+(7,8 Go, à effacer une fois la carte vérifiée).
+
+Réponses des archives municipales aux 80 demandes envoyées la veille (limites
+des cantons dans les villes) : 17 au 30 novembre vers 18 h, aucun rejet. Trois
+apportent de quoi tracer : Mâcon (la limite Nord / Sud suit le pont
+Saint-Laurent, les rues du Pont, Philibert-Laguiche, de la Barre et Rambuteau,
+d'après l'archiviste et les recensements, sans plan ni date), Grenoble (liste
+alphabétique des voies avec leur canton, extraite de « Population et octroi à
+Grenoble », 1972) et Dunkerque (plans colorisés Est / Ouest d'après les
+recensements de 1851 et 1936, plus deux cartes de l'arrondissement). Clermont-
+Ferrand envoie des photos des plans de canton de 1982 (« découpage cantonal,
+décret 82-122 », 9 cantons) et du plan des bureaux de 1998 avec les limites de
+canton : téléchargées le jour même, avant l'expiration du lien le 3 décembre ;
+la base n'a aucune coupe de Clermont après mars 1982. Les autres orientent (cotes de
+recensements à Annecy, Brest, Lorient ; AD 06, 84 ; formulaire à Bordeaux) ou
+accusent réception. Pièces dans `sources/archives_municipales/`, suivi ville par
+ville dans `docs/demandes_archives_municipales_2026-11.md`. Rien n'est encore
+posé en base.
+
+Découpes faites le même soir à partir de ces réponses. **Clermont-Ferrand
+1982-2013** : décret 82-122 (JO du 4 février 1982, dans `jorf_txt`), neuf
+cantons, seize lignes `63113-1982-L01` à `L16`, lues avec le plan des archives
+1930 W 7 « découpage cantonal ». Les limites de sections cadastrales des coteaux
+de Chanturgue sont prises au Parcellaire Express 2026, qui garde les lettres de
+1982. Le plan corrige trois points du texte : la « limite MR-MO » sépare deux
+sections de Montferrand ; la rue de la Charme actuelle est entièrement dans
+Montferrand, et la limite suit le boulevard Quinet jusqu'à la voie ferrée ;
+l'ancien chemin de Fontbeloux longeait la section MY. Le décret est CONFORME du
+premier coup, et le tirage à 2000 donne Est 2 038 ha, Nord-Ouest 500, Nord 488,
+Montferrand 334, Sud-Ouest 239, Centre 238, Sud-Est 214, Sud 141, Ouest 112.
+Trois agents ont tracé à blanc les trois autres villes, et la session principale
+a écrit : **Mâcon 1815-1973** (témoignage de l'archiviste, une ligne d'un bord à
+l'autre, IRIS d'accord à 98 %), **Grenoble 1891-1973** (liste des voies, deux
+lignes, le sud de la commune sans voie listée) et **Dunkerque 1801-1982**
+(arrêté de l'an X retrouvé dans Rondonneau p. 398 et lu avec le plan de 1851 ;
+plan de 1936 de 1875 à 1982 ; trois passes). `pose_coupe.py` n'admet pas de
+source « archives » : ces trois villes sont écrites en `main`, avec une note qui
+commence par « ARCHIVES ». Toutes les recettes sont conformes. Les départements
+63, 71, 38 et 59 sont à réexporter.
+
+1er décembre : huit nouvelles réponses des archives municipales (25 sur 80),
+suivies dans `docs/demandes_archives_municipales_2026-11.md`. Saint-Omer envoie
+les cartes des cantons Nord et Sud dressées en 1846 par l'agent-voyer (album de
+Monnecove). Elles ne s'accordent pas à l'échelle de la ville, mais l'arrêté de
+l'an X qui borne la ville par des rues (rue de la Vertu … quai des Salines,
+porte du Haut-Pont, chemin de Watten) est dans l'OCR de Rondonneau déjà au
+dépôt : Saint-Omer, sans aucune coupe en base, devient traçable. Sens signale
+quatre plans de cantons (1862, sans date, 1958, 1961) sans les numériser.
+Villeurbanne envoie un état des sources (division du canton délibérée le
+8 octobre 1962) et l'Ogier, qui dit le canton créé en 1854 avec la part de Lyon
+hors des fortifications de la rive gauche. Laval signale un extrait de plan
+cantonal de 1862 en ligne (1Fi44). Caen répondra sous un à deux mois ; Lyon,
+Montauban et Oloron renvoient à leurs portails ou aux archives départementales.
+Rien n'est tracé.
+
+Saint-Omer tracée le 1er décembre. Il n'y avait aucune coupe en base. La ligne
+de l'arrêté du 9 brumaire an X (Rondonneau t. 8, p. 516, lu sur l'image) est
+lue avec le dictionnaire des rues de J. de Pas (Antiquaires de la Morinie,
+t. 30, sur archive.org) : la rue de la Vertu est la rue Henri-Dupuis, la
+Petite-Place la place Victor-Hugo, la rue de la Constitution la Grosse Rue
+(rue Carnot), le Cabliau la rue de Cassel ; puis le quai des Salines, la porte
+du Haut-Pont et le chemin de Watten jusqu'au pont de Saint-Momelin. Le Nord
+est à l'ouest (648 ha), le Sud à l'est (1 009 ha), de 1801 à 2013. Le canton
+d'Arques du décret 84-1236 prend ce qui est à l'est de l'ancien bief de l'Aa,
+et non de la dérivation à grand gabarit que la BD TOPO appelle « canal de
+Neuffossé » : avec celle-ci, Arques n'aurait que 0,9 % des logements pour
+19,6 % de la population légale 2011. La base n'a la fraction d'Arques que
+depuis 1992 (`a_inscrire` n° 268). Les cartes des cantons de 1846 envoyées par
+les archives de l'agglomération englobent les marais de l'est dans le Nord :
+c'est noté, le texte fait foi.
+
+Documents ajoutés par Adrien après les réponses, rangés sous
+`sources/archives_municipales/lyon` et `laval` : pour Lyon, qui n'a aucune
+coupe, le plan de 1848 (cantons 1 à 8 avant le rattachement de 1852), le plan
+officiel des justices de paix de 1867 (loi et décret du 17 juillet 1867) et la
+carte des circonscriptions législatives avec treize cantons (vers 1958-1973) ;
+pour Laval, l'extrait du plan cantonal de 1862, qui montre les annexions de 1863
+mais pas la limite Est / Ouest. Les deux JO déposés à la racine (4 août 1973,
+23 février 1997) sont des copies de `sources/JORF/` ; le premier délimite les
+quatre cantons de Nancy de 1973 (aucune coupe après 1973), Sens-Nord-Est et
+Sud-Est, et Auxerre-Nord-Ouest et Sud-Ouest.
+
+Nancy 1973-2013 écrite (décret 73-768, JO du 4 août 1973) : cinq lignes dont la
+géométrie reprend les lignes 1801-1973 de Gaudillère, le décret récitant les
+mêmes rues, avec deux corrections du texte (au nord-est, une ligne vers le pont
+de Malzéville « entre la rue et le sentier de Malzéville » ; au sud-est, le
+n° 108 du boulevard Lobau). Recette conforme ; Nord 373, Ouest 386, Est 363,
+Sud 372 ha. La population ne colle qu'au Nord et à l'Ouest : par les IRIS, l'Est
+a 16 065 habitants et le Sud 33 495, contre 27 787 et 23 109 de population
+légale ; l'écart tient en cinq IRIS du bord est du Sud. Le texte fait foi,
+c'est noté (`a_inscrire` n° 269). Sens et Auxerre ne sont pas écrits : le décret
+de 1973 n'y coupe qu'un des deux anciens cantons, et l'ancienne limite (arrêté
+du 29 thermidor an XI) est sur Gallica, bloqué par sa vérification anti-robots.
+La ligne Nord-Est / Sud-Est de Sens est tracée et attend dans
+`cartes/sorties/decoupe_sens/` ; le décret 91-221 (Auxerre-Nord et -Sud) est
+lu (`a_inscrire` n° 270).
+
+Sens et Auxerre écrites le 1er décembre, l'une après l'autre, sur le texte de
+l'arrêté du 29 thermidor an XI transmis par Adrien. À Sens, « la route de Paris
+à Lyon » est l'ancienne RN 6 : avenue Pompidou, rue Carnot, le boulevard
+Garibaldi sur 246 m (fossé de la porte Notre-Dame), rue de la République, rue
+du Général-de-Gaulle, avenue de Sénigallia, puis la D606 qui borde la commune.
+Le « nord des rues » est l'est de la route, comme le disent les communes
+rurales. Rosoy, associée à Sens de 1973 à 2008, a sa propre ligne (l'ancienne
+limite communale) et sa propre ancre : Nord, puis Sud-Est. La ligne de 1973 part
+du bout de la rue de la République. La base n'a le Sud-Est que depuis 1992.
+À Auxerre, l'arrêté renvoie aux « divisions » de la Rivière et des Fontaines :
+une délibération municipale du 30 novembre 1790, publiée en 1891 par la Société
+des sciences de l'Yonne, coupe la ville par l'axe de la porte de Paris au pont
+(rues de Paris, de la Draperie, des Jacobins devenue Paul-Bert, du
+Puits-des-Juifs devenue du Pont). La lettre de l'an XI met la Rivière à l'Ouest
+et les Fontaines à l'Est. Mais un décret de l'an XII a modifié ces limites, et
+on n'en a que le titre. Écrite à l'inverse : avec la Rivière à l'Ouest, le
+boulevard Vauban de 1973 et la rue du Temple de 1991 ne sépareraient rien, et
+Auxerre-Nord aurait 3 783 habitants pour 1 762. À l'inverse, les cinq fractions
+de 2012 tombent à 4 % près. La ligne Sud de 1991 continue par la route de Toucy
+jusqu'au bord. C'est noté comme déduit (`a_inscrire` n° 270).
+
+Réexport des départements des villes découpées les 30 novembre et 1er décembre
+(38, 54, 59, 62, 63, 71, 89) : `cartes/export_web.py … --partition --role
+histgis_carte --jobs 6`, log `build/export_villes_2026-12-01.log`. Code 0, aucune
+erreur au log, 911 Mo, 1 312 s de mur pour 6 822 s de travail (×5,2 sur 6
+processus) : l'export accéléré du 30 novembre tient ses promesses (7 585 s pour
+deux départements la veille au matin).
+
+Montluçon marquée « non couverte » de 1815 à 1858 dans le tableau de suivi :
+la base y mettait ses deux fractions `23649#0320` et `#0321`, toutes deux dans
+`C03-Montluçon`. `tableau_villes.py` compte une période comme partagée dès que
+deux fractions ont un canton, sans regarder si c'est le même. Corrigé dans la
+base comme le demandait `a_inscrire` n° 152, et non dans le script :
+`sql/165_montlucon_avant_1858.sql` met l'atome entier `23649` avant la loi du
+17 mars 1858, au canton comme aux six circonscriptions de 1815-1858
+(`03-03@1857` est coupé au 1858-03-17). 14 périodes retirées, 9 posées ; la
+recette ne montre jamais l'atome entier et une fraction à la même date. Ajouté
+à `rejouer_apres_rebuild.sh` après `164`. `98` rejoué, tableau régénéré.
+Département 03 à réexporter.
+
+Trou à Saint-Aignan et Charleville-Mézières (08) à partir de 1941, signalé par
+Adrien. Les deux communes manquent à l'extraction OCR du COG 1954 des Ardennes
+(`cog1954/communes_1954.csv`) : rien ne les rattachait de 1941 à 1968, et
+`137` ne comblait pas, Charleville changeant de canton à la fusion de 1966 et
+Saint-Aignan étant absorbée par Cheveuges en 1964. `sql/166_ardennes_trous_1941.sql`
+pose Charleville (8443) à Charleville de 1941 à 1966, puis à Mézières de 1966 à
+1968 comme la base le fait déjà jusqu'en 1973 (en réalité, la ville fusionnée
+est partagée entre les deux cantons jusqu'au décret 73-715 : choix prolongé,
+pas relu) ; Saint-Aignan (30249) à Sedan-Sud de 1941 à 1964. Circonscriptions :
+L0801@1945, puis celle du canton en 1958 (08-02 Charleville, 08-01 Mézières,
+08-03 Sedan-Sud), univoque chez les voisines. En cherchant d'autres trous dans
+le département, Bosseval-et-Briancourt (5013) sortait sans canton de 1973 à
+1982 : le décret 73-715 la nomme en tête de Sedan-Ouest, elle y est posée. Les
+fractions de Charleville-Mézières n'avaient pas de circonscription de 1973 à
+1982 : chacune reçoit celle de 1982 (même carte de 1958). 13 périodes, aucune
+retirée ; plus aucun trou cantonal dans le 08 sur 1941-2013. Réversible
+(`p166_trace`), ajouté à `rejouer_apres_rebuild.sh` après `165`. 08 réexporté.
+
+Les entrées de `a_inscrire_en_base.md` sans mention d'inscription, relues le
+1er décembre (33). Trois se font sans rien créer ni trancher, et sont faites
+par `sql/167_villes_lot_5.sql` (numéroté 167 : une autre session a pris 166
+pour les Ardennes le même soir) : **Dunkerque** (267, l'atome entier `12297`
+retiré de 1968 à 1982, il doublait les fractions), **Saint-Omer** (268, Arques
+`#6262` de 1985 à 1992) et **Sens / Auxerre** (270, Sud-Est `#8940` et Sud-Ouest
+`#8938` dès 1973, l'atome entier de Sens retiré de 1968 à 1973, les noms de
+1973, et ceux de 1941-1973 : le tableau borne chaque appartenance aux noms de
+son unité). 7 périodes retirées, 6 posées, 9 noms ; aucune ville n'a plus son atome
+entier en même temps que ses fractions. Le reste ne se fait pas sans Adrien :
+- déjà réglées ou sans rien à inscrire : 5, 6, 14, 44, 45, 57, 78, 100, 166,
+  269 ;
+- trame ANR, pas des appartenances : 10 (Laon / Athies, 1997), 138 (Fougères /
+  Lécousse, 2000) ;
+- une unité ou un atome à créer, ou un choix de codes : 26 (Chalon-Ville et
+  -Périphérie), 129 (Ajaccio 1973), 193 (Villeneuve-d'Ascq 1982), 210
+  (Sainte-Marie avant 1858), 255 (Argenteuil 1964-1985), 256 (Cergy, 9529 ?) ;
+- un texte ou un arbitrage : 2, 3, 4 (Paris, plans), 23 (Lille après 1941),
+  39 (Perpignan, numéros), 42 (Le Mans 1967-1982), 43 et 46 (noms du Havre et
+  de Toulon), 47 (Avignon 1933), 54 (Metz, atome de Plantières-Queuleu), 56
+  (Reims 1973-1985), 68 (Marseille, date de 1886).
+`98` rejoué, tableau régénéré. Départements 59, 62 et 89 à réexporter.
+
+Réexport des départements touchés par `165` et `167` (03, 59, 62, 89), le
+2 décembre : `cartes/export_web.py 03 59 62 89 --partition --role histgis_carte
+--jobs 6`, log `build/export_villes_2026-12-02.log`. Code 0, aucune erreur au
+log, 462 Mo, 1 038 s de mur pour 2 807 s de travail (×2,7 sur 4 processus).
+
+Réponse des Archives municipales de Reims (2 décembre) : sept plans 1Fi, rangés
+dans `sources/archives_municipales/reims/` ; et une carte des Alpes-Maritimes
+en 1860 (AD 06, schématique) dans `…/nice/`. Détail dans
+`docs/demandes_archives_municipales_2026-11.md`. À Reims, l'atlas cantonal
+révisé en 1896 (1Fi111) confirme la numérotation des quatre fractions
+(1 ouest, 2 est sans commune rurale, 3 sud, 4 nord) ; le plan de 1888 (1Fi170)
+et le plan topographique au 1/10 000 d'avant 1970 (1Fi249) tracent tous deux
+la limite 2e / 4e sur la ligne de Rethel et non sur celle de Laon, que le
+premier tracé de « la voie ferrée » de Gaudillère avait retenue par déduction.
+`51454-2` retracée (`cartes/sorties/decoupe_reims/`) : 31,6 ha de Reims-2 à
+Reims-4, de 1889 à 1973. Restent les trois cantons d'avant 1889 (1Fi161,
+1/50 000).
+
+Reims avant 1889, trois cantons (2 décembre) : tracés sur l'atlas cantonal de
+1877 (AM Reims 1Fi161, 1/50 000), calé sur trois points (écart résiduel
+~300 m, la ligne suit les voies que longe la bande rose). `51454-1815-ns`
+(2e nord contre 1er et 3e) : rue Pierre-Maître et rue Ernest-Renan depuis
+l'enclave de Saint-Brice, place de la République, puis le centre de la ligne
+A-B de 1889 jusqu'au boulevard Henry-Vasnier, avenue Henri-Farman et route
+nationale 44 jusqu'au bord sud-est. `51454-1815-ef` (1er contre 3e) : la ligne
+E-F de 1889 reprise. Source `main`, 1815-1889 (la carte ne vaut que pour 1877 ;
+l'an IX ne donne que des sections révolutionnaires, Rondonneau t. 8). Nord
+2 031 ha, sud 1 474 ha, ouest 705 ha au 1er janvier 1880.
+Marne (51) réexportée après ces deux écritures : `cartes/export_web.py 51
+--partition --role histgis_carte --jobs 6`, log
+`build/export_51_2026-12-02b.log`, code 0, aucune erreur.

@@ -1249,6 +1249,31 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/164_grenoble_1973_senneville.sql" > "$RACINE/build/p164.log" 2>&1 \
     || { echo "  164 refusé — voir build/p164.log" >&2; exit 1; }
 
+# Ajouté le 1er décembre 2026. `165` : Montluçon entière avant la loi du
+# 17 mars 1858 (l'atome 23649 remplace ses deux fractions, canton et
+# circonscriptions). Après `164`.
+etape "165 — Montluçon avant 1858"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/165_montlucon_avant_1858.sql" > "$RACINE/build/p165.log" 2>&1 \
+    || { echo "  165 refusé — voir build/p165.log" >&2; exit 1; }
+
+# Ajouté le 1er décembre 2026. `166` : Charleville (1941-1968), Saint-Aignan
+# (1941-1964) et Bosseval (1973-1982), absents du COG 1954 lu ou du décret
+# 73-715 ; circonscriptions 1973-1982 des fractions de Charleville-Mézières.
+# Après `165`.
+etape "166 — trous des Ardennes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/166_ardennes_trous_1941.sql" > "$RACINE/build/p166.log" 2>&1 \
+    || { echo "  166 refusé — voir build/p166.log" >&2; exit 1; }
+
+# Ajouté le 1er décembre 2026. `167` : Dunkerque et Sens sans leur atome
+# entier en double, Arques (Saint-Omer) dès 1985, Sens-Sud-Est et
+# Auxerre-Sud-Ouest dès 1973 (a_inscrire 267, 268, 270). Après `166`.
+etape "167 — villes, lot 5"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/167_villes_lot_5.sql" > "$RACINE/build/p167.log" 2>&1 \
+    || { echo "  167 refusé — voir build/p167.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

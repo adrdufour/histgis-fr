@@ -1654,3 +1654,58 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
   Verdun, avenue de Cambolle = Foch). Sans écart visible, ne pas retoucher la géométrie : citer le plan dans la
   note et étendre la PÉRIODE si le plan la dit plus longue que le texte (ici 1815 au lieu de 1870,
   `--date-test 1850-06-01`). Copier le plan dans `decoupe_<ville>/`.
+- **Des limites de sections cadastrales dans un décret de 1982** (Clermont-Ferrand, 30 novembre 2026 : « limites des
+  sections cadastrales MW-MY, MT-MS… ») : le Parcellaire Express garde souvent les lettres de 1982 (WFS
+  `CADASTRALPARCELS.PARCELLAIRE_EXPRESS:feuille`, `cql="code_insee='…'"`, union par `section`). La limite d'une paire =
+  `ST_Intersection(ST_Boundary(a), ST_Buffer(b, 0.5))`. Pour enchaîner plusieurs paires, les mettre bout à bout dans
+  l'ordre en orientant chacune (`decoupe_clermont/trace_clermont.py`, `sec()`) : un `ST_LineMerge` de leur union se casse
+  en plusieurs composantes et une sous-chaîne n'en garde qu'une (416 m au lieu de 1 145).
+- **Un plan des archives « découpage cantonal » tranche les incohérences du décret** (Clermont, plan AM 1930 W 7) :
+  « la limite MR-MO » du texte séparait deux sections du même canton (la limite réelle passe au nord de MR) ; la
+  « rue de la Charme » actuelle est entièrement dans Montferrand (la limite suit le boulevard Quinet jusqu'à la voie
+  ferrée) ; le « chemin de Fontbeloux » de 1982 longeait la section MY, la BD TOPO n'en nomme plus que le bout est.
+  Le plan montre aussi des limites de sections non citées (MP-MS, MR-MY, AC-MR, AD-MR) qui ferment le canton. Demander
+  aux archives municipales le plan du recensement qui suit le décret : Clermont l'a envoyé en photos.
+- **Un tronçon au nom seulement collaboratif et non relié au réseau** (allée de la Cité-Grand-Saigne) : le routeur
+  en couches le contourne par la rue voisine sans le dire (même longueur de ligne d'un essai à l'autre). Prendre ses
+  sommets (`("pts", …)`) et une droite jusqu'au carrefour suivant.
+- **Une source d'archives (témoignage, liste de rues, plan colorié d'après un recensement)** : `pose_coupe.py` n'accepte
+  que `texte`, `iris`, `main`, `banc`. Écrire en `main`, note commençant par « ARCHIVES » avec l'auteur et la date de la
+  réponse (Mâcon, Grenoble, 30 novembre 2026).
+- **Un canal de 1984 n'est pas forcément celui que la BD TOPO nomme ainsi** (Saint-Omer, 1er décembre 2026 : le « canal
+  de Neuffossé » de la BD TOPO est la dérivation à grand gabarit, à l'est ; le décret 84-1236 parlait de l'ancien bief,
+  « l'Aa » dans la BD TOPO). Les populations légales 2011 par fraction tranchent d'un coup : 0,9 % des logements contre
+  19,6 % de la population d'un côté, 16,8 % de l'autre.
+- **Les noms révolutionnaires d'un arrêté de l'an X** (rue de la Vertu, de la Constitution) : chercher le dictionnaire des
+  rues de la ville dans les mémoires de la société savante locale, par la recherche plein texte d'archive.org
+  (`be-api.us.archive.org/fts/v1/search?q="rue du Cabillau"`) ; ces dictionnaires ont une table des noms de rues
+  révolutionnaires. Le feuillet d'une page de Rondonneau se trouve par `fulltext/inside.php` sur le serveur de l'item
+  (`archive.org/metadata/<id>` donne `server` et `dir`) ; la règle « page + 58 » ne vaut pas partout dans le tome 8
+  (Saint-Omer : p. 516 = n574).
+- **Un décret de 1973 qui ne coupe qu'un des anciens cantons** (Sens-Nord en Nord-Est / Sud-Est, Auxerre-Ouest en Nord-Ouest /
+  Sud-Ouest, 1er décembre 2026) : la ligne de 1973 commence sur l'ancienne limite, qu'aucun texte de 1973 ne décrit. Chercher
+  l'arrêté qui a créé les deux cantons (Wikipédia « Liste des cantons de … » le date : 29 thermidor an XI pour l'Yonne) avant
+  de tracer ; sans lui, tracer la ligne de 1973 et ne pas l'écrire.
+- **Les populations légales par fraction peuvent contredire le texte de plusieurs milliers d'habitants** (Nancy 1973 : Est
+  16 065 par la lettre contre 27 787 à l'INSEE ; l'écart tient en cinq IRIS entiers du même bord). Quand deux cantons collent
+  et deux s'écartent ainsi, relire le texte des deux côtés ; s'il est clair, écrire la lettre et noter les IRIS en jeu.
+- **Gallica bloque aussi le navigateur intégré** (« Vérification de sécurité en cours », HTTP 403) : ne pas insister, donner
+  le lien à Adrien.
+- **Une commune associée de 1973 à 2008 qui sort d'un côté de l'ancienne ligne** (Sens : Rosoy, au Nord, n'est touchée que
+  par la pointe Sud de l'ancienne commune) : la tracer à part sur l'ancienne limite communale de la base (atome de la commune
+  avant l'association), datée de l'association à la séparation, et lui poser sa propre ancre (plusieurs ancres par fraction
+  sont permises ; ancres datées si la fraction change en 1973). Quand plusieurs régimes demandent des `--de/--a` et des ancres
+  différents, ne pas enchaîner les `--ecrire` (chaque écriture datée remplace les ancres non datées de la même fraction) :
+  éprouver chaque régime à blanc, écrire les lignes et ancres dans les deux CSV par `csv.writer`, et jouer la recette une fois.
+- **« Les divisions » d'une ville en l'an XI renvoient aux justices de paix de 1790** (Auxerre : divisions de la Rivière et
+  des Fontaines) : leur ressort, rue par rue, est dans les délibérations municipales publiées par la société savante locale
+  (Bulletin de la Société des sciences de l'Yonne, t. 45, p. 531, plein texte archive.org). Les anciens noms de rues se
+  retrouvent dans Wikipédia (articles d'églises, de couvents : « rue des Jacobins, actuelle rue Paul-Bert »).
+- **Quand un décret postérieur « modifie les limites » sans texte connu**, éprouver chaque lecture par les décrets suivants
+  (une rue citée doit séparer deux parties d'un même canton) et par les populations de TOUTES les fractions (IRIS 2012
+  répartis sur les logements BD TOPO, `ST_Polygonize` des lignes accrochées au bord par `ST_Snap`). Auxerre : la lettre de
+  l'an XI donnait Auxerre-Nord à 3 783 habitants pour 1 762 ; l'inverse, cinq fractions à 4 % près. Écrire la lecture qui
+  tient, note « TEXTE, COTE DEDUIT », et le dire.
+- **Une avenue du décret qui s'arrête avant le bord** (Auxerre 1991 : l'avenue de Lattre-de-Tassigny finit à 1,3 km de la
+  limite) : la prolonger par la même route (même numéro, D965, route de Toucy) ; la population du Sud et du Sud-Ouest le
+  confirme, et sans prolongement la ligne ne ferme pas.

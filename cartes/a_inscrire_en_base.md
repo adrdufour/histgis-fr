@@ -1443,8 +1443,11 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   1973-1985.
 - **Tracé** : `51454-1` (A-B), `-2` (C-D), `-3` (E-F), 1889-1973 ; ancres datées sur la même
   période. Numéros attribués par les communes rurales (1 sud-ouest, 2 nord-est, 3 sud-est,
-  4 nord-ouest), à confirmer. À partir de 1970, La Neuvillette entre dans le morceau de Reims-4.
-  Les limites de 1870-1889 (trois cantons) restent à tracer.
+  4 nord-ouest), **confirmés** le 2 décembre 2026 par les plans des AM de Reims (1Fi111, 1Fi170, 1Fi249). À partir de 1970, La Neuvillette entre dans le morceau de Reims-4.
+- **C-D retracée le 2 décembre 2026** : par la ligne de Rethel et non celle de Laon (1Fi170, 1888 ; 1Fi249, avant 1970) ; 31,6 ha de Reims-2 à Reims-4.
+  Les limites de 1815-1889 (trois cantons) **tracées le 2 décembre 2026** sur l'atlas cantonal de 1877 (AM Reims 1Fi161, 1/50 000) :
+  `51454-1815-ns` (rue Pierre-Maître, rue Ernest-Renan, place de la République, centre de la ligne A-B de 1889, avenue Henri-Farman, route nationale 44)
+  et `51454-1815-ef` (la ligne E-F de 1889 reprise) ; source `main`, la carte ne vaut que pour 1877.
 ---
 
 ## Nantes (44109)
@@ -1928,6 +1931,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 152. Montluçon-Est et Montluçon-Ouest datent du 17 mars 1858, pas du 1er janvier 1863
 
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : les 17 atomes de la loi du 17 mars 1858 (2 fractions, 15 communes) bornés au 1858-03-17 dans `C03-Montluçon` et posés à 0320/0321 jusqu'au 1863-01-01 ; noms 0320/0321 sur 1858-1863. Non : l'atome entier avant 1858 (règle des fractions) ; pas de `nomborne` de C03 (voir surprises : Commentry).
+- **Inscrit par `sql/165_montlucon_avant_1858.sql` (1er décembre 2026)** : avant le 1858-03-17, l'atome entier `23649` remplace les deux fractions, au canton (`C03-Montluçon`) et aux six circonscriptions de 1815 à 1858 ; `03-03@1857` coupé au 1858-03-17 (entier avant, fractions après). 14 périodes retirées, 9 posées. Reste : le `nomborne` de C03.
 
 - **Source** : loi du 17 mars 1858 (Bulletin des lois, XIe série, B. n° 586, p. 394-395 ;
   https://gallica.bnf.fr/ark:/12148/bpt6k97366809/f434.item, page lue par Adrien le 31 octobre
@@ -4302,7 +4306,14 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   close (chemin de la Bastille, montée de Chalemont, pont de bois, rue Marchande, Poissonnerie,
   Pérollerie, Sainte-Claire, Perrière ?, rue Neuve, jusqu'au Gouvernement) et donne au troisième
   arrondissement les faubourgs et tout le territoire entre le Drac et l'Isère hors les murs. Il
-  faut l'enceinte de 1801 et la loi de 1891 pour tracer ; non fait.
+  faut l'enceinte de 1801 pour tracer 1815-1891 ; non fait.
+- **1891-1973 (30 novembre 2026)** : lignes `38185-1891-ne` et `38185-1891-ns`, 1891-04-16 → 1973-09-23, source `main`,
+  d'après la liste des voies par canton envoyée par les Archives municipales (« Population et octroi à Grenoble », 1972,
+  1 BIB 588 ; état des noms vers 1896-1900). Ancres datées Est POINT(915000 6458700), Nord POINT(914230 6458370), Sud
+  POINT(912800 6457900). Le sud de la commune (aérodrome, Villeneuve) n'a aucune voie listée : le Nord y va jusqu'au bord,
+  environ 194 ha qu'un Voronoi des voies partagerait entre Est et Sud. La loi du 14 avril 1891 (Bulletin des lois 1891,
+  1er semestre, p. 541, Gallica `bpt6k2147845/f575`) trancherait : non lue. Fichiers : `cartes/sorties/decoupe_grenoble/avant1973/`.
+- **Constat** : Eybens (13370) n'a aucun canton du 1955-01-01 au 1985-03-10 (Grenoble-Sud jusqu'en 1955).
 
 ---
 
@@ -5749,8 +5760,15 @@ extrait par quartier `75PQnn_*.geojson`.
 
 - **Sources** : décret 73-769 du 2 août 1973, art. 5 (JO du 4 août 1973) : Mâcon-Centre, -Nord, -Sud « en remplacement » de Nord et Sud.
 - **Base** : `20502#7126` (Nord) et `#7127` (Sud) de 1815 à 2013 ; `#7155` (Centre) seulement à partir du 1985-03-10.
-- **À inscrire** : Mâcon-Centre dès le 1973-09-23 (ancre prête : `20502#7155=POINT(840784 6580463)`). La limite Nord / Sud d'avant
-  1973 reste sans texte.
+- **À inscrire** : Mâcon-Centre dès le 1973-09-23 (ancre prête : `20502#7155=POINT(840784 6580463)`).
+- **Avant 1973 (30 novembre 2026)** : ligne `71270-1815-nord-sud`, 1815-01-01 → 1973-09-23, source `main`, d'après le
+  témoignage de F. Metrot (Archives municipales, 30 novembre 2026) : pont Saint-Laurent, rues du Pont, Philibert-Laguiche,
+  de la Barre, Rambuteau ; l'arrêté du 17 frimaire an X ne dit que « la partie du nord de la ville ». Ancres datées Nord
+  POINT(841145 6580484) et POINT(841060 6586272) (enclave Sennecé / Saint-Jean après 1971), Sud POINT(840731 6579383).
+  Fichiers : `cartes/sorties/decoupe_macon/avant1973/`.
+- **Constat** : Saint-Clément-lès-Mâcon (au Sud en l'an X, annexée en 1856, 689 ha) n'a ni atome ni appartenance : de
+  1815 à 1856 ce territoire n'a pas de canton en base. La page Wikipédia « Canton de Mâcon-Nord » met Charnay au Nord
+  jusqu'en 1973, sans source ; l'an X et la base la mettent au Sud.
 - **Déjà écrit** (12 novembre 2026) : `71270-1973-*` (Centre sans ancre, AIRE PERDUE) et `71270-1985-*`. Fichiers :
   `cartes/sorties/decoupe_macon/`.
 
@@ -6321,3 +6339,83 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : les deux fractions du 1985-03-10 au 1992-03-22.
 - **Déjà écrit** (15 novembre 2026) : `57227-1985-nord` (2 morceaux sans ancre : Forbach POINT(983726 6905813), Stiring-Wendel
   POINT(983697 6907801)) et `57227-1992-nord` (2 ancres). Ligne schématique (aucun logement au nord, population légale nulle).
+
+## Dunkerque (59183)
+
+### 267. Dunkerque : l'atome entier en double de 1968 à 1982 ; Petite-Synthe ; 1982-2013 non tracé
+
+- **Inscrit en partie par `sql/167_villes_lot_5.sql` (1er décembre 2026)** : l'atome entier `12297` retiré de 5925 et de 59-11@1958 de 1968 au 1982-03-14 (doublon des fractions). Petite-Synthe garde son appartenance (règle de l'entrée 78). Reste : 1982-2013 non tracé.
+
+- **Sources** : arrêté du 15 vendémiaire an X (Bulletin des lois III, B. 111, n° 898 ; Rondonneau t. 8, p. 398, image
+  `cartes/sorties/decoupe_dunkerque/rondonneau_t8_p398.jpg`) ; plans Est / Ouest coloriés par le Service commun des
+  archives de Dunkerque d'après les recensements de 1851 et 1936 (envoi du 30 novembre 2026,
+  `sources/archives_municipales/dunkerque/`) ; décret 82-128 (JO du 5 février 1982, `jorf_txt/JORF_19820205_30_col.txt`
+  l. 439-519 ; `ETAT.md` le dit absent à tort).
+- **Écrit le 30 novembre 2026** : `59183-1801` (1801-10-07 → 1875-02-03, texte), `59183-1875` (→ 1971-01-01, plan de 1936,
+  source `main`), `59183-1971` (→ 1982-03-14, prolongée par l'ancienne limite Dunkerque / Rosendaël, hypothèse) ; ancres
+  datées Est `12297#5925=POINT(656500 7104700)`, Ouest `#5926=POINT(656100 7103650)`. Fichiers : `cartes/sorties/decoupe_dunkerque/`.
+- **Base** :
+  - l'atome entier `12297` est à Dunkerque-Est (5925) de 1968 au 1982-03-14, en même temps que les fractions `#5925` et
+    `#5926` : il semble compté deux fois ;
+  - Petite-Synthe (`36956`, fusion au 1er janvier 1972, ANR close en 1971) reste à Dunkerque-Ouest jusqu'au 1982-03-14,
+    alors que la cible de Dunkerque la contient dès 1971.
+- **Non tracé** : 1982-2013, quatre fractions (`#5925`, `#5926`, `#5972` Coudekerque-Branche, `#5973` Grande-Synthe) sur
+  le décret 82-128 ; la « fixation des limites de Dunkerque-Ouest » du 20 avril 1854 (`chronologie_cantonale.csv`) et la
+  loi du 3 février 1875 (plan annexé non publié) ne sont pas lues : la ligne de 1936 est posée dès 1875 par déduction.
+
+## Saint-Omer (62765)
+
+### 268. Saint-Omer : la fraction d'Arques dès 1985
+
+- **Inscrit par `sql/167_villes_lot_5.sql` (1er décembre 2026)** : `33826#6262` en 6262 du 1985-03-10 au 1992-03-22 et en 62-08@1958 jusqu'au 1986-11-24 ; nom Arques de 1985 à 1999. Entrée close.
+
+- **Sources** : arrêté du 9 brumaire an X (Bulletin des lois III, B. 131, n° 1013 ; Rondonneau t. 8, p. 516) ;
+  décret 84-1236 du 24 décembre 1984, art. 5 (JO du 30 décembre 1984) : canton d'Arques avec « la portion de
+  territoire de la commune de Saint-Omer située à l'est du canal de Neuffossé et du canal de l'Aa », prise au Sud.
+- **Base** : `33826#6241` (Nord) et `#6242` (Sud) de 1815 à 2013 ; `#6262` (Arques) seulement à partir du 1992-03-22.
+- **À inscrire** : `#6262` (Arques) du 1985-03-10 au 1992-03-22 ; Sud réduit d'autant.
+- **Déjà écrit** (1er décembre 2026) : `62765-1801-ns` (an X, 1801-10-31 → 2013-01-01, ancres datées Nord POINT(646800 7075500),
+  Sud POINT(647400 7072600)) et `62765-1985-arques` (l'Aa, 1985-03-10 → 2013-01-01, ancre datée Arques POINT(649000 7074500)).
+  De 1985 à 1992, le morceau d'Arques (environ 900 ha) n'a pas de fraction en base : AIRE PERDUE au tirage.
+  Fichiers : `cartes/sorties/decoupe_saintomer/`.
+
+## Nancy 1973 (54395)
+
+### 269. Nancy 1973-2013 : écrit ; populations INSEE contraires au texte au Sud et à l'Est
+
+- **Écrit le 1er décembre 2026** : `54395-1973-NO`, `-NE`, `-EO`, `-OS`, `-SE` (décret 73-768, art. 3, JO du 4 août 1973),
+  1973-09-23 → 2013-01-01, ancres datées Nord POINT(933300 6849300), Ouest POINT(933000 6848000), Est POINT(935000 6848000),
+  Sud POINT(934500 6846700). Géométrie reprise des lignes 1801-1973 (Gaudillère), corrigée au nord-est (pont de Malzéville)
+  et au sud-est (n° 108 du boulevard Lobau). Fichiers : `cartes/sorties/decoupe_nancy/1973/`.
+- **À vérifier** : l'INSEE compte 27 787 habitants à l'Est et 23 109 au Sud (2011) ; la lettre du texte donne, par les IRIS
+  2012, 16 065 et 33 495. L'écart (environ 11 000) correspond aux IRIS René-II Bonsecours, Pichon Place des Vosges, Lionnois
+  Hôpital, moitié d'Olry Lobau et Prouvé République. Le plan des lieux du décret (préfecture) trancherait.
+
+## Sens (89387) et Auxerre (89024)
+
+### 270. Sens et Auxerre : la base n'a pas les cantons de 1973 avant 1992
+
+- **Inscrit par `sql/167_villes_lot_5.sql` (1er décembre 2026)** : `36018#8940` (Sens-Sud-Est) et `2069#8938` (Auxerre-Sud-Ouest) du 1973-09-23 au 1992-03-22, avec 89-03@1958 et 89-01@1958 jusqu'au 1986-11-24 ; l'atome entier `36018` retiré de Sens-Nord et de 89-03@1958 (1968-1973) ; noms Sens-Nord-Est, Sens-Ouest, Sens-Sud-Est, Auxerre-Nord-Ouest, Auxerre-Sud-Ouest de 1973 à 1999, et Sens-Nord, Sens-Sud, Auxerre-Ouest de 1941 à 1973. Reste : le décret de l'an XII (côté de la Rivière et des Fontaines à Auxerre).
+
+- **Sources** : arrêté du 29 thermidor an XI (17 août 1803, Bulletin des lois an XI n° 314 bis, Gallica
+  `bpt6k6543685m/f1011`, texte transmis par Adrien le 1er décembre 2026) qui scinde Sens en Nord / Sud (la route de Paris à
+  Lyon) et Auxerre en Est / Ouest (l'Yonne, et en ville les divisions de la Rivière et des Fontaines de 1790) ; délibération
+  municipale d'Auxerre du 30 novembre 1790 (Bulletin de la Société des sciences de l'Yonne, t. 45, p. 531) ; décret du
+  11 thermidor an XII (limites Auxerre-Est / Ouest, titre seul au Bulletin, non lu) ; décret 73-774 du 2 août 1973 (Sens-Nord
+  en Nord-Est / Sud-Est, Sens-Sud renommé Ouest ; Auxerre-Ouest en Nord-Ouest / Sud-Ouest) ; décret 91-221 du 27 février 1991
+  (JO du 28 février 1991 : Auxerre-Nord, à l'est de l'avenue Charles-de-Gaulle dans le Nord-Ouest ; Auxerre-Sud, au sud de
+  l'avenue de Lattre-de-Tassigny, des rues du 24-Août et du Temple dans le Sud-Ouest).
+- **Base** : Sens : `36018#8929` (Nord) et `#8930` (Sud) jusqu'en 1992 sous ces noms, `#8940` (Sud-Est) seulement à partir
+  du 1992-03-22 ; l'atome entier `36018` est aussi à Sens-Nord de 1968 à 1973. Auxerre : `2069#8903` (Est) et `#8904` (Ouest)
+  jusqu'en 1992, puis cinq fractions dès le 1992-03-22 (Nord-Ouest sous le nom « Ouest » jusqu'en 1999) ; rien pour le
+  Sud-Ouest de 1973 à 1992.
+- **À inscrire** : Sens-Sud-Est (`#8940`) dès le 1973-09-23 ; les noms Nord-Est et Ouest dès 1973 ; Auxerre-Sud-Ouest
+  (`#8938`) dès le 1973-09-23 et le nom Nord-Ouest dès 1973. Les lignes et les ancres sont déjà posées pour ces dates : de
+  1973 à 1992, les morceaux du Sud-Est de Sens (avec Rosoy, associée de 1973 à 2008) et du Sud-Ouest d'Auxerre ne sont pas
+  tirés, faute de fraction.
+- **Écrit le 1er décembre 2026** : Sens `89387-1803-ns`, `89387-1972-rosoy`, `89387-1973-ne-se` ; Auxerre `89024-1804-eo`,
+  `89024-1973-no-so`, `89024-1992-nord`, `89024-1992-sud`. À Auxerre, le côté de la ville est **déduit** : le quartier de la
+  Rivière va à l'Est et les Fontaines à l'Ouest, l'inverse de la lettre de l'an XI, ce que l'on attribue au décret de
+  l'an XII. Les décrets de 1973 (boulevard Vauban) et de 1991 (rue du Temple) n'ont de sens que si les Fontaines sont à l'Ouest,
+  et la population des cinq fractions de 2012 colle à 4 % près (à la lettre de l'an XI, le Nord aurait 3 783 habitants pour
+  1 762). Le texte de l'an XII, s'il est retrouvé (Archives de l'Yonne, série L ou M), tranchera.

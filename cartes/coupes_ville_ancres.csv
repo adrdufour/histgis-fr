@@ -202,10 +202,6 @@ atom_id,note,wkt,valid_from,valid_to
 24537#9917,canton Nancy-Nord du departement de la Meurthe (point explicite),POINT(933300 6849300),1801-01-01,1871-01-01
 24537#9918,canton Nancy-Ouest du departement de la Meurthe (point explicite),POINT(933000 6848000),1801-01-01,1871-01-01
 24537#9916,canton Nancy-Est du departement de la Meurthe (point explicite),POINT(935000 6848000),1801-01-01,1871-01-01
-28831#5119,canton Reims-1 (point explicite),POINT(773781 6905187),1889-01-01,1973-09-23
-28831#5120,canton Reims-2 (point explicite),POINT(777072 6907315),1889-01-01,1973-09-23
-28831#5121,canton Reims-3 (point explicite),POINT(776810 6904065),1889-01-01,1973-09-23
-28831#5122,canton Reims-4 (point explicite),POINT(774032 6908299),1889-01-01,1973-09-23
 804#4901,canton Angers-Nord-Est (point explicite),POINT(433863 6715370),1801-01-01,1964-01-01
 804#4902,canton Angers-Nord-Ouest (point explicite),POINT(430535 6714860),1801-01-01,1964-01-01
 804#4903,canton Angers-Sud-Est (point explicite),POINT(431824 6712006),1801-01-01,1964-01-01
@@ -1441,3 +1437,48 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 659#8044,canton 8044 Amiens-VII-Sud-Ouest 1973-1985 (point explicite),POINT(648141 6976341),1973-09-23,1985-03-10
 13353#2716,canton Évreux-Nord (point explicite),POINT(563431 6883277),,
 13353#2717,canton Évreux-Sud (point explicite),POINT(565375 6880291),,
+9705#6310,canton Clermont-Ferrand-Est (point explicite),POINT(711500 6520000),1982-03-14,2013-01-01
+9705#6311,canton Clermont-Ferrand-Nord (point explicite),POINT(708500 6523500),1982-03-14,2013-01-01
+9705#6312,canton Clermont-Ferrand-Sud (point explicite),POINT(707500 6519150),1982-03-14,2013-01-01
+9705#6313,canton Clermont-Ferrand-Sud-Ouest (point explicite),POINT(706000 6518800),1982-03-14,2013-01-01
+9705#6351,canton Clermont-Ferrand-Centre (point explicite),POINT(707300 6520200),1982-03-14,2013-01-01
+9705#6352,canton Clermont-Ferrand-Nord-Ouest (point explicite),POINT(706000 6521800),1982-03-14,2013-01-01
+9705#6353,canton Clermont-Ferrand-Ouest (point explicite),POINT(706300 6520300),1982-03-14,2013-01-01
+9705#6354,canton Clermont-Ferrand-Sud-Est (point explicite),POINT(707500 6518300),1982-03-14,2013-01-01
+9705#6360,canton Montferrand (point explicite),POINT(708500 6521800),1982-03-14,2013-01-01
+20502#7126,canton Mâcon-Nord (point explicite),POINT(841145 6580484),1815-01-01,1973-09-23
+20502#7126,canton Mâcon-Nord (point explicite),POINT(841060 6586272),1815-01-01,1973-09-23
+20502#7127,canton Mâcon-Sud (point explicite),POINT(840731 6579383),1815-01-01,1973-09-23
+16147#3812,canton Grenoble-Est (point explicite),POINT(915000 6458700),1891-04-16,1973-09-23
+16147#3813,canton Grenoble-Nord (point explicite),POINT(914230 6458370),1891-04-16,1973-09-23
+16147#3814,canton Grenoble-Sud (point explicite),POINT(912800 6457900),1891-04-16,1973-09-23
+12297#5925,canton Dunkerque-Est (point explicite),POINT(656500 7104700),1801-10-07,1875-02-03
+12297#5926,canton Dunkerque-Ouest (point explicite),POINT(656100 7103650),1801-10-07,1875-02-03
+12297#5925,canton Dunkerque-Est (point explicite),POINT(656500 7104700),1875-02-03,1971-01-01
+12297#5926,canton Dunkerque-Ouest (point explicite),POINT(656100 7103650),1875-02-03,1971-01-01
+12297#5925,canton Dunkerque-Est (point explicite),POINT(656500 7104700),1971-01-01,1982-03-14
+12297#5926,canton Dunkerque-Ouest (point explicite),POINT(656100 7103650),1971-01-01,1982-03-14
+33826#6241,canton Saint-Omer-Nord (point explicite),POINT(646800 7075500),1801-10-31,2013-01-01
+33826#6242,canton Saint-Omer-Sud (point explicite),POINT(647400 7072600),1801-10-31,2013-01-01
+33826#6262,canton Arques (point explicite),POINT(649000 7074500),1985-03-10,2013-01-01
+24537#5420,canton Nancy-Nord (point explicite),POINT(933300 6849300),1973-09-23,2013-01-01
+24537#5421,canton Nancy-Ouest (point explicite),POINT(933000 6848000),1973-09-23,2013-01-01
+24537#5419,canton Nancy-Est (point explicite),POINT(935000 6848000),1973-09-23,2013-01-01
+24537#5422,canton Nancy-Sud (point explicite),POINT(934500 6846700),1973-09-23,2013-01-01
+36018#8929,"canton Sens-Nord, puis Sens-Nord-Est (point explicite)",POINT(722956 6790145),,
+36018#8930,"canton Sens-Sud, puis Sens-Ouest (point explicite)",POINT(720645 6787120),,
+36018#8940,canton Sens-Sud-Est (point explicite),POINT(723067 6788191),,
+36018#8929,"canton Sens-Nord, Rosoy associee (point explicite)",POINT(723465 6783167),1972-01-01,1973-09-23
+36018#8940,"canton Sens-Sud-Est, Rosoy associee (point explicite)",POINT(723465 6783167),1973-09-23,2008-01-01
+2069#8903,canton Auxerre-Est (point explicite),POINT(744650 6746317),,
+2069#8904,"canton Auxerre-Ouest, puis Auxerre-Nord-Ouest (point explicite)",POINT(741776 6745160),,
+2069#8938,canton Auxerre-Sud-Ouest (point explicite),POINT(741419 6743925),,
+2069#8941,canton Auxerre-Nord (point explicite),POINT(742709 6746248),,
+2069#8942,canton Auxerre-Sud (point explicite),POINT(742214 6740731),,
+28831#5119,canton Reims-1 (point explicite),POINT(773781 6905187),1889-01-01,1973-09-23
+28831#5120,canton Reims-2 (point explicite),POINT(777072 6907315),1889-01-01,1973-09-23
+28831#5121,canton Reims-3 (point explicite),POINT(776810 6904065),1889-01-01,1973-09-23
+28831#5122,canton Reims-4 (point explicite),POINT(774032 6908299),1889-01-01,1973-09-23
+28831#5119,canton Reims-1 (point explicite),POINT(773781 6905187),1815-01-01,1889-01-01
+28831#5120,canton Reims-2 (point explicite),POINT(774032 6908299),1815-01-01,1889-01-01
+28831#5121,canton Reims-3 (point explicite),POINT(776810 6904065),1815-01-01,1889-01-01
