@@ -12189,3 +12189,74 @@ l'an IX ne donne que des sections révolutionnaires, Rondonneau t. 8). Nord
 Marne (51) réexportée après ces deux écritures : `cartes/export_web.py 51
 --partition --role histgis_carte --jobs 6`, log
 `build/export_51_2026-12-02b.log`, code 0, aucune erreur.
+
+## 3 décembre 2026 — Roubaix, le « nouveau découpage 1994 »
+
+Envoi des Archives de Roubaix (3 décembre, `transfer-01a23b3e.zip`), rangé dans
+`sources/archives_municipales/roubaix/` (hors dépôt) : trois plans qui portent
+les limites de cantons, et la fiche du catalogue.
+- 6Fi21/2, plan général de 1886 : Est (lavis rose) et Ouest (lavis bleu).
+  Tracé, voir plus bas.
+- 6Fi66, plan Pachy (sans date), encadré « Délimitation des cantons » : Nord,
+  Ouest, Est, par le boulevard de la République, la rue d'Alsace, la place de la
+  Patrie, la rue de la Gare (pairs au Nord), la Grande-Place et la Grande-Rue
+  (impairs), la rue Neuve et la rue de Lille. Confirme `59512-1` et `-2`
+  (Gaudillère, 1892-1982).
+- 6Fi82/15, « Nouveau découpage 1994 » (Observatoire urbain, fond Ravet-Anceau
+  au 1/18 000) : Nord, Ouest, Centre, Est. Tracé.
+
+Roubaix 1994-2013, quatre lignes, source `main`, ancres datées 1994-03-20 →
+2013-01-01 (`cartes/sorties/decoupe_roubaix/`). Trait épais extrait de l'image,
+recalé par ICP (polynôme de degré 3) sur le contour communal et les lignes de
+1892 (écart médian 8 m), puis suivi dans les tronçons BD TOPO (méthode ajoutée au
+skill decoupe-ville). Nord / Ouest et Ouest / Centre : les lignes de 1892
+reprises (C-D ; la partie ouest de A-B). Nord / Centre : Grand-Place,
+Grande-Rue, puis la rue d'Avelghem (450 m) jusqu'au bout de la Grande-Rue sur
+Wattrelos. Centre / Est : quai de Wattrelos (le canal est à l'Est), rue
+Victor-Delannoy, rues Marie-Buisine et Jules-Guesde, rue de Lannoy, boulevard
+de Reims, 420 m sans rue actuelle, rues du Chemin-Neuf, Louis-Braille,
+Jules-Michelet, avenue Jean-Cocteau jusqu'à Hem. Au 1er janvier 2000 : Centre
+485,7 ha, Nord 369,0, Est 288,9, Ouest 174,6 ; recette conforme. 1982-1994 reste
+sans coupe : le plan dit « nouveau découpage », la limite du décret 82-128 était
+autre et le dépôt n'en a pas le texte (`a_inscrire_en_base.md`, 24 bis).
+
+Roubaix 1815-1892, une ligne (`59512-1815`, source `main`, ancres datées
+1815-01-01 → 1892-01-01). Le plan de 1886 ne trace pas de trait : la limite est
+le bord du lavis bleu. Plan recalé par similitude sur le canal de Roubaix (écart
+médian 7 m), bord du lavis extrait (bleuité lissée), suivi dans la voirie. Au
+sud, rue de Lille et rue Neuve jusqu'à la Grand-Place : la partie ouest de A-B
+de 1892, reprise. Au nord, rue du Curé, avenue de la Fosse-aux-Chênes, rue de
+Tourcoing (le lavis s'arrête au front ouest de la rue), puis par les rues
+jusqu'à Tourcoing au-delà du canal (~50 m d'incertitude). Au 1er janvier 1880 :
+Est 1 032,2 ha, Ouest 285,9 ha. Limite supposée la même de 1815 à 1886.
+Nord (59) réexporté après les deux écritures : `/usr/bin/python3
+cartes/export_web.py 59 --partition --role histgis_carte --jobs 6`, log
+`build/export_59_2026-12-03.log`, code 0, aucune erreur (le python de miniforge
+n'a pas `psycopg2`).
+
+## 3 décembre 2026 — Avignon, deux cantons jusqu'en 1973
+
+Réponse des Archives municipales d'Avignon : cinq PDF, déposés à la racine et
+rangés dans `sources/archives_municipales/avignon/` (hors dépôt). 1K213 :
+affiche de l'arrêté du préfet du 15 septembre 1934 divisant Avignon en 14
+bureaux pour les cantonales d'octobre 1934, **Canton Sud** (1-7) et **Canton
+Nord** (8-14), rue par rue avec les numéros pairs et impairs. 198W2 : lettre du
+préfet du 15 septembre 1972 (« les deux cantons de l'agglomération
+d'Avignon », Nord 43 700 et Sud 50 350 habitants) ; 4PER1 : délibération du
+27 octobre 1972 sur le même projet ; 37W16 : arrêté des bureaux et article de
+La Marseillaise pour 1973 (déjà couvert par le décret 73-772).
+
+Conséquence : la création d'Avignon-Est et -Ouest au 27 avril 1933 (chronologie
+p. 821) n'a pas eu d'effet. La base avait raison (Nord et Sud jusqu'en 1973) ;
+c'est `84007-1` qui s'arrêtait à tort en 1933. Prolongée jusqu'au 23 septembre
+1973. L'affiche reprend les rues de Gaudillère (1869) et tranche deux points :
+l'avenue de Marseille est bien l'avenue Pierre-Sémard (route de Marseille depuis
+la porte Limbert), et le Sud a « la route de Marseille, côté droit, jusqu'au pont
+de Bonpas ». La ligne suit donc la D907 jusqu'au pont au lieu de descendre par le
+chemin de la Signone (lecture de « l'ancien chemin de Noves », Noves étant de
+l'autre côté du pont) : 305,5 ha du Nord au Sud sur 1801-1973. Au 1er janvier
+1950 : Nord 3 952,3 ha, Sud 2 552,9 ha. Entrée 47 de `a_inscrire_en_base.md`
+close.
+Vaucluse (84) réexporté : `/usr/bin/python3 cartes/export_web.py 84 --partition
+--role histgis_carte --jobs 6`, log `build/export_84_2026-12-03.log`, code 0,
+aucune erreur.

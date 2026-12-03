@@ -31,7 +31,7 @@ Découpes faites le 30 novembre à partir de ces réponses : Clermont-Ferrand 19
 
 ## Accusés de réception (réponse à venir)
 
-Tours (DAPA, transmis au responsable), Avignon (courrier arrivé n° 1139), Reims, Limoges
+Tours (DAPA, transmis au responsable), Avignon (courrier arrivé n° 1139 ; **pièces reçues le 3 décembre**, voir le JOURNAL), Reims, Limoges
 (« affaire suivie par N.D »), Aix-en-Provence (réf. 26_1012, réponse sous un mois),
 Le Mans (réponse automatique, délai jusqu'à un mois).
 

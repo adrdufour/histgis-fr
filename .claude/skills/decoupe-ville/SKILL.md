@@ -285,6 +285,42 @@ approximations en liste, et **les questions qui restent** (une page, une date, u
 attribuer). Envoyer la capture. Le compte rendu vient APRÈS l'écriture (règle du 13 octobre 2026),
 pas pour la demander. Ne pas commiter sans qu'il le demande.
 
+## Un plan sans texte : extraire le trait, le recaler, le suivre dans la voirie
+
+Roubaix 1994 (3 décembre 2026, AM Roubaix 6Fi82/15) : un plan colorié, aucun texte. Lire les rues
+à l'œil sur une photocopie au 1/18 000 laissait des doutes de 30 à 50 m à chaque pâté de maisons.
+Ce qui a marché, scripts dans `cartes/sorties/decoupe_roubaix/` (hors dépôt, à reprendre tels
+quels en changeant les chemins) :
+
+1. **Extraire le trait** (`extrait.py`) : l'image native du PDF (`pdfimages -j`, pas
+   `pdftoppm`), pixels sombres (max RVB < 110), ouverture morphologique 7×7 (`scipy.ndimage`) —
+   les rues fines et les lettres disparaissent, le trait épais des limites reste ; garder les
+   composantes de plus de 500 px de diagonale dans une fenêtre qui exclut le cadre.
+2. **Recaler** (`icp.py`) : affine de départ sur trois points sûrs (bouts des lignes déjà posées),
+   puis ICP — polynôme de degré 1, 2, 3 — sur le contour `cible_ville` et les lignes déjà
+   posées qui coïncident. Médiane 8 m, 90 % sous 20 m, mais 30-40 m localement : une photocopie
+   se déforme.
+3. **Mesurer avant de choisir** : pour chaque voie, la longueur à moins de 20 m du trait ; par
+   tranche de 100 m, la distance médiane du trait à chaque candidate. C'est ce qui a montré la
+   rue d'Avelghem (6-14 m) contre la Grande-Rue (30-50 m), qu'on aurait gardée par habitude.
+4. **Suivre** (`suivi.py`) : plus court chemin dans les tronçons BD TOPO, coût = longueur ×
+   (1 + écart/12 m)² ; ou, quand il zigzague d'un pâté à l'autre (trait à mi-chemin de deux
+   rues), restreint aux voies lues (`["noms", départ, arrivée, [NOMS]]`, les noms de tronçons
+   en majuscules abrégées : `R JULES GUESDE`). Là où aucune voie actuelle n'est à moins de
+   25 m (quartier rénové), reprendre le trait point par point et le dire. `desboucle.py` après.
+5. Les étiquettes de rue du plan disent de quel côté est la rue : à Roubaix « quai de
+   Wattrelos » et « quai du Sartel » écrits dans l'Est mettaient le canal dans l'Est.
+
+Source `main`, `--ancres-datees` (les mêmes fractions ont une autre limite avant).
+
+**Un plan à lavis, sans trait** (Roubaix 1886, AM 6Fi21/2 ; `icp86.py`, `bleu86.py`) : la
+limite est le bord d'une couleur. Lisser une « bleuité » ((V+B)/2 − R, filtre 9 px sur
+l'image réduite au quart), seuiller dans le cadre de la carte, garder la plus grande
+composante, en prendre le bord. Recaler par SIMILITUDE (pas d'affine libre : l'ICP affine
+sur le seul canal s'est effondré sur un point) sur une ligne d'eau longue et courbe, le canal.
+Le lavis s'arrête aux fronts bâtis, pas à l'axe de la rue : 30-40 m d'écart régulier d'un
+seul côté, c'est la rue.
+
 ## Pièges déjà rencontrés
 
 - **Une ancre sur une fraction qui n'existe pas** (`33527#9403`, Saint-Maur 1968, 14 novembre 2026) : `pose_coupe.py` l'accepte à blanc et l'écrit dans `coupes_ville_ancres.csv`, mais `98` échoue ensuite sur la clé étrangère `coupe_ville_ancre_atom_id_fkey`, et TOUTES les écritures suivantes échouent avec elle (huit villes en une journée) — le journal dit CONFORME plus haut, l'ERROR est plus bas. Un régime absent de la base se pose en `--morceaux N` SANS ancre ; n'ancrer que des `atom_id` présents dans `atom`. Après une file d'écriture, `grep -l ERROR cartes/sorties/decoupe_*/ecriture*.log`.

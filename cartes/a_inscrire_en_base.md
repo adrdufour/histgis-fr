@@ -467,6 +467,24 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   Conforme en 1892 et en 1900, et en 1950 grâce à la règle des ancres qui chevauchent (la base
   n'a aucun canton de 1941 à 1968).
 
+### 24 bis. Roubaix de 1982 à 1994 : quatre fractions, aucune limite connue
+
+- **Source** : AM Roubaix 6Fi82/15, « Nouveau découpage 1994 » (reçu le 3 décembre 2026,
+  `sources/archives_municipales/roubaix/`). Le plan donne la partition de 1994 ; il dit
+  « nouveau » : celle du décret 82-128 (cantonales du 14 mars 1982) était donc autre.
+- **Base** : 1982-03-14 → 1994-03-20, les quatre fractions `29736#5952` Est, `#5953` Nord,
+  `#5954` Ouest, `#5975` Centre, comme après 1994. Rien à corriger dans les appartenances ;
+  c'est la limite qui manque.
+- **Tracé** : `59512-1994-no`, `-oc`, `-nc`, `-ce`, du 20 mars 1994 au 1er janvier 2013
+  (ancres datées). Avant 1994, la ville reste non coupée de 1982 à 1994.
+- **À trouver** : le texte du décret 82-128 pour Roubaix, absent de
+  `jorf_txt/` et de `cantons/communes_coupees_1973_1984.csv` ; ou un plan des Archives de
+  Roubaix entre 1982 et 1994. Et, pour 1994, le décret qui a fait le « nouveau découpage »
+  (non trouvé dans le dépôt) : il confirmerait la rue d'Avelghem et le tronçon sans rue au
+  sud (voir la note de `59512-1994-ce`).
+- **Avant 1892** : tracé le 3 décembre 2026 sur le plan général de 1886 (AM Roubaix 6Fi21/2),
+  `59512-1815`, de 1815 à 1892 ; limite supposée inchangée depuis 1815, à confirmer.
+
 ---
 
 ## Tourcoing (59599)
@@ -1192,6 +1210,13 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 47. Avignon : Est et Ouest de 1933 à 1941, et le régime de 1933
 
 - **Non inscrit par `144` (15 novembre 2026)** : limites de 1933 inconnues ; de plus l'entrée 228 dit Est/Ouest créés en 1973, ce qui contredit la chronologie (27 avril 1933).
+- **Réglé le 3 décembre 2026 : rien à inscrire pour 1933.** Archives municipales d'Avignon
+  (`sources/archives_municipales/avignon/`) : l'affiche des cantonales d'octobre 1934 (1K213)
+  ne connaît que deux cantons, Sud (bureaux 1-7) et Nord (8-14) ; la lettre du préfet du
+  15 septembre 1972 (198W2) et la délibération du 27 octobre 1972 (4PER1) parlent des « deux
+  cantons de l'agglomération d'Avignon ». La création de 1933 de la chronologie n'a pas eu
+  d'effet ; la base (Nord et Sud jusqu'en 1973) a raison. `84007-1` prolongée jusqu'au
+  23 septembre 1973. Reste éventuellement : Nord et Sud de 1801 à 1870 (ci-dessous), à vérifier.
 
 - **Sources** :
   - chronologie p. 821 : « Cr. Avignon-E. et Avignon-O. (division Avignon-N. et Avignon-S.) »,
