@@ -1745,3 +1745,57 @@ seul côté, c'est la rue.
 - **Une avenue du décret qui s'arrête avant le bord** (Auxerre 1991 : l'avenue de Lattre-de-Tassigny finit à 1,3 km de la
   limite) : la prolonger par la même route (même numéro, D965, route de Toucy) ; la population du Sud et du Sud-Ouest le
   confirme, et sans prolongement la ligne ne ferme pas.
+- **Une rivière à île dont le texte ne dit rien** (Melun an X, 4 décembre 2026 : « la Seine sert de délimitation ») :
+  la BD TOPO classe les deux bras (`type_de_bras` Principal / Secondaire) ; demander à Adrien à quel canton va l'île,
+  puis fusionner les tronçons du bras choisi en SQL. Un plan d'archives intitulé « limites des cantons » du service de
+  la voirie (Numel, Melun) découpe en secteurs de cantonniers, pas en cantons électoraux. Et une ancre posée pour un
+  régime plus récent peut tomber de l'autre côté de l'ancienne ligne (le point Sud de 1976 est au nord de la Seine) :
+  reposer des points pour chaque régime avec `--ancres-datees`.
+- **« La grande route » d'un arrêté de l'an X est l'ancienne route royale, devenue RN puis départementale**
+  (Orange, 4 décembre 2026 : la RN 7 déclassée est la D907, `cpx_numero`) : elle porte la ligne jusqu'au
+  bord, même quand elle entre par une commune de l'autre canton (Piolenc, 2,4 km de contact) ou d'un
+  troisième (Courthézon). Le texte fait foi ; chiffrer les contacts. Deux noms de rues disparus de suite
+  (Poulasserie, Pillerie) se comblent par le plus court chemin entre les voies retrouvées autour (moins de
+  100 m chacun) ; un nom que d'autres villes portent (rue de la Poulasserie d'Avignon) fausse la recherche
+  plein texte d'archive.org.
+- **Un fleuve large devant les quais** (Bordeaux 1973, 4 décembre 2026 : la Garonne, 200 à 570 m du bout
+  des rues à l'axe) : prolonger explicitement chaque ligne du bout de la rue au point le plus proche de
+  l'axe déjà posé (`ST_AddPoint(l, ST_ClosestPoint(axe, ST_StartPoint(l)), 0)`) plutôt que de laisser
+  `98` raccorder, et le chiffrer dans la note. Une ville décrite canton par canton dont un régime ancien
+  a les mêmes rues (V / VI de 1973 = I-J de Gaudillère, la Garonne) : reprendre la géométrie sous un
+  `coupe_id` du nouveau régime. Une rue du décret disparue entre deux voies retrouvées, dans leur
+  alignement exact (« rue d'Ornano » = cours Maréchal-Juin) : le plus court chemin la reprend seul ;
+  le dire.
+- **Un décret de 1973 qui ne décrit qu'une ligne en ville dans une commune de 86 km²** (Moissac,
+  4 décembre 2026 : trois boulevards de la voie ferrée au Tarn, le point triple I / II à 9 km) :
+  tracer la ligne urbaine, puis chiffrer chaque prolongement possible (nord, sud du Tarn) en
+  population (IRIS 2012 répartis sur les logements BD TOPO) contre les populations légales par
+  fraction, et DEMANDER. Les IRIS de Moissac ne suivent pas les boulevards. Adrien a choisi la
+  variante la plus proche de la population légale (D : 47 % contre 46,3 %), même si I touche alors
+  une commune de II sur 5 km (un choix pour Moissac, pas une règle : redemander ailleurs).
+  Une rivière qui devient limite communale en aval ou en amont : couper la ligne là où elle touche
+  le bord (2,5 km de Tarn longeaient la limite à Moissac), sinon elle double le bord.
+- **`carte_num.py` (decoupe_chalons) rétrécit la carte quand une étiquette tombe hors du cadre**
+  (`tight_layout`) : la version de `decoupe_moissac/` passe `clip_on=True` aux textes, fixe l'aspect
+  avant les limites et dessine en noir les couches SQL étiquetées `LIGNE`.
+- **Une requête sur `coupe_ville_ancre` pendant que `98` tourne sous `appliquer`** attend le verrou
+  (onze minutes, 4 décembre 2026) : regarder `pg_stat_activity` avant, et `pg_cancel_backend` sa propre
+  requête bloquée.
+- **Une voie ferrée désaffectée du texte** (Lens, 4 décembre 2026 : « la voie ferrée des Houillères »,
+  absente de la BD TOPO) : la relever point par point sur l'orthophoto IGN historique
+  (WMS `https://data.geopf.fr/wms-r/wms`, couche `ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`). Demander une
+  PETITE emprise (1 km) en 2 000 px pour avoir 0,5 m/px : à 2 m/px, une première saisie était
+  30 m à côté des rails, sur une allée d'arbres parallèle. Prendre le milieu du faisceau et dire
+  l'incertitude (10 à 25 m). Script de grille : `cartes/sorties/decoupe_lens/gridz.py`.
+- **Les populations légales par fraction tranchent une bande que le texte et les IRIS se
+  disputent** : le PDF INSEE `dep<NN>.pdf` (2011, lien `insee.fr/fr/statistiques/fichier/2119747/`)
+  donne la population de chaque fraction ; les IRIS 2012 (`decoupe_romans/insee/infra-population-2012.zip`,
+  converti par `soffice --convert-to csv`) se somment par groupe de noms. Comparer à proportion
+  (les totaux diffèrent d'un an) : à Lens, 1 400 habitants de trop dans le groupe Nord-Ouest = la
+  bande entre la plate-forme et la route de Béthune, que le texte met au Nord-Est.
+- **`ST_LineMerge(ST_Collect(geom))` sur un tronçon `MultiLineString` rend une
+  `GeometryCollection`** et `ST_LineLocatePoint` refuse : `ST_LineMerge(ST_Multi(ST_Union(...)))`.
+- **Une fraction absente sur une partie du régime** (Lens-Nord-Ouest, 1968-1992) : poser les lignes
+  sur tout le régime avec les ancres datées ; `pose_coupe.py` reste CONFORME (3 morceaux pour 2
+  fractions), le morceau sans fraction n'est pas tiré ; le dire dans la note et dans
+  `a_inscrire_en_base.md`.

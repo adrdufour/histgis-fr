@@ -1832,6 +1832,20 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   (465 ha) ne sont pas tirés, faute de fraction. Numéros attribués du nord au sud : à confirmer
   sur le plan. Les huit cantons de 1982 restent à tracer.
 
+### 271. Bordeaux 1973-1982 : Bordeaux-VIII absent
+
+- **Source** : décret n° 73-657 du 13 juillet 1973 (JO du 17 juillet 1973, p. 7705 ;
+  `jorf_txt/JORF_19730717_164_col.txt`, l. 1436-1500), art. 1er : huit cantons dans la ville, dont
+  Bordeaux-VIII (« boulevard du Président-Wilson, avenue d'Arès et les limites des communes de
+  Mérignac, Eysines et Le Bouscat », Caudéran).
+- **Base** : `4923#3308` à `#3314` (I à VII) du 1973-09-23 à 2013 ; `4923#3353` (VIII) seulement à
+  partir du 1982-03-14 (`fraction_cog`). De 1973 à 1982, le morceau de VIII (771 ha, environ
+  40 000 habitants) n'est pas tiré.
+- **À inscrire** : `4923#3353` (Bordeaux-VIII) du 1973-09-23 au 1982-03-14.
+- **Tracé** : `33063-1973-garonne`, `-i_ii`, `-ii_iii`, `-iii_viii`, `-iv_viii`, `-iii_iv`, `-iv_v`,
+  `-v_vi`, 1973-09-23 → 2013, ancres datées sur les huit fractions (VIII :
+  `POINT(414000 6423500)`). Conforme au 1990-06-01.
+
 ## Nîmes (30189)
 
 ### 76. Nîmes après 1880 : limites à tracer, et un trou de 1973 à 1992
@@ -2309,6 +2323,18 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 - **Reste à tracer** : 1860-1919 (Est / Ouest) et 1955-1973 (six cantons), faute de texte.
 
 ---
+
+
+### 272. Nice 1860-1919 : le Paillon tracé, décret non lu
+
+- **Source** : décret impérial n° 8364 du 24 octobre 1860 (Bulletin des lois, 11e série,
+  t. XVI, p. 960), connu seulement par les pages Wikipédia « Canton de Nice-Est / Nice-Ouest » :
+  Nice-Est rive gauche du Paillon, Nice-Ouest rive droite avec Saint-André, Falicon, La Trinité.
+- **Base** : `24984#0614` (Est) et `#0615` (Ouest) de 1860 à 1919 ; La Trinité sous 0615.
+- **À vérifier** : le texte du décret (Gallica ou Bulletin des lois), avant d'écrire.
+- **Tracé, non écrit** : `cartes/sorties/decoupe_nice/wkt/paillon_1860.wkt` (paillon_bas +
+  paillon de 1919, 5 989 m), commande `cmd_1860.sh`, note `notes/1860_paillon.txt` ;
+  conforme à blanc au 1900-06-01 (Est 926 ha, Ouest 6 454 ha).
 
 ## Fait
 
@@ -5609,6 +5635,26 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : la commune au canton d'Hénin-Beaumont de 1973 à 1992 (vérifier qu'elle n'y était pas déjà coupée).
 - **Déjà écrit** (12 novembre 2026) : ligne `62427-1992-henin-montigny`, ancres non datées. Fichiers : `cartes/sorties/decoupe_henin/`.
 
+## Lens (62498)
+
+### 274. Lens-Nord-Ouest absent de Lens de 1968 à 1992 ; Lens entre 1949 et 1964
+
+- **Sources** : décret 62-5 du 10 janvier 1962 (JO du 11 janvier 1962), art. 1er : les cantons de Carvin, Houdain, Lens et
+  Liévin répartis en neuf cantons, dont Lens-Est, Lens-Nord-Est et Lens-Nord-Ouest, chacun avec une partie de la ville
+  (extrait des Archives municipales de Lens, 44W10, `sources/archives_municipales/lens/44W10_JO.pdf`) ; décret 91-217 du
+  27 février 1991 (JO du 28 février 1991, p. 2905), art. 7 : Lens-Est et Lens-Nord-Est redéfinis, Lens-Nord-Ouest inchangé
+  (30W230, `sources/archives_municipales/lens/30W230_JO.pdf`).
+- **Base** : `19196#6231` (Est) en continu de 1904 à 2013 ; `#6249` (Nord-Est) de 1964-03-08 à 2013 ; `#6250` (Nord-Ouest)
+  du 1964-03-08 au **1968-01-01**, puis **rien jusqu'au 1992-03-22**, alors que le canton 6250 garde ses communes rurales
+  (Vendin-le-Vieil `20002`, Loos-en-Gohelle `22366`, Hulluch, Meurchin, Bénifontaine, Wingles) sur ces années. De 1949
+  (Lens-Ouest transféré à Liévin) à 1964, seule `#6231` existe : la ville entière en Lens-Est ?
+- **À inscrire** : `19196#6250` au canton 6250 du 1968-01-01 au 1992-03-22 (rien dans les textes ne retire la ville au
+  Nord-Ouest entre les deux décrets). À vérifier : la ville de 1949 à 1964 (un seul canton de Lens, avant le décret de 1962).
+- **Déjà écrit** (4 décembre 2026) : `62498-1964-no-e`, `-no-ne`, `-e-ne` (1964-03-08 → 1992-03-22) et `62498-1992-no-e`,
+  `-no-ne`, `-e-ne` (1992-03-22 → 2013-01-01), ancres datées sur les deux périodes : Est POINT(687700 7036600), Nord-Est
+  POINT(687500 7038500), Nord-Ouest POINT(686000 7037500). De 1968 à 1992, le morceau Nord-Ouest (354 ha) n'est pas tiré,
+  faute de fraction. Fichiers : `cartes/sorties/decoupe_lens/`.
+
 ## Liévin (62510)
 
 ### 206. Liévin-Sud dès 1982 ; « Lens-Ouest » de 1973 à 1992
@@ -5901,6 +5947,26 @@ extrait par quartier `75PQnn_*.geojson`.
   à 1999 à la place de Est / Ouest.
 - **Déjà écrit** (12 novembre 2026) : le régime 1992-2013 (six lignes `82121-1`… ; ancres I 8215, II 8216, III 8227,
   IV 8228, V 8229, VI 8230). Le régime 1973 n'est pas tracé : `decoupe_montauban/ETAT.md`.
+
+## Tarn-et-Garonne : Moissac (82112)
+
+### 273. Moissac 1973-1992 : la commune sans canton
+
+- **Source** : décret 73-676 du 13 juillet 1973 (JO du 17 juillet 1973 p. 7717-7718,
+  `jorf_txt/JORF_19730717_164_col.txt`, l. 3602-3614), art. 3 : Moissac-I (Saint-Paul-d'Espis,
+  Saint-Vincent-Lespinasse, Malause, Boudou et la part de la ville délimitée par le boulevard
+  Camille-Delthil, le boulevard Delbrel et l'avenue Cayrou) ; Moissac-II (Montesquieu, Lizac et le reste
+  de la ville). Aucun décret ensuite pour Moissac jusqu'en 2014 (le 91-220 ne touche que Montauban).
+- **Base** : `22691` (Moissac entière) au canton 8211 « Moissac » jusqu'au 1973-09-23, puis **rien** ;
+  `22691#8211` et `22691#8226` seulement à partir du 1992-03-22 (`fraction_cog`). De 1973 à 1992, les
+  8 591 ha de Moissac ne sont dans aucun canton. Nom de 8211 de 1992 à 1999 : « Moissac » (Moissac-I
+  ailleurs).
+- **À inscrire** : `22691#8211` (Moissac-I) et `22691#8226` (Moissac-II) du 1973-09-23 au 1992-03-22 ;
+  vérifier les unités 8211 / 8226 sur les communes rurales à cette période (Saint-Paul-d'Espis 82170 en
+  I, Montesquieu 82127 en II) ; nom Moissac-I pour 8211 de 1973 à 1999.
+- **Déjà écrit** (4 décembre 2026) : `82112-1973`, 1973-09-23 → 2013, ancres non datées I
+  POINT(543500 6337500), II POINT(549000 6337500). Prolongement hors de la ville choisi par Adrien
+  (variante D) : la ligne vaudra dès l'inscription des fractions 1973-1992.
 
 ## Var : Hyères (83069)
 

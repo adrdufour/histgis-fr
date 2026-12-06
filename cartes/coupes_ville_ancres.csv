@@ -1488,3 +1488,25 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 29736#5952,canton Roubaix-Est (point explicite),POINT(714500 7065300),1994-03-20,2013-01-01
 29736#5954,canton Roubaix-Ouest (point explicite),POINT(711467 7066075),1815-01-01,1892-01-01
 29736#5952,canton Roubaix-Est (point explicite),POINT(713294 7065039),1815-01-01,1892-01-01
+21914#7718,canton Melun-Nord (point explicite),POINT(674295 6827673),1801-01-01,1976-03-07
+21914#7719,canton Melun-Sud (point explicite),POINT(674500 6825500),1801-01-01,1976-03-07
+25645#8416,canton Orange-Est (point explicite),POINT(846500 6340500),,
+25645#8417,canton Orange-Ouest (point explicite),POINT(843000 6337000),,
+4923#3308,canton Bordeaux-1 (point explicite),POINT(418000 6426000),1973-09-23,2013-01-01
+4923#3309,canton Bordeaux-2 (point explicite),POINT(417300 6423700),1973-09-23,2013-01-01
+4923#3310,canton Bordeaux-3 (point explicite),POINT(416800 6422600),1973-09-23,2013-01-01
+4923#3311,canton Bordeaux-4 (point explicite),POINT(415881 6420945),1973-09-23,2013-01-01
+4923#3312,canton Bordeaux-5 (point explicite),POINT(417300 6420800),1973-09-23,2013-01-01
+4923#3313,canton Bordeaux-6 (point explicite),POINT(418300 6419800),1973-09-23,2013-01-01
+4923#3314,canton Bordeaux-7 (point explicite),POINT(419500 6422500),1973-09-23,2013-01-01
+4923#3353,canton Bordeaux  8e  Canton (point explicite),POINT(414000 6423500),1973-09-23,2013-01-01
+8537#2807,canton Chartres-Nord (point explicite),POINT(590688 6818227),1801-01-01,1870-01-01
+8537#2808,canton Chartres-Sud (point explicite),POINT(589846 6816676),1801-01-01,1870-01-01
+22691#8211,canton Moissac  1er Canton (point explicite),POINT(543500 6337500),,
+22691#8226,canton Moissac  2e  Canton (point explicite),POINT(549000 6337500),,
+19196#6231,canton Lens-Est (point explicite),POINT(687700 7036600),1964-03-08,1992-03-22
+19196#6249,canton Lens-Nord-Est (point explicite),POINT(687500 7038500),1964-03-08,1992-03-22
+19196#6250,canton Lens-Nord-Ouest (point explicite),POINT(686000 7037500),1964-03-08,1992-03-22
+19196#6231,canton Lens-Est (point explicite),POINT(687700 7036600),1992-03-22,2013-01-01
+19196#6249,canton Lens-Nord-Est (point explicite),POINT(687500 7038500),1992-03-22,2013-01-01
+19196#6250,canton Lens-Nord-Ouest (point explicite),POINT(686000 7037500),1992-03-22,2013-01-01

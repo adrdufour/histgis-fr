@@ -1,0 +1,57 @@
+# Recensement de 1962, « Population du département... Arrondissements, cantons et communes »
+# (INSEE, domaine public, ensemble BnSP002) : un fascicule par département.
+# Arks relevés à la main par Adrien sur Gallica le 6 décembre 2026 (la vérification
+# anti-robot empêche de les énumérer d'ici). 50 arks : moins que les 90 départements
+# de 1962, la série est donc incomplète ou l'énumération partielle.
+# Le département de chaque fascicule reste à lire dans le PDF, comme pour 1968
+# (cog1968/index_fascicules.py, qui produit cog1968/fascicules_1968.csv).
+bd6t53488355
+bd6t5348818m
+bd6t53488190
+bd6t5348843r
+bd6t53488580
+bd6t5348857m
+bd6t5348804r
+bd6t53488232
+bd6t5348848n
+bd6t53488491
+bd6t5348834s
+bd6t53488266
+bd6t5348825t
+bd6t5348850z
+bd6t53488444
+bd6t5348811z
+bd6t53488088
+bd6t53488609
+bd6t53488177
+bd6t5348820x
+bd6t5348809n
+bd6t53488219
+bd6t5348852q
+bd6t53488007
+bd6t5348836j
+bd6t53488054
+bd6t5348813q
+bd6t5348831n
+bd6t53488533
+bd6t53488308
+bd6t5348822p
+bd6t5348827k
+bd6t5348846w
+bd6t53488567
+bd6t5348807w
+bd6t5348837x
+bd6t53488478
+bd6t5348855v
+bd6t5348816v
+bd6t53488143
+bd6t5348845h
+bd6t5348859c
+bd6t5348854g
+bd6t5348829b
+bd6t5348815g
+bd6t53488321
+bd6t5348812b
+bd6t53488389
+bd6t53488410
+bd6t5348840m

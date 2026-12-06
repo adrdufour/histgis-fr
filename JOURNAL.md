@@ -12260,3 +12260,68 @@ close.
 Vaucluse (84) réexporté : `/usr/bin/python3 cartes/export_web.py 84 --partition
 --role histgis_carte --jobs 6`, log `build/export_84_2026-12-03.log`, code 0,
 aucune erreur.
+
+## 4-5 décembre 2026 — Lens, trois cantons de 1964 à 2013
+
+Réponse des Archives municipales de Lens (C. Lefevre) : extrait dactylographié du
+décret 62-5 du 10 janvier 1962 (44W10), JO du 28 février 1991 avec le décret
+91-217 (30W230) et trois photos du plan des bureaux de vote de 1991, rangés dans
+`sources/archives_municipales/lens/` (hors dépôt). Le plan des futurs cantons de
+1961 (jpg de 26,8 Mo) dépasse ce que l'outil Gmail télécharge : non récupéré.
+
+Les deux décrets décrivent les limites par la « voie ferrée des Houillères de
+Lens », désaffectée et absente de la BD TOPO. Elle est relevée sur l'orthophoto
+IGN 1950-1965 : à 2 m/px la première saisie suivait une allée d'arbres parallèle,
+à 30 m des rails ; à 0,5 m/px (petite emprise) les rails se lisent. Elle croise
+la rue Bollaert à 82 m au sud de l'avenue Reumaux : point triple des trois
+cantons dans les deux régimes.
+
+- 1964-1992 (décret 62-5) : Nord-Ouest / Est par la route d'Arras, les rues
+  Fauqueur, Maës et Bollaert ; Nord-Ouest / Nord-Est par la plate-forme depuis
+  la limite de Loos ; Est / Nord-Est par la plate-forme, Grand-Condé, Freycinet,
+  Pressensé, le rond-point des pompiers, Briquet, Van-Pelt et la « rue du Canal
+  (nouvelle) », disparue (droite de 370 m jusqu'au point triple Loison /
+  Sallaumines). Nord-Est 608,5 ha, Nord-Ouest 353,9 ha, Est 207,9 ha.
+- 1992-2013 (décret 91-217) : le Nord-Est passe par la route de Béthune et la
+  rue Léon-Blum, puis Bollaert, Reumaux, la plate-forme, la rue de Londres, la
+  bretelle de la Grande Résidence, la rocade minière (A21) et la RN 17 (D917).
+  Nord-Est 491,0 ha, Nord-Ouest 355,6 ha, Est 323,7 ha.
+
+Les IRIS s'écartent du texte à trois endroits (route de Béthune au lieu de la
+plate-forme, environ 35 ha ; voie SNCF au lieu de Fauqueur au sud, environ 56 ha ;
+rue de Londres jusqu'à Vendin au lieu de la rocade, environ 47 ha). Les
+populations légales 2011 par fraction (Est 10 724, Nord-Est 12 896, Nord-Ouest
+10 570) contre les IRIS 2012 par groupe (10 351, 10 841, 11 471) donnent raison au
+texte sur la bande de la route de Béthune.
+
+La base n'a pas la fraction Lens-Nord-Ouest de 1968 à 1992 (entrée 274 de
+`a_inscrire_en_base.md`) : le morceau n'est pas tiré sur ces années.
+Fichiers : `cartes/sorties/decoupe_lens/` (lignes, notes, `lignes.sql`).
+Pas-de-Calais (62) réexporté : `/usr/bin/python3 cartes/export_web.py 62
+--partition --role histgis_carte --jobs 6`, log `build/export_62_2026-12-05.log`,
+code 0, aucune erreur ; tableau des villes régénéré (326 villes, 249 faites).
+
+## 6 décembre 2026 — villes à faire, recensement de 1962, téléchargements reçus
+
+Les « 17 villes dont le texte est sur Gallica » de `RESTE_A_FAIRE.md` § 2
+étaient les arrêtés de l'an X : ils sont déjà dans l'OCR de Rondonneau t. 8
+(`cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`). Sur les 26 villes
+« à faire » du tableau (15 hors Paris), dix se tracent sans rien télécharger :
+Toul, Avesnes-sur-Helpe, Bailleul, Hazebrouck, Le Quesnoy, Riom,
+Saint-Maixent, Carpentras, Dourdan (an X) et Castelsarrasin (décret 73-676 du
+13 juillet 1973, `jorf_txt/JORF_19730717_164`). Abbeville 1963 et Lyon-XII /
+XIII 1964 ne sont délimités que par un plan annexé non publié. Bilan et liens
+reportés au § 2 de `RESTE_A_FAIRE.md`.
+
+Recensement de 1962 : Adrien a relevé 50 arks de fascicules sur Gallica,
+rangés dans `cog1962/arks_1962.txt` (département de chaque fascicule à lire
+dans le PDF, comme pour 1968 ; 50 pour 90 départements).
+
+Téléchargements déposés par Adrien dans `sources/` (hors dépôt) : JO du
+21 janvier 1955 (Nice, six cantons), du 19 avril 1969 (Rillieux, Genay,
+Montanay), du 30 décembre 1967 et du 22 février 1968 (loi 67-1205, décret
+68-168) ; Bulletin des lois `bpt6k2147845` (Grenoble 1891), `bpt6k6534795c`
+(Lunéville 1825), `bpt6k2148867` (Bayonne 1895) ; JO `bpt6k6361179m` (Nice
+1919). Non lus à cette date. Manquent encore : JO du 22 août 1960 (Nord),
+loi de juillet 1910 (Maubeuge), actes lyonnais de 1843 à 1914, décret du
+12 août 1964 (Lyon V/VI), et les PDF de 1962.
