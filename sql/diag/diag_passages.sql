@@ -164,6 +164,8 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (162, '162_paris_quartiers_1958.sql', 'p162_trace', 'Paris : 5 cantons de quartier entier retirés (doublons des fractions), Épinettes en #24 (après 161)'),
   (163, '163_circo_fractions_par_recoupement.sql', 'p163_trace', 'fractions de ville post-1958 par recoupement avec la coupe de 1958, seuil 90 % (après 162)'),
   (164, '164_grenoble_1973_senneville.sql', 'p164_trace', 'Grenoble IV-VI hors de la 5e (voisinage, à confirmer), #3815 nettoyé ; Senneville-sur-Fécamp Valmont puis Fécamp (après 163)'),
+  (168, '168_aveyron_sebrazac_sebazac_avant_1870.sql', 'p168_trace', 'Sébrazac 1815-1870 et Sébazac 1815-1820, muets avant 1870 ; 9 poses'),
+  (169, '169_successeurs_avant_naissance.sql', 'p169_trace', 'Druelle et Combrimont avant leur naissance ANR, successeurs de communes sans atome ; 10 poses (après 168)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

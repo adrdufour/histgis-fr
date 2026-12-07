@@ -45,6 +45,7 @@ Caen 1973-1998, Orgerus).
 
 | tâche | état | qui |
 |---|---|---|
+| **Réexporter toute la France métropolitaine après la succession de `84` (6 décembre)** | le sol des communes réunies avant 1870 change de main dans les cartes 1815-1869 de presque tous les départements (9 129 km² en 1815, 1 015 en 1850 ; journal du 6 décembre). L'Aveyron est réexporté ; les 95 autres attendent : `bash cartes/export_partition.sh --refaire --jobs 6` (la nuit, reprenable) | seul, quelques heures de machine |
 | **Regarder l'outre-mer sur la carte** : coïncidence des contours cantonaux et communaux (premier `ST_SnapToGrid` en degrés du dépôt), cadrage des archipels, Mayotte dessinée sans couleur avec son bandeau | jamais vu pour les DOM ; 987 et 988 vus le 25 octobre | seul, ~30 min dans le navigateur |
 | **Le banc de l'export échoue sur un point** : § 8, « et de la trame GEOFLA 2015 » (le faux curseur rend une géométrie là où le banc attend le nom de trame) | échec antérieur au 16 novembre, non instruit | seul |
 | ~~Réexporter les départements que `145` a touchés : 01, 14, 27, 42, 54, 55, 62, 77, 78, 91, 95~~ | **Fait le 16 novembre**, rc 0, 913,5 Mo. Le Var (83), la Moselle (57) et la Corse (2B, 20) réexportés pour `146` le 17 novembre (rc 0, 266,4 Mo, 1 h 22 de mur) ; l'Eure (27) réexportée pour Évreux | seul, ~1 h de machine |

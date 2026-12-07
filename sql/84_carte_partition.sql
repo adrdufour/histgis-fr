@@ -103,8 +103,14 @@
 --                    datée garde son bord ;
 --      departage     à égalité, au plus petit polygone puis au plus petit
 --                    atom_id — déterministe, et mesuré à 0,4 km² sur 23 dép. ;
+--      succession    aucun candidat, mais un témoin le couvre : la variante
+--                    ANR écartée valide à la date (`170`), sinon le premier
+--                    polygone ANR postérieur d'un atome présent — celui qui
+--                    l'a reçu (communes réunies avant 1870, sans atome ;
+--                    6 déc. 2026) ;
 --      comblement    aucun candidat, donc un trou interne : au voisin
---                    partageant le plus long bord, itéré jusqu'à épuisement.
+--                    partageant le plus long bord, itéré jusqu'à épuisement
+--                    (un muet seulement s'il n'y a pas d'autre voisin).
 --
 -- 4. LA DISSOLUTION (§ 6). Les limites cantonales sont faites des mêmes arêtes
 --    que les limites communales : elles coïncident sans qu'on l'ait demandé.
@@ -766,6 +772,16 @@ COMMENT ON FUNCTION partition_a_naitre(date, text) IS
 -- fois, une fois dans chaque passe. La ligne « couture entre départements » du
 -- § 7 est exactement l'endroit où cela se lirait — elle a été écrite pour
 -- surveiller le treillis, elle surveille aussi ceci.
+-- Lue par le § (d bis) ; remplie par `170`. Vide, elle ne change rien.
+CREATE TABLE IF NOT EXISTS anr_variante_geom (
+    poly_id  text PRIMARY KEY,
+    atom_id  text NOT NULL,
+    periode  daterange NOT NULL,
+    verdict  text,
+    geom     geometry(MultiPolygon, 2154) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS anr_variante_geom_geom_idx ON anr_variante_geom USING gist (geom);
+
 CREATE FUNCTION partition_un_dep(p_date date, p_dep text)
 RETURNS TABLE (atom_id text, geom geometry(MultiPolygon, 2154),
                source text, motif text, dedans boolean)
@@ -794,6 +810,7 @@ AS $$
 DECLARE
     n_pose  bigint;
     tour    int := 0;
+    fid_max int;
     proches_dep text[];
 BEGIN
     -- Le garde-fou qui manquait. Sans lui, un `NULL` égaré ici rebâtit le
@@ -1015,7 +1032,146 @@ BEGIN
     UPDATE t84_face f SET pid = pris.pid, motif = pris.motif
       FROM pris WHERE pris.fid = f.fid;
 
-    -- (e) Le comblement, itératif. Au voisin partageant le plus long bord.
+    -- (d bis) LA SUCCESSION — 6 décembre 2026, signalé par Adrien (Onet-le-
+    -- Château et Salles-Curan, 12). Une commune RÉUNIE AVANT 1870 n'a pas
+    -- d'atome : ANR la dessine, personne ne la réclame, et son sol est un trou
+    -- du treillis. Le comblement (§ e) le donnait d'un bloc au voisin de plus
+    -- long bord : en 1815, 294 km² de vingt-six communes du Lévézou et du
+    -- Ségala à Salles-Curan (66 km² chez ANR), et les sept communes réunies
+    -- à Onet-le-Château en 1837 (24,7 km²) au muet Sébazac, donc en blanc.
+    -- Mesuré sur toute la France : 8 711 km² en 1815, 980 en 1850
+    -- (`sql/diag/diag_succession.sql`).
+    --
+    -- Le sol orphelin va à l'atome dont un TÉMOIN le couvre, dans cet ordre :
+    --   1. un atome vivant avant un atome que la base rattache avant sa
+    --      naissance ANR (Druelle, posée dès 1815 par `169`) ;
+    --   2. la variante ANR écartée par `82` et valide à la date (`170`) —
+    --      témoin contemporain : Montjaux 0B jusqu'en 1834 contient
+    --      Castelnau-Pégayrols, Sauclières 0A La Couvertoirade ;
+    --   3. le premier polygone ANR POSTÉRIEUR à la date — celui qui l'a reçu
+    --      à la réunion ;
+    --   4. un non-muet avant un muet, puis le plus petit témoin.
+    -- Ce qu'aucun témoin ne couvre reste au comblement.
+    --
+    -- LES TROUS OUVERTS. Un trou qui touche le bord du treillis n'est pas une
+    -- face : `ST_Polygonize` ne ferme que ce qui est fermé. La Couvertoirade
+    -- (Larzac, 63 km² en bordure de l'Hérault) restait ainsi BLANCHE en 1815,
+    -- invisible au comblement comme à toute recette sur les faces. Ce que les
+    -- témoins couvrent hors du treillis y entre donc comme faces orphelines.
+    --
+    -- Les découpes se font sur une grille de 1 cm (`gridSize`, GEOS ≥ 3.9) :
+    -- sans elle, GEOS lève une TopologyException sur les polygones ANR de
+    -- l'Aveyron dès 1815.
+    DROP TABLE IF EXISTS t84_porteur;
+    CREATE TEMP TABLE t84_porteur ON COMMIT DROP AS
+    SELECT DISTINCT ON (s.atom_id) s.atom_id, p.pid, p.source = 'muet' AS muet,
+           s.dedans, false AS nait
+    FROM   t84_src s
+    JOIN   t84_prop p ON p.empreinte = md5(ST_AsBinary(s.geom))
+    ORDER  BY s.atom_id, p.pid;
+
+    INSERT INTO t84_porteur (atom_id, pid, muet, dedans, nait)
+    SELECT n.atom_id,
+           (SELECT max(p.pid) FROM t84_prop p) + row_number() OVER (ORDER BY n.atom_id),
+           false,
+           EXISTS (SELECT 1 FROM membership m
+                   JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
+                   WHERE m.atom_id = n.atom_id AND m.periode @> p_date AND u.dep = p_dep),
+           true
+    FROM   t84_nait n
+    WHERE  NOT EXISTS (SELECT 1 FROM t84_porteur x WHERE x.atom_id = n.atom_id);
+
+    DROP TABLE IF EXISTS t84_temoin;
+    CREATE TEMP TABLE t84_temoin ON COMMIT DROP AS
+    SELECT pt.atom_id, pt.pid, pt.muet, pt.nait, t.des, ST_Area(t.geom) AS aire, t.geom
+    FROM   t84_porteur pt
+    JOIN  (SELECT v.atom_id, DATE '-infinity' AS des, v.geom
+           FROM   anr_variante_geom v WHERE v.periode @> p_date
+           UNION  ALL
+           SELECT g.atom_id, lower(g.periode), g.geom
+           FROM   atom_geom_anr g WHERE lower(g.periode) > p_date) t
+           ON t.atom_id = pt.atom_id
+    WHERE  t.geom && (SELECT ST_Extent(s.geom) FROM t84_src s WHERE s.dedans);
+    CREATE INDEX ON t84_temoin USING gist (geom);
+    ANALYZE t84_temoin;
+
+    -- les trous ouverts : ce que les témoins couvrent hors du treillis
+    SELECT max(fid) INTO fid_max FROM t84_face;
+    INSERT INTO t84_face (fid, geom, pt, pid, motif)
+    SELECT fid_max + row_number() OVER (), d.geom, ST_PointOnSurface(d.geom), NULL, NULL
+    FROM  (SELECT ST_Difference(
+                      ST_UnaryUnion(ST_Collect(t.geom), 0.01),
+                      (SELECT ST_UnaryUnion(ST_Collect(f.geom), 0.01) FROM t84_face f),
+                      0.01) AS g
+           FROM   t84_temoin t) x,
+           LATERAL ST_Dump(ST_CollectionExtract(x.g, 3)) d
+    WHERE  ST_Area(d.geom) > 100;
+
+    SELECT max(fid) INTO fid_max FROM t84_face;
+    DROP TABLE IF EXISTS t84_succ;
+    CREATE TEMP TABLE t84_succ ON COMMIT DROP AS
+    WITH orph AS (SELECT fid, geom FROM t84_face WHERE pid IS NULL),
+    inter AS (
+        SELECT o.fid, t.pid, t.atom_id, t.nait, t.des, t.muet, t.aire,
+               ST_CollectionExtract(ST_Intersection(o.geom, t.geom, 0.01), 3) AS geom
+        FROM   orph o
+        JOIN   t84_temoin t ON t.geom && o.geom AND ST_Intersects(t.geom, o.geom)
+    ),
+    cand AS MATERIALIZED (
+        SELECT i.fid, i.pid, i.geom,
+               row_number() OVER (PARTITION BY i.fid
+                                  ORDER BY i.nait, i.des, i.muet, i.aire, i.atom_id) AS rang
+        FROM   inter i
+        WHERE  ST_Area(i.geom) > 0
+    )
+    SELECT c.fid, c.pid,
+           ST_CollectionExtract(
+               CASE WHEN prev.g IS NULL THEN c.geom
+                    ELSE ST_Difference(c.geom, prev.g, 0.01) END, 3) AS geom
+    FROM   cand c
+    LEFT   JOIN LATERAL (
+           SELECT ST_UnaryUnion(ST_Collect(c2.geom), 0.01) AS g
+           FROM   cand c2 WHERE c2.fid = c.fid AND c2.rang < c.rang) prev ON true;
+    DELETE FROM t84_succ s WHERE ST_IsEmpty(s.geom);
+
+    -- un atome rattaché avant sa naissance ANR n'a pas de polygone : il
+    -- entre au treillis par ce qu'il reçoit, et nulle part ailleurs.
+    INSERT INTO t84_src (atom_id, fraction, dedans, geom, source)
+    SELECT pt.atom_id, false, pt.dedans, x.g, 'succession'
+    FROM   t84_porteur pt
+    JOIN  (SELECT s.pid, ST_Multi(ST_UnaryUnion(ST_Collect(s.geom), 0.01)) AS g
+           FROM t84_succ s GROUP BY s.pid) x ON x.pid = pt.pid
+    WHERE  pt.nait;
+    INSERT INTO t84_prop (pid, empreinte, geom, aire, est_repli, dedans, source)
+    SELECT pt.pid, md5(ST_AsBinary(s.geom)), s.geom, ST_Area(s.geom), false,
+           s.dedans, 'succession'
+    FROM   t84_porteur pt
+    JOIN   t84_src s ON s.atom_id = pt.atom_id AND s.source = 'succession'
+    WHERE  pt.nait;
+
+    INSERT INTO t84_face (fid, geom, pt, pid, motif)
+    SELECT fid_max + row_number() OVER (), d.geom, ST_PointOnSurface(d.geom),
+           x.pid, x.motif
+    FROM  (SELECT s.pid, 'succession' AS motif, s.geom
+           FROM   t84_succ s
+           UNION  ALL
+           -- le reste de la face, que le comblement traitera
+           SELECT NULL, NULL,
+                  ST_CollectionExtract(ST_Difference(o.geom, u.g, 0.01), 3)
+           FROM   t84_face o
+           JOIN  (SELECT s.fid, ST_UnaryUnion(ST_Collect(s.geom), 0.01) AS g
+                  FROM t84_succ s GROUP BY s.fid) u ON u.fid = o.fid
+           WHERE  o.pid IS NULL) x,
+           LATERAL ST_Dump(x.geom) d
+    WHERE  ST_Area(d.geom) > 0;
+
+    DELETE FROM t84_face f
+     WHERE f.fid <= fid_max AND f.pid IS NULL
+       AND f.fid IN (SELECT s.fid FROM t84_succ s);
+
+    -- (e) Le comblement, itératif. Au voisin partageant le plus long bord —
+    -- qui n'est pas un muet quand un autre voisin existe (6 décembre 2026) :
+    -- le muet garde sa place blanche, il n'a pas à l'étendre au sol d'autrui.
     LOOP
         tour := tour + 1;
         WITH orphelin AS (SELECT fid, geom FROM t84_face WHERE pid IS NULL),
@@ -1025,7 +1181,9 @@ BEGIN
             JOIN   t84_face v ON v.pid IS NOT NULL
                              AND v.fid <> o.fid
                              AND ST_Intersects(o.geom, v.geom)
+            JOIN   t84_prop vp ON vp.pid = v.pid
             ORDER  BY o.fid,
+                      vp.source = 'muet',
                       ST_Length(ST_Intersection(ST_Boundary(o.geom),
                                                 ST_Boundary(v.geom))) DESC,
                       v.pid
@@ -1046,6 +1204,7 @@ BEGIN
                ST_Multi(ST_CollectionExtract(
                    ST_UnaryUnion(ST_Collect(f.geom)), 3)) AS g,
                CASE WHEN bool_or(f.motif = 'comblement')   THEN 'comblement'
+                    WHEN bool_or(f.motif = 'succession')   THEN 'succession'
                     WHEN bool_or(f.motif = 'departage')    THEN 'departage'
                     WHEN bool_or(f.motif = 'source_datee') THEN 'source_datee'
                     ELSE 'unique' END AS motif

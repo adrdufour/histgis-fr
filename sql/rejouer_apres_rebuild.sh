@@ -783,6 +783,19 @@ PY
         $PSQL -1 -f "$ICI/99_partition_coupes.sql"
     fi
 
+    # Ajouté le 6 décembre 2026. `170` : les polygones des variantes ANR que
+    # `82` a écartées, que le § (d bis) de `84` lit comme témoins de qui tenait
+    # un sol orphelin (Montjaux 0B avant 1834…). `84` crée la table vide.
+    etape "170 — variantes ANR écartées (témoins de la succession de 84)"
+    L=$($PSQL -Atc "SELECT string_agg(quote_literal(poly_id), ',')
+                      FROM histgis.anr_variante WHERE verdict LIKE 'ecarte%'")
+    ogr2ogr -f PostgreSQL PG:"dbname=histgis" "$ANR_GPKG" geometries_only_processed \
+        -nln histgis.anr_variante_brut -nlt MULTIPOLYGON \
+        -lco GEOMETRY_NAME=geom -lco FID=gid -a_srs EPSG:2154 -overwrite \
+        -where "Poly_ID IN ($L)"
+    $PSQL -1 -f "$ICI/170_anr_variantes_ecartees.sql" > "$RACINE/build/p170.log" 2>&1 \
+        || { echo "  170 refusé — voir build/p170.log" >&2; exit 1; }
+
     # `118` et `119` ICI, après `84` et `99`, et non dans le bloc de la Seine :
     # leur recette (§ 5) appelle `carte_partition_atome` / `carte_partition`,
     # que `84` définit. Ajoutés le 18 octobre et joués à la main après tout le
@@ -1273,6 +1286,19 @@ etape "167 — villes, lot 5"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/167_villes_lot_5.sql" > "$RACINE/build/p167.log" 2>&1 \
     || { echo "  167 refusé — voir build/p167.log" >&2; exit 1; }
+
+# Ajouté le 6 décembre 2026. `168` : Sébrazac (1815-1870) et Sébazac
+# (1815-1820), muets avant 1870 ; `169` : Druelle et Combrimont rattachés
+# avant leur naissance ANR, comme successeurs de communes sans atome.
+# Après `167`.
+etape "168 — Sébrazac et Sébazac avant 1870"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/168_aveyron_sebrazac_sebazac_avant_1870.sql" > "$RACINE/build/p168.log" 2>&1 \
+    || { echo "  168 refusé — voir build/p168.log" >&2; exit 1; }
+etape "169 — successeurs avant leur naissance ANR"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/169_successeurs_avant_naissance.sql" > "$RACINE/build/p169.log" 2>&1 \
+    || { echo "  169 refusé — voir build/p169.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit

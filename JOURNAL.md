@@ -12325,3 +12325,76 @@ Montanay), du 30 décembre 1967 et du 22 février 1968 (loi 67-1205, décret
 1919). Non lus à cette date. Manquent encore : JO du 22 août 1960 (Nord),
 loi de juillet 1910 (Maubeuge), actes lyonnais de 1843 à 1914, décret du
 12 août 1964 (Lyon V/VI), et les PDF de 1962.
+
+## 6 décembre 2026 — Onet-le-Château, Sébrazac, Salles-Curan : le sol des communes sans atome
+
+Signalé par Adrien : Onet-le-Château et Sébrazac ne s'affichent pas, Salles-Curan
+est faux en 1815. Trois défauts distincts, dont un général.
+
+**1. Le sol des communes réunies avant 1870 (`84`, général).** La trame est celle
+de 1870 : une commune réunie avant n'a pas d'atome. ANR la dessine, personne ne
+la réclame, son sol est un trou du treillis, et le comblement (§ e) le donnait
+d'un bloc au voisin de plus long bord. En 1815, Salles-Curan recevait ainsi
+294 km² de vingt-six communes du Lévézou et du Ségala (360 km² au lieu de 66) ;
+les sept communes réunies à Onet-le-Château en 1837 (Saint-Mayme, Le
+Causse-d'Is, Limoux, Vabre, Cabaniols, Floirac, Puech-Baurès, 24,7 km²)
+allaient au muet Sébazac, donc en blanc. Nouveau § (d bis) de
+`partition_un_dep`, la **succession** : une face que personne ne réclame va à
+l'atome dont un témoin la couvre — la variante ANR écartée par `82` et valide à
+la date (`170`, témoin contemporain), sinon le premier polygone ANR postérieur
+(celui qui a reçu le sol à la réunion) ; un atome vivant avant un atome
+rattaché avant sa naissance ANR, un non-muet avant un muet. Ce qu'aucun témoin
+ne couvre reste au comblement, qui ne donne plus à un muet quand un autre
+voisin existe.
+
+Deux trappes trouvées en chemin. *Les trous ouverts* : un trou qui touche le
+bord du treillis n'est pas une face (`ST_Polygonize` ne ferme que ce qui est
+fermé) ; La Couvertoirade (Larzac, 63 km², au bord de l'Hérault) était blanche
+en 1815, invisible au comblement comme à toute recette sur les faces. Ce que
+les témoins couvrent hors du treillis y entre désormais. *Les variantes* :
+La Couvertoirade (1834), Castelnau-Pégayrols (1834) et Saint-Salvadou (1842)
+ne sont pas des réunions mais des filles, que la variante écartée de leur mère
+contient (Sauclières 0A, Montjaux 0B, Vabre-Tizac 0A) : leur sol va à la mère
+(règle du 16 novembre). `170` charge les 57 variantes écartées dont l'`id_com`
+est un atome (`anr_variante_geom`, par `ogr2ogr`, moins d'une seconde). Les
+découpes se font sur une grille de 1 cm : sans elle, GEOS lève une
+TopologyException sur l'Aveyron dès 1815.
+
+Mesure nationale (`sql/diag/diag_succession.sql`, 96 départements, 1815 et
+1850, 5 min 30 en 6 processus) : **9 129 km² rendus par succession en 1815,
+1 015 en 1850**, partout ; l'Aveyron en tête (1 745 km²), puis la
+Seine-Inférieure (578), le Gers (573), l'Orne (297), le Lot-et-Garonne (290).
+Restent au comblement 15 km² sans successeur (liserés) et 295 km² dont le
+successeur n'est pas rattaché : des fractions rendues à leur propre commune
+(Arles, Avignon…) et Flipou (signalé à ANR).
+
+**2. Les muets d'avant 1870 (`168`, Aveyron seulement).** Sébrazac a deux
+atomes : 39194 (Vérières, Estaing 1870-1882, sans polygone ANR) et 35797
+(dès 1882). `107` ne remonte que les atomes vivants en 1870 dont il connaît la
+naissance : personne ne portait la commune de 1815 à 1869. Sébazac (10075)
+n'était rattaché qu'après la réunion de 1820, Concourès seule portant la
+commune avant. 35797 reçoit Estaing et la chaîne de circonscriptions de 10458
+de 1815 à 1870 ; 10075, ce que porte Concourès de 1815 à 1820. Mesuré sur toute
+la France : hors cas voulus (Montbéliard avant 1820, arrondissement de Briey
+mosellan, est lyonnais avant 1852, Savoie et Nice) et déjà listés (L'Aubépin,
+La Salvetat-Belmontet, Roches-Prémarie-Andillé), ce sont les deux seuls.
+
+**3. Les successeurs nés tard (`169`).** Druelle « naît » chez ANR en 1837 de la
+réunion d'Ampiac, d'Is-Bonnecombe et de leurs voisines, aucune avec un atome :
+`107` la posait de 1837 seulement, et son sol (35,6 km²) allait à Onet. Même
+chose pour Combrimont (Vosges, ex-Bonnipaire, 1848). Les deux reçoivent leur
+canton de naissance et les circonscriptions d'un témoin du canton dès 1815, et
+la succession les dessine sur le sol de leurs prédécesseurs.
+
+Aveyron au 1er décembre 1815 après coup : Onet-le-Château 40,2 km² (ANR 1837 :
+40,2), Druelle 35,6, Salles-Curan 100,5 (66 propres, Les Canabières et une part
+de Curan réunies en 1834), Sauclières 101,5, Sébrazac 25,2, Sébazac 17,6 ;
+emprise 8 748 km², aucune superposition. La partition de l'Aveyron en 1815
+prend 22 s.
+Aveyron (12) réexporté : `/usr/bin/python3 cartes/export_web.py 12 --partition
+--role histgis_carte --jobs 6`, log `build/export_12_2026-12-06.log`, code 0,
+aucune erreur, 2 547 s. Deux faux départs : la première passe a échoué sur
+« permission denied for table anr_variante_geom » (le droit de `histgis_carte`
+est désormais donné par `170`) ; la deuxième a attendu 30 min un verrou de
+`coupe_ville_ancre` tenu par un `98` joué en `-1` pour Nice. Les 95 autres
+départements restent à réexporter (`RESTE_A_FAIRE.md` § 0 bis).
