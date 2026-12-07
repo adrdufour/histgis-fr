@@ -269,7 +269,13 @@ class FauxCurseur:
 
     def execute(self, sql, params=None):
         p = params or {}
-        if "FROM   om_atom a\nWHERE  a.dep" in sql:            # SQL_OM_ATOMES
+        if "string_agg(DISTINCT g.source" in sql:              # SQL_OM_TRAME
+            # Ajouté le 7 décembre 2026 : l'export lit la trame du territoire
+            # (`geofla2015`, `ispf2021`, `gnc2024`) au lieu de la supposer.
+            # Sans cette branche, le mannequin rendait une géométrie, et le
+            # banc échouait sur « la trame GEOFLA 2015 » depuis novembre.
+            self.reponse = [("geofla2015",)]
+        elif "FROM   om_atom a\nWHERE  a.dep" in sql:          # SQL_OM_ATOMES
             self.reponse = [(c, c, None, False, c.endswith("9"), f"Commune {c}",
                              False) for c in self.communes]
         elif "om_atom_geom g" in sql and "ST_PointOnSurface" in sql:

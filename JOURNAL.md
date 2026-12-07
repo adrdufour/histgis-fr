@@ -12544,3 +12544,33 @@ vides (194 « coexistent », 33 « canton nommé introuvable », 5 « identité 
 désormais à son § 1 (« membership_unit_fk », `13-06@1958`) : il défait son passage
 précédent, dont une unité sert depuis à des passes plus récentes. Rien n'est écrit
 (transaction annulée) ; dans la chaîne complète il passe à son rang.
+
+## 7 décembre 2026 (nuit) — séries closes, doublons de villes, banc de l'export
+
+**Réexport national lancé** (89 départements métropolitains hors 06, 12, 38, 54, 59, 63, 79,
+84, déjà refaits) : `/usr/bin/python3 cartes/export_web.py <liste> --partition --role
+histgis_carte --jobs 6`, log `build/export_national_2026-12-07.log`. Les fichiers des
+départements demandés sont effacés au départ : la carte locale est incomplète jusqu'à la fin.
+
+**Séries closes avant 1999** (`sql/diag/diag_series_closes.sql`, nouveau, lecture seule ;
+`build/diag/series_closes_2026-12-07.log`). Atomes entiers dont la série de cantons finit
+dans ]1941, 1999[ : 1 410 avec la commune (fusion), 70 après la fin d'ANR (report), 184 relayés
+par leurs fractions, **19 villes sans canton entre l'atome entier et ses fractions**, 2 sans
+relais (33057 ; Thouars, dont les fractions sont sur l'atome 16608, mort en 1885). Liste au § 8
+de `RESTE_A_FAIRE.md`. Une première version comparait la date de début des fractions et
+prenait pour des trous des villes dont les fractions couraient depuis 1941 : Carpentras,
+Lunéville, Bailleul, Vienne… étaient en fait des DOUBLONS.
+
+**`173_doublons_atome_entier.sql`**. L'atome entier d'une ville rattaché en même temps que ses
+fractions (le geste de `144` et `167`, généralisé) : retiré les jours où AU MOINS DEUX fractions
+ANCRÉES (`coupe_ville_ancre`) sont posées au même niveau, gardé ailleurs. 36 villes, 45
+périodes retirées (8 de canton, 37 de circonscription), 6 morceaux gardés ; recette vide.
+La première version à blanc comptait toutes les fractions et aurait retiré la commune entière
+de petites communes rurales (Aurimont, Bénouville, Bouligneux…) au profit de « fractions » de
+1968-1973 que `c68` a créées sur des lignes du recensement mal rangées. Ces 76 communes à
+fractions sans ancre (59 par `c68`) sont au § 4 du diagnostic. Départements touchés, à
+réexporter après la passe nationale : 13 35 38 40 43 45 46 49 50 54 59 64 71 84 91 92 93 94 95.
+
+**Banc de l'export** (`cartes/banc_export_web.py`) : l'échec du § 8 venait du faux curseur,
+qui ne connaissait pas `SQL_OM_TRAME` (l'export lit la trame d'outre-mer au lieu de la
+supposer) et rendait une géométrie. Branche ajoutée : le banc passe en entier.

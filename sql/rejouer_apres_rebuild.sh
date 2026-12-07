@@ -1317,6 +1317,15 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/172_montceau_circo_1958.sql" > "$RACINE/build/p172.log" 2>&1 \
     || { echo "  172 refusé — voir build/p172.log" >&2; exit 1; }
 
+# Ajouté le 7 décembre 2026. `173` : l'atome entier d'une ville découpée retiré
+# là où deux de ses fractions ancrées sont déjà rattachées au même niveau
+# (le geste de `144` et `167`, généralisé). Après `172`, et après toute passe
+# qui pose des fractions ou des ancres : il mesure ce qui est en base.
+etape "173 — doublons atome entier / fractions"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/173_doublons_atome_entier.sql" > "$RACINE/build/p173.log" 2>&1 \
+    || { echo "  173 refusé — voir build/p173.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
