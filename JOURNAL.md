@@ -12574,3 +12574,12 @@ réexporter après la passe nationale : 13 35 38 40 43 45 46 49 50 54 59 64 71 8
 **Banc de l'export** (`cartes/banc_export_web.py`) : l'échec du § 8 venait du faux curseur,
 qui ne connaissait pas `SQL_OM_TRAME` (l'export lit la trame d'outre-mer au lieu de la
 supposer) et rendait une géométrie. Branche ajoutée : le banc passe en entier.
+
+**`174_fausses_fractions_c68.sql`**. Les fractions que `c68` a créées pour des communes sans
+aucune ancre de coupe (59 communes, moins Bagnolet et Sélestat, vraies villes à tracer) sont
+retirées là où la commune entière est rattachée au même niveau sur toute leur période :
+321 appartenances (204 de canton, 117 de circonscription) sur 54 communes. Dans 96 cas sur
+204, la fraction portait un autre canton que la commune entière : c'était la ligne mal rangée.
+Restent trois communes que la commune entière ne couvre pas (11333, 13094, 13837). Départements
+touchés : 01 02 03 08 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 32 33 35 37 38 44 45 50 52
+55 56 57 59 60 62 63 64 66 79 81 83 86 88 89.

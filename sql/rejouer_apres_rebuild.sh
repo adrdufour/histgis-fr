@@ -1326,6 +1326,14 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/173_doublons_atome_entier.sql" > "$RACINE/build/p173.log" 2>&1 \
     || { echo "  173 refusé — voir build/p173.log" >&2; exit 1; }
 
+# Ajouté le 7 décembre 2026. `174` : les fractions de communes rurales que `c68`
+# a créées sur des lignes du recensement de 1968 mal rangées, retirées là où la
+# commune entière est déjà rattachée. Après `173`.
+etape "174 — fausses fractions de c68"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/174_fausses_fractions_c68.sql" > "$RACINE/build/p174.log" 2>&1 \
+    || { echo "  174 refusé — voir build/p174.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
