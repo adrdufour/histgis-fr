@@ -176,6 +176,9 @@ def main():
                          "(Chambéry 1961-1973 : Bissy et Chambéry-le-Vieux, restés dans La "
                          "Motte-Servolex) ; ils ne seront pas tirés, et la note doit le dire")
     ap.add_argument("--ecrire", action="store_true")
+    ap.add_argument("--sans-rejouer", action="store_true",
+                    help="avec --ecrire : écrit les CSV sans jouer 98 (plusieurs villes de suite, "
+                         "98 joué une fois à la fin à la main)")
     a = ap.parse_args()
 
     n = len(a.wkt)
@@ -369,6 +372,9 @@ def main():
         w = csv.writer(f); w.writerow(hdr); w.writerows(corps)
     print(f"\nécrit : {', '.join(cids)} dans {LIGNES.name}, {len(ancres)} ancre(s) dans {ANCRES.name}")
 
+    if a.sans_rejouer:
+        print("98 non joué (--sans-rejouer) : psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql")
+        return
     r = subprocess.run(["psql", "-d", "histgis", "-1", "-v", "appliquer=1",
                         "-f", str(RACINE / "sql" / "98_coupe_ville.sql")],
                        cwd=RACINE, capture_output=True, text=True)

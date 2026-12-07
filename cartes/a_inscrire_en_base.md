@@ -2283,9 +2283,10 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   - décret n° 85-143 du 31 janvier 1985 (JO du 1er février 1985, p. 1378 ;
     `jorf_txt/JORF_19850201_27_col.txt`), art. 1er et 2 : nouvelles limites de Nice-I, II, III ;
     l'est de l'avenue Sainte-Marguerite passe de Nice-XIV à Nice-X ;
-  - décret du 19 janvier 1955 (JO du 21 janvier 1955, p. 807) : six cantons — NON LU (Légifrance
-    refuse la lecture automatique) ; loi du 7 février 1919 (JO du 9 février 1919, p. 1498 ;
-    https://gallica.bnf.fr/ark:/12148/bpt6k6361179m/f2.item) — NON LUE (Gallica) ; décret impérial
+  - décret du 19 janvier 1955 (JO du 21 janvier 1955, p. 807) : six cantons — **LU le 6 décembre
+    2026** (PDF déposé par Adrien), texte dans `cartes/sorties/decoupe_nice/decret_1955_01_19_jo_p807.txt` ;
+    loi du 7 février 1919 (JO du 9 février 1919, Gallica `bpt6k6361179m`, vue 4) — **LUE le 6 décembre
+    2026** sur l'image, `cartes/sorties/decoupe_nice/loi_1919_02_07_jo.txt` ; décret impérial
     n° 8364 du 24 octobre 1860 (Bulletin des lois, 11e série, t. XVI, p. 960) — non lu.
 - **Base** :
   - aucune fraction de Nice n'a de canton du 1973-09-23 au 1998-03-15 ; rien non plus de 1941 à
@@ -2311,9 +2312,12 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     les communes de banlieue ne confirment que le XIII (0643) ;
   - lignes tracées par un plus court chemin PostGIS écrit pour Nice (hors dépôt), `trace_mixte()`
     rendant des lignes non simples ; rapport de chaque ligne dans sa note.
-- **Tracé mais NON écrit** : 1919-1941 (5 lignes, conforme à blanc au 1930-01-01, Nice-1 56,7 ha,
-  Nice-2 869,4, Nice-3 1 160,0, Nice-4 5 293,5). Le texte vient des pages Wikipédia « Canton de
-  Nice-1 » à « -4 », pas du JO : à confronter au JO du 9 février 1919 avant d'écrire.
+- **Écrit le 6 décembre 2026** : 1919-1941, cinq lignes `06088-1919-*` (paillon_bas, paillon,
+  spine19, gairaut, vieuxnice), ancres datées, conforme au 1930-01-01 (Nice-1 56,7 ha, Nice-2 869,4,
+  Nice-3 1 160,0, Nice-4 5 293,5). La loi du 7 février 1919, lue au JO ce jour, dit mot pour mot ce
+  que disaient les pages Wikipédia. Restent à voir sur le plan : la place Bellevue prise pour la
+  place Guynemer, et le chemin de grande communication n° 14 pris par l'avenue du Ray puis
+  l'avenue de Gairaut et le chemin de la Serena (le décret de 1955 suit la même suite de voies).
 - **À vérifier sur les plans des décrets** : le partage parc Liserb (VI) / Liserb supérieur (VII)
   à Cimiez, une trentaine d'hectares ; la part de Nice dans Nice-XIII, dont le texte ne donne
   aucune limite (257,7 ha : l'Ariane, l'hôpital Sainte-Marie, la bande route de Levens – Paillon) ;
@@ -2321,6 +2325,20 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   l'avenue des Arènes à Nice-III selon le texte de 1982 recopié de 1955) ; l'avenue du
   Petit-Piol, introuvable (248 m en ligne droite, environ 3 ha).
 - **Reste à tracer** : 1860-1919 (Est / Ouest) et 1955-1973 (six cantons), faute de texte.
+- **6 décembre 2026, textes lus** :
+  - **1919** : le JO dit mot pour mot ce que disaient les pages Wikipédia (Nice-1 : rive gauche du
+    Paillon, rue en face du pont Garibaldi, place Garibaldi, rue Ségurane, place Bellevue, quai du Midi ;
+    Nice-2 : le reste de la rive gauche et La Trinité-Victor ; Nice-3 : nord-est de la rive droite,
+    place Masséna, avenues de la Gare, Malausséna, Borriglione, GC 14, Falicon et Saint-André ;
+    Nice-4 : le reste de la rive droite). Rien n'empêche plus d'écrire les 5 lignes 1919-1941 déjà
+    tracées (`cmd_1919.sh`). Art. 2 : La Trinité-Victor rattachée à la justice de paix Est.
+  - **1955** : texte complet, six cantons, chacun par rues et numéros (pairs / impairs), canton 6
+    compris (la mer, boulevard Gambetta impairs, boulevard de Cessole impairs, avenue de
+    Saint-Sylvestre 2-26 et 21 à la fin, avenue du Ray 64-50, place Fontaine-du-Temple impairs, avenue
+    et chemin de Gairaut impairs, côté gauche jusqu'à la limite de la commune, à l'ouest le Var). Le
+    canton 5 prend La Trinité-Victor, Falicon et Saint-André. Plan annexé en teintes (2 rose, 3 jaune,
+    4 vert, 5 bleu, 6 mauve). **Traçable** ; il faut pour l'écrire que la base ait six unités de 1955
+    à 1973 (elle garde les quatre de 1919) : création d'unités, décision d'Adrien.
 
 ---
 
@@ -2331,10 +2349,32 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   t. XVI, p. 960), connu seulement par les pages Wikipédia « Canton de Nice-Est / Nice-Ouest » :
   Nice-Est rive gauche du Paillon, Nice-Ouest rive droite avec Saint-André, Falicon, La Trinité.
 - **Base** : `24984#0614` (Est) et `#0615` (Ouest) de 1860 à 1919 ; La Trinité sous 0615.
-- **À vérifier** : le texte du décret (Gallica ou Bulletin des lois), avant d'écrire.
+- **À vérifier** : le texte du décret (Gallica ou Bulletin des lois), avant d'écrire. La loi de 1919
+  (lue le 6 décembre 2026) dit « les deux cantons actuels de Nice Est et de Nice Ouest » et donne
+  La Trinité-Victor à la justice de paix Est en 1919 : ce qui ne dit rien de 1860, mais rend
+  vraisemblable une Trinité à l'Ouest avant 1919, comme la base.
 - **Tracé, non écrit** : `cartes/sorties/decoupe_nice/wkt/paillon_1860.wkt` (paillon_bas +
   paillon de 1919, 5 989 m), commande `cmd_1860.sh`, note `notes/1860_paillon.txt` ;
   conforme à blanc au 1900-06-01 (Est 926 ha, Ouest 6 454 ha).
+
+## Rillieux-la-Pape (69286) et Sathonay (69292, 69293)
+
+### 275. Le canton de Rillieux naît le 12 avril 1969, pas le 31 décembre 1967
+
+- **Source** : décret du 12 avril 1969 portant modification de limites cantonales et création d'un canton dans le
+  département du Rhône (JO du 19 avril 1969, p. 3861 ; PDF déposé par Adrien le 6 décembre 2026, lu ce jour) :
+  « les communes de Genay et Montanay sont rattachées au canton de Neuville-sur-Saône (arrondissement de Lyon). Il est
+  créé un canton groupant les communes de Crépieux-la-Pape, Rillieux, Sathonay-Camp, Sathonay-Village (arrondissement de
+  Lyon). Le chef-lieu de ce canton est fixé à Rillieux. » Rien sur les circonscriptions. La loi 67-1205 et le décret
+  68-168 (déjà lus le 29 novembre) ne créent aucun canton.
+- **Base** (lecture du 6 décembre) : Genay (`15247`) et Montanay (`23116`) à Trévoux (0134) jusqu'au 1969-04-20 puis à
+  Neuville-sur-Saône (6925) : juste. Mais Rillieux (`29181`, Crépieux compris), Sathonay-Camp (`35434`) et
+  Sathonay-Village (`35431`) sont à Rillieux-la-Pape (6939) **dès le 1967-12-31**, venant de Montluel (0120) et de
+  Trévoux (0134).
+- **À inscrire** : 6939 pour ces trois atomes à partir du 1969-04-20 seulement ; du 1967-12-31 au 1969-04-20, les
+  laisser dans leur canton de l'Ain (Montluel pour `29181`, Trévoux pour les deux Sathonay), comme la base le fait
+  déjà pour Genay et Montanay. Circonscriptions : Genay et Montanay passent en 69-07@1958 au 1969-04-20, les trois
+  autres restent en 01-03@1958 jusqu'en 1973 ; l'incohérence n'est tranchée par aucun des trois textes.
 
 ## Fait
 
@@ -4364,6 +4404,29 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   POINT(912800 6457900). Le sud de la commune (aérodrome, Villeneuve) n'a aucune voie listée : le Nord y va jusqu'au bord,
   environ 194 ha qu'un Voronoi des voies partagerait entre Est et Sud. La loi du 14 avril 1891 (Bulletin des lois 1891,
   1er semestre, p. 541, Gallica `bpt6k2147845/f575`) trancherait : non lue. Fichiers : `cartes/sorties/decoupe_grenoble/avant1973/`.
+- **Loi du 14 avril 1891 lue le 6 décembre 2026** (PDF déposé par Adrien, collationné sur l'image ;
+  `cartes/sorties/decoupe_grenoble/loi_1891_04_14.txt`). Elle décrit les trois cantons :
+  - **Sud / Nord** : « l'axe du boulevard Gambetta et du chemin d'Echirolles », de l'Isère à la limite
+    de la commune. Le Sud est à l'ouest (Drac, Isère, limite de la commune).
+  - **Nord / Est** : ligne intérieure des remparts du fort, montée de Chalemont, pont suspendu, rues de
+    Lionne et Renauldon, partie est de la place aux Herbes, rue Barnave (côté est) jusqu'à la rue
+    Sainte-Claire, rue et place Sainte-Claire, rue Pertusière, rue du Lycée (entre Pertusière et
+    Général-Marchand), rue Général-Marchand, place de la Constitution (côté division militaire et côté
+    est), rue Haxo, boulevard des Alpes jusqu'à la porte, route d'Eybens.
+  - Le Nord est « au sud [limité] par limite de la commune », l'Est par les limites de Saint-Martin-d'Hères,
+    d'Eybens et d'Échirolles : **le Nord descend bien jusqu'à la limite sud**, entre le chemin
+    d'Échirolles et la route d'Eybens. Les 194 ha du sud sont tranchés : à l'ouest du chemin
+    d'Échirolles au Sud, entre les deux au Nord, à l'est de la route d'Eybens à l'Est.
+  - **Confronté le 7 décembre 2026** : `38185-1891-ne` suit la loi rue par rue (rues Barnave, Pierre-Duclot
+    = Sainte-Claire, Alphand = Pertusière, bout de la rue Raoul-Blanchard = rue du Lycée, Général-Marchand,
+    place de Verdun, Haxo, boulevard Jean-Pain = des Alpes, avenue Jean-Perrot = route d'Eybens) : gardée,
+    note réécrite, source `texte`. `38185-1891-ns` quittait le boulevard Gambetta à la rue Hoche pour la
+    rue Henri-Ding (ex rue d'Échirolles) : **réécrite** sur l'axe du boulevard jusqu'à son bout (place
+    Gustave-Rivet), puis la rue de Stalingrad ; 2,81 ha passent du Sud au Nord (Sud 971,1 ha, Nord
+    459,4, Est 410,4). La liste des archives, qui met la rue Hoche au Sud, contredit la loi ici.
+  - **Reste ouvert** : la loi nomme Échirolles parmi les voisines de l'Est, mais l'avenue Jean-Perrot
+    atteint la limite d'Eybens à 1 258 m du point triple Eybens / Échirolles ; le plan annexé à la loi
+    trancherait. Et 1815-1891 (l'an X, avec l'enceinte) reste à tracer.
 - **Constat** : Eybens (13370) n'a aucun canton du 1955-01-01 au 1985-03-10 (Grenoble-Sud jusqu'en 1955).
 
 ---

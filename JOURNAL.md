@@ -12326,6 +12326,38 @@ Montanay), du 30 décembre 1967 et du 22 février 1968 (loi 67-1205, décret
 loi de juillet 1910 (Maubeuge), actes lyonnais de 1843 à 1914, décret du
 12 août 1964 (Lyon V/VI), et les PDF de 1962.
 
+## 6 décembre 2026 (soir) — lecture des téléchargements
+
+Les huit PDF déposés par Adrien dans `sources/` sont lus. Textes recopiés à
+côté des découpages (hors dépôt) ; constats dans `cartes/a_inscrire_en_base.md`.
+
+- **Rillieux, décret du 12 avril 1969** (JO du 19 avril, p. 3861) : Genay et
+  Montanay à Neuville-sur-Saône ; création d'un canton (Crépieux-la-Pape,
+  Rillieux, Sathonay-Camp, Sathonay-Village), chef-lieu Rillieux. La base pose
+  ce canton (6939) dès le 1967-12-31 pour Rillieux et les deux Sathonay : à
+  reculer au 1969-04-20 (`a_inscrire` n° 275, non inscrit). Les JO du
+  30 décembre 1967 et du 22 février 1968 étaient déjà dans `jorf_txt` (lus le
+  29 novembre).
+- **Nice, loi du 7 février 1919** (JO du 9 février, lu sur l'image) : identique
+  au texte de Wikipédia ; les lignes 1919-1941 déjà tracées peuvent être écrites.
+- **Nice, décret du 19 janvier 1955** (JO du 21 janvier, p. 807) : les six
+  cantons par rues et numéros, canton 6 compris ; il faut six unités de 1955 à
+  1973 dans la base (elle en a quatre).
+- **Grenoble, loi du 14 avril 1891** (Bulletin des lois n° 1400, p. 541,
+  collationnée sur l'image) : Sud / Nord par l'axe du boulevard Gambetta et du
+  chemin d'Échirolles, Nord / Est par une ligne de rues jusqu'au boulevard des
+  Alpes et à la route d'Eybens ; le Nord touche la limite sud de la commune.
+  Les lignes du 30 novembre (liste des voies des archives) sont à confronter :
+  `38185-1891-ns` fait un détour par la rue Hoche.
+- **Lunéville, ordonnance du 28 décembre 1825**, art. 4 : limite Nord /
+  Sud-Est par la Vezouze, le canal du château, la grande rue, les rues
+  Renaudon et de l'Orangerie, le chemin des Fours et la route de Blâmont.
+  L'an X (Rondonneau) décrit une autre ligne en noms révolutionnaires.
+- **Bayonne, loi du 25 avril 1895** : Biarritz détachée du canton Nord-Ouest,
+  sans effet dans la ville. L'an X des Basses-Pyrénées n'est pas dans
+  Rondonneau t. 8 ; la source de la coupe de Bayonne reste à trouver
+  (réunion de Saint-Esprit en 1857).
+
 ## 6 décembre 2026 — Onet-le-Château, Sébrazac, Salles-Curan : le sol des communes sans atome
 
 Signalé par Adrien : Onet-le-Château et Sébrazac ne s'affichent pas, Salles-Curan
@@ -12398,3 +12430,70 @@ aucune erreur, 2 547 s. Deux faux départs : la première passe a échoué sur
 est désormais donné par `170`) ; la deuxième a attendu 30 min un verrou de
 `coupe_ville_ancre` tenu par un `98` joué en `-1` pour Nice. Les 95 autres
 départements restent à réexporter (`RESTE_A_FAIRE.md` § 0 bis).
+
+## 7 décembre 2026 — Nice 1919-1941 écrit ; Grenoble 1891 confronté à la loi
+
+- **Nice** : les cinq lignes du régime de 1919 (`06088-1919-*`, tracées en
+  octobre sur la transcription de Wikipédia) sont écrites, notes citant le JO
+  du 9 février 1919 lu le 6 décembre. Conforme au 1930-01-01 : Nice-1 56,7 ha,
+  Nice-2 869,4, Nice-3 1 160,0, Nice-4 5 293,5. Le décret de 1955 appuie la
+  lecture du chemin de grande communication n° 14 (avenue du Ray, avenue de
+  Gairaut). Log : `cartes/sorties/decoupe_nice/ecriture_1919.log`.
+- **Grenoble** : la ligne Nord / Est du 30 novembre suit la loi du 14 avril
+  1891 rue par rue (Barnave, Sainte-Claire = Pierre-Duclot, Pertusière =
+  Alphand, rue du Lycée = bout de la rue Raoul-Blanchard, Général-Marchand,
+  Constitution = Verdun, Haxo, boulevard des Alpes = Jean-Pain, route d'Eybens
+  = avenue Jean-Perrot) : géométrie gardée, note réécrite. La ligne Nord / Sud
+  passait par les rues Hoche et Henri-Ding ; elle suit maintenant l'axe du
+  boulevard Gambetta jusqu'à la place Gustave-Rivet, puis la rue de Stalingrad
+  (2,81 ha du Sud au Nord). Sud 971,1 ha, Nord 459,4, Est 410,4. Les deux
+  lignes passent en source `texte`. Reste ouvert : la loi nomme Échirolles
+  parmi les voisines de l'Est, que l'avenue Jean-Perrot n'atteint pas (plan
+  annexé à voir). Anciennes notes et WKT gardés (`*_30nov.txt`, `NS_s.wkt`) ;
+  image `cartes/sorties/decoupe_grenoble/avant1973/ns_loi1891_gambetta.png`.
+- Tableau des villes régénéré (326 villes, 249 faites, 51 partielles). Alpes-Maritimes
+  (06) et Isère (38) réexportés : `/usr/bin/python3 cartes/export_web.py 06 38
+  --partition --role histgis_carte --jobs 6`, log `build/export_06_38_2026-12-07.log`,
+  code 0, aucune erreur.
+
+## 7 décembre 2026 (suite) — six villes de l'an X et de 1825 écrites
+
+Textes trouvés la veille (Rondonneau t. 8, ordonnance de Lunéville) ; tracés
+dans la BD TOPO, contrôlés par la population IRIS 2012 répartie au prorata des
+logements contre les fractions légales 2011. Travail dans
+`cartes/sorties/decoupe_anx/` (scripts `t_*.py`, WKT, notes, `pop.sql`).
+
+- **Hazebrouck** (`59295-1801`) : rue d'Aire, place, rue de Bailleul, route de
+  Borre ; la D642 sortait de la commune. Sud 30,3 % contre 38,9 % légal : l'IRIS 4
+  est à cheval sur la rue d'Aire.
+- **Bailleul** (`59043-1801`) : par la rue de Cassel, de bord à bord sur la D933 ;
+  Nord-Est 33,2 % contre 33,7 % (Steenvoorde : 28,6 %).
+- **Carpentras** (`84031-1801`) : portes de Monteux et de Mazan ; Nord 52,3 % / 51,2 %.
+  L'ancien chemin de Mazan vient avant la route : dans l'autre ordre la ligne
+  n'était pas simple.
+- **Lunéville** (`54329-1825`) : la Vezouze se jette dans la Meurthe au point
+  triple Vitrimont / Rehainviller, la ligne part donc du bord ; grande rue =
+  rue de la République, Renaudon = Banaudon, chemin des Fours = rue
+  Villebois-Mareuil ; Nord 32,7 % / 32,8 %. Mêmes ancres pour 9914/9915 et
+  5417/5418 : deux passes de `pose_coupe.py`, une par régime de codes (il
+  compte toutes les ancres données à la date d'essai).
+- **Saint-Maixent** (`79270-1801`) : le prolongement nord décide la population —
+  tout droit 58,2 %, par la D611 et la D24 68,5 % contre 67,9 % ; au sud, la
+  Sèvre empêche d'atteindre le point triple Azay / Saint-Martin sans longer le
+  bord : rue de Piozay jusqu'au bord.
+- **Riom** (`63300-1801`) : écrit avec un doute. Le texte va du faubourg de
+  Clermont (au point triple Châteaugay / Ménétrol) au bout du faubourg de
+  Layat ; prolongé par la route de Paris, l'Est a 45,3 % contre 39,9 % légal
+  (vers Enval / Châtel-Guyon, comme le voudraient les communes rurales : 51,1 %).
+
+`pose_coupe.py` prend `--sans-rejouer` : écrire plusieurs villes de suite et
+jouer `98` une seule fois. Restent sans tracé : Toul, Avesnes, Le Quesnoy,
+Dourdan (listes de rues et hameaux de l'an X, concordance des anciens noms à
+faire) et Castelsarrasin (le texte de 1973 ne ferme pas de périmètre).
+
+`98` joué une fois sous `appliquer` : 313 villes conformes, aucune erreur ;
+`carte_coupe_ville` vérifiée en 1850 et en 1990 pour les six villes. Tableau
+régénéré (326 villes, 254 faites, 52 partielles). Départements 54, 59, 63, 79 et
+84 réexportés (`export_web.py … --partition --role histgis_carte --jobs 6`, log
+`build/export_54_59_63_79_84_2026-12-07.log`, code 0, aucune erreur). Tables
+`public.anx_*` supprimées.

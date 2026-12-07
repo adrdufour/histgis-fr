@@ -230,6 +230,15 @@ le compte rendu comme questions ; une ligne se réécrit. Si la session refuse u
 imprime la ligne de recette de la ville : **lire la recette, pas le code de retour** — une ligne
 qui ne ferme pas rend zéro comme une ligne juste.
 
+**Plusieurs villes d'affilée** (7 décembre 2026) : `--ecrire --sans-rejouer` écrit les CSV
+sans jouer `98` ; jouer `98` une fois à la fin (`psql -d histgis -1 -v appliquer=1 -f
+sql/98_coupe_ville.sql`, en arrière-plan) et lire la recette de chaque ville. **Une fraction qui
+change de code** (Lunéville : 9914/9915 jusqu'en 1871, puis 5417/5418) : `pose_coupe.py` compte
+toutes les ancres données à la date d'essai ; passer deux fois, une par régime de codes, avec
+la même ligne et la même `--coupe-id`. **Un prolongement que le texte ne dit pas** se choisit
+par la population (IRIS au prorata des logements contre la fraction légale) quand les variantes
+s'écartent : Saint-Maixent, 58 % tout droit contre 68,5 % par la D24, 67,9 % légal.
+
 ### 7. Montrer
 
 Exporter la découpe et la ligne en GeoJSON (`references/requetes.md` § 5 — jamais une sous-requête
@@ -1799,3 +1808,9 @@ seul côté, c'est la rue.
   sur tout le régime avec les ancres datées ; `pose_coupe.py` reste CONFORME (3 morceaux pour 2
   fractions), le morceau sans fraction n'est pas tiré ; le dire dans la note et dans
   `a_inscrire_en_base.md`.
+- **Une liste de voies par canton (archives) et la loi peuvent diverger d'une rue** (Grenoble 1891, 7 décembre
+  2026) : la liste des Archives municipales (état vers 1896-1900) mettait la rue Hoche au Sud et faisait passer la
+  limite par la rue d'Échirolles ; la loi du 14 avril 1891 dit « l'axe du boulevard Gambetta et du chemin
+  d'Échirolles ». La loi fait foi (2,81 ha). Une ligne tracée sur une liste se réécrit dès que la loi est lue :
+  mesurer d'abord, voie par voie, la longueur de la ligne à moins de 5 m de chaque rue du texte
+  (`ST_Intersection(ligne, ST_Buffer(voie, 5))`) ; ce qui colle se garde tel quel, seule la note change.
