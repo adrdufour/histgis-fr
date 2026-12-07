@@ -1834,6 +1834,8 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 271. Bordeaux 1973-1982 : Bordeaux-VIII absent
 
+- **Inscrit par `sql/171_villes_lot_6.sql` (7 décembre 2026)** : `4923#3353` en 3353 du 1973-09-23 au 1982-03-14 ; nom Bordeaux-VIII de 1973 à 1999. Sans circonscription (comme de 1982 à 1986 : fraction sans texte, décision d'Adrien du 30 novembre). Entrée close pour le canton.
+
 - **Source** : décret n° 73-657 du 13 juillet 1973 (JO du 17 juillet 1973, p. 7705 ;
   `jorf_txt/JORF_19730717_164_col.txt`, l. 1436-1500), art. 1er : huit cantons dans la ville, dont
   Bordeaux-VIII (« boulevard du Président-Wilson, avenue d'Arès et les limites des communes de
@@ -2360,6 +2362,8 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ## Rillieux-la-Pape (69286) et Sathonay (69292, 69293)
 
 ### 275. Le canton de Rillieux naît le 12 avril 1969, pas le 31 décembre 1967
+
+- **Inscrit par `sql/171_villes_lot_6.sql` (7 décembre 2026)** : 6939 au 1969-04-20 pour Rillieux (`29181`), Crépieux-la-Pape (`11000`, que l'entrée omettait), Sathonay-Camp et Sathonay-Village ; du 1967-12-31 au 1969-04-20 à Montluel (0120) ou Trévoux (0134). Circonscriptions inchangées. Entrée close.
 
 - **Source** : décret du 12 avril 1969 portant modification de limites cantonales et création d'un canton dans le
   département du Rhône (JO du 19 avril 1969, p. 3861 ; PDF déposé par Adrien le 6 décembre 2026, lu ce jour) :
@@ -5702,6 +5706,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 274. Lens-Nord-Ouest absent de Lens de 1968 à 1992 ; Lens entre 1949 et 1964
 
+- **Inscrit par `sql/171_villes_lot_6.sql` (7 décembre 2026)** : `19196#6250` en 6250 du 1968-01-01 au 1992-03-22 et en 62-13@1958 jusqu'au 1986-11-24 ; la fraction `19196#6259` de 1968-1973 retirée (le recensement de 1968 range la ligne « LENS » au canton 59, qui n'a aucune autre commune, au lieu du 50 : c'est le Nord-Ouest) ; nom Lens-Nord-Ouest de 1964 à 1999. Reste : la ville de 1949 à 1964.
+
 - **Sources** : décret 62-5 du 10 janvier 1962 (JO du 11 janvier 1962), art. 1er : les cantons de Carvin, Houdain, Lens et
   Liévin répartis en neuf cantons, dont Lens-Est, Lens-Nord-Est et Lens-Nord-Ouest, chacun avec une partie de la ville
   (extrait des Archives municipales de Lens, 44W10, `sources/archives_municipales/lens/44W10_JO.pdf`) ; décret 91-217 du
@@ -6014,6 +6020,8 @@ extrait par quartier `75PQnn_*.geojson`.
 ## Tarn-et-Garonne : Moissac (82112)
 
 ### 273. Moissac 1973-1992 : la commune sans canton
+
+- **Inscrit par `sql/171_villes_lot_6.sql` (7 décembre 2026)** : `22691#8211` et `#8226` du 1973-09-23 au 1992-03-22, en 82-02@1958 jusqu'au 1986-11-24 ; Lizac (19750) et Montesquieu (23377) passés de 8211 à 8226 sur la même période (la base les laissait au canton unique) ; noms Moissac (1941-1973), Moissac-I et Moissac-II (1973-1999). Entrée close.
 
 - **Source** : décret 73-676 du 13 juillet 1973 (JO du 17 juillet 1973 p. 7717-7718,
   `jorf_txt/JORF_19730717_164_col.txt`, l. 3602-3614), art. 3 : Moissac-I (Saint-Paul-d'Espis,

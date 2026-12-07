@@ -11,6 +11,9 @@
 -- `jorf_txt/JORF_19581014_241_col.txt`), lu le 29 novembre 2026 :
 --   Saône-et-Loire (l. 2870) : 3e « Autun, Couches-les-Mines, le Creusot,
 --     [...] » ; 5e « Buxy, Chagny, [...] Montceau-les-Mines, [...] ».
+--     LECTURE FAUSSE pour Montceau (7 décembre 2026) : cette liste est la 4e,
+--     les titres « 4e » et « 5* » de l'OCR précèdent les deux listes. `172`
+--     reclasse Montceau et Saint-Vallier en 71-04@1958.
 --   Tarn (l. 3604) : 1re « Alban, Albi, Carmaux, [...] ».
 --   Corse (l. 1097) : 2e « Bastia-I, Bastia-II, Borgo, [...] ».
 --   Rhône (l. 2735) : 7e « Limonest, Neuville-sur-Saône, Saint-Genis-Laval ;

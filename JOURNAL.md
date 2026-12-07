@@ -12497,3 +12497,50 @@ régénéré (326 villes, 254 faites, 52 partielles). Départements 54, 59, 63, 
 84 réexportés (`export_web.py … --partition --role histgis_carte --jobs 6`, log
 `build/export_54_59_63_79_84_2026-12-07.log`, code 0, aucune erreur). Tables
 `public.anx_*` supprimées.
+
+## 7 décembre 2026 (soir) — lot 6, Montceau-les-Mines, composition de 1958, trous remesurés
+
+Demande d'Adrien : « continue tout ce que tu peux faire seul ».
+`diag_passages.sql` avant (`build/diag_passages_avant_171.log`) et après
+(`build/diag_passages_apres_172.log`) : rien d'anormal, quelques circonscriptions de plus
+de 1969 à 1989.
+
+**`171_villes_lot_6.sql`** (a_inscrire 271, 273, 274, 275 ; 9 retraits, 17 poses, 5 noms) :
+- Bordeaux-VIII (`4923#3353`) du 1973-09-23 au 1982-03-14, sans circonscription (fraction
+  sans texte, décision du 30 novembre).
+- Moissac-I et II de 1973 à 1992, en 82-02@1958 jusqu'en 1986 : la ville n'avait aucun
+  canton. Lizac et Montesquieu passent de 8211 à 8226 (Moissac-II, qui n'avait aucune
+  commune de 1973 à 1992 ; décret 73-676 art. 3).
+- Lens-Nord-Ouest (`19196#6250`) de 1968 à 1992, en 62-13@1958 jusqu'en 1986. La fraction
+  `19196#6259` de 1968-1973 est retirée : `c68` l'avait créée sur la ligne « LENS » du
+  recensement de 1968, rangée au canton 59, sans autre commune, alors que les communes
+  rurales du Nord-Ouest sont au 50. Lecture 59 pour 50.
+- Rillieux : le canton 6939 au 1969-04-20 seulement (décret du 12 avril 1969) pour Rillieux,
+  les deux Sathonay **et Crépieux-la-Pape** (`11000`, réunie en 1972, que l'entrée omettait) ;
+  Montluel ou Trévoux avant.
+
+**`172_montceau_circo_1958.sql`** : en régénérant `composition_1958.py`, l'atlas met
+Montceau-les-Mines en 4e et la base en 5e. Le JO de l'ordonnance 58-945 (l. 2876-2911) pose
+en colonnes les titres « 4e » et « 5* » avant les deux listes ; la 4e est « Buxy, Chagny,
+Chalon-Sud, Givry, Montceau-les-Mines, Montchanin, Mont-Saint-Vincent, Sennecey ». `158`
+avait lu Montceau en 5e (Montceau et Saint-Vallier), `159` l'avait recopié sur les deux
+fractions de 1973. Quatre appartenances reclassées en 71-04@1958 ; Champforgeuil (Chalon-Nord)
+reste en 5e. Note de lecture fausse ajoutée dans l'en-tête de `158`.
+
+**`circo/composition_1958.py`** : alias Bastia (Terranova et Terravecchia, 2e) et
+Montereau-fault-Yonne ; `HORS_LECTURE` pour les cantons de Strasbourg, que l'atlas ne
+transcrit pas ; Essonnes (78221) retirée de Corbeil (ANR ne la dessine plus après 1951,
+elle n'a pas de canton en 1958). Régénéré : 76 divisions posables sur 91, aucune perdue
+(Corse, Bas-Rhin, Seine-et-Marne, Seine-et-Oise restent posables). Les CSV du dépôt sont
+remis tels quels : les régénérés ajouteraient 32 lignes (canton → circonscription) à `113`,
+qui concordent avec la base sauf Metz-Campagne (11 atomes en 57-02@1958 par la répartition
+par rive de `155`, à confirmer sur Gaudillère) et des départements non posables (Isère
+1973, Lille-Centre et Lille-Sud-Ouest, Villeurbanne). À adopter lors d'un rebuild d'essai.
+
+**Trous de canton remesurés.** Des 357 trous de `p137_reste`, 237 sont encore entièrement
+vides (194 « coexistent », 33 « canton nommé introuvable », 5 « identité rompue »,
+5 « fraction en désaccord »). Tous trous intérieurs à [1941, 1999] confondus : 303 sur
+293 atomes entiers (2 963 atome-années), 33 sur des fractions. `137` en essai échoue
+désormais à son § 1 (« membership_unit_fk », `13-06@1958`) : il défait son passage
+précédent, dont une unité sert depuis à des passes plus récentes. Rien n'est écrit
+(transaction annulée) ; dans la chaîne complète il passe à son rang.

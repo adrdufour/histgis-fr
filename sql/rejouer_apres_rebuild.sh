@@ -1300,6 +1300,23 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/169_successeurs_avant_naissance.sql" > "$RACINE/build/p169.log" 2>&1 \
     || { echo "  169 refusé — voir build/p169.log" >&2; exit 1; }
 
+# Ajouté le 7 décembre 2026. `171` : Bordeaux-VIII dès 1973, Moissac-I et II
+# de 1973 à 1992 (Lizac et Montesquieu à Moissac-II), Lens-Nord-Ouest de 1968
+# à 1992 à la place de la fraction #6259 mal lue en 1968, canton de Rillieux
+# au 12 avril 1969 seulement (a_inscrire 271, 273, 274, 275). Après `169`.
+etape "171 — villes, lot 6"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/171_villes_lot_6.sql" > "$RACINE/build/p171.log" 2>&1 \
+    || { echo "  171 refusé — voir build/p171.log" >&2; exit 1; }
+
+# Ajouté le 7 décembre 2026. `172` : le canton de Montceau-les-Mines dans la
+# 4e de Saône-et-Loire (1958-1986), que `158` lisait dans la 5e et que `159` a
+# recopié sur les fractions de 1973. Après `171`.
+etape "172 — Montceau-les-Mines dans la 4e de 1958"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/172_montceau_circo_1958.sql" > "$RACINE/build/p172.log" 2>&1 \
+    || { echo "  172 refusé — voir build/p172.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

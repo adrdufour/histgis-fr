@@ -94,6 +94,22 @@ ALIAS = {
     # `regles_1958_1986.py` (« V et I ne se lisent pas sûrement ») est levé par
     # `circo/partition_ville.csv` (Adrien, 21 octobre 2026) : 1er, 2e, 3e → 1re.
     ("06", "Nice-1"): ["Nice-Est"],
+    # Ajoutés le 7 décembre 2026. L'atlas range « Bastia » dans la 2e ; la base
+    # a deux cantons de Bastia vivants en 1958 (Terranova 2004, Terravecchia
+    # 2003), tous deux en 20-02@1958. Montereau : graphie de l'atlas.
+    ("20", "Bastia"): ["Bastia-Terranova", "Bastia-Terravecchia"],
+    ("77", "Montereau-fault-Yonne"): ["Montereau-faut-Yonne"],
+}
+
+# Cantons de la base que l'atlas ne lit pas, parce que leur circonscription
+# est posée ailleurs : les 1re et 2e du Bas-Rhin (Strasbourg) ne sont pas
+# transcrites, et les cantons de la ville sont rangés par l'ordonnance 58-945
+# (`149`, `151`, `163`). Ajouté le 7 décembre 2026 : tant que la base n'avait
+# pas ces cantons en 1958, le Bas-Rhin était posable ; ils ne doivent pas le
+# rendre « non ». Exclus du contrôle « en base, absents de la lecture ».
+HORS_LECTURE = {
+    ("67", "Strasbourg-Est"), ("67", "Strasbourg-Nord"),
+    ("67", "Strasbourg-Ouest"), ("67", "Strasbourg-Sud"),
 }
 
 
@@ -112,7 +128,9 @@ COMMUNES = {
                            "Sannois": ["95582"]},
     ("78", "Marly"): {"Rueil": ["92063"]},
     ("78", "Versailles-Ouest"): {"Versailles": ["78646"], "Le Chesnay": ["78158"]},
-    ("78", "Corbeil"): {"Corbeil": ["91174", "78221"], "Étiolles": ["91225"],
+    # Essonnes (78221) n'a plus de canton après sa réunion de 1951 (ANR ne la
+    # dessine plus) : elle n'est pas dans le canton au 1958-12-01 (7 décembre 2026).
+    ("78", "Corbeil"): {"Corbeil": ["91174"], "Étiolles": ["91225"],
                         "Morsang": ["91435"], "Saint-Germain": ["91553"],
                         "Saint-Pierre": ["91573"], "Saintry": ["91577"],
                         "Soisy": ["91600"], "Tigery": ["91617"]},
@@ -232,7 +250,7 @@ for code, r in sorted(REGLES_1958.items()):
                 rangees[i] = reste
         for i, (circo, c) in sorted(rangees.items()):
             communes.append([dep, r["nom"], r["depuis"], r["jusqu"], ref, circo, c, noms[n], n, i])
-    oublies = sorted(set(noms) - set(pris))
+    oublies = sorted(n for n in set(noms) - set(pris) if (dep, n) not in HORS_LECTURE)
     doubles = sorted(n for n, cs in pris.items() if len(cs) > 1)
     n_atlas = sum(len(cs) for cs in r["circos"].values())
     raisons = []
