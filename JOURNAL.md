@@ -12806,3 +12806,7 @@ en 1990 parce qu'elles n'existent pas alors.
 
 Non fait : Brest IV-VIII et Rennes IV, VI, VII-1 (hors de la liste validée), Montauban III-IV
 (régime non tracé), Lisieux-III 1985-1992 (question posée).
+
+Réexports du 9 décembre : les 28 départements de `176` (`build/export_176_2026-12-09.log`), puis
+14, 28, 2A, 2B, 52, 53, 54, 55, 60, 94, 95 pour `177`-`183`
+(`build/export_177_183_2026-12-09.log`) ; code 0 tous deux, aucune erreur.
