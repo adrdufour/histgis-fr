@@ -746,6 +746,15 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/175_val_de_marne_1976_1985.sql" > "$RACINE/build/p175.log" 2>&1 \
         || { echo "  175 refusé — voir build/p175.log" >&2; exit 1; }
 
+    # Ajouté le 9 décembre 2026. `181` : les unités et fractions dont `179` et
+    # `180` ont besoin (C52-Saint-Dizier-Est, C54-Vandoeuvre-les-Nancy,
+    # 31223#C52-Saint-Dizier-Est, 33527#9403). AVANT `98` : ses ancres les
+    # référencent. `179` et `180` eux-mêmes passent en fin de chaîne.
+    etape "181 — unités et fractions de 179-180"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/181_creations_avant_98.sql" > "$RACINE/build/p181.log" 2>&1 \
+        || { echo "  181 refusé — voir build/p181.log" >&2; exit 1; }
+
     # --- les villes multicantonales -----------------------------------------
     # Cinquième prérequis hors chaîne, découvert le 23 septembre 2026 :
     # `iris_ville` — 4 219 IRIS, la trame d'accrochage des 119 villes à
@@ -1343,6 +1352,52 @@ etape "174 — fausses fractions de c68"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/174_fausses_fractions_c68.sql" > "$RACINE/build/p174.log" 2>&1 \
     || { echo "  174 refusé — voir build/p174.log" >&2; exit 1; }
+
+# Ajouté le 9 décembre 2026. `176` : les communes sans circonscription de 1986 à
+# 2012 dont le canton n'est pas partagé (communes fusionnées avant 2012, absentes
+# de la clé du ministère). Il mesure ce qui est en base : en fin de chaîne.
+etape "176 — circonscriptions 1986-2012 des cantons non partagés"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/176_circo_1986_trous.sql" > "$RACINE/build/p176.log" 2>&1 \
+    || { echo "  176 refusé — voir build/p176.log" >&2; exit 1; }
+
+# Ajouté le 9 décembre 2026. `177` : six communes de Mézidon-Canon (14) sur
+# 1973-1985 et 1992-1998 (décrets 85-144 et 91-210) ; 1985-1992 laissé ouvert.
+etape "177 — Mézidon-Canon 1973-1998"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/177_mezidon_1973_1998.sql" > "$RACINE/build/p177.log" 2>&1 \
+    || { echo "  177 refusé — voir build/p177.log" >&2; exit 1; }
+
+# Ajouté le 9 décembre 2026. `178` : 11333 (55) et 13094 (52), fractions de `c68`
+# sans commune entière en 1968-1973, reportées sur la commune. Après `174`.
+etape "178 — deux fractions c68 sans commune entière"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/178_fractions_c68_seules.sql" > "$RACINE/build/p178.log" 2>&1 \
+    || { echo "  178 refusé — voir build/p178.log" >&2; exit 1; }
+
+# Ajouté le 9 décembre 2026. `179` : régimes de 1973 (1976 à Cergy) de Dreux,
+# Ajaccio, Bastia, Saint-Dizier, Laval, Compiègne, Vandœuvre et Cergy (règle du
+# 13 octobre, accord d'Adrien). `180` : Saint-Maur en trois fractions 1968-1985.
+# En fin de chaîne : ils modifient des appartenances posées par `137` et `144`.
+# Leurs créations sont dans `181`, avant `98`.
+etape "179 — régimes de 1973 de huit villes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/179_regimes_1973_unites.sql" > "$RACINE/build/p179.log" 2>&1 \
+    || { echo "  179 refusé — voir build/p179.log" >&2; exit 1; }
+etape "180 — Saint-Maur 1968-1985"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/180_saint_maur_1968_1985.sql" > "$RACINE/build/p180.log" 2>&1 \
+    || { echo "  180 refusé — voir build/p180.log" >&2; exit 1; }
+etape "182 — Argenteuil 1968-1985"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/182_argenteuil_1968_1985.sql" > "$RACINE/build/p182.log" 2>&1 \
+    || { echo "  182 refusé — voir build/p182.log" >&2; exit 1; }
+# `183` : la circonscription (1958, 1967, 1986) des fractions et communes que
+# `179`, `180` et `182` rangent dans un canton. Après `182`.
+etape "183 — circonscriptions des fractions de 179-182"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/183_circo_fractions_179_182.sql" > "$RACINE/build/p183.log" 2>&1 \
+    || { echo "  183 refusé — voir build/p183.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit

@@ -3968,6 +3968,8 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 127. Dreux : régime de 1973 (Nord-Est / Sud-Ouest) absent ; fractions de 1982 seulement depuis 1998
 
+- **Inscrit par `sql/179` (9 décembre 2026)**, règle du 13 octobre : Nord-Est = 2813, Sud-Ouest = 2828, fractions et douze communes du Sud-Ouest de 1973 à 1982 ; ancres datées posées ; circonscription 28-02@1958 (`183`).
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : posé : les trois fractions de 1982 (#2813, #2827, #2828) du 1982-03-14 au 1998-03-15, et le nom Dreux-Est (2813) de 1982 à 1999. Reste : le régime de 1973 (Nord-Est / Sud-Ouest), dont il faut créer les deux unités, ainsi que leurs ancres.
 
 - **Sources** : décret 73-719 du 23 juillet 1973 (JO du 25 juillet 1973,
@@ -4000,6 +4002,8 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 ## Ajaccio (2A004)
 
 ### 129. Ajaccio : régime de 1973 (Ajaccio-I à V) absent ; Alata, Villanova, Appietto, Afa, Bastelicaccia sans canton de 1973 à 1982
+
+- **Inscrit par `sql/179` (9 décembre 2026)** : I à V = 2A01, 2A63-2A66 dès 1973 (décision d'Adrien) ; Alata et Villanova au IV, Appietto, Afa, Bastelicaccia au V.
 
 - **Non inscrit par `144` (15 novembre 2026)** : les unités de 1973-1976 (codes 20xx) n'existent pas. Les codes 2A01 et 2A63-2A66 sont seulement « sans doute » ceux de 1973. C'est à Adrien de trancher : réutiliser les 2Axx dès 1973, comme 2A55 et 2A70 le font déjà, ou créer les unités 20xx. Le constat de la base a aussi changé (voir les surprises).
 
@@ -4087,6 +4091,8 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 ## Bastia (2B033)
 
 ### 132. Bastia : rien de 1941 à 1982 ; régime de 1973 (Bastia-I à V) absent ; Furiani sous Terravecchia de 1954 à 1973
+
+- **Inscrit par `sql/179` (9 décembre 2026)** : I à V = 2B03, 2B04, 2B67-2B69 de 1973 à 1982, Furiani au V. Reste Furiani 1941-1973 (« à vérifier »).
 
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : posé : #2003 et #2004 de 1941 à 1973, sur le régime de 1815 (ligne HYPOTHESE déjà acceptée pour 1815-1941). Reste : Furiani (« à vérifier ») ; Bastia-I à V de 1973 à 1982 : unités 20xx à créer, même arbitrage qu'Ajaccio.
 
@@ -5333,6 +5339,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 182. Saint-Dizier sans canton de 1973 à 1982 ; Est (1973-1982) absent ; Centre nommé « Saint-Dizier » jusqu'en 1999
 
+- **Inscrit par `sql/179` (9 décembre 2026)** : unité `C52-Saint-Dizier-Est` créée (`181`), fraction et quatre communes de 1973 à 1982 ; ancre datée.
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : Centre (5225) et Ouest (5231) posés de 1973 à 1982, plus les noms. **Non** pour Saint-Dizier-Est (1973-1982) : l'unité est à créer, et sa fraction de ville avec elle.
 
 - **Sources** : décret 73-816 du 16 août 1973, art. 1er (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`,
@@ -5383,6 +5391,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 184. Laval : régimes de 1973, 1982 et 1985 absents de la base ; limite de 1872 non lue
 
+- **Inscrit par `sql/179` (9 décembre 2026)** : Sud-Est = 5328 (règle du 13 octobre) ; Entrammes et L'Huisserie à 5328 de 1973 à 1985 ; Courbeveille, Montigné, Nuillé remises à leur canton de 73-666 ; ancres 1973-1985 et 1985 (5329, 5330) posées. Reste la limite de 1872.
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : Sud-Ouest (5329) posé de 1973 à 1992, Est (5328) et Saint-Nicolas (5330) de 1982 à 1992, plus les noms et 4 ancres datées. **Non** pour le Sud-Est de 1973 (unité à créer). **Non** aussi pour les communes rurales des cantons de Laval (voir plus bas) : il faut relire les trois décrets.
 
 - **Sources** : loi du 31 mai 1872 (Bulletin des lois 1872, 1er semestre, p. 561, Gallica `bpt6k2100612/f581`,
@@ -5405,6 +5415,8 @@ extrait par quartier `75PQnn_*.geojson`.
 ## Vandœuvre-lès-Nancy (54547)
 
 ### 185. Vandœuvre-lès-Nancy sans canton de 1941 à 1998
+
+- **Inscrit par `sql/179` (9 décembre 2026)** : unité `C54-Vandoeuvre-les-Nancy` créée, commune entière 1973-1998, Villers-lès-Nancy 1973-1982 (décret du 2 août 1973, JO du 4 août, l. 3000).
 
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : commune entière à Nancy-Ouest (5421) du 1941-01-01 au 1973-09-23, faute de texte contraire. **Non** pour 1973-1998 : il n'existe aucune unité « canton de Vandœuvre-lès-Nancy » en base (unité à créer).
 
@@ -5568,6 +5580,8 @@ extrait par quartier `75PQnn_*.geojson`.
 ## Compiègne (60159)
 
 ### 196. Compiègne sans canton de 1973 à 1998
+
+- **Inscrit par `sql/179` (9 décembre 2026)** : Sud = 6037 (règle du 13 octobre) ; ses neuf communes (73-668) de 1973 à 1982.
 
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : Nord (6009) posé de 1973 à 1998, Sud-Est et Sud-Ouest de 1982 à 1998, plus les noms. **Non** pour Compiègne-Sud de 1973 à 1982 (unité à créer). Ses communes rurales sont restées à 6009 de 1973 à 1982.
 
@@ -6344,6 +6358,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 250. Saint-Maur-des-Fossés entière au canton de Bonneuil de 1968 à 1976
 
+- **Inscrit par `sql/180` (9 décembre 2026)** : fraction `33527#9403` créée (`181`), trois fractions de 1968 à 1985, ancre datée.
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : #9423/#9424/#9445 de 1985 à 1994. Pour 1968-1985, non : la fraction 33527#9403 (Bonneuil) n'existe pas. Ouest et Centre ne sont pas posés seuls, sinon ils doubleraient l'atome entier à 9403.
 
 - **Sources** : décret 67-592 (n° 19-21) : Saint-Maur-Ouest, -Centre et partie sud-est au canton de Bonneuil-sur-Marne ; décret 84-1242 (art. 8) : cette partie forme le canton de Saint-Maur-La Varenne.
@@ -6394,6 +6410,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 255. Argenteuil sans appartenance de 1964 à 1985
 
+- **Inscrit par `sql/182` (9 décembre 2026)** pour 1968-1985 : Nord 1968 / Est 1976 = 9502, Centre = 9501, part de Bezons = 9504 (`1196#9504` créée par `181`), par mesure des morceaux ; ancres de 1985 datées. Reste 1964-1968 (non tracé).
+
 - **Non inscrit par `144` (15 novembre 2026)** : 1964-1968 demande des fractions vers C78-Argenteuil-Nord/-Sud, qui n'existent pas. 1968-1985 demande 1196#9504 (part du canton de Bezons / Argenteuil-Bezons), qui n'existe pas non plus. Voir la correspondance probable des codes plus bas.
 
 - **Sources** : décret du 28 janvier 1964 (Seine-et-Oise, JO du 30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt` l. 2042-2058, art. 14) : Argenteuil-Nord / Argenteuil-Sud (avec Bezons) ; décret 67-593 du 20 juillet 1967 (n° 14-16) : Argenteuil-Nord, Argenteuil-Centre et une part d'Argenteuil au canton de Bezons ; décret 76-78 du 22 janvier 1976 (art. 9) : Argenteuil-Est (ex-Nord), Argenteuil-Centre, Argenteuil-Bezons ; décret 85-153 du 31 janvier 1985 (art. 1er) : Nord, Est, Ouest (Bezons redevient la seule commune de Bezons).
@@ -6402,6 +6420,8 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (12 novembre 2026, file d'écriture 98) : `95018-1967-nord` et `95018-1967-bezons`, `95018-1976-est` et `95018-1976-bezons` (3 morceaux sans ancre), `95018-1985-est` et `95018-1985-nord` (3 ancres). Le régime 1964-1968 n'est pas tracé (voir `cartes/sorties/decoupe_argenteuil/ETAT.md`).
 
 ### 256. Cergy sans appartenance de 1976 à 1985
+
+- **Inscrit par `sql/179` (9 décembre 2026)** : canton de Cergy = 9539 (l'Hautil), Cergy et six communes de 1976 à 1985.
 
 - **Non inscrit par `144` (15 novembre 2026)** : arbitrage, voir les surprises : l'unité « à créer » existe probablement déjà (9529).
 

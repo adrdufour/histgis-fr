@@ -1359,9 +1359,9 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 40890#9432,canton Vitry-sur-Seine-Est (point explicite),POINT(656388 6854189),,
 40890#9433,canton Vitry-sur-Seine-Ouest (point explicite),POINT(654673 6854044),,
 40890#9449,canton Vitry-sur-Seine-Nord (point explicite),POINT(655136 6855606),,
-1196#9502,canton Argenteuil-Est (point explicite),POINT(646151 6872621),,
-1196#9501,canton Argenteuil-Nord (point explicite),POINT(643375 6873390),,
-1196#9536,canton Argenteuil-Ouest (point explicite),POINT(643497 6871318),,
+1196#9502,canton Argenteuil-Est (point explicite),POINT(646151 6872621),1985-03-10,2013-01-01
+1196#9501,canton Argenteuil-Nord (point explicite),POINT(643375 6873390),1985-03-10,2013-01-01
+1196#9536,canton Argenteuil-Ouest (point explicite),POINT(643497 6871318),1985-03-10,2013-01-01
 7488#9529,canton Cergy-Nord (point explicite),POINT(629868 6883386),,
 7488#9537,canton Cergy-Sud (point explicite),POINT(631539 6881721),,
 15089#9512,canton Garges-lès-Gonesse-Ouest (ouest),POINT(655453.97 6874964.25),,
@@ -1547,3 +1547,20 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 7140#8204,canton Castelsarrasin  1er Canton (point explicite),POINT(547766 6328291),,
 7140#8225,canton Castelsarrasin  2e  Canton (point explicite),POINT(551000 6331230),,
 40749#9431,canton Vincennes-Ouest (point explicite),POINT(658173 6860812),,
+12219#2813,canton Dreux-Nord-Est 1973 (point explicite),POINT(578500 6851500),1973-09-23,1982-03-14
+12219#2828,canton Dreux-Sud-Ouest 1973 (point explicite),POINT(580900 6848300),1973-09-23,1982-03-14
+31223#C52-Saint-Dizier-Est,canton Saint-Dizier-Est 1973 (point explicite),POINT(846300 6836500),1973-09-23,1982-03-14
+18964#5328,canton Laval-Sud-Est 1973 (point explicite),POINT(420000 6780500),1973-09-23,1982-03-14
+18964#5329,canton Laval-Sud-Ouest (point explicite),POINT(417500 6779000),1973-09-23,1982-03-14
+18964#5328,canton Laval-Est 1982 (point explicite),POINT(420000 6780500),1982-03-14,1985-03-10
+18964#5329,canton Laval-Sud-Ouest (point explicite),POINT(417500 6779000),1982-03-14,1985-03-10
+18964#5330,canton Laval-Saint-Nicolas (point explicite),POINT(421800 6779200),1982-03-14,1985-03-10
+18964#5329,canton Laval-Sud-Ouest (point explicite),POINT(417500 6779000),1985-03-10,2013-01-01
+18964#5330,canton Laval-Saint-Nicolas (point explicite),POINT(421800 6779200),1985-03-10,2013-01-01
+33527#9403,canton Bonneuil-sur-Marne : part de Saint-Maur 1968-1985 (point explicite),POINT(663799 6854857),1968-01-01,1985-03-10
+1196#9502,canton Argenteuil-Nord 1968 (point explicite),POINT(644537 6873312),1968-01-01,1976-03-07
+1196#9501,canton Argenteuil-Centre 1968 (point explicite),POINT(645161 6872115),1968-01-01,1976-03-07
+1196#9504,canton de Bezons : part d'Argenteuil 1968 (point explicite),POINT(643458 6871389),1968-01-01,1976-03-07
+1196#9502,canton Argenteuil-Est 1976 (point explicite),POINT(646151 6872621),1976-03-07,1985-03-10
+1196#9501,canton Argenteuil-Centre 1976 (point explicite),POINT(643434 6873064),1976-03-07,1985-03-10
+1196#9504,canton Argenteuil-Bezons : part d'Argenteuil 1976 (point explicite),POINT(643284 6871153),1976-03-07,1985-03-10

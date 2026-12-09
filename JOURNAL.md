@@ -12731,3 +12731,78 @@ avant 1939 ; les listes électorales de 1956 sont classées par canton (282 W 1-
 Sud-Ouest) et suffiraient à reconstituer la limite de 1958 rue par rue ; le plan de 1888 (1258 W 102)
 ne porte pas les cantons.
 Remerciements envoyés le même jour aux cinq villes (Bailleul avec citation ; Beauvais, Douai, Niort avec recherche de bénévoles ; Auxerre simple).
+
+## 9 décembre 2026 (suite) — circonscriptions 1986-2012, Mézidon-Canon, deux fausses fractions
+
+(Adrien : « fait le reste », après le point sur `RESTE_A_FAIRE.md` ; cartes 39, 70, 57, 62, 76 déjà
+réexportées.)
+
+**Circonscriptions de 1986 à 2012 (`176`).** Les « 13 communes » du § 0 bis étaient 68 atomes au
+remesurage. La plupart sont des communes fusionnées avant 2012 : `28` lit le tableau du ministère par
+commune de 2012, elles n'y sont pas (villages détruits de la Meuse, Labuissière, Haute-Marne en 2012,
+etc.). Règle : canton hors des 24 cantons partagés de `circo_1986_indetermine.csv`, et une seule
+circonscription de 1986 chez les autres communes du canton (B : chez toutes les fractions de la
+commune, pour Bruay, Villeneuve-d'Ascq, Seclin, Hénin, Adelans). 67 appartenances sur 53 atomes.
+`diag_passages` : seule ligne changée, les fractions muettes (707/31 → 711/27). Restent 15 atomes,
+tous dans un canton partagé ou à plusieurs candidats : Cappelle-la-Grande, Saint-Pol-sur-Mer,
+Dunkerque (5926, 1986-1994), Roubaix-Centre, Lyon 2, 3, 8, 9 et Marseille 1, 6, 10-13, 15
+(1999-2012) ; liste donnée à Adrien pour Gaudillère. Réexport des 28 départements touchés :
+`build/export_176_2026-12-09.log`.
+
+**Mézidon-Canon (`177`).** Six communes vides de 1973 à 1998. 85-144 (1985) les nomme dans
+Lisieux-III ; 91-210 du 27 février 1991 (`jorf_txt/JORF_19910228_51_col.txt` l. 1455) « crée »
+Lisieux-III avec les douze autres seulement. Posé : Mézidon-Canon (1424) en 1973-1985 et 1992-1998,
+vrai quelle que soit la vie de 85-144. 1985-1992 laissé ouvert : le mot « créé » en 1991 fait douter
+que le Lisieux-III de 1985 ait survécu (annulation ?) ; Légifrance n'en dit rien. Question à Adrien.
+Les six n'ont pas non plus de circonscription de 1973 à 1986.
+
+**Fractions c68 sans commune entière (`178`).** 11333 (55138) : une seule fraction, même canton que
+la commune → reportée sur la commune. 13094 (52192) : Châteauvillain et Saint-Dizier, impossible →
+commune entière à Châteauvillain en 1968-1973, fraction Saint-Dizier vidée ; le trou 1941-1968 reste.
+Feytiat laissée (Limoges-Est / Limoges-Sud, plausible). Appliqué le même soir (52 et 55 réexportés
+ensuite).
+
+## 9 décembre 2026 (soir) — unités de 1973, Saint-Maur, Argenteuil, crédit Cassini
+
+(Adrien : « Unités à créer ok, nomenclature ok, 5 ok, 6 ok fait et envoie le mail a Cassini
+EHESS ».)
+
+**Cassini / EHESS.** Aucune adresse du CRH : Gmail ne garde pas le courriel du 10 août (envoyé
+d'ailleurs ?), cassini.ehess.fr ne répondait pas. Courriel prêt en brouillon Gmail, sans
+destinataire : licence des données, publication de cartes dérivées en CC BY-SA, formule de crédit.
+Pas envoyé. Le crédit est posé dès maintenant dans la description Commons générée par
+`index.html` (`CREDIT_CASSINI`, sauf pour l'outre-mer) ; vérifié dans le panneau.
+
+**`179` : régimes de 1973 de huit villes** (règle du 13 octobre ; textes relus au JO pour
+Laval 73-666 et 82-34, Compiègne 73-668, Vandœuvre décret du 2 août 1973) : Dreux NE = 2813,
+SO = 2828 (12 communes déplacées) ; Ajaccio I-V = 2A01, 2A63-66 ; Bastia I-V = 2B03, 2B04,
+2B67-69, Furiani au V ; Saint-Dizier-Est créé ; Laval-Sud-Est = 5328, Entrammes et L'Huisserie
+1973-1985, Courbeveille, Montigné, Nuillé remises à leur canton ; Compiègne-Sud = 6037 ;
+Vandœuvre-lès-Nancy créé (avec Villers 1973-1982) ; Cergy = 9539. 20 poses, 40 changements,
+15 noms ; recette 60/60.
+
+**Ordre de la chaîne.** `98` charge les ancres avec une clé vers `atom` et passe avant `137` et
+`144`, dont `179` modifie les lignes. Les créations (deux unités, trois fractions) sont donc dans
+`181`, avant `98` ; `179`, `180`, `182`, `183` en fin de chaîne. Rejoués en place deux fois sans
+écart (rembobinage, puis repose).
+
+**`180` Saint-Maur 1968-1985** : `33527#9403` (Bonneuil) créée, trois fractions (326,8 / 444,7 /
+354,7 ha), La Varenne prend la même aire en 1985. **`182` Argenteuil 1968-1985** : unités
+décidées en mesurant les morceaux (essai annulé : fractions factices, `carte_coupe_ville`) ;
+Centre 1976 → 9501 (636,8 ha sur 815,9), Est 1976 → 9502 (640/640), part de Bezons → 9504
+(`1196#9504`). Ancres de 1985 de 9501, 9502, 9536 datées 1985-2013 (sans date, elles seraient
+tombées dans les morceaux de 1968). 1964-1968 non tracé.
+
+**`183`** : circonscriptions de ces fractions et communes (un seul candidat partout : commune
+entière avant, sœurs pendant, fraction après). Saint-Maur : `33527#9445` porte déjà 94-05@1967 de
+1976 à 1985 alors que son canton commence en 1985 — reliquat sans effet, non touché.
+
+**`98` rejoué** (20 min ; ancres de Dreux 1973, Saint-Dizier-Est, Laval 1973-1985) : recette
+inchangée, seuls Brest 1973 et Bordeaux 1815 en défaut. Les ancres de Saint-Maur et d'Argenteuil
+ont été insérées directement (avec leur ligne de `p98_trace`) plutôt que par un second `98`.
+Coupes vérifiées en 1980 et 1983 : aires identiques d'un régime à l'autre.
+`diag_passages` : « fractions muettes » 28 → 30 = les trois fractions créées, sans circonscription
+en 1990 parce qu'elles n'existent pas alors.
+
+Non fait : Brest IV-VIII et Rennes IV, VI, VII-1 (hors de la liste validée), Montauban III-IV
+(régime non tracé), Lisieux-III 1985-1992 (question posée).

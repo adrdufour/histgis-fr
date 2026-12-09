@@ -2878,6 +2878,14 @@ function contexte(plage) {
   };
 }
 
+// Crédit de la base EHESS dont viennent les identifiants et la filiation des
+// communes de métropole (`atom.cassini`, reçus par TRF-GIS). Ajouté le
+// 9 décembre 2026, en attendant la réponse du CRH sur la licence
+// (`RESTE_A_FAIRE.md` § 7).
+const CREDIT_CASSINI = "Identifiants et filiation des communes : « Des villages " +
+  "de Cassini aux communes d'aujourd'hui », EHESS (Centre de recherches " +
+  "historiques), par l'intermédiaire des données TRF-GIS de Victor Gay";
+
 function fondCommunal(k) {
   const repli = k.unites.reduce((s, u) => s + (u.repli || 0), 0);
   return trameOM()
@@ -2902,7 +2910,8 @@ function assemble(X, a) {
 |date=${auj}
 |source={{own}}, d'après la base ''histgis'' (projet_carte).
 * ${a.source}
-* Fond communal : ${a.fond}
+* Fond communal : ${a.fond}${trameOM() ? "" : `
+* ${CREDIT_CASSINI}`}
 |author=[[User:{{subst:REVISIONUSER}}]]
 |other versions=${a.autre}
 }}
