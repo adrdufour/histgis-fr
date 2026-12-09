@@ -1185,6 +1185,37 @@ def construit_versions(segments, repli, an_min=AN_MIN, an_max=AN_MAX):
         ajoute(curseur, repli, True)
     return versions
 
+# LES MIETTES DE L'ACCROCHAGE (8 décembre 2026). Chaque atome est accroché à la
+# grille AVANT la dissolution, et c'est voulu (voir plus haut) ; mais deux
+# voisins accrochés séparément ne se rejoignent pas toujours au pas près. Là où
+# un bord pince, l'union laisse deux sortes de débris, que la trame brute n'a
+# pas — mesuré sur l'Aveyron en 1900 : 0 trou avant accrochage, 8 après :
+#
+#   * des LineString et des points, que `ST_MakeValid` range à côté des
+#     polygones dans une GeometryCollection : 345 498 dans les `x_*.json` de la
+#     France entière. La page les trace au trait épais de la circonscription —
+#     ce sont les tirets rouges semés au milieu des aplats ;
+#   * des trous d'une à quelques mailles (150 à 1 900 m² à 25 m) : 70 366
+#     anneaux intérieurs de moins d'un km², dessinés comme autant de petites
+#     frontières, et qui faisaient fuir les numéros loin du centre.
+#
+# Aucun des deux ne dit rien : la plus petite commune de France mesure 3,8 ha,
+# une enclave réelle fait donc au moins soixante mailles de 25 m. On ne garde
+# que les polygones, et on bouche les trous de moins de seize mailles.
+def sans_miettes(agg, pas):
+    """Polygones seuls, trous de moins de 16 mailles bouchés."""
+    return f"""(SELECT ST_Multi(ST_Collect(ST_MakePolygon(ST_ExteriorRing(d.geom), ARRAY(
+                   SELECT ST_InteriorRingN(d.geom, n)
+                   FROM   generate_series(1, ST_NumInteriorRings(d.geom)) n
+                   WHERE  ST_Area(ST_MakePolygon(ST_InteriorRingN(d.geom, n)))
+                          >= 16 * {pas} * {pas}))))
+           FROM ST_Dump(ST_CollectionExtract({agg}, 3)) d)"""
+
+
+DISSOUS = sans_miettes(
+    "ST_MakeValid(ST_UnaryUnion(ST_Collect({geom} ORDER BY m.atom_id)))",
+    "%(grille)s")
+
 # Les unités dissoutes à une date. `n_anr` et `n_repli` sont le pendant exact de
 # ce que rend `snapshot_geom_anr()` en base : une unité dont `n_repli` est grand
 # n'est pas fausse, elle est moins bien datée — et la page doit pouvoir le dire
@@ -1204,7 +1235,7 @@ SELECT u.unit_id,
        array_agg(m.atom_id ORDER BY m.atom_id)           AS atomes,
        ST_AsGeoJSON(
            ST_Transform(
-               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom} ORDER BY m.atom_id))), 4326),
+               {dissous}, 4326),
            %(prec)s)                                     AS gj
 FROM   membership m
 JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1218,7 +1249,7 @@ GROUP  BY u.unit_id, coalesce(uv.nom, u.nom, u.unit_id), u.code, u.regime, u.pro
 SQL_CONTOUR = """
 SELECT ST_AsGeoJSON(
            ST_Transform(
-               ST_MakeValid(ST_UnaryUnion(ST_Collect({geom} ORDER BY m.atom_id))), 4326),
+               {dissous}, 4326),
            %(prec)s)
 FROM   membership m
 JOIN   unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1255,7 +1286,9 @@ def sql_par_date(anr, partition=False):
                    "sans_geom": "ag.atom_id IS NULL",
                    "est_anr": "false", "est_repli": "ag.atom_id IS NOT NULL",
                    "est_repris": "false"}
-    return SQL_UNITES.format(**gabarit), SQL_CONTOUR.format(**gabarit)
+    # `DISSOUS` porte lui-même `{geom}` : on l'insère d'abord, on gréé ensuite.
+    return tuple(q.replace("{dissous}", DISSOUS).format(**gabarit)
+                 for q in (SQL_UNITES, SQL_CONTOUR))
 
 
 # ===========================================================================
@@ -1439,7 +1472,7 @@ SELECT u.unit_id,
        0                                                 AS n_repris,
        array_agg(m.atom_id ORDER BY m.atom_id)           AS atomes,
        ST_AsGeoJSON(
-           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')} ORDER BY m.atom_id))),
+           {sans_miettes("ST_MakeValid(ST_UnaryUnion(ST_Collect(" + sql_om_geom('g.geom') + " ORDER BY m.atom_id)))", '%(pas)s')},
            %(prec)s)                                     AS gj
 FROM   om_membership m
 JOIN   om_unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
@@ -1469,7 +1502,7 @@ WHERE  a.dep = %(dep)s
 
 SQL_OM_CONTOUR = f"""
 SELECT ST_AsGeoJSON(
-           ST_MakeValid(ST_UnaryUnion(ST_Collect({sql_om_geom('g.geom')} ORDER BY g.atom_id))),
+           {sans_miettes("ST_MakeValid(ST_UnaryUnion(ST_Collect(" + sql_om_geom('g.geom') + " ORDER BY g.atom_id)))", '%(pas)s')},
            %(prec)s)
 FROM   om_atom_geom g
 JOIN   om_atom a ON a.atom_id = g.atom_id

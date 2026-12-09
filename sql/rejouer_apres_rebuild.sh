@@ -736,6 +736,16 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/124_villes_lot_3.sql" > "$RACINE/build/p124.log" 2>&1 \
         || { echo "  124 refusé — voir build/p124.log" >&2; exit 1; }
 
+    # Ajouté le 8 décembre 2026. `175` : Villejuif, Fontenay-sous-Bois et
+    # Vincennes sous le décret 76-77 (1976-1985) ; crée l'unité
+    # C94-Vincennes-Fontenay-Sud et cinq fractions. AVANT `98`, comme `117` :
+    # les ancres de `98` référencent ces fractions (clé étrangère vers `atom`).
+    # Ne dépend pas de `144` (1985-1994).
+    etape "175 — Val-de-Marne 1976-1985 : Villejuif, Fontenay, Vincennes"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/175_val_de_marne_1976_1985.sql" > "$RACINE/build/p175.log" 2>&1 \
+        || { echo "  175 refusé — voir build/p175.log" >&2; exit 1; }
+
     # --- les villes multicantonales -----------------------------------------
     # Cinquième prérequis hors chaîne, découvert le 23 septembre 2026 :
     # `iris_ville` — 4 219 IRIS, la trame d'accrochage des 119 villes à

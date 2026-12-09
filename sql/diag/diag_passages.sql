@@ -166,6 +166,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (164, '164_grenoble_1973_senneville.sql', 'p164_trace', 'Grenoble IV-VI hors de la 5e (voisinage, à confirmer), #3815 nettoyé ; Senneville-sur-Fécamp Valmont puis Fécamp (après 163)'),
   (168, '168_aveyron_sebrazac_sebazac_avant_1870.sql', 'p168_trace', 'Sébrazac 1815-1870 et Sébazac 1815-1820, muets avant 1870 ; 9 poses'),
   (169, '169_successeurs_avant_naissance.sql', 'p169_trace', 'Druelle et Combrimont avant leur naissance ANR, successeurs de communes sans atome ; 10 poses (après 168)'),
+  (175, '175_val_de_marne_1976_1985.sql', 'p175_trace', 'Villejuif, Fontenay, Vincennes 1976-1985 (décret 76-77) ; C94-Vincennes-Fontenay-Sud et 5 fractions créées, 9 poses, 2 noms de 9430 (avant 98)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

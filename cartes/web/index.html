@@ -2412,21 +2412,55 @@ function poleInterieur(g, P) {
     x0 = Math.min(x0, x); y0 = Math.min(y0, y);
     x1 = Math.max(x1, x); y1 = Math.max(y1, y);
   });
-  let best = null, bestD = -1;
-  let cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, lx = x1 - x0, ly = y1 - y0;
-  for (let passe = 0; passe < 3; passe++) {
-    const n = 18;
-    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
-      const x = cx - lx / 2 + lx * i / n, y = cy - ly / 2 + ly * j / n;
-      if (!dedans(x, y)) continue;
-      const d = dist(x, y);
-      if (d > bestD) { bestD = d; best = [x, y]; }
+  // Recherche sur grille affinée : `score(x, y, d)` à maximiser parmi les
+  // points intérieurs. Quatre passes, la fenêtre divisée par cinq à chaque fois.
+  const cherche = score => {
+    let best = null, bestS = -Infinity;
+    let cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, lx = x1 - x0, ly = y1 - y0;
+    for (let passe = 0; passe < 4; passe++) {
+      const n = passe ? 16 : 32;
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+        const x = cx - lx / 2 + lx * i / n, y = cy - ly / 2 + ly * j / n;
+        if (!dedans(x, y)) continue;
+        const d = dist(x, y), s = score(x, y, d);
+        if (s > bestS) { bestS = s; best = [x, y]; best.d = d; }
+      }
+      if (!best) break;
+      [cx, cy] = best; lx /= 5; ly /= 5;
     }
-    if (!best) break;
-    [cx, cy] = best; lx /= 6; ly /= 6;
+    return best;
+  };
+  // 1. le pôle : le point le plus éloigné des bords. C'est lui qui dit la
+  //    place dont dispose l'étiquette.
+  const pole = cherche((x, y, d) => d);
+  if (!pole) return null;
+  // 2. le centre de gravité de la surface (trous déduits). Le pôle seul tire
+  //    l'étiquette vers le renflement le plus large : sur une circonscription
+  //    en poire ou en L, le numéro se posait au bord, loin de là où l'œil
+  //    cherche le milieu. On prend donc le point le plus proche du centre de
+  //    gravité qui garde au moins les trois quarts du rayon libre du pôle —
+  //    l'étiquette perd au plus un quart de corps, et se centre.
+  let A = 0, Gx = 0, Gy = 0;
+  for (const r of meilleur) {
+    let a = 0, gx = 0, gy = 0;
+    for (let i = 0; i < r.length - 1; i++) {
+      const [ax, ay] = r[i], [bx, by] = r[i + 1], k = ax * by - bx * ay;
+      a += k; gx += (ax + bx) * k; gy += (ay + by) * k;
+    }
+    // L'extérieur et les trous ont des sens opposés en GeoJSON (RFC 7946),
+    // mais on ne s'y fie pas : l'extérieur compte en plus, les trous en moins.
+    const s = r === meilleur[0] ? Math.sign(a) || 1 : -(Math.sign(a) || 1);
+    A += s * a; Gx += s * gx; Gy += s * gy;
   }
-  if (best) best.d = bestD;        // rayon libre : la taille d'un nom en dépend
-  return best;
+  if (Math.abs(A) < 1e-9) return pole;
+  Gx /= 3 * A; Gy /= 3 * A;
+  const seuil = 0.75 * pole.d;
+  if (dedans(Gx, Gy)) {
+    const d = dist(Gx, Gy);
+    if (d >= seuil) { const p = [Gx, Gy]; p.d = d; return p; }
+  }
+  const centre = cherche((x, y, d) => d >= seuil ? -Math.hypot(x - Gx, y - Gy) : -1e12 + d);
+  return centre && centre.d >= seuil ? centre : pole;   // `d` : rayon libre, la taille du nom en dépend
 }
 
 // Coloriage glouton : deux circonscriptions dont les emprises se touchent ne

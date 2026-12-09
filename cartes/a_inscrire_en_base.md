@@ -1730,10 +1730,19 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   - rien de 1955 à 1985 ;
   - `#9523` Nord-Est et `#9533` Sud-Ouest à partir du 10 mars 1985.
 - **À inscrire** :
-  - Sarcelles entière au canton de Sarcelles (Sarcelles-Centre) de 1964 à 1976 ;
+  - ~~Sarcelles entière au canton de Sarcelles (Sarcelles-Centre) de 1964 à 1976~~ **corrigé le 7
+    décembre 2026** : de 1964-03-08 à 1968-01-01, DEUX fractions (décret du 28 janvier 1964, JO du
+    30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt` l. 1950-1964, art. 7) : `35344#7810`
+    (part d'Écouen-Lochères, à l'est et au sud de la déviation de la R.N. 16 et de la route de
+    Groslay ; 7810 porte Écouen-Lochères en base, avec Écouen et Villiers-le-Bel) et
+    `35344#C78-Sarcelles-Centre` (nord-ouest, avec Saint-Brice) ; puis Sarcelles entière au canton
+    de Sarcelles de 1968 à 1976 (décret 67-593) ;
   - deux fractions, Sarcelles-Est et Sarcelles-Saint-Brice, de 1976 à 1985.
 - **Tracé** :
   - `95585-1`, de 1985 à 2013 ;
+  - `95585-1964`, du 1964-03-08 au 1968-01-01, écrit sans ancre le 7 décembre 2026. Points à poser :
+    `35344#7810` POINT(655044 6876179), 475,7 ha ; `35344#C78-Sarcelles-Centre` POINT(654272 6877785),
+    367,0 ha ;
   - `95585-2`, du 22 janvier 1976 au 10 mars 1985, écrit sans ancre. Points à poser : Sarcelles-Saint-Brice POINT(654109 6877489), 365,2 ha ; Sarcelles-Est POINT(655165 6876410), 477,5 ha.
 ---
 
@@ -6039,6 +6048,32 @@ extrait par quartier `75PQnn_*.geojson`.
   POINT(543500 6337500), II POINT(549000 6337500). Prolongement hors de la ville choisi par Adrien
   (variante D) : la ligne vaudra dès l'inscription des fractions 1973-1992.
 
+## Tarn-et-Garonne : Castelsarrasin (82033)
+
+### 278. Castelsarrasin 1955-1992 : la commune sans canton ni circonscription
+
+- **Source** : décret 73-676 du 13 juillet 1973 (JO du 17 juillet 1973 p. 7717,
+  `jorf_txt/JORF_19730717_164_col.txt`, l. 3589-3601), art. 2 : Castelsarrasin-I (la part de la
+  ville délimitée par la rue de l'Usine, l'avenue de Moissac, les boulevards du 4-Septembre et de la
+  République et l'avenue de Toulouse) ; Castelsarrasin-II (Les Barthes, Labastide-du-Temple, Meauzac,
+  Barry-d'Islemade, Albefeuille-Lagarde et le reste de la ville). Populations légales 2011 : I 6 201,
+  II 6 853 (`cartes/sorties/decoupe_castelsarrasin/sources/dep82.txt`).
+- **Base** (7 décembre 2026) : `7140` (Castelsarrasin entière) au canton 8204 jusqu'au **1955-01-01**,
+  en circonscription L8201@1945 jusqu'au 1955-01-01, puis **rien** ; `7140#8204` et `7140#8225`
+  seulement à partir du 1992-03-22 (canton) et du 1986-11-24 (circonscription 82-02@1986). Les cinq
+  communes rurales sont justes : 8204 jusqu'au 1973-09-23, 8225 ensuite, 82-02@1958 de 1958 à 1986.
+  De 1955 à 1992, les 7 672 ha de Castelsarrasin ne sont dans aucun canton (déjà relevé dans
+  `RESTE_A_FAIRE.md`, séries closes, « Castelsarrasin 1955-1992 »).
+- **À inscrire** : `7140` au canton 8204 du 1955-01-01 au 1973-09-23 ; `7140#8204` (I) et
+  `7140#8225` (II) du 1973-09-23 au 1992-03-22 ; circonscription : `7140` en L8201@1945 de 1955 à
+  1958 puis 82-02@1958 jusqu'au 1973-09-23, les deux fractions en 82-02@1958 du 1973-09-23 au
+  1986-11-24 (comme Moissac par `171`, et Les Barthes, Meauzac). Nom Castelsarrasin-I pour 8204 de
+  1973 à 1999 (la base dit « Castelsarrasin »). Vérifier d'abord l'origine du trou de 1955 (la passe
+  `c54` ?).
+- **Déjà écrit** (7 décembre 2026) : `82033-1973`, 1973-09-23 → 2013, ancres non datées I
+  POINT(547766 6328291), II POINT(551000 6331230) : la ligne vaudra dès l'inscription des fractions
+  1973-1992.
+
 ## Var : Hyères (83069)
 
 ### 227. Hyères coupée dès 1973, fractions en base seulement en 1998
@@ -6288,12 +6323,15 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 248. Fontenay-sous-Bois sans appartenance de 1976 à 1994
 
+- **Écrit par `sql/175_val_de_marne_1976_1985.sql` (8 décembre 2026, appliqué le même jour)** : `14286#9411`, `#9430`, `#C94-Vincennes-Fontenay-Sud` (fraction et unité créées) de 1976 à 1985. Ancres ajoutées au CSV après l'application : `14286#C94-Vincennes-Fontenay-Sud` POINT(660800 6860670).
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : #9411/#9430 de 1985 à 1994. Pour 1976-1985, non : il faudrait les fractions Vincennes-Fontenay-Nord et -Sud (unités non identifiées), et le régime n'est pas tracé.
 
 - **Sources** : décret 76-77 (art. 5-6) : Fontenay-sous-Bois-Est, le reste partagé entre Vincennes-Fontenay-Nord et -Sud ; décret 84-1242 (art. 10) : Fontenay-sous-Bois-Ouest.
 - **Base** : 14286 entière à 9411 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9411 (Est) / 9430 (Ouest).
 - **À inscrire** : les trois parts de 1976 à 1985, Est et Ouest de 1985 à 1994.
-- **Déjà écrit** (12 novembre 2026) : `94033-1985-est-ouest` (2 morceaux sans ancre), `94033-1994-est-ouest`. Le régime 1976-1985 n'est pas tracé.
+- **Déjà écrit** (12 novembre 2026) : `94033-1985-est-ouest` (2 morceaux sans ancre), `94033-1994-est-ouest`. **Le 8 décembre 2026** : `94033-1976-est` (la même ligne de Fontenay-Est) et `94033-1976-vf` (rues du Berceau, de l'Ancienne-Mairie, Mauconseil, Dalayrac), 1976-03-07 → 1985-03-10, 3 morceaux sans ancre. Points pour les ancres : Fontenay-Est (`14286#9411`) POINT(662014 6861622), 310,1 ha ; Vincennes-Fontenay-Nord POINT(660457 6861478), 117,9 ha ; Vincennes-Fontenay-Sud POINT(660800 6860670), 128,4 ha. Les deux unités Vincennes-Fontenay restent à identifier ou créer (la base emploie `9430`, nommée « Fontenay-sous-Bois-Ouest », pour Vincennes-Est de 1968 à 1976 : Vincennes-Fontenay-Nord en est la suite par le décret).
+- **Décidé par Adrien (8 décembre 2026)** : Vincennes-Fontenay-Nord = `9430` (suite de Vincennes-Est de 1968-1976 ; la même unité porte Fontenay-sous-Bois-Ouest à partir de 1985). Vincennes-Fontenay-Sud : unité à créer. Ancre `14286#9430` 1976-1985 POINT(660457 6861478) déjà écrite, et l'ancre Fontenay-Ouest datée dès le 1985-03-10 (sans date, elle tombait en 1980 dans le morceau Sud). Reste à poser, une fois l'unité créée : `14286#<V-F-Sud>` POINT(660800 6860670) ; `14286#9411` (Est) est déjà juste.
 
 ### 249. Ivry-sur-Seine sans appartenance avant 1994
 
@@ -6311,16 +6349,18 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Sources** : décret 67-592 (n° 19-21) : Saint-Maur-Ouest, -Centre et partie sud-est au canton de Bonneuil-sur-Marne ; décret 84-1242 (art. 8) : cette partie forme le canton de Saint-Maur-La Varenne.
 - **Base** : 33527 entière à 9403 (Bonneuil) de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9423 (Centre), 9424 (Ouest), 9445 (La Varenne).
 - **À inscrire** : Ouest et Centre dès 1968 ; les trois parts de 1976 à 1994 (Bonneuil jusqu'en 1985, La Varenne ensuite).
-- **Déjà écrit** (12 novembre 2026) : `94068-1968-*` (3 morceaux sans ancre : la fraction 33527#9403 n'existe pas, l'ancre posée le 12 novembre a été retirée le 14 ; points Bonneuil 663799 6854857, Centre 662528 6855367, Ouest 662075 6856290), `94068-1994-*`.
+- **Déjà écrit** (12 novembre 2026) : `94068-1968-*` (3 morceaux sans ancre : la fraction 33527#9403 n'existe pas, l'ancre posée le 12 novembre a été retirée le 14 ; points Bonneuil 663799 6854857, Centre 662528 6855367, Ouest 662075 6856290), `94068-1994-*`. Ces lignes couvrent déjà 1976-1985 (le décret 76-77 ne touche pas Saint-Maur) : seules manquent les fractions.
 
 ### 251. Villejuif sans appartenance de 1976 à 1994
+
+- **Écrit par `sql/175_val_de_marne_1976_1985.sql` (8 décembre 2026, appliqué le même jour)** : `40231#9427`, `#9412`, `#9416`, `#9414` (trois fractions créées) de 1976 à 1985 ; l'ancre `40231#9427` sans date tombe déjà dans la bonne part en 1980. Ancres ajoutées au CSV après l'application : `40231#9412` POINT(652311 6854172), `40231#9416` POINT(653197 6855937), `40231#9414` POINT(653607 6855970).
 
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : #9427/#9448 de 1985 à 1994. Pour 1976-1985, non : quatre parts, dont trois fractions absentes (#9416, #9412, #9414), et le régime n'est pas tracé.
 
 - **Sources** : décret 76-77 (art. 2) : Villejuif partagée entre les cantons de Villejuif, du Kremlin-Bicêtre, de L'Haÿ-les-Roses et d'Ivry-sur-Seine-Ouest ; décret 84-1242 (art. 3) : Villejuif-Est / -Ouest.
 - **Base** : 40231 entière à 9427 de 1968 à 1976, sans canton de 1976 au 1994-03-20, puis 9427 (Est) / 9448 (Ouest).
 - **À inscrire** : les quatre parts de 1976 à 1985, Est et Ouest de 1985 à 1994.
-- **Déjà écrit** (12 novembre 2026) : `94076-1985-est-ouest` (2 morceaux sans ancre), `94076-1994-est-ouest`. Le régime 1976-1985 n'est pas tracé.
+- **Déjà écrit** (12 novembre 2026) : `94076-1985-est-ouest` (2 morceaux sans ancre), `94076-1994-est-ouest`. **Le 8 décembre 2026** : `94076-1976-nord`, `94076-1976-kb-ivry`, `94076-1976-hay`, 1976-03-07 → 1985-03-10, 4 morceaux sans ancre. Points pour les ancres : Villejuif (`40231#9427`) POINT(652996 6854734), 354,9 ha ; L'Haÿ-les-Roses (`40231#9412`) POINT(652311 6854172), 71,6 ha ; Le Kremlin-Bicêtre (`40231#9416`) POINT(653197 6855937), 59,3 ha ; Ivry-sur-Seine-Ouest (`40231#9414`) POINT(653607 6855970), 42,4 ha.
 
 ### 252. Villeneuve-Saint-Georges sans appartenance de 1976 à 1994
 
@@ -6333,12 +6373,15 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 253. Vincennes-Est absent de 1976 à 1994
 
+- **Écrit par `sql/175_val_de_marne_1976_1985.sql` (8 décembre 2026, appliqué le même jour)** : `40749#9430`, `#C94-Vincennes-Fontenay-Sud` (fraction créée) de 1976 à 1985 ; noms de `9430` : Vincennes-Est 1968-1976, Vincennes-Fontenay-Nord 1976-1985. Ancres ajoutées au CSV après l'application : `40749#C94-Vincennes-Fontenay-Sud` POINT(659421 6860966).
+
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : #9439 de 1985 à 1994. Pour 1976-1985, non : les fractions Vincennes-Fontenay-Nord et -Sud n'existent pas.
 
 - **Sources** : décret 67-592 (n° 26-27) ; décret 76-77 (art. 5-6) : partie est partagée entre Vincennes-Fontenay-Nord et -Sud ; décret 84-1242 (art. 10) : Vincennes-Est rétabli.
 - **Base** : 9430 (Est) / 9431 (Ouest) de 1968 à 1976 ; 9431 seule de 1976 à 1994 ; 9431 / 9439 (Est) ensuite.
 - **À inscrire** : les parts Vincennes-Fontenay-Nord et -Sud de 1976 à 1985, Vincennes-Est de 1985 à 1994.
-- **Déjà écrit** (12 novembre 2026) : `94080-1968-est-ouest`, `94080-1976-est-ouest` (ancre Ouest seule), `94080-1994-est-ouest`.
+- **Déjà écrit** (12 novembre 2026) : `94080-1968-est-ouest`, `94080-1976-est-ouest` (ancre Ouest seule), `94080-1994-est-ouest`. **Le 8 décembre 2026** : `94080-1976-vf` (rues Diderot, de la Jarry, de la Liberté, avenue de Vorges, rue de Fontenay), 1976-03-07 → 1985-03-10, 3 morceaux, ancre Ouest seule. Points pour les ancres : Vincennes-Fontenay-Nord POINT(658998 6861325), 43,0 ha ; Vincennes-Fontenay-Sud POINT(659421 6860966), 56,2 ha (mêmes unités qu'au § 248).
+- **Décidé par Adrien (8 décembre 2026)** : Vincennes-Fontenay-Nord = `9430`, Vincennes-Fontenay-Sud à créer (§ 248). Ancre `40749#9430` 1976-1985 POINT(658998 6861325) déjà écrite, et l'ancre Vincennes-Est 1968-1976 datée jusqu'au 1976-03-07 (sans date, elle tombait en 1980 dans le morceau Sud). Reste à poser : `40749#<V-F-Sud>` POINT(659421 6860966).
 
 ### 254. Vitry-sur-Seine-Nord absent de 1985 à 1994
 
@@ -6581,3 +6624,42 @@ extrait par quartier `75PQnn_*.geojson`.
   l'an XII. Les décrets de 1973 (boulevard Vauban) et de 1991 (rue du Temple) n'ont de sens que si les Fontaines sont à l'Ouest,
   et la population des cinq fractions de 2012 colle à 4 % près (à la lettre de l'an XI, le Nord aurait 3 783 habitants pour
   1 762). Le texte de l'an XII, s'il est retrouvé (Archives de l'Yonne, série L ou M), tranchera.
+
+---
+
+## Le Quesnoy (59481)
+
+### 276. Les communes rurales de Le Quesnoy-Ouest rangées à l'Est avant 1954, et sept d'entre elles sans canton de 1941 à 1968
+
+- **Source** : arrêté du 15 vendémiaire an X (7 octobre 1801), Bulletin des lois, 3e série,
+  B. 111, n° 898 ; Rondonneau, *Collection générale des lois*, t. 8, p. 402, relu sur l'image
+  (archive.org `bub_gb_A25OAAAAYAAJ`, feuillet n460). Quesnoy (Ouest) = « Bry, Eth, Frasnoy,
+  Gommegnies, Jeulain [Jenlain], Maresches, Orzinval [Orsinval], Preux-au-Sart, le Quesnoy (partie
+  de l'ouest), Sepmeries, Villereau, Villers-Pol, le Grand-Wargnies, le Petit-Wargnies ».
+  Rectificatif du 9 pluviôse an X : seul Preux-au-Bois passe de l'Est à Landrecies.
+- **Base (7 décembre 2026)** : Le Quesnoy-Ouest (5950) ne contient que la fraction 28414#5950 de
+  1815 à 1954. Ses quatorze communes rurales sont à Le Quesnoy-Est (5949) : Frasnoy, Gommegnies,
+  Jenlain, Maresches, Orsinval, Preux-au-Sart, Sepmeries de 1815 à 1954, puis à l'Ouest ; Bry,
+  Eth, Villereau, Villers-Pol, Wargnies-le-Grand et -le-Petit de 1815 à 1941, **sans canton de
+  1941 à 1968**, puis à l'Ouest. En 1900, la base donne 28 communes à l'Est et 1 à l'Ouest.
+- **À inscrire** : les quatorze communes à 5950 de 1815 (ou 1801) à leur entrée actuelle à
+  l'Ouest ; les sept de la deuxième liste aussi de 1941 à 1968.
+- **Ligne qui en dépend** : `59481-1801` (écrite le 7 décembre 2026), ancres 28414#5949 =
+  POINT(745600 7016600), 28414#5950 = POINT(744966 7017958). Elle a été tracée avec les voisines
+  de 1801 (Orsinval, Villereau, Frasnoy, Villers-Pol à l'Ouest) : tant que la base les met à
+  l'Est, le contrôle « chaque morceau touche des communes de son canton » échoue pour l'Ouest.
+
+### 277. Toul et Le Quesnoy : l'atome entier rattaché en même temps que ses fractions
+
+- **Base** : 37808 (Toul entier) à Toul-Nord, canton, du 1968-01-01 au 1973-09-23, et à la 5e
+  circonscription de Meurthe-et-Moselle sur la même période ; 28414 (Le Quesnoy entier) à Le
+  Quesnoy-Ouest, canton, et à la 23e circonscription du Nord, du 1968-01-01 au 1982-03-14. Les
+  fractions 37808#5427/#5428 et 28414#5949/#5950 sont posées sur ces périodes.
+- **Pourquoi maintenant** : `173` ne retire l'atome entier que là où deux fractions AYANT UNE
+  ANCRE sont posées. Ces villes n'avaient pas d'ancre au 7 décembre (jalon `c68`) ; elles en ont
+  depuis `54528-1801` et `59481-1801`. Rejouer `173` (à blanc d'abord) après `98` : il devrait
+  retirer ces quatre périodes.
+- **Fait le 7 décembre 2026** (accord d'Adrien) : `173` rejoué sous `appliquer` après `98` ;
+  sept appartenances retirées (Toul : canton 5427 en deux périodes, circo 54-05 ; Le Quesnoy :
+  canton 5950 et circo 59-23, deux périodes chacun), 52 en tout dans `p173_trace` ; recette vide.
+  Départements 54 et 59 réexportés. Entrée close.

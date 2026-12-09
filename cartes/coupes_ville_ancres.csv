@@ -216,10 +216,10 @@ atom_id,note,wkt,valid_from,valid_to
 14156#3856,canton Fontaine-Seyssinet (point explicite),POINT(911200 6457800),,
 5316#3853,canton Bourgoin-Jallieu-Nord (point explicite),POINT(877806 6503945),,
 5316#3804,canton Bourgoin (point explicite),POINT(876138 6501408),,
-31635#4219,canton Saint-Étienne-Nord-Est (point explicite),POINT(809636 6485192),1860-05-09,1973-09-23
-31635#4220,canton Saint-Étienne-Sud-Est (point explicite),POINT(810280 6481003),1860-05-09,1973-09-23
-31635#4221,canton Saint-Étienne-Nord-Ouest (point explicite),POINT(807138 6484480),1860-05-09,1973-09-23
-31635#4222,canton Saint-Étienne-Sud-Ouest (point explicite),POINT(807918 6480943),1860-05-09,1973-09-23
+31635#4219,canton Saint-Étienne-Nord-Est (point explicite),POINT(809636 6485192),1857-01-01,1973-09-23
+31635#4220,canton Saint-Étienne-Sud-Est (point explicite),POINT(810280 6481003),1857-01-01,1973-09-23
+31635#4221,canton Saint-Étienne-Nord-Ouest (point explicite),POINT(807138 6484480),1857-01-01,1973-09-23
+31635#4222,canton Saint-Étienne-Sud-Ouest (point explicite),POINT(807918 6480943),1857-01-01,1973-09-23
 28294#4319,canton Le Puy-Nord-Ouest (point explicite),POINT(769890 6438900),1802-03-16,1973-09-23
 28294#4320,canton Le Puy-Sud-Est (point explicite),POINT(769545 6438450),1802-03-16,1973-09-23
 37911#3722,canton Tours-Nord (point explicite),POINT(525600 6702750),1801-01-01,1956-08-04
@@ -1335,7 +1335,9 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 11051#9443,canton Créteil-Ouest (point explicite),POINT(659275 6854406),,
 11051#9410,canton Créteil-Nord (point explicite),POINT(660371 6854990),,
 14286#9411,canton Fontenay-sous-Bois-Est (point explicite),POINT(661989 6861418),,
-14286#9430,canton Fontenay-sous-Bois-Ouest (point explicite),POINT(660655 6860999),,
+14286#9430,canton Fontenay-sous-Bois-Ouest (point explicite),POINT(660655 6860999),1985-03-10,
+14286#9430,canton Vincennes-Fontenay-Nord (unite 9430 decidee le 8 decembre 2026),POINT(660457 6861478),1976-03-07,1985-03-10
+14286#C94-Vincennes-Fontenay-Sud,canton Vincennes-Fontenay-Sud (point explicite),POINT(660800 6860670),,
 17684#9413,canton Ivry-sur-Seine-Est (point explicite),POINT(655679 6857240),,
 17684#9414,canton Ivry-sur-Seine-Ouest (point explicite),POINT(653907 6856897),,
 20721#9417,canton Maisons-Alfort-Nord (point explicite),POINT(659350 6856775),,
@@ -1345,11 +1347,15 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 33527#9445,canton Saint-Maur-La Varenne (point explicite),POINT(663799 6854857),,
 40231#9448,canton Villejuif-Ouest (point explicite),POINT(652752 6854745),,
 40231#9427,canton Villejuif-Est (point explicite),POINT(653762 6855039),,
+40231#9412,canton L'Hay-les-Roses (point explicite),POINT(652311 6854172),,
+40231#9416,canton Le Kremlin-Bicetre (point explicite),POINT(653197 6855937),,
+40231#9414,canton Ivry-sur-Seine-Ouest (point explicite),POINT(653607 6855970),,
 40371#9429,canton Villeneuve-Saint-Georges (point explicite),POINT(659634 6848891),,
 40371#9447,canton Valenton (point explicite),POINT(659531 6850115),,
-40749#9430,canton Fontenay-sous-Bois-Ouest (point explicite),POINT(659298 6861132),,
+40749#9430,canton Vincennes-Est (point explicite),POINT(659298 6861132),,1976-03-07
+40749#9430,canton Vincennes-Fontenay-Nord (unite 9430 decidee le 8 decembre 2026),POINT(658998 6861325),1976-03-07,1985-03-10
 40749#9439,canton Vincennes-Est (point explicite),POINT(659298 6861132),,
-40749#9431,canton Vincennes-Ouest (point explicite),POINT(658173 6860812),,
+40749#C94-Vincennes-Fontenay-Sud,canton Vincennes-Fontenay-Sud (point explicite),POINT(659421 6860966),,
 40890#9432,canton Vitry-sur-Seine-Est (point explicite),POINT(656388 6854189),,
 40890#9433,canton Vitry-sur-Seine-Ouest (point explicite),POINT(654673 6854044),,
 40890#9449,canton Vitry-sur-Seine-Nord (point explicite),POINT(655136 6855606),,
@@ -1528,3 +1534,16 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 33083#7926,canton Saint-Maixent-l'École-2 (point explicite),POINT(454246 6595170),,
 29217#6333,canton Riom-Est (point explicite),POINT(711445 6532448),,
 29217#6334,canton Riom-Ouest (point explicite),POINT(708177 6532648),,
+37808#5427,canton Toul-Nord (point explicite),POINT(913575 6848234),,
+37808#5428,canton Toul-Sud (point explicite),POINT(911942 6843194),,
+37808#9925,canton Toul-Nord (point explicite),POINT(913575 6848234),,
+37808#9926,canton Toul-Sud (point explicite),POINT(911942 6843194),,
+12146#7808,canton Dourdan-Nord (point explicite),POINT(627600 6827600),,
+12146#7809,canton Dourdan-Sud (point explicite),POINT(624000 6824900),,
+2166#5903,canton Avesnes-Nord (point explicite),POINT(766400 7003600),,
+2166#5904,canton Avesnes-Sud (point explicite),POINT(766700 7002800),,
+28414#5949,canton Le Quesnoy-Est (point explicite),POINT(745600 7016600),,
+28414#5950,canton Le Quesnoy-Ouest (point explicite),POINT(744966 7017958),,
+7140#8204,canton Castelsarrasin  1er Canton (point explicite),POINT(547766 6328291),,
+7140#8225,canton Castelsarrasin  2e  Canton (point explicite),POINT(551000 6331230),,
+40749#9431,canton Vincennes-Ouest (point explicite),POINT(658173 6860812),,

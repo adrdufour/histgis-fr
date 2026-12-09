@@ -173,6 +173,15 @@ Finir sur une voie sans repère est risqué : le traceur prend alors son bout le
 l'élément précédent, qui peut être le mauvais bout ; à Troyes le chemin est revenu sur ses pas et
 la règle anti-boucle a effacé 790 m de limite.
 
+**Un `("point", x, y)` EN TÊTE n'est qu'un départ** : `trace_mixte` prend sur la première voie le
+sommet le plus proche du point (à 15 m près), sans aucun parcours par les rues. Seul un point EN
+FIN est rejoint par les rues. Pour qu'une ligne aboutisse à un point triple éloigné de sa première
+voie, la tracer à l'envers (Villejuif 1976, part de L'Haÿ : le point triple Cachan / L'Haÿ était
+ignoré en tête, la ligne partait à 435 m du bord). Et un départ `("commune", insee)` choisit le
+sommet de la première voie le plus proche de l'élément suivant parmi ceux à moins de 60 m de la
+voisine : sur une rue qui longe un AUTRE bord (Vincennes, rue Diderot, à 56 m de Montreuil), il
+part du milieu de la rue et double la suivante ; partir alors du bout exact par un `("point")`.
+
 **Des axes en étoile** (« les trois axes » de Troyes) partent d'un même centre : tracer le premier,
 puis faire partir les autres de son bout exact (`("point", x, y)`), sinon il reste un triangle.
 
@@ -1091,6 +1100,22 @@ seul côté, c'est la rue.
 - **Un décret-liste (1973) se trace par un Voronoi des voies listées** (Bastia : densifier à 8 m,
   contours des lieux-dits, `cartes/sorties/decoupe_bastia/construit_1973.sh`), puis contrôle de
   population ; les contraintes d'un autre texte (2014, 1982) s'appliquent après.
+- **Les arrêtés de l'an X qui ÉNUMÈRENT rues et hameaux** (Dourdan, Avesnes, Le Quesnoy, 7 décembre
+  2026) se tracent pareil : `cartes/sorties/decoupe_anx/voronoi.sql` (graines N/S : voies BAN,
+  tronçons, lieux-dits, bord communal étiqueté par le canton de la voisine), `vor_ligne.sql` (la
+  frontière, plus longue composante), `vor_rendu.py` (image avec les logements). **Le bord comme
+  graine** fait aboutir la ligne aux points triples (Avesnes, Le Quesnoy : 0 à 34 m) ; il laisse des
+  miettes le long du bord, que la découpe rattache, mais là où les voisines alternent sur peu de
+  distance (Dourdan, Roinville) il découpe des bandes : s'en passer et dire la distance aux points
+  triples. Les noms révolutionnaires (Égalité, Liberté, Fraternité, République) ne se retrouvent
+  pas ; un nom actuel identique n'est pas forcément l'ancien : à Le Quesnoy, la « rue des Écoles »
+  de la BD TOPO faisait passer l'Est de 53,7 à 42,1 % des logements (légal 56,9 %) — trancher
+  par la population. Lire l'image (feuillet = page + 58 dans `bub_gb_A25OAAAAYAAJ`), pas l'OCR.
+- **Les noms des cantons de l'an X ne disent pas toujours la direction** : Le Quesnoy « Ouest »
+  est le nord de la commune, « Est » le sud. Lire les communes rurales et leurs voisines.
+- **Préfixe de table de travail** : une table `public.<ville>_*` peut appartenir à un autre
+  travail (`tl_cible` de Toulouse, supprimée par erreur le 7 décembre 2026 en croyant créer une
+  table de Toul). Préfixe unique au lot (`anx_`), et `\dt public.<préfixe>*` avant tout `DROP`.
 - **Un décret qui divise un canton borne l'ancien** : le périmètre du VI de 1982 donne la limite
   nord du V de 1973 (Bastia).
 - **Les parcelles citées en 1982 ne survivent pas au cadastre renuméroté** : des numéros
@@ -1784,6 +1809,14 @@ seul côté, c'est la rue.
   une commune de II sur 5 km (un choix pour Moissac, pas une règle : redemander ailleurs).
   Une rivière qui devient limite communale en aval ou en amont : couper la ligne là où elle touche
   le bord (2,5 km de Tarn longeaient la limite à Moissac), sinon elle double le bord.
+  **Castelsarrasin** (même décret, 7 décembre 2026) : les cinq voies sont la traversée de l'ancienne
+  RN 113 (« avenue de Moissac » = avenue du Maréchal-Leclerc puis route de Moissac ; boulevards du
+  4-Septembre et de la République = le NORD et l'EST du tour du centre ancien, pas la D813 actuelle
+  qui en prend le sud et l'ouest). Le côté du canton sans commune rurale se déduit de l'autre : II
+  doit toucher ses communes rurales (Les Barthes). Écrit sans attendre, variante la plus proche de
+  la population (II 51,3 % contre 52,5 %), la question posée dans le compte rendu. Une rue du texte
+  qui finit en cul-de-sac (rue de l'Usine, arrêtée au canal) laisse un bout pendant que `98`
+  raccorde : un troisième morceau de 10 ha ; la sortir de la ligne et le dire.
 - **`carte_num.py` (decoupe_chalons) rétrécit la carte quand une étiquette tombe hors du cadre**
   (`tight_layout`) : la version de `decoupe_moissac/` passe `clip_on=True` aux textes, fixe l'aspect
   avant les limites et dessine en noir les couches SQL étiquetées `LIGNE`.

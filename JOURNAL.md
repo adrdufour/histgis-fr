@@ -12583,3 +12583,151 @@ retirées là où la commune entière est rattachée au même niveau sur toute l
 Restent trois communes que la commune entière ne couvre pas (11333, 13094, 13837). Départements
 touchés : 01 02 03 08 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 32 33 35 37 38 44 45 50 52
 55 56 57 59 60 62 63 64 66 79 81 83 86 88 89.
+
+## 7 décembre 2026 (nuit, suite) — Toul, Dourdan, Avesnes, Le Quesnoy : les quatre dernières villes de l'an X
+
+Arrêtés de l'an X lus sur l'IMAGE de Rondonneau t. 8 (archive.org `bub_gb_A25OAAAAYAAJ`,
+feuillet = page + 58). Écrits par `pose_coupe.py --ecrire --sans-rejouer` ; `98` reste à jouer
+une fois, après la passe d'export nationale en cours. Travail dans `cartes/sorties/decoupe_anx/`.
+
+- **Toul** (`54528-1801`, p. 651) : une vraie ligne (rue du Temple, montée du Murot, place
+  Croix-de-Fue, rue du Collège jusqu'au rempart, faubourg de la Moselle). Rue du Temple lue comme
+  les rues qui longent la cathédrale (Temple de la Raison) par le sud et l'ouest ; prolongée à
+  l'ouest par les limites d'IRIS. Nord 64,6 % contre 61,8 % légal (par la rue Michâtel : 66,8 %).
+  Deux passes, codes 9925/9926 puis 5427/5428.
+- **Dourdan** (`91200-1801`, p. 478-479), **Avesnes** (`59036-1801`, p. 401), **Le Quesnoy**
+  (`59481-1801`, p. 402) : l'arrêté ÉNUMÈRE des rues et des hameaux, sans limite. Lecture à
+  mi-distance comme Bastia 1973 : Voronoï des voies retrouvées (`voronoi.sql`, frontière par
+  `vor_ligne.sql`, image par `vor_rendu.py`). À Avesnes et au Quesnoy, le bord communal est
+  graine aussi, étiqueté par le canton de la voisine : la ligne aboutit seule aux points triples
+  (à 0 et à ~30 m). À Dourdan cela laissait des bandes : sans bord, la ligne touche le bord à
+  1,4 et 2,0 km des points triples. Population : Avesnes Nord 50,0 % contre 40,8 % (neuf rues du
+  Sud introuvables, trois graines seulement) ; Le Quesnoy Est 53,7 % des logements contre 56,9 %
+  (une seule IRIS), à condition de NE PAS prendre la rue des Écoles de la BD TOPO pour celle de
+  1801 (avec elle 42,1 %) ; Dourdan sans contrôle (plus coupé après 1968). Concordances du
+  Quesnoy : Lion-d'Or = George-V, Miroir = Gambetta (table de l'Inventaire, dossier IA59005682,
+  vue en extrait : la page est derrière un contrôle anti-robot).
+- **Base** (`cartes/a_inscrire_en_base.md` § 276-277) : les quatorze communes rurales de Le
+  Quesnoy-Ouest sont à l'Est de 1815 à 1954 (sept sans canton de 1941 à 1968) ; Toul et Le
+  Quesnoy entiers doublent leurs fractions en 1968-1973 et 1968-1982, à retirer en rejouant `173`
+  maintenant que les ancres existent.
+
+Incident : `public.tl_cible` (table de travail de Toulouse) supprimée par erreur en créant une
+table de travail au même préfixe ; recréée par `histgis.cible_ville('31555','1990-01-01')`
+(date d'origine inconnue ; aucun script ne la lit). Les tables de ce travail sont désormais
+`public.anx_*`.
+
+Suite, une fois l'export national fini (`build/export_national_2026-12-07.log`, code 0) : `98`
+appliqué, les quatre villes conformes à la recette ; aucun défaut nouveau (restent les sept
+connus de `RESTE_A_FAIRE.md` et les quartiers de Paris PQ46, PQ62, PQ69). `carte_coupe_ville`
+vérifiée en 1850 et 1990 (Toul, Avesnes, Le Quesnoy) et en 1900 (Dourdan) : mêmes aires que
+l'essai. `173` à blanc ne retire plus que les sept doublons attendus (Toul canton 5427 et
+circo 54-05 de 1968 au 1973-09-23 ; Le Quesnoy canton 5950 et circo 59-23 de 1968 au
+1982-03-14) : **non appliqué, en attente d'Adrien**. Tableau régénéré, puis départements 38,
+54, 59, 63, 79, 84, 91 réexportés (les six premiers exportés le 7 avant `173`-`174` ou avant
+les lignes du jour ; 91 avant `98`) : log `build/export_38_54_59_63_79_84_91_2026-12-07.log`,
+code 0. Tableau : 326 villes, 258 faites, 52 partielles. Puis 78 : Dourdan avant 1968 est sur la
+carte de Seine-et-Oise, pas sur celle de l'Essonne (`build/export_78_2026-12-07.log`, code 0).
+
+**`173` appliqué** (accord d'Adrien) : la trace est rembobinée puis refaite, 52 appartenances
+retirées (les 45 d'avant et les sept de Toul et du Quesnoy), six morceaux gardés comme avant ;
+recette vide. `a_inscrire_en_base.md` § 277 close. Départements 54 et 59 réexportés
+(`build/export_54_59_173_2026-12-07.log`).
+
+**Castelsarrasin 1973 écrit** (`82033-1973`, décret 73-676 art. 2 ; travail dans
+`cartes/sorties/decoupe_castelsarrasin/`, scripts `trace73.py`, `ext73.py`, note `notes/82033-1973.txt`).
+Les cinq voies du décret sont la traversée de l'ancienne RN 113 : avenue de Moissac (aujourd'hui
+avenue du Maréchal-Leclerc puis route de Moissac), le nord et l'est du tour du centre ancien
+(boulevards du 4-Septembre et de la République, D45E/D45), avenue de Toulouse. Le texte ne ferme pas
+de périmètre (l'essai de novembre l'avait vu) : c'est une ligne, comme à Moissac. II est au nord-est,
+du côté de ses communes rurales (Les Barthes, Labastide-du-Temple) ; I au sud-ouest avec le centre
+ancien (3 249 ha, îlot de 38,5 ha compris ; II 4 423 ha). Prolongement au nord choisi par la
+population : par la route de Moissac, II 51,3 % contre 52,5 % légal ; en lisant la rue de l'Usine
+comme limite et en poursuivant par le canal latéral, la voie ferrée ou une droite, 46,1, 44,9 et
+43,9 %. La rue de l'Usine n'est donc pas une limite dans le tracé : la ligne la touche à son bout
+ouest. `pose_coupe.py --ecrire` : CONFORME, recette conforme. La base n'a les fractions qu'à partir
+de 1992 et rien du tout de 1955 à 1992 : `a_inscrire_en_base.md` § 278. La liste (a) des villes
+traçables sans téléchargement est vide. Tableau régénéré, Tarn-et-Garonne réexporté
+(`build/export_82_2026-12-07.log`).
+
+**Défauts de recette repris** (accord d'Adrien : « continue »). Sur les sept de `RESTE_A_FAIRE.md`,
+Nice ne l'était plus. **Saint-Étienne 1857 corrigé** : la base porte les quatre fractions
+31635#4219-4222 dès 1815, alors que la ville n'a que deux cantons (Est = #4219 + #4220, Ouest =
+#4221 + #4222) jusqu'au 1860-05-09 ; avec la seule ligne A-B (1857) et des ancres datées de 1860,
+rien n'était tiré de 1857 à 1860. La ligne C-D (`42218-2`) et les quatre ancres partent désormais
+du 1857-01-01 : avant 1860, C-D sépare deux fractions du même canton et de la même circonscription
+(42-02 et 42-01 de 1857 à 1863), elle ne se voit sur aucune carte. Recette : 4 morceaux pour 4
+fractions, conforme. **Les cinq autres sont des inscriptions en base**, pas des lignes :
+Bordeaux 1815 (622 ha de rive droite, à Cenon jusqu'en 1865, dans l'ANR de Bordeaux depuis 1790 :
+`a_inscrire` n° 75), Laval 1973 (Sud-Est, unité à créer : n° 184), Brest 1973, Saint-Dizier,
+Compiègne (unités de 1973).
+
+**Sarcelles 1964-1968 écrit** (`95585-1964`, décret du 28 janvier 1964 art. 7, sans ancre :
+régime absent de la base) : déviation de la R.N. 16 (D316) depuis la limite de Villiers-le-Bel,
+puis route de Groslay jusqu'à la limite de Groslay ; Écouen-Lochères au sud-est (475,7 ha),
+Sarcelles-Centre au nord-ouest (367,0 ha). `a_inscrire` n° 52 corrigé : il disait Sarcelles
+entière de 1964 à 1976, le décret la coupe de 1964 à 1968. **Argenteuil 1964** reste non tracé
+(aucun bout dit, rues de la Chaussée et Vignol absentes de la BD TOPO : `decoupe_argenteuil/ETAT.md`)
+et **Corbeil-Essonnes 1964** n'a qu'un « tracé vert » et un « tracé rouge » sur le plan annexé
+(art. 8) : sans source traçable. `98` rejoué, tableau régénéré, 42 et 95 réexportés.
+
+## 8 décembre 2026 — Val-de-Marne 1976-1985 : Villejuif, Fontenay-sous-Bois, Vincennes
+
+(accord d'Adrien : « continue », sur la question « Fontenay-sous-Bois, Saint-Maur et Villejuif
+(1976-1985) ? »). Décret 76-77 du 20 janvier 1976 (`jorf_txt/JORF_19760129_24_col.txt`, art. 2,
+5 et 6). Six lignes, toutes écrites sans ancre (sauf Vincennes-Ouest) : la base n'a aucune
+fraction de ces villes de 1976 à 1985.
+
+- **Villejuif en quatre parts** (`94076-1976-nord`, `-kb-ivry`, `-hay`) : Villejuif 354,9 ha,
+  L'Haÿ-les-Roses 71,6 ha, Le Kremlin-Bicêtre 59,3 ha, Ivry-sur-Seine-Ouest 42,4 ha. La voie des
+  Postes et le sentier des Onze-Arpents ne sont plus dans la BD TOPO (Hautes-Bruyères) : la ligne de
+  L'Haÿ, tracée à l'envers, finit au point triple Cachan / L'Haÿ par 554 m de rues. La rue Pasteur
+  touche le bord à 200 m du point triple Ivry / Le Kremlin-Bicêtre : c'est le texte.
+- **Fontenay-sous-Bois en trois parts** (`94033-1976-est` = la ligne de Fontenay-Est de 1985,
+  `94033-1976-vf`) : Est 310,1 ha, Vincennes-Fontenay-Sud 128,4 ha, -Nord 117,9 ha ; « rue de la
+  Mairie » = rue de l'Ancienne-Mairie, « rue Monconseil » = rue Mauconseil.
+- **Vincennes en trois parts** (`94080-1976-vf`, avec la ligne Est / Ouest de 1968 qui reste) :
+  Ouest 91,2 ha, Vincennes-Fontenay-Sud 56,2 ha, -Nord 43,0 ha. Premier essai faux : un départ
+  `("commune", "94033")` prenait la rue Diderot au milieu, à 56 m du bord nord, et la doublait le
+  long de la rue de la Jarry ; refait depuis le bout exact de la rue Diderot.
+- **Saint-Maur** : les lignes de 1968 (`94068-1968-*`, jusqu'en 1994) couvrent déjà 1976-1985,
+  le décret 76-77 ne touche pas la ville. Argenteuil 1976 était tracée, Cergy est entière.
+
+Points d'ancre consignés dans `a_inscrire_en_base.md` § 248, 250, 251, 253 ; tout ce qui reste de
+la ligne « sans canton de 1976 à 1985 » est de la base (Adrien). Piège noté : dans `trace_mixte`,
+un `("point", x, y)` EN TÊTE n'est qu'un départ pris sur la première voie (à 15 m près), sans
+parcours par les rues ; seul un point EN FIN est rejoint par les rues. Pour finir sur un point
+triple éloigné, tracer à l'envers. Images : `cartes/sorties/decoupe_{villejuif,fontenay,vincennes}/
+940{76,33,80}_1976.png`.
+
+Décision d'Adrien, même jour : Vincennes-Fontenay-Nord = unité `9430` (suite de Vincennes-Est
+1968-1976 ; Fontenay-sous-Bois-Ouest à partir de 1985), Vincennes-Fontenay-Sud à créer. Les deux
+ancres 9430 déjà posées étaient sans date : en 1980, `40749#9430` (Vincennes-Est) et `14286#9430`
+(Fontenay-Ouest) tombaient toutes deux dans le morceau Vincennes-Fontenay-SUD. Datées (la première
+jusqu'au 1976-03-07, la seconde dès le 1985-03-10) et doublées d'une ancre 9430 1976-1985 au point
+Nord. Piège général : une ancre sans date sur une unité qui change de territoire se pose ailleurs
+dès que la base inscrit l'unité sous un autre régime.
+
+`sql/175_val_de_marne_1976_1985.sql` écrit à la demande d'Adrien (« Oui, écris 175 ») et joué à blanc :
+l'unité `C94-Vincennes-Fontenay-Sud` et cinq fractions créées (`40231#9412`, `#9414`, `#9416`,
+`14286#` et `40749#C94-Vincennes-Fontenay-Sud`), neuf appartenances du 1976-03-07 au 1985-03-10,
+deux noms de `9430`. Garde-fous passés. Placé dans `rejouer_apres_rebuild.sh` AVANT `98`, comme
+`117` : `98` charge les ancres avec une clé étrangère vers `atom`, et une ancre sur une fraction
+pas encore créée ferait échouer tout `98`. Pour la même raison, les cinq ancres des fractions
+créées n'entrent dans le CSV qu'après l'application.
+
+## 9 décembre 2026 — réponses des archives municipales des 7 et 8 décembre
+
+Cinq nouvelles réponses (43 sur 80), détaillées dans `docs/demandes_archives_municipales_2026-11.md`
+et reportées dans `docs/suivi_archives_municipales_2026-12.xlsx`. La seule qui touche la base :
+**Bailleul** rappelle que la ville était partagée par la rue de Lille, le côté gauche en descendant
+vers Nieppe allant au Nord-Est. C'est la ligne `59043-1801` tracée le 7 décembre sur l'an X, côté
+compris ; la branche ouest (rue de Cassel) reste une lecture de population. **Douai** signale un plan
+de 1896 par canton (3D113) et les plans de secteurs de 1982 et 1990, sur place seulement.
+Beauvais (archives brûlées en 1940) et Niort (aucun plan) n'offrent que des listes électorales sur
+place ; Auxerre renvoie aux AD 89 et à ses listes électorales en ligne (1806-1939).
+Liste de cotes de Beauvais téléchargée ensuite (`sources/archives_municipales/beauvais/`) : rien
+avant 1939 ; les listes électorales de 1956 sont classées par canton (282 W 1-8 Nord-Est, 282 W 20-23
+Sud-Ouest) et suffiraient à reconstituer la limite de 1958 rue par rue ; le plan de 1888 (1258 W 102)
+ne porte pas les cantons.
+Remerciements envoyés le même jour aux cinq villes (Bailleul avec citation ; Beauvais, Douai, Niort avec recherche de bénévoles ; Auxerre simple).
