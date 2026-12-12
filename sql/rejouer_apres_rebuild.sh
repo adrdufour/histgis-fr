@@ -1399,6 +1399,16 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/183_circo_fractions_179_182.sql" > "$RACINE/build/p183.log" 2>&1 \
     || { echo "  183 refusé — voir build/p183.log" >&2; exit 1; }
 
+# Ajouté le 12 décembre 2026. `184` : décret 73-762 (Aveyron), art. 3 et 4, que
+# `composition_jo.csv` n'a pas lus — Moyrazes, Manhac, Camboulazet, Cabanès,
+# Gabriac, Saint-Félix-de-Sorgues sans canton ni circonscription de 1973 à
+# 1988/1986 ; nom Baraqueville-Sauveterre dès 1973. Pose dans les trous laissés
+# par `120` et `137`.
+etape "184 — Aveyron, décret du 2 août 1973, art. 3 et 4"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/184_aveyron_1973_articles_3_4.sql" > "$RACINE/build/p184.log" 2>&1 \
+    || { echo "  184 refusé — voir build/p184.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

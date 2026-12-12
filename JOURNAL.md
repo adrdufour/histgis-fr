@@ -12841,3 +12841,31 @@ classement des plans par canton (Toulon-Est et Toulon-Ouest, d'avant 1901) : Sai
 retranché à l'Est, Saint-Roch et la route de Marseille à l'Ouest. De quoi contrôler des ancres, pas
 tracer : la base n'a aucune ligne de Toulon avant 1901 (`83137-1` à `-3` commencent le 1901-07-08).
 Reporté dans `cartes/a_inscrire_en_base.md` (n° 41 et 46). Rien en base.
+
+## 12 décembre 2026 — Moyrazes, et les art. 3 et 4 du décret aveyronnais de 1973 (`184`)
+
+Question d'Adrien : le canton de Moyrazes (12162) en 1825. **Rodez**, dans la base comme dans
+l'arrêté de l'an X (Rondonneau t. 8) ; aucun changement aveyronnais entre l'an X et 1870 dans
+`changements_communes_1815_1870.csv`. Rien à corriger.
+
+Mais Moyrazes n'avait **aucun canton du 23 septembre 1973 au 25 septembre 1988**, ni de
+circonscription du 23 septembre 1973 au 24 novembre 1986. Cinq autres communes du 12 étaient dans
+le même cas : Manhac, Camboulazet, Cabanès, Gabriac, Saint-Félix-de-Sorgues. Ce sont exactement
+les communes que le **décret n° 73-762 du 2 août 1973** (JO du 4 août, p. 8533) fait changer de
+canton par ses art. 3 et 4 ; Moyrazes passe de Rodez au canton de Sauveterre-de-Rouergue, qui
+« prend le nom de Baraqueville-Sauveterre ». `composition_jo.csv` n'avait lu que les art. 1 et 2
+(Millau, Rodez) : `120` puis `137` voyaient un canton à gauche, un autre à droite, aucun acte lu
+entre les deux (`desaccord_sans_acte`, puis `coexistent`).
+
+`sql/184_aveyron_1973_articles_3_4.sql` porte la lecture des art. 3 et 4 (57 communes, sept
+cantons) et pose, dans les trous seulement : le canton du décret sur 1973-1988 (6), la
+circonscription de 1958 de chaque atome sur 1973-1986 (6 ; règle de la base, 37 cas sur 38 : un
+changement de canton ne change pas la circonscription de 1958 — Manhac reste donc dans la 3e),
+et le nom Baraqueville-Sauveterre de 1239 sur [1973-09-23, 1999-01-01). Recette : les 57 communes
+sont au 1er janvier 1980 dans le canton du décret (les 51 autres l'étaient déjà). Inscrit en fin de
+`rejouer_apres_rebuild.sh`. `mouvements_cantonaux.csv` (l. 180-185, date « inconnue ») se
+corrigera en rejouant `33`.
+
+Réexport du 12 décembre : 12 (`export_web.py 12 --partition --role histgis_carte`, log
+`build/export_184_2026-12-12.log`) ; code 0, 1 578 s. Moyrazes y est dans Rodez jusqu'en 1972,
+dans Baraqueville-Sauveterre de 1973 à 2012, 1re circonscription jusqu'en 1985, 2e ensuite.
