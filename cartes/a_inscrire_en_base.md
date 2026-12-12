@@ -925,6 +925,12 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     2026).
 - **Non tracé** : avant 1963, la limite Nord-Est / Nord-Ouest au nord de la Loire. Le texte ne la
   donne pas.
+- **12 décembre 2026** : source possible aux archives municipales de Saumur, cote `1Fi_190`, atlas
+  cantonal de Maine-et-Loire de 1867 (service vicinal, préfet Bascou, 1/50 000), planche « Cantons
+  de Saumur N., N.-E., Sud » : les trois cantons y figurent ensemble, la limite devrait y être.
+  L'impression de la visionneuse (3 280 × 1 738 px pour la double page) ne la laisse pas voir. À
+  refaire par une capture zoomée sur Saumur et les îles, ou en demandant l'image en haute
+  définition. Journal du 12 décembre.
 ---
 
 ## Le Mans (72181)
@@ -1039,6 +1045,13 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   bord nord de la ville face au Revest est au 1er et au 3e canton (2,8 km de contact avec le
   1er). Le 4e canton ne touche que La Valette et La Garde. À vérifier.
 - **Tracé** : `83137-1` (A-B), `-2` (C-D), `-3` (E-F), de 1901 à 1964, ancres datées.
+- **Avant 1901 (12 décembre 2026)** : aucune ligne Toulon-Est / Toulon-Ouest en base. Indice
+  seulement : deux plans des terrains acquis par l'État pour l'agrandissement de Toulon (août et
+  septembre 1854, 1/2 500, source et cote à préciser), annotés au crayon « Toulon (Est) 13e »
+  (section B 5e feuille : Sainte-Anne, Camp retranché, la Charité) et « Toulon (ouest) 11e »
+  (sections B 2e, D 2e et 3e feuilles : Saint-Roch, route de Marseille). Leurs lignes sont celles
+  des terrains militaires, pas des cantons. Bon pour contrôler des ancres d'avant 1901, pas pour
+  tracer. Journal du 12 décembre.
 ---
 
 ## Alès (30007)

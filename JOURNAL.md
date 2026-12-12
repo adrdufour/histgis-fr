@@ -12810,3 +12810,34 @@ Non fait : Brest IV-VIII et Rennes IV, VI, VII-1 (hors de la liste validée), Mo
 Réexports du 9 décembre : les 28 départements de `176` (`build/export_176_2026-12-09.log`), puis
 14, 28, 2A, 2B, 52, 53, 54, 55, 60, 94, 95 pour `177`-`183`
 (`build/export_177_183_2026-12-09.log`) ; code 0 tous deux, aucune erreur.
+
+## 12 décembre 2026 — atlas de Maine-et-Loire de 1867 (AM Saumur) et plans de Toulon de 1854
+
+**Deux impressions de la visionneuse des archives municipales de Saumur** (cote `1Fi_190`,
+`~/Téléchargements/- Visionneuse - Archives Municipales de Saumur.pdf` et `…_2.pdf`, imprimées
+le 12 décembre) : deux planches d'un atlas cantonal de Maine-et-Loire, « carte dressée sous les
+auspices du Conseil général et l'administration de M. O. Bascou, préfet, par les agents du
+service vicinal sous la direction de M. Vallée, agent-voyer en chef », éditée à Angers en 1867,
+au 1/50 000 : « Cantons d'Angers N.-O., N.-E., Sud » et « Cantons de Saumur N., N.-E., Sud ».
+La planche de Saumur montre les trois cantons de la ville ensemble : elle devrait porter la
+limite Nord-Est / Nord-Ouest d'avant 1963 au nord de la Loire, qui manque (`a_inscrire` n° 41).
+**Illisible sur l'impression** : une seule image JPEG de 3 280 × 1 738 px pour toute la double
+page ; agrandie sur Saumur, ses îles et sur Angers, aucune limite de canton ne se distingue dans
+la ville. À refaire par une capture zoomée dans la visionneuse (Saumur et les îles), ou en
+demandant l'image en haute définition. Titre d'Angers : « Sud », là où la base dit « Sud-Est »
+(`#4903`) ; abréviation du graveur possible, rien changé.
+
+**Deux plans de Toulon de 1854** (images collées par Adrien, source et cote à préciser). Millésime
+lu « 1854 », pas « 1874 » : l'agrandissement de Toulon date des années 1850. « Plan des terrains
+acquis par l'État pour l'agrandissement de la ville de Toulon », au 1/2 500, « à l'aide du plan
+cadastral et du croquis fourni par M. le colonel directeur du génie, indiquant les limites
+intérieure et extérieure desdits terrains » : section B 5e feuille (Sainte-Anne, Camp retranché, la
+Charité ; « dressé le 2 septembre 1854 » par M. Barlatier, contrôleur hors classe) ; « Commune de
+Toulon (Ouest) », sections B 2e feuille et D 2e et 3e feuilles (Saint-Roch, route de Marseille ;
+« dressé le 19 août 1854 » par M. Pibou, contrôleur hors classe). Les lignes rouges et bleues sont
+celles des terrains militaires, **pas des limites de canton**. Seul indice : au crayon en haut à
+droite, « Toulon (Est) 13e » sur le premier, « Toulon (ouest) 11e » sur le second — sans doute un
+classement des plans par canton (Toulon-Est et Toulon-Ouest, d'avant 1901) : Sainte-Anne et le Camp
+retranché à l'Est, Saint-Roch et la route de Marseille à l'Ouest. De quoi contrôler des ancres, pas
+tracer : la base n'a aucune ligne de Toulon avant 1901 (`83137-1` à `-3` commencent le 1901-07-08).
+Reporté dans `cartes/a_inscrire_en_base.md` (n° 41 et 46). Rien en base.
