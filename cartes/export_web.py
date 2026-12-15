@@ -593,7 +593,9 @@ ORDER  BY m.atom_id, m.valid_from
 # suivante. Ne s'exécute que si `coupe_ville` existe (98 joué).
 SQL_BORNES_COUPE = """
 -- La clé d'une coupe est la commune, ou le quartier pour Paris (`coupe_cle`
--- et `coupe_niveau` de 98, depuis `101`).
+-- et `coupe_niveau` de 98, depuis `101`). Une clé peut avoir des lignes à un
+-- second niveau (`coupe_ville.niveau`, Marseille 1958-1986) : les bornes de ses
+-- fractions à ce niveau comptent aussi.
 WITH v AS (
     SELECT DISTINCT coupe_cle(a.cassini, a.insee_geofla::text) AS insee
     FROM   atom a
@@ -614,11 +616,17 @@ UNION SELECT an.valid_to FROM coupe_ville_ancre an
 UNION SELECT m.valid_from FROM membership m
       JOIN atom a ON a.atom_id = m.atom_id
       JOIN v ON v.insee = coupe_cle(a.cassini, a.insee_geofla::text)
-      WHERE m.niveau = coupe_niveau(v.insee) AND a.atom_id LIKE '%%#%%'
+      WHERE (m.niveau = coupe_niveau(v.insee)
+             OR EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee::text = v.insee
+                          AND c.niveau = m.niveau))
+        AND a.atom_id LIKE '%%#%%'
 UNION SELECT m.valid_to FROM membership m
       JOIN atom a ON a.atom_id = m.atom_id
       JOIN v ON v.insee = coupe_cle(a.cassini, a.insee_geofla::text)
-      WHERE m.niveau = coupe_niveau(v.insee) AND a.atom_id LIKE '%%#%%'
+      WHERE (m.niveau = coupe_niveau(v.insee)
+             OR EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee::text = v.insee
+                          AND c.niveau = m.niveau))
+        AND a.atom_id LIKE '%%#%%'
 """
 
 # La signature couvre la composition ET la forme.

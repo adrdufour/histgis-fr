@@ -45,6 +45,14 @@ Remplace dans `cartes/coupes_ville.csv` les lignes de mêmes `coupe_id`, dans
 `sql/98_coupe_ville.sql` sous `appliquer` et imprime la recette de la ville.
 Lire la recette, jamais le code de retour.
 
+Le niveau
+---------
+`--niveau circo` éprouve et écrit une coupe ÉLECTORALE d'une ville dont la clé
+est cantonale (Marseille 1958-1986, 12 décembre 2026) : seules les lignes et les
+fractions de ce niveau entrent dans l'essai, et les lignes s'écrivent dans
+`cartes/coupes_ville_circo.csv`. Sans l'option, le niveau est celui de la clé
+(`coupe_niveau()` de `98`), comme avant.
+
 Écrit le 24 septembre 2026 après Vienne, Montluçon et Moulins.
 """
 
@@ -60,6 +68,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 LIGNES = RACINE / "cartes" / "coupes_ville.csv"
+LIGNES_CIRCO = RACINE / "cartes" / "coupes_ville_circo.csv"
 ANCRES = RACINE / "cartes" / "coupes_ville_ancres.csv"
 
 DIRECTIONS = {"nord": (0, 1), "sud": (0, -1), "est": (1, 0), "ouest": (-1, 0)}
@@ -84,13 +93,13 @@ def sql_morceaux(n):
     ids = ", ".join(f":'c{k}'" for k in range(1, n + 1))
     return f"""
 SET search_path TO histgis, public;
-WITH cible AS (SELECT cible_ville(:'insee', :'d'::date) g),
+WITH cible AS (SELECT cible_ville(:'insee', :'d'::date, :'niv') g),
      bord  AS (SELECT ST_Boundary((SELECT g FROM cible)) g),
      toutes(cid, g) AS (
          VALUES {nouvelles}
          UNION ALL
          SELECT c.coupe_id, c.geom FROM coupe_ville c
-          WHERE c.insee = :'insee' AND c.periode @> :'d'::date
+          WHERE c.insee = :'insee' AND c.niveau = :'niv' AND c.periode @> :'d'::date
             AND c.coupe_id <> ALL (ARRAY[{ids}])),
      -- raccord PUIS calage à 1 m sur le bord et les autres lignes : c'est ce
      -- que fait `carte_coupe_ville()` (voir `98`, Charleville-Mézières, L4).
@@ -117,13 +126,13 @@ SELECT ST_Area(g), ST_X(ST_Centroid(g)), ST_Y(ST_Centroid(g)),
 
 SQL_CONTEXTE = """
 SET search_path TO histgis, public;
-SELECT ST_Area(cible_ville(:'insee', :'d'::date)),
-       ST_X(ST_Centroid(cible_ville(:'insee', :'d'::date))),
-       ST_Y(ST_Centroid(cible_ville(:'insee', :'d'::date))),
+SELECT ST_Area(cible_ville(:'insee', :'d'::date, :'niv')),
+       ST_X(ST_Centroid(cible_ville(:'insee', :'d'::date, :'niv'))),
+       ST_Y(ST_Centroid(cible_ville(:'insee', :'d'::date, :'niv'))),
        (SELECT string_agg(DISTINCT a.atom_id || '=' || coalesce(uv.nom, u.nom), ', ')
           FROM atom a
-          JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = 'canton' AND m.periode @> :'d'::date
-          LEFT JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = 'canton'
+          JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = :'niv' AND m.periode @> :'d'::date
+          LEFT JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = :'niv'
           LEFT JOIN unit_version uv ON uv.unit_id = m.unit_id AND uv.periode @> :'d'::date
          WHERE a.insee_geofla = :'insee' AND a.atom_id LIKE '%#%');
 """
@@ -132,7 +141,7 @@ SQL_ROGNE = """
 SET search_path TO histgis, public;
 WITH l AS (SELECT ST_SetSRID(ST_GeomFromText(:'w'), 2154) g),
      p AS (SELECT (ST_Dump(ST_Difference((SELECT g FROM l),
-              ST_Buffer(ST_Boundary(cible_ville(:'insee', :'d'::date)), :m)))).geom g)
+              ST_Buffer(ST_Boundary(cible_ville(:'insee', :'d'::date, :'niv')), :m)))).geom g)
 SELECT ST_Length((SELECT g FROM l)), ST_Length(g), ST_AsText(ST_SnapToGrid(g, 0.01))
   FROM p ORDER BY ST_Length(g) DESC LIMIT 1;
 """
@@ -175,6 +184,8 @@ def main():
                          "reviennent à un canton qui n'a pas de fraction de la ville en base "
                          "(Chambéry 1961-1973 : Bissy et Chambéry-le-Vieux, restés dans La "
                          "Motte-Servolex) ; ils ne seront pas tirés, et la note doit le dire")
+    ap.add_argument("--niveau", choices=["canton", "circo"],
+                    help="niveau de la coupe ; défaut : celui de la clé (canton pour une commune)")
     ap.add_argument("--ecrire", action="store_true")
     ap.add_argument("--sans-rejouer", action="store_true",
                     help="avec --ecrire : écrit les CSV sans jouer 98 (plusieurs villes de suite, "
@@ -186,6 +197,9 @@ def main():
     if len(cids) != n:
         sys.exit("autant de --coupe-id que de --wkt, ou aucun")
     d = a.date_test or a.de
+    niv_cle = psql("SELECT histgis.coupe_niveau(:'insee');", insee=a.insee)[0][0]
+    niv = a.niveau or niv_cle
+    fichier_lignes = LIGNES if niv == niv_cle else LIGNES_CIRCO
 
     wkts = []
     for f in a.wkt:
@@ -200,11 +214,11 @@ def main():
         # sur une partie de son cours : la route de Decize à Moulins, 167 m. Là,
         # elle sépare la commune de sa voisine, pas deux cantons.
         for k, w in enumerate(wkts):
-            lav, lap, w2 = psql(SQL_ROGNE, insee=a.insee, d=d, w=w, m=a.rogner)[0]
+            lav, lap, w2 = psql(SQL_ROGNE, insee=a.insee, d=d, w=w, m=a.rogner, niv=niv)[0]
             wkts[k] = w2
             print(f"{cids[k]} : rognage à {a.rogner:g} m du bord, {float(lav):.0f} m -> {float(lap):.0f} m")
 
-    aire, cx, cy, fractions = psql(SQL_CONTEXTE, insee=a.insee, d=d)[0]
+    aire, cx, cy, fractions = psql(SQL_CONTEXTE, insee=a.insee, d=d, niv=niv)[0]
     aire, cx, cy = float(aire), float(cx), float(cy)
     fr = [f for f in (fractions or "").split(", ") if f]
     actives = {f.split("=")[0] for f in fr}
@@ -220,8 +234,8 @@ def main():
     # que `carte_coupe_ville()` (Bourg 1973-1982 : aucune).
     def portee(x):
         return psql("SET search_path TO histgis; SELECT count(*) FROM membership WHERE atom_id = :'x' "
-                    "AND niveau = 'canton' AND periode && daterange(:'de'::date, :'a'::date);",
-                    x=x, de=a.de, a=a.a) != [["0"]]
+                    "AND niveau = :'niv' AND periode && daterange(:'de'::date, :'a'::date);",
+                    x=x, de=a.de, a=a.a, niv=niv) != [["0"]]
     # Une ancre datée (colonnes 4 et 5, vides = toujours) ne joue qu'à ses dates.
     def vaut(r, jour):
         return (len(r) < 5 or not r[3] or r[3] <= jour) and (len(r) < 5 or not r[4] or jour < r[4])
@@ -234,7 +248,7 @@ def main():
     pts = ("MULTIPOINT(" + ",".join(p[p.index("(") + 1:p.rindex(")")] for _, p in points) + ")"
            if points else "MULTIPOINT EMPTY")
 
-    v = {"insee": a.insee, "d": d, "pts": pts}
+    v = {"insee": a.insee, "d": d, "pts": pts, "niv": niv}
     for k in range(n):
         v[f"w{k + 1}"] = wkts[k]; v[f"c{k + 1}"] = cids[k]
     # psql -At rend une colonne vide finale comme absente : d'où le `*reste`.
@@ -253,7 +267,7 @@ def main():
     # rend là où un raccord frôle le bord. Même seuil que la recette de `98`.
     morceaux = [m for m in tous if m[0] >= 1.0]
 
-    print(f"{a.insee} au {d} : cible {aire / 1e4:.1f} ha ; {len(fr)} fraction(s) avec canton : {', '.join(fr)}")
+    print(f"{a.insee} au {d} : cible {aire / 1e4:.1f} ha ; {len(fr)} fraction(s) de niveau {niv} : {', '.join(fr)}")
     print(f"  {n} ligne(s) éprouvée(s) : {', '.join(cids)}")
     if len(tous) > len(morceaux):
         print(f"  ({len(tous) - len(morceaux)} polygone(s) de poussière < 1 m² ignoré(s))")
@@ -339,11 +353,17 @@ def main():
         sys.exit("une --note-fichier par ligne : la note est la seule trace de ce qui est approché.")
     notes = [re.sub(r"\s+", " ", Path(f).read_text()).strip() for f in a.note_fichier]
 
-    rows = list(csv.reader(LIGNES.open()))
+    # Un même coupe_id ne doit vivre que dans un fichier : on le retire des deux.
+    autre = LIGNES_CIRCO if fichier_lignes == LIGNES else LIGNES
+    rows = list(csv.reader(autre.open()))
+    if any(r[1] in cids for r in rows[1:]):
+        with autre.open("w", newline="") as f:
+            w = csv.writer(f); w.writerow(rows[0]); w.writerows(r for r in rows[1:] if r[1] not in cids)
+    rows = list(csv.reader(fichier_lignes.open()))
     hdr, corps = rows[0], [r for r in rows[1:] if r[1] not in cids]
     for k in range(n):
         corps.append([a.insee, cids[k], a.de, a.a, a.source, notes[k], wkts[k]])
-    with LIGNES.open("w", newline="") as f:
+    with fichier_lignes.open("w", newline="") as f:
         w = csv.writer(f); w.writerow(hdr); w.writerows(corps)
 
     noms = dict(f.split("=", 1) for f in fr)
@@ -353,7 +373,7 @@ def main():
         if atome not in noms:
             n = psql("SELECT coalesce((SELECT uv.nom FROM histgis.unit_version uv WHERE uv.unit_id = u.unit_id "
                      "ORDER BY lower(uv.periode) LIMIT 1), u.nom) FROM histgis.unit u "
-                     "WHERE u.niveau = 'canton' AND u.unit_id = split_part(:'atome', '#', 2)", atome=atome)
+                     "WHERE u.niveau = :'niv' AND u.unit_id = split_part(:'atome', '#', 2)", atome=atome, niv=niv)
             if n and n[0] and n[0][0]:
                 noms[atome] = n[0][0]
     rows = list(csv.reader(ANCRES.open()))
@@ -366,11 +386,11 @@ def main():
     corps = [r for r in rows[1:] if not (r[0] in remplaces and (not a.ancres_datees or recouvre(r)))]
     corps = [r + [""] * (5 - len(r)) for r in corps]
     for atome, pt, pourquoi in ancres:
-        corps.append([atome, f"canton {noms.get(atome, '?')} ({pourquoi.split(' -> ')[0]})", pt,
+        corps.append([atome, f"{niv} {noms.get(atome, '?')} ({pourquoi.split(' -> ')[0]})", pt,
                       a.de if a.ancres_datees else "", a.a if a.ancres_datees else ""])
     with ANCRES.open("w", newline="") as f:
         w = csv.writer(f); w.writerow(hdr); w.writerows(corps)
-    print(f"\nécrit : {', '.join(cids)} dans {LIGNES.name}, {len(ancres)} ancre(s) dans {ANCRES.name}")
+    print(f"\nécrit : {', '.join(cids)} dans {fichier_lignes.name}, {len(ancres)} ancre(s) dans {ANCRES.name}")
 
     if a.sans_rejouer:
         print("98 non joué (--sans-rejouer) : psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql")

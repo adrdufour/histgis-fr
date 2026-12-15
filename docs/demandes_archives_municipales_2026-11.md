@@ -108,3 +108,32 @@ ont répondu au remerciement du 4 décembre : simples politesses, rien à faire.
 | **Douai** (1815-1922, 1982-2013) | 59178 | A.-S. Caron (8 décembre) : **plan de 1896 délimitant chaque canton (3D113)** ; plans par canton des secteurs **1982 et 1990** (204W25, 446W17-19) ; recensements des trois cantons 1831-1921 ; salle de lecture seulement, lundi-vendredi 13 h 30-17 h, fermée du 28 décembre au 4 janvier | rien de reçu ; la base n'a que 1922-1982 (`59178-1`, `-2`) | bénévole sur place : 3D113 pour 1815-1922, 204W25 et 446W17-19 pour 1982-2013 (le décret de 1982 est peut-être déjà dans `jorf_txt`) |
 | **Niort** (1815-1870, 1964-1973) | 79191 | C. Guillotin (7 décembre ; suivi par J. Doussain) : **aucun plan** des cantons pour ces périodes ; listes électorales mentionnant les cantons : MOD NI 2160-2162 et 2164 (1837-1859), MOD NI 158 (1969-1970), 726 W 9 et 726 W 14 (1972-1973, bureaux 22 à 27) ; sur rendez-vous | — | bénévole sur place ; AD 79 |
 | **Auxerre** (Est / Ouest) | 89024 | V. Rousselet (8 décembre) : la délimitation relève de l'État, renvoi aux AD 89 ; registres civiques et listes électorales d'Auxerre **1806-1939 numérisés en ligne** (https://archives.auxerre.fr/archive/resultats/listes/n:117?type=listes) | Auxerre est écrite de 1804 à 2013, le côté de la ville déduit | les listes électorales en ligne (par canton ?) peuvent confirmer le côté ; le décret du 11 thermidor an XII reste à demander aux AD 89 |
+
+## Réponses des 10, 11 et 12 décembre 2026
+
+Relevé du 13 décembre : six courriels, dont quatre villes nouvelles (Arras, Chambéry, Saumur, Toulon),
+la réponse d'Aix-en-Provence après son accusé de réception et une suite de Bailleul : **47 villes sur 80 ont
+répondu** (tableau `docs/suivi_archives_municipales_2026-12.xlsx` mis à jour). **Aucune ne donne de tracé** : la règle d'Adrien du 13 décembre (« si les réponses ne sont pas
+satisfaisantes, cherche les délimitations par toi-même ») a fait chercher les textes ailleurs ; trois
+villes ont été tracées le jour même sur des textes officiels (voir le JOURNAL du 13 décembre). Aucun
+courriel envoyé.
+
+| ville | INSEE | réponse | jugement | ce qui a été fait |
+|---|---|---|---|---|
+| **Aix-en-Provence** (Nord / Sud, 1801-1982) | 13001 | J.-C. Vaugoyeau (12 décembre, réf. 26_1012) : cote **1 F 58**, plans des quartiers du recensement de 1968, sur place (mardi-vendredi 13-18 h) ; renvoi à la bibliothèque numérique de la Cité du livre (recherche « cantons », cartes et plans d'Aix) | insatisfaisante (sur place ; quartiers, pas cantons) | le texte est l'arrêté du 17 frimaire an X (Bulletin des lois, an X, n° 158, p. 209-213, Gallica `bpt6k6515730s`, vues 231-233 environ) : page fournie par Adrien le 13 décembre : **tracée** le jour même (`13001-1801-nord-sud`) |
+| **Arras** (Nord / Sud, 1801-1982) | 62041 | M. Morlet (10 décembre) : renvoi aux AD 62, délibérations sur place | insatisfaisante | **tracée** sur l'arrêté du 9 brumaire an X (Rondonneau t. 8, p. 577 : « de la porte de Paris … rues de Paris, de le Pelletier, place de la Révolution, rues des Jongleurs, de Pythagore, de la Julienne, de Lille jusqu'à la porte de ce nom ») lu avec le décret 82-35 (Nord non modifié) : `62041-1801-nord-sud` |
+| **Bailleul** (Nord-Est / Sud-Ouest) | 59043 | État civil et élections (10 décembre) : Nord-Est = bureaux 01, 02, 03, 11 ; Sud-Ouest = bureaux 04 à 10 et 12 ; pas d'arrêté listant les rues par bureau (cantonales 2001, 2004) ; listes d'émargement de 2001 ; cherche 2011 | confirme sans rues | rien à tracer (`59043-1801` posée le 7 décembre) ; une carte des bureaux de vote de 2001 trancherait la branche ouest |
+| **Chambéry** (1973-2013) | 73065 | L.-M. Herlant (10 décembre) : générique (site archives.chambery.fr, rendez-vous en salle, AD 73) | insatisfaisante | **tracée** sur les décrets du 2 août 1973 et du 23 janvier 1985, au disque (`jorf_txt/`) : 3 lignes 1973-1985, 4 lignes 1985-2013 |
+| **Saumur** (1801-1963) | 49328 | C. Glandais (10 décembre, réf. ACM D2026-539) : atlas cantonal 1Fi190, vues 1 et 22 (vu le 12 décembre : illisible) ; demande formelle pour une réutilisation | insatisfaisante (déjà vue) | **tracée** sur l'arrêté du 27 brumaire an X (Rondonneau t. 8, p. 584-585, image lue) : `49328-1801-loire`, `49328-1801-croix-verte` |
+| **Toulon** | 83137 | 11 décembre : base en ligne archives.toulon.fr, recherche « limites cantons » → **6Fi121 et 6Fi122** ; série 6Fi entièrement numérisée | insatisfaisante : ce sont les deux plans de 1854 collés par Adrien le 12 décembre (terrains acquis par l'État pour l'agrandissement, Pibou et Barlatier), sans limite de canton ; la cote est maintenant connue | l'an X ne dit que « deux sections, Est et Ouest » ; les décrets de 1964, 1973 et 1985 sont au disque (`jorf_txt/JORF_19640130_25`, `19730804_180`, `19850118_15`, `19850123_19`) : **1973-2013 tracé le 13 décembre** sur le décret 73-771 (douze lignes `83137-1973-*`) ; 1964-1973 reste sans texte (plan annexé au décret de 1964, non publié) |
+
+## Réponse du 14 décembre 2026
+
+Relevé du 15 décembre : un seul courriel d'archives depuis le 13, **Riom** : **48 villes sur 80 ont répondu**
+(tableau `docs/suivi_archives_municipales_2026-12.xlsx` mis à jour). Aucun courriel envoyé. Selon la règle du
+13 décembre, les délimitations ont été cherchées ailleurs, dans les textes officiels conservés sur le disque :
+deux trous de la base ont été comblés le 15 décembre, Belfort 1967-1982 et Poitiers 1982-2013 (voir le JOURNAL).
+
+| ville | INSEE | réponse | jugement | ce qui a été fait |
+|---|---|---|---|---|
+| **Riom** (Est / Ouest, 1801-2013) | 63300 | C. Broet (14 décembre, réf. 2026-218) : rien dans les plans 1 Fi ni dans les séries K et W ; renvoi aux **listes nominatives de recensement 1872-1936, classées par canton (Riom-Est, Riom-Ouest)**, en ligne aux AD 63, et à archives@puy-de-dome.fr | insatisfaisante (aucun plan, aucun texte) | Riom est déjà écrite (`63300-1801`, arrêté de l'an X). Le site des AD 63 oppose une vérification anti-robot : les listes n'ont pas été lues. Elles trancheraient le doute sur l'extension nord (Est à 45,3 % par les IRIS contre 39,9 % pour la population légale) : à feuilleter par Adrien ou par un bénévole, rue par rue |

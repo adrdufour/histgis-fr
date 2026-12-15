@@ -441,14 +441,13 @@ REGLES_1815_1870 = {
   # « Saintes-Maries » = Saintes-Marie-de-la-Mer (graphie de la base).
   # Arles-Ouest n'a en 1876 qu'un atome-fraction, sans circonscription : il
   # suit Arles-Est partout.
-  # LIMITE — VILLE DE MARSEILLE. L'atlas dessine la commune en deux ou
-  # trois morceaux selon les périodes, sans nommer les cantons. Lecture
-  # approchée, à reprendre à l'atome (docs/gaudillere/marseille_cantons.md) :
-  #   * morceau ouest (littoral nord)  -> Marseille-1 ;
-  #   * morceau sud (1831-1848)        -> Marseille-5, Marseille-6 ;
-  #   * le reste (centre et est)       -> Marseille-2, -3, -4 (et -5, -6
-  #     quand l'atlas ne distingue pas de morceau sud).
-  # Photos 24-26.
+  # VILLE DE MARSEILLE. La carte départementale dessine la commune en deux
+  # ou trois morceaux sans nommer les cantons ; la lecture approchée qui en
+  # avait été tirée (morceau ouest = Marseille-1, etc.) a été REPRISE le
+  # 12 décembre 2026 sur les pages de la ville, dont les plans nomment les
+  # cantons (`docs/gaudillere/marseille_complet.md`, photos d'Adrien du même
+  # jour). Les six cantons sont ceux de 1801-1886 (`21387#1313` à `#1318`).
+  # Photos 24-26 pour le reste du département.
   "periodes": [
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "circos": {
         "Tarascon": {"reprend": ["Arles"], "plus": ["Arles-Ouest"]},
@@ -470,17 +469,27 @@ REGLES_1815_1870 = {
                           "Istres", "Berre-l'Étang", "Martigues"]},
         "4": {"cantons": ["Peyrolles-en-Provence", "Aix-en-Provence-Nord",
                           "Aix-en-Provence-Sud", "Trets", "Gardanne"]},
-        "1": {"cantons": ["Marseille-1", "Roquevaire"]},
-        "2": {"cantons": ["Marseille-5", "Marseille-6", "Aubagne"]},
+        # MARSEILLE REPRISE le 12 décembre 2026 sur les pages de la ville
+        # (plans nommés par canton, `docs/gaudillere/marseille_complet.md`) :
+        # « la 1ère circonscription est séparée en deux tronçons : le 1er et
+        # le 4ème canton d'une part, le canton de Roquevaire d'autre part. La
+        # 3ème circonscription est composée de trois tronçons distincts :
+        # 3ème canton ; 6ème canton ; canton de La Ciotat. » Le 2e canton va
+        # donc à la 2e, avec le 5e (le plan : flèche 2 depuis le 5e). Avant :
+        # 1 = M-1 ; 2 = M-5, M-6 ; 3 = M-2, M-3, M-4.
+        "1": {"cantons": ["Marseille-1", "Marseille-4", "Roquevaire"]},
+        "2": {"cantons": ["Marseille-2", "Marseille-5", "Aubagne"]},
         "3": {"reste": True}}},
-    # DOUTE : un morceau central de Marseille est cerné de traits épais sans
-    # chiffre lisible ; toute la ville est posée dans la 1re avec La Ciotat.
+    # MARSEILLE REPRISE le 12 décembre 2026 (plan 1852-1863 de la ville) :
+    # le 4e canton, cerné d'un trait épais au sud et à l'est, porte la flèche
+    # « 2 » vers le nord ; les cinq autres sont dans la 1re avec La Ciotat.
+    # Avant : les six dans la 1re.
     {"depuis": 1852, "jusqu": 1863, "base": "1876", "circos": {
         "3": {"reprend": ["Arles"],
               "plus": ["Arles-Ouest", "Salon-de-Provence", "Istres",
                        "Martigues"]},
         "1": {"cantons": ["Marseille-1", "Marseille-2", "Marseille-3",
-                          "Marseille-4", "Marseille-5", "Marseille-6",
+                          "Marseille-5", "Marseille-6",
                           "La Ciotat"]},
         "2": {"reste": True}}},
     # DOUTE : Berre passe à l'ouest du trait épais (3e), Martigues à l'est
@@ -489,17 +498,23 @@ REGLES_1815_1870 = {
         "3": {"reprend": ["Arles"],
               "plus": ["Arles-Ouest", "Salon-de-Provence", "Istres",
                        "Berre-l'Étang"]},
-        "1": {"cantons": ["Marseille-1", "La Ciotat"]},
-        "4": {"cantons": ["Marseille-2", "Marseille-3", "Marseille-4",
-                          "Marseille-5", "Marseille-6", "Roquevaire",
+        # MARSEILLE REPRISE le 12 décembre 2026 (plan 1863-1870 de la ville) :
+        # « de 1863 à 1869, la 1ère circonscription était séparée en deux
+        # parties : les trois cantons intra-muros de Marseille d'une part, le
+        # canton de La Ciotat d'autre part » ; le 4e canton, cerné de traits
+        # épais, porte la flèche « 2 » vers le nord ; les 5e et 6e, d'un seul
+        # tenant, la « 4 ». Avant : 1 = M-1 ; 4 = M-2 à M-6.
+        "1": {"cantons": ["Marseille-1", "Marseille-2", "Marseille-3",
+                          "La Ciotat"]},
+        "4": {"cantons": ["Marseille-5", "Marseille-6", "Roquevaire",
                           "Aubagne"]},
         "2": {"reste": True}}},
+    # Même plan de la ville pour 1869-1870 (il est titré 1863-1870).
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "3": {"reprend": ["Arles"],
               "plus": ["Arles-Ouest", "Salon-de-Provence", "Istres"]},
-        "1": {"cantons": ["Marseille-1"]},
-        "4": {"cantons": ["Marseille-2", "Marseille-3", "Marseille-4",
-                          "Marseille-5", "Marseille-6", "Trets",
+        "1": {"cantons": ["Marseille-1", "Marseille-2", "Marseille-3"]},
+        "4": {"cantons": ["Marseille-5", "Marseille-6", "Trets",
                           "Roquevaire", "Aubagne", "La Ciotat"]},
         "2": {"reste": True}}},
   ]},
@@ -608,8 +623,11 @@ REGLES_1815_1870 = {
   # Château ; « SMR » = Saint-Martin ; « Rochefort » (canton unique sur les
   # cartes) = Rochefort-Nord + Rochefort-Sud. Photos 13-15.
   "periodes": [
+    # Saujon est dans l'arrondissement électoral de Marennes en 1815 (relevé
+    # d'Adrien, 13 décembre 2026), et non dans celui de Saintes comme en 1876.
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
-        (["Saintes-1", "Saintes-2"], "Saintes")]},
+        (["Saintes-1", "Saintes-2"], "Saintes")],
+     "deplacer": [(["Saujon"], "Marennes")]},
     {"depuis": 1820, "jusqu": 1821, "base": "1876", "circos": {
         "1": {"reprend": ["La Rochelle"]},
         "2": {"reprend": ["Rochefort", "Marennes"], "plus": ["Saujon"]},

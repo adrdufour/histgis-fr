@@ -6,8 +6,6 @@ atom_id,note,wkt,valid_from,valid_to
 8443#0815,canton Mézières (ouest),POINT(822318.67 6964246.15),,
 8443#0837,canton Villers-Semeuse (est),POINT(824937.93 6963961.350000001),,
 8443#0805,canton Charleville (point explicite),POINT(824450 6965350),,
-320#1301,canton Aix-en-Provence-Nord (nord-est),POINT(897954.96 6277143.600000001),,
-320#1302,canton Aix-en-Provence-Sud (sud-ouest),POINT(892611.15 6272105.45),,
 320#1347,canton Aix-en-Provence-Centre (point explicite),POINT(898000 6272850),,
 19690#1421,canton Lisieux-1 (point explicite),POINT(497550 6899900),,
 19690#1421,canton Lisieux-1 (point explicite),POINT(497705 6897640),,
@@ -1404,8 +1402,6 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 36842#6739,canton Strasbourg  8e  Canton (point explicite),POINT(1051666 6840433),,
 36842#6740,canton Strasbourg  9e  Canton (point explicite),POINT(1047326 6840570),,
 36842#6741,canton Strasbourg 10e  Canton (point explicite),POINT(1052781 6837677),,
-3469#9001,canton Belfort-Centre (point explicite),POINT(989311 6734050),,
-3469#9007,canton Belfort-Est (point explicite),POINT(990739 6733983),,
 3469#9008,canton Belfort-Nord (point explicite),POINT(987046 6735859),,
 3469#9009,canton Belfort-Ouest (point explicite),POINT(988143 6733777),,
 3469#9014,canton Belfort-Sud (point explicite),POINT(988986 6732402),,
@@ -1564,3 +1560,219 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 1196#9502,canton Argenteuil-Est 1976 (point explicite),POINT(646151 6872621),1976-03-07,1985-03-10
 1196#9501,canton Argenteuil-Centre 1976 (point explicite),POINT(643434 6873064),1976-03-07,1985-03-10
 1196#9504,canton Argenteuil-Bezons : part d'Argenteuil 1976 (point explicite),POINT(643284 6871153),1976-03-07,1985-03-10
+21387#58-1,circo 13-01@1958 (arrondissement 1),POINT(893329 6247445),1958-01-01,1986-11-24
+21387#58-1,"circo 13-01@1958 (VIe, partie nord)",POINT(893189 6246303),1958-01-01,1986-11-24
+21387#58-2,circo 13-02@1958 (arrondissement 8),POINT(893750 6241358),1958-01-01,1986-11-24
+21387#58-2,circo 13-02@1958 (arrondissement 9),POINT(899733 6240607),1958-01-01,1986-11-24
+21387#58-2,"circo 13-02@1958 (VIe, partie sud)",POINT(892991 6245962),1958-01-01,1986-11-24
+21387#58-3,circo 13-03@1958 (arrondissement 2),POINT(892002 6249132),1958-01-01,1986-11-24
+21387#58-3,circo 13-03@1958 (arrondissement 7),POINT(891570 6245343),1958-01-01,1986-11-24
+21387#58-4,circo 13-04@1958 (arrondissement 14),POINT(894351 6252704),1958-01-01,1986-11-24
+21387#58-4,circo 13-04@1958 (arrondissement 15),POINT(891791 6253334),1958-01-01,1986-11-24
+21387#58-4,circo 13-04@1958 (arrondissement 16),POINT(887252 6254437),1958-01-01,1986-11-24
+21387#58-5,circo 13-05@1958 (arrondissement 10),POINT(897523 6244718),1958-01-01,1986-11-24
+21387#58-5,circo 13-05@1958 (arrondissement 5),POINT(895018 6246659),1958-01-01,1986-11-24
+21387#58-6,circo 13-06@1958 (arrondissement 11),POINT(900481 6246388),1958-01-01,1986-11-24
+21387#58-7,circo 13-07@1958 (arrondissement 3),POINT(893234 6248699),1958-01-01,1986-11-24
+21387#58-7,"circo 13-07@1958 (IVe, partie nord)",POINT(894872 6248537),1958-01-01,1986-11-24
+21387#58-8,circo 13-08@1958 (arrondissement 12),POINT(898334 6248372),1958-01-01,1986-11-24
+21387#58-8,circo 13-08@1958 (arrondissement 13),POINT(897614 6253487),1958-01-01,1986-11-24
+21387#58-8,"circo 13-08@1958 (IVe, partie sud)",POINT(894650 6247486),1958-01-01,1986-11-24
+21387#86-1,circo 13-01@1986 (arrondissement 4),POINT(894872 6248537),1986-11-24,2012-06-10
+21387#86-1,"circo 13-01@1986 (Ier, partie est)",POINT(893793 6247937),1986-11-24,2012-06-10
+21387#86-1,"circo 13-01@1986 (XIIe, partie ouest)",POINT(896988 6248369),1986-11-24,2012-06-10
+21387#86-2,circo 13-02@1986 (arrondissement 8),POINT(893750 6241358),1986-11-24,2012-06-10
+21387#86-2,"circo 13-02@1986 (VIe, partie sud)",POINT(893816 6245760),1986-11-24,2012-06-10
+21387#86-3,circo 13-03@1986 (arrondissement 2),POINT(892002 6249132),1986-11-24,2012-06-10
+21387#86-3,circo 13-03@1986 (arrondissement 7),POINT(891570 6245343),1986-11-24,2012-06-10
+21387#86-3,"circo 13-03@1986 (Ier, partie ouest)",POINT(893235 6247150),1986-11-24,2012-06-10
+21387#86-4,circo 13-04@1986 (arrondissement 3),POINT(893234 6248699),1986-11-24,2012-06-10
+21387#86-4,circo 13-04@1986 (arrondissement 16),POINT(887252 6254437),1986-11-24,2012-06-10
+21387#86-4,"circo 13-04@1986 (XVe, partie ouest)",POINT(891076 6252594),1986-11-24,2012-06-10
+21387#86-5,circo 13-05@1986 (arrondissement 5),POINT(895018 6246659),1986-11-24,2012-06-10
+21387#86-5,"circo 13-05@1986 (VIe, partie nord)",POINT(893299 6246370),1986-11-24,2012-06-10
+21387#86-5,"circo 13-05@1986 (Xe, partie ouest)",POINT(895853 6245230),1986-11-24,2012-06-10
+21387#86-6,circo 13-06@1986 (arrondissement 9),POINT(899733 6240607),1986-11-24,2012-06-10
+21387#86-6,"circo 13-06@1986 (Xe, partie est)",POINT(898025 6244433),1986-11-24,2012-06-10
+21387#86-6,"circo 13-06@1986 (XIe, partie ouest (la Pomme))",POINT(897600 6246481),1986-11-24,2012-06-10
+21387#86-6,"circo 13-06@1986 (XIe, partie ouest (sud du canal))",POINT(898981 6245342),1986-11-24,2012-06-10
+21387#86-7,circo 13-07@1986 (arrondissement 14),POINT(894351 6252704),1986-11-24,2012-06-10
+21387#86-7,"circo 13-07@1986 (XIIIe, partie ouest)",POINT(895281 6250051),1986-11-24,2012-06-10
+21387#86-7,"circo 13-07@1986 (XVe, partie est)",POINT(892551 6254701),1986-11-24,2012-06-10
+21387#86-8,"circo 13-08@1986 (XIe, partie est)",POINT(901114 6246363),1986-11-24,2012-06-10
+21387#86-8,"circo 13-08@1986 (XIIe, partie est)",POINT(899597 6248532),1986-11-24,2012-06-10
+21387#86-8,"circo 13-08@1986 (XIIIe, partie est)",POINT(897603 6253629),1986-11-24,2012-06-10
+21387#12-1,circo 13-01@2009 (arrondissement 11),POINT(900478 6246375),2012-06-10,2013-01-01
+21387#12-2,circo 13-02@2009 (arrondissement 7),POINT(891570 6245343),2012-06-10,2013-01-01
+21387#12-2,circo 13-02@2009 (arrondissement 8),POINT(893750 6241358),2012-06-10,2013-01-01
+21387#12-3,circo 13-03@2009 (arrondissement 13),POINT(897614 6253487),2012-06-10,2013-01-01
+21387#12-4,circo 13-04@2009 (arrondissement 1),POINT(893328 6247445),2012-06-10,2013-01-01
+21387#12-4,circo 13-04@2009 (arrondissement 2),POINT(892002 6249132),2012-06-10,2013-01-01
+21387#12-4,circo 13-04@2009 (arrondissement 3),POINT(893235 6248699),2012-06-10,2013-01-01
+21387#12-5,circo 13-05@2009 (arrondissement 4),POINT(894971 6248222),2012-06-10,2013-01-01
+21387#12-6,circo 13-06@2009 (arrondissement 9),POINT(899733 6240607),2012-06-10,2013-01-01
+21387#12-7,circo 13-07@2009 (arrondissement 15),POINT(891791 6253334),2012-06-10,2013-01-01
+21387#12-7,circo 13-07@2009 (arrondissement 16),POINT(887252 6254437),2012-06-10,2013-01-01
+21387#12-1,"circo 13-01@2009 (Xe, partie nord)",POINT(895910 6245874),2012-06-10,2013-01-01
+21387#12-1,"circo 13-01@2009 (XIIe, partie sud)",POINT(898333 6248326),2012-06-10,2013-01-01
+21387#12-3,"circo 13-03@2009 (XIIe, partie nord)",POINT(896948 6249533),2012-06-10,2013-01-01
+21387#12-3,"circo 13-03@2009 (XIVe, partie est)",POINT(894370 6252714),2012-06-10,2013-01-01
+21387#12-4,"circo 13-04@2009 (Ve, partie ouest)",POINT(893965 6247049),2012-06-10,2013-01-01
+21387#12-4,"circo 13-04@2009 (VIe, partie est)",POINT(893618 6246541),2012-06-10,2013-01-01
+21387#12-5,"circo 13-05@2009 (Ve, partie est)",POINT(895096 6246602),2012-06-10,2013-01-01
+21387#12-5,"circo 13-05@2009 (VIe, partie ouest et sud)",POINT(893307 6245918),2012-06-10,2013-01-01
+21387#12-6,"circo 13-06@2009 (Xe, partie sud)",POINT(897674 6244417),2012-06-10,2013-01-01
+21387#12-7,"circo 13-07@2009 (XIVe, partie ouest)",POINT(893586 6251041),2012-06-10,2013-01-01
+21387#12-3,"circo 13-03@2009 (XIVe, partie est, poche au sud de l avenue Prosper-Merimee, isolee par la ligne qui touche la limite du XIIIe)",POINT(894363 6249964),2012-06-10,2013-01-01
+320#12-11,circo 13e circonscription n° 11 (point explicite),POINT(892611.15 6272105.45),2012-06-10,2013-01-01
+320#12-11,circo 13e circonscription n° 11 (point explicite),POINT(896500 6276000),2012-06-10,2013-01-01
+320#12-14,circo 13e circonscription n° 14 (point explicite),POINT(898000 6272850),2012-06-10,2013-01-01
+320#12-14,circo 13e circonscription n° 14 (point explicite),POINT(897000 6280000),2012-06-10,2013-01-01
+320#12-14,circo 13e circonscription n° 14 (point explicite),POINT(900500 6275500),2012-06-10,2013-01-01
+7760#7309,canton Chambéry-Nord (point explicite),POINT(927400 6503600),1973-09-23,1985-03-10
+7760#7310,canton Chambéry-Sud (point explicite),POINT(928300 6500100),1973-09-23,1985-03-10
+7760#7331,canton Chambéry-Sud-Ouest (point explicite),POINT(925800 6501600),1973-09-23,1985-03-10
+7760#7309,canton Chambéry-Nord (point explicite),POINT(927400 6503600),1985-03-10,2013-01-01
+7760#7310,canton Chambéry-Sud (point explicite),POINT(928300 6500100),1985-03-10,2013-01-01
+7760#7331,canton Chambéry-Sud-Ouest (point explicite),POINT(925800 6501600),1985-03-10,2013-01-01
+7760#7336,canton Chambéry-Est (point explicite),POINT(928300 6501800),1985-03-10,2013-01-01
+35529#4927,canton Saumur-Nord-Est (point explicite),POINT(468350 6689850),1801-11-18,1963-05-30
+35529#4928,canton Saumur-Nord-Ouest (point explicite),POINT(467700 6689400),1801-11-18,1963-05-30
+35529#4929,canton Saumur-Sud (point explicite),POINT(467500 6688200),1801-11-18,1963-05-30
+1348#6203,canton Arras-Nord (point explicite),POINT(684460 7021678),1801-10-31,1982-03-14
+1348#6204,canton Arras-Sud (point explicite),POINT(684803 7020228),1801-10-31,1982-03-14
+320#1301,canton Aix-Nord (point explicite),POINT(895000 6279000),1801-12-08,1982-03-14
+320#1302,canton Aix-Sud (point explicite),POINT(892000 6268000),1801-12-08,1982-03-14
+320#1301,canton Aix-en-Provence-Nord (nord-est),POINT(897954.96 6277143.600000001),1982-03-14,2013-01-01
+320#1302,canton Aix-en-Provence-Sud (sud-ouest),POINT(892611.15 6272105.45),1982-03-14,2013-01-01
+37812#8327,canton Toulon  1er Canton (point explicite),POINT(937450 6229830),1973-09-23,2013-01-01
+37812#8328,canton Toulon  2e  Canton (point explicite),POINT(935700 6230200),1973-09-23,2013-01-01
+37812#8329,canton Toulon  3e  Canton (point explicite),POINT(937000 6232300),1973-09-23,2013-01-01
+37812#8330,canton Toulon  4e  Canton (point explicite),POINT(938500 6231500),1973-09-23,2013-01-01
+37812#8331,canton Toulon  5e  Canton (point explicite),POINT(938500 6229500),1973-09-23,2013-01-01
+37812#8332,canton Toulon  6e  Canton (point explicite),POINT(939400 6229000),1973-09-23,2013-01-01
+37812#8333,canton Toulon  7e  Canton (point explicite),POINT(940800 6231200),1973-09-23,2013-01-01
+37812#8334,canton Toulon  8e  Canton (point explicite),POINT(941000 6228300),1973-09-23,2013-01-01
+37812#8335,canton Toulon  9e  Canton (point explicite),POINT(942000 6230000),1973-09-23,2013-01-01
+21387#73-I,canton Marseille-I (point explicite),POINT(892950 6247200),1973-09-23,1982-03-14
+21387#73-II,canton Marseille-II (point explicite),POINT(893200 6246300),1973-09-23,1982-03-14
+21387#73-III,canton Marseille-III (point explicite),POINT(891900 6247450),1973-09-23,1982-03-14
+21387#73-IV,canton Marseille-IV (point explicite),POINT(892300 6248200),1973-09-23,1982-03-14
+21387#73-V,canton Marseille-V (point explicite),POINT(893300 6248700),1973-09-23,1982-03-14
+21387#73-VI,canton Marseille-VI (point explicite),POINT(894200 6248100),1973-09-23,1982-03-14
+21387#73-VII,canton Marseille-VII (point explicite),POINT(894300 6247000),1973-09-23,1982-03-14
+21387#73-VIII,canton Marseille-VIII (point explicite),POINT(891900 6250500),1973-09-23,1982-03-14
+21387#73-IX,canton Marseille-IX (point explicite),POINT(894900 6249700),1973-09-23,1982-03-14
+21387#73-X,canton Marseille-X (point explicite),POINT(896200 6248000),1973-09-23,1982-03-14
+21387#73-XI,canton Marseille-XI (point explicite),POINT(895600 6246100),1973-09-23,1982-03-14
+21387#73-XII,canton Marseille-XII (point explicite),POINT(893800 6244600),1973-09-23,1982-03-14
+21387#73-XIII,canton Marseille-XIII (point explicite),POINT(891800 6245300),1973-09-23,1982-03-14
+21387#73-XIV,canton Marseille-XIV (point explicite),POINT(893700 6253000),1973-09-23,1982-03-14
+21387#73-XV,canton Marseille-XV (point explicite),POINT(888900 6255000),1973-09-23,1982-03-14
+21387#73-XVI,canton Marseille-XVI (point explicite),POINT(896600 6250500),1973-09-23,1982-03-14
+21387#73-XVII,canton Marseille-XVII (point explicite),POINT(898600 6253000),1973-09-23,1982-03-14
+21387#73-XVIII,canton Marseille-XVIII (point explicite),POINT(902000 6246500),1973-09-23,1982-03-14
+21387#73-XIX,canton Marseille-XIX (point explicite),POINT(897500 6244500),1973-09-23,1982-03-14
+21387#73-XX,canton Marseille-XX (point explicite),POINT(897000 6239500),1973-09-23,1982-03-14
+21387#73-III,canton Marseille-III (point explicite),POINT(887239 6244364),1973-09-23,1982-03-14
+21387#73-III,canton Marseille-III (point explicite),POINT(888895 6245072),1973-09-23,1982-03-14
+21387#73-III,canton Marseille-III (point explicite),POINT(885688 6244937),1973-09-23,1982-03-14
+21387#73-I,canton Marseille-I (point explicite),POINT(892950 6247200),1982-03-14,2004-03-21
+21387#73-II,canton Marseille-II (point explicite),POINT(893200 6246300),1982-03-14,2004-03-21
+21387#73-III,canton Marseille-III (point explicite),POINT(891900 6247450),1982-03-14,2004-03-21
+21387#73-IV,canton Marseille-IV (point explicite),POINT(892300 6248200),1982-03-14,2004-03-21
+21387#73-V,canton Marseille-V (point explicite),POINT(893300 6248700),1982-03-14,2004-03-21
+21387#73-VI,canton Marseille-VI (point explicite),POINT(894200 6248100),1982-03-14,2004-03-21
+21387#73-VII,canton Marseille-VII (point explicite),POINT(894300 6247000),1982-03-14,2004-03-21
+21387#73-VIII,canton Marseille-VIII (point explicite),POINT(891900 6250500),1982-03-14,2004-03-21
+21387#73-IX,canton Marseille-IX (point explicite),POINT(894900 6249700),1982-03-14,2004-03-21
+21387#73-X,canton Marseille-X (point explicite),POINT(896200 6248000),1982-03-14,2004-03-21
+21387#73-XI,canton Marseille-XI (point explicite),POINT(895600 6246100),1982-03-14,2004-03-21
+21387#73-XII,canton Marseille-XII (point explicite),POINT(893800 6244600),1982-03-14,2004-03-21
+21387#73-XIII,canton Marseille-XIII (point explicite),POINT(891800 6245300),1982-03-14,2004-03-21
+21387#73-XV,canton Marseille-XV (point explicite),POINT(888900 6255000),1982-03-14,2004-03-21
+21387#73-XVI,canton Marseille-XVI (point explicite),POINT(896600 6250500),1982-03-14,2004-03-21
+21387#73-XVII,canton Marseille-XVII (point explicite),POINT(898600 6253000),1982-03-14,2004-03-21
+21387#73-XVIII,canton Marseille-XVIII (point explicite),POINT(902000 6246500),1982-03-14,2004-03-21
+21387#73-XIX,canton Marseille-XIX (point explicite),POINT(897500 6244500),1982-03-14,2004-03-21
+21387#82-XIVA,canton Marseille-XIV A (point explicite),POINT(891700 6252300),1982-03-14,2004-03-21
+21387#82-XIVB,canton Marseille-XIV B (point explicite),POINT(893700 6253000),1982-03-14,2004-03-21
+21387#82-XXA,canton Marseille-XX A (point explicite),POINT(893200 6241200),1982-03-14,2004-03-21
+21387#82-XXB,canton Marseille-XX B (point explicite),POINT(897000 6239500),1982-03-14,2004-03-21
+21387#73-III,canton Marseille-III (point explicite),POINT(887239 6244364),1982-03-14,2004-03-21
+21387#73-III,canton Marseille-III (point explicite),POINT(888895 6245072),1982-03-14,2004-03-21
+21387#73-III,canton Marseille-III (point explicite),POINT(885688 6244937),1982-03-14,2004-03-21
+21387#82-XXA,canton Marseille-XX A (point explicite),POINT(894028 6233760),1982-03-14,2004-03-21
+21387#82-XXA,canton Marseille-XX A (point explicite),POINT(894005 6235009),1982-03-14,2004-03-21
+21387#82-XXA,canton Marseille-XX A (point explicite),POINT(895352 6233718),1982-03-14,2004-03-21
+21387#04-13,canton Marseille-Belsunce (point explicite),POINT(893062.0 6246939.0),2004-03-21,2013-01-01
+21387#04-13,canton Marseille-Belsunce (point explicite),POINT(892062.0 6246375.0),2004-03-21,2013-01-01
+21387#04-14,canton Marseille-Notre-Dame-du-Mont (point explicite),POINT(894226.0 6246206.0),2004-03-21,2013-01-01
+21387#04-14,canton Marseille-Notre-Dame-du-Mont (point explicite),POINT(893299.0 6246370.0),2004-03-21,2013-01-01
+21387#04-16,canton Marseille-Les Grands-Carmes (point explicite),POINT(893021.0 6247587.0),2004-03-21,2013-01-01
+21387#04-16,canton Marseille-Les Grands-Carmes (point explicite),POINT(892006.0 6249125.0),2004-03-21,2013-01-01
+21387#04-16,canton Marseille-Les Grands-Carmes (point explicite),POINT(890732.0 6249844.0),2004-03-21,2013-01-01
+21387#04-17,canton Marseille-La Belle-de-Mai (point explicite),POINT(893181.0 6248459.0),2004-03-21,2013-01-01
+21387#04-18,canton Marseille-Les Cinq-Avenues (point explicite),POINT(893793.0 6247937.0),2004-03-21,2013-01-01
+21387#04-18,canton Marseille-Les Cinq-Avenues (point explicite),POINT(894534.0 6247961.0),2004-03-21,2013-01-01
+21387#04-19,canton Marseille-Le Camas (point explicite),POINT(894570.0 6247022.0),2004-03-21,2013-01-01
+21387#04-21,canton Marseille-Saint-Just (point explicite),POINT(895282.0 6250051.0),2004-03-21,2013-01-01
+21387#04-21,canton Marseille-Saint-Just (point explicite),POINT(893633.0 6249951.0),2004-03-21,2013-01-01
+21387#04-22,canton Marseille-Montolivet (point explicite),POINT(896856.0 6248369.0),2004-03-21,2013-01-01
+21387#04-23,canton Marseille-La Capelette (point explicite),POINT(894949.0 6246283.0),2004-03-21,2013-01-01
+21387#04-23,canton Marseille-La Capelette (point explicite),POINT(895853.0 6245230.0),2004-03-21,2013-01-01
+21387#04-24,canton Marseille-Saint-Giniez (point explicite),POINT(893494.0 6243513.0),2004-03-21,2013-01-01
+21387#04-37,canton Marseille-Saint-Lambert (point explicite),POINT(891908.0 6245173.0),2004-03-21,2013-01-01
+21387#04-37,canton Marseille-Saint-Lambert (point explicite),POINT(887239.0 6244364.0),2004-03-21,2013-01-01
+21387#04-37,canton Marseille-Saint-Lambert (point explicite),POINT(888895.0 6245072.0),2004-03-21,2013-01-01
+21387#04-37,canton Marseille-Saint-Lambert (point explicite),POINT(885688.0 6244937.0),2004-03-21,2013-01-01
+21387#04-38,canton Marseille-Saint-Mauront (point explicite),POINT(893003.0 6249158.0),2004-03-21,2013-01-01
+21387#04-38,canton Marseille-Saint-Mauront (point explicite),POINT(891134.0 6251543.0),2004-03-21,2013-01-01
+21387#04-39,canton Marseille-Verduron (point explicite),POINT(891072.0 6254575.0),2004-03-21,2013-01-01
+21387#04-39,canton Marseille-Verduron (point explicite),POINT(890630.0 6252492.0),2004-03-21,2013-01-01
+21387#04-39,canton Marseille-Verduron (point explicite),POINT(887241.0 6254673.0),2004-03-21,2013-01-01
+21387#04-39,canton Marseille-Verduron (point explicite),POINT(887451.0 6253828.0),2004-03-21,2013-01-01
+21387#04-40,canton Marseille-La Rose (point explicite),POINT(896395.0 6251492.0),2004-03-21,2013-01-01
+21387#04-41,canton Marseille-Les Olives (point explicite),POINT(897636.0 6253664.0),2004-03-21,2013-01-01
+21387#04-42,canton Marseille-Saint-Marcel (point explicite),POINT(901451.0 6245189.0),2004-03-21,2013-01-01
+21387#04-42,canton Marseille-Saint-Marcel (point explicite),POINT(898458.0 6247511.0),2004-03-21,2013-01-01
+21387#04-43,canton Marseille-La Pomme (point explicite),POINT(898227.0 6244428.0),2004-03-21,2013-01-01
+21387#04-43,canton Marseille-La Pomme (point explicite),POINT(897600.0 6246481.0),2004-03-21,2013-01-01
+21387#04-43,canton Marseille-La Pomme (point explicite),POINT(898981.0 6245342.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(892935.0 6240086.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(894028.0 6233760.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(889967.0 6237390.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(892354.0 6235971.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(894005.0 6235009.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(891674.0 6236330.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(889173.0 6237779.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(895352.0 6233718.0),2004-03-21,2013-01-01
+21387#04-44,canton Marseille-La Pointe-Rouge (point explicite),POINT(881316.0 6235812.0),2004-03-21,2013-01-01
+21387#04-45,canton Marseille-Saint-Barthélemy (point explicite),POINT(894255.0 6252845.0),2004-03-21,2013-01-01
+21387#04-46,canton Marseille-Mazargues (point explicite),POINT(899066.0 6240278.0),2004-03-21,2013-01-01
+21387#04-55,canton Marseille-La Blancarde (point explicite),POINT(895283.0 6248206.0),2004-03-21,2013-01-01
+21387#04-55,canton Marseille-La Blancarde (point explicite),POINT(895758.0 6248751.0),2004-03-21,2013-01-01
+21387#04-55,canton Marseille-La Blancarde (point explicite),POINT(895548.0 6247674.0),2004-03-21,2013-01-01
+21387#04-56,canton Marseille-Les Trois-Lucs (point explicite),POINT(903104.0 6248285.0),2004-03-21,2013-01-01
+21387#04-56,canton Marseille-Les Trois-Lucs (point explicite),POINT(899612.0 6248490.0),2004-03-21,2013-01-01
+21387#04-57,canton Marseille-Notre-Dame-Limite (point explicite),POINT(893158.0 6252371.0),2004-03-21,2013-01-01
+21387#04-57,canton Marseille-Notre-Dame-Limite (point explicite),POINT(892686.0 6254926.0),2004-03-21,2013-01-01
+21387#04-58,canton Marseille-Sainte-Marguerite (point explicite),POINT(896575.0 6243159.0),2004-03-21,2013-01-01
+21387#04-59,canton Marseille-Vauban (point explicite),POINT(893816.0 6245760.0),2004-03-21,2013-01-01
+21387#04-59,canton Marseille-Vauban (point explicite),POINT(893624.0 6245151.0),2004-03-21,2013-01-01
+21387#76-1,circo U1304@1876 Marseille-1 (1er canton),POINT(892200 6248200),1876-01-01,1885-01-01
+21387#76-1,circo U1304@1876 Marseille-1 (3e canton),POINT(892900 6247150),1876-01-01,1885-01-01
+21387#76-2,circo U1305@1876 Marseille-2 (4e canton),POINT(893500 6250000),1876-01-01,1885-01-01
+21387#76-2,circo U1305@1876 Marseille-2 (6e canton),POINT(900000 6249000),1876-01-01,1885-01-01
+21387#76-3,circo U1306@1876 Marseille-3 (2e canton),POINT(893000 6246500),1876-01-01,1885-01-01
+21387#76-3,"circo U1306@1876 Marseille-3 (5e canton, partie urbaine)",POINT(894400 6246850),1876-01-01,1885-01-01
+21387#76-4,"circo U1307@1876 Marseille-4 (5e canton, partie rurale)",POINT(894000 6240000),1876-01-01,1885-01-01
+3469#9001,canton Belfort-Centre (point explicite),POINT(989311 6734050),,
+3469#9007,canton Belfort-Est (point explicite),POINT(990739 6733983),,
+27358#8621,canton Poitiers-Nord (point explicite),POINT(495500 6614500),1982-03-14,2013-01-01
+27358#8622,canton Poitiers-Sud (point explicite),POINT(496450 6613150),1982-03-14,2013-01-01
+27358#8633,canton Poitiers  3e  Canton (point explicite),POINT(498000 6611800),1982-03-14,2013-01-01
+27358#8634,canton Poitiers  4e  Canton (point explicite),POINT(496800 6611000),1982-03-14,2013-01-01
+27358#8635,canton Poitiers  5e  Canton (point explicite),POINT(494500 6610800),1982-03-14,2013-01-01
+27358#8636,canton Poitiers  6e  Canton (point explicite),POINT(495500 6612200),1982-03-14,2013-01-01
+27358#8637,canton Poitiers  7e  Canton (point explicite),POINT(499000 6612800),1982-03-14,2013-01-01

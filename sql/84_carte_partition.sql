@@ -782,6 +782,23 @@ CREATE TABLE IF NOT EXISTS anr_variante_geom (
 );
 CREATE INDEX IF NOT EXISTS anr_variante_geom_geom_idx ON anr_variante_geom USING gist (geom);
 
+-- Lue par le § (e) ; remplie par `197` (l'étang de Berre). Vide, elle ne
+-- change rien. Un plan d'eau déclaré ici n'est le sol de personne : une face
+-- orpheline dont le point intérieur y tombe reste BLANCHE au lieu d'être
+-- comblée. Elle ne retire rien à une face qu'un polygone source réclame.
+CREATE TABLE IF NOT EXISTS plan_eau (
+    nom   text PRIMARY KEY,
+    geom  geometry(MultiPolygon, 2154) NOT NULL,
+    note  text
+);
+CREATE INDEX IF NOT EXISTS plan_eau_geom_idx ON plan_eau USING gist (geom);
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'histgis_carte') THEN
+        GRANT SELECT ON plan_eau TO histgis_carte;
+    END IF;
+END $$;
+
 CREATE FUNCTION partition_un_dep(p_date date, p_dep text)
 RETURNS TABLE (atom_id text, geom geometry(MultiPolygon, 2154),
                source text, motif text, dedans boolean)
@@ -1172,9 +1189,27 @@ BEGIN
     -- (e) Le comblement, itératif. Au voisin partageant le plus long bord —
     -- qui n'est pas un muet quand un autre voisin existe (6 décembre 2026) :
     -- le muet garde sa place blanche, il n'a pas à l'étendre au sol d'autrui.
+    --
+    -- L'EAU — 14 décembre 2026, signalé par Adrien (« enlever l'étang de Berre
+    -- de 1992 à 2012 »). Aucun polygone source, ANR ou GEOFLA, d'aucune date,
+    -- ne contient l'étang. Jusqu'en 1992 il touche la mer par le chenal de
+    -- Caronte : trou ouvert, pas une face, il reste blanc. Du 22 mars 1992 à
+    -- 2012, Martigues et Istres sont en fractions, dessinées sur leur repli
+    -- GEOFLA, et le polygone GEOFLA de Martigues enjambe le chenal : l'étang
+    -- devient une face fermée de 154,8 km², que ce comblement donnait d'un
+    -- bloc à Berre-l'Étang (plus long bord). Une face orpheline couverte par
+    -- `plan_eau` n'est pas un interstice : elle sort du comblement et reste
+    -- blanche. *Un trou que rien n'a jamais couvert n'est pas un oubli du
+    -- dessin.*
+    UPDATE t84_face f SET motif = 'eau'
+     WHERE f.pid IS NULL
+       AND EXISTS (SELECT 1 FROM plan_eau e
+                    WHERE e.geom && f.pt AND ST_Covers(e.geom, f.pt));
+
     LOOP
         tour := tour + 1;
-        WITH orphelin AS (SELECT fid, geom FROM t84_face WHERE pid IS NULL),
+        WITH orphelin AS (SELECT fid, geom FROM t84_face
+                          WHERE pid IS NULL AND motif IS DISTINCT FROM 'eau'),
         voisin AS (
             SELECT DISTINCT ON (o.fid) o.fid, v.pid
             FROM   orphelin o

@@ -12869,3 +12869,573 @@ corrigera en rejouant `33`.
 Réexport du 12 décembre : 12 (`export_web.py 12 --partition --role histgis_carte`, log
 `build/export_184_2026-12-12.log`) ; code 0, 1 578 s. Moyrazes y est dans Rodez jusqu'en 1972,
 dans Baraqueville-Sauveterre de 1973 à 2012, 1re circonscription jusqu'en 1985, 2e ensuite.
+
+## 12 décembre 2026 — les blancs des Bouches-du-Rhône ; Coudoux dans Berre-l'Étang (`185`)
+
+Signalé par Adrien : « il y a plein de trous dans les Bouches-du-Rhône ». Mesuré sur l'export du
+8 décembre (`cartes/web/donnees/dep/13`), configuration par configuration : union des unités
+comparée à l'emprise maximale du département, avec `shapely` (environnement `histgis`).
+
+**Presque tout est Marseille, et c'est déclaré.** Ville entièrement vide (≈ 235 km²) sur les
+cantons de 1973 à 1998 et sur les circonscriptions de 1958 à 1985 ; vide en partie sur les
+circonscriptions de 1986 à 2011 (1ᵉʳ, 6ᵉ, 10ᵉ à 13ᵉ, 15ᵉ arrondissements, ≈ 105 km²) et de 2012
+(5ᵉ, 6ᵉ, 10ᵉ, 12ᵉ, 14ᵉ, ≈ 45 km²). Causes connues : décret 73-812 (vingt cantons décrits par voies)
+jamais tracé, pseudo-canton `1399` exclu de `79` avant 1999 (tranché), ordonnance 58-945 qui
+découpe Marseille par bureaux de vote (`156` ne la pose pas), arrondissements coupés en 1986 et en
+2010. S'y ajoute en 2012 la fraction d'Aix du canton Nord-Est (`320#1301`, 73 km²), que la clé
+du ministère partage entre 13-11 et 13-14. Rien de cela ne se comble sans tracé : ligne ajoutée
+à `RESTE_A_FAIRE.md` § 0 bis.
+
+**Le seul autre blanc de terre ferme est Coudoux** (12 km²), sans canton du 23 septembre 1973 au
+22 mars 1992 ni circonscription du 23 septembre 1973 au 24 novembre 1986. `120` puis `137`
+voyaient Berre-l'Étang (1306) à gauche, Pélissanne (1351) à droite et un seul acte, celui de
+1991. Or le décret 73-812, seul décret de 1973 dans le département (JO du 17 août,
+`jorf_txt/JORF_19730817_190_col.txt`, l. 922-1300), ne touche que Marseille, Allauch et Martigues
+(création de Marignane) : Berre n'y est pas nommé, et ses voisines (Rognac, Velaux, Ventabren,
+La Fare…) y restent en base. `sql/185_coudoux_berre_1973_1992.sql` pose Berre-l'Étang sur
+[1973-09-23, 1992-03-22) et la 10ᵉ de 1958 sur [1973-09-23, 1986-11-24), dans les trous
+seulement, chaîne fermée des deux côtés vérifiée. Appliqué, rejoué sans effet ; inscrit en fin
+de `rejouer_apres_rebuild.sh`.
+
+Restent hors sujet : les îles (Frioul, Riou) et quelques lisières de Camargue, présentes à
+certaines dates et pas à d'autres (≈ 3 km², écart ANR / GEOFLA), et l'étang de Berre, blanc
+jusqu'en 1991 et couvert ensuite. Aucun polygone source, ANR ou GEOFLA, ne le contient : sa
+présence tardive vient de la partition (`84`), pas d'un manque.
+
+### Les pages de Marseille de Gaudillère (`186`)
+
+Adrien a photographié les pages de Marseille de l'atlas : plans des cantons 1801-1973, des
+circonscriptions 1831-1986, arrondissements de 1946. Elles étaient déjà transcrites
+(`docs/gaudillere/marseille_complet.md`, 26 octobre 2026). Elles apportent trois choses.
+
+**1831-1870 : quatre cantons mal placés.** `106` avait posé Marseille d'après la carte
+départementale, où la ville est coupée en morceaux sans nom (« lecture approchée »). Les plans de
+la ville nomment les cantons, et leurs notes tranchent : en 1831-1848 la 1ʳᵉ est « le 1er et le
+4ème canton » plus Roquevaire, la 3ᵉ « 3ème canton ; 6ème canton ; canton de La Ciotat » ; en
+1863-1869 la 1ʳᵉ est « les trois cantons intra-muros » plus La Ciotat ; le 4ᵉ canton est seul
+dans la 2ᵉ de 1852 à 1870. Règles corrigées (`regles_1815_1870.py`), dix lignes du 13 dans
+`composition_1815_1870.csv` (le reste du fichier n'a pas été régénéré : `remonte_1815.py --csv`
+perd 27 lignes de la Mayenne ajoutées à la main). `106` ne se rejoue plus sur le 13 : son
+garde-fou « plus de 2 % d'atomes sans naissance » refuse les dix fractions d'Aix, Arles et
+Marseille. `sql/186_marseille_circo_1831_1870.sql` reclasse donc les dix rattachements sur place,
+avec trace ; appliqué, rejoué sans effet, inscrit dans la chaîne et dans `diag_passages`.
+
+**1958 : le 2ᵉ arrondissement.** La transcription le laissait sans circonscription. L'ordonnance
+58-945 (`jorf_txt/JORF_19581014_241_col.txt`) le range avec le 7ᵉ : la 3ᵉ circonscription est
+le 2ᵉ et le 7ᵉ arrondissements. Les seize arrondissements sont couverts.
+
+**Ce qui reste blanc ne se comble pas sans décision de modèle.** Les circonscriptions de
+Marseille de 1958 à 2012 se donnent par arrondissements, entiers ou coupés. Les atomes
+`A13201` à `A13216` existent, mais de 1958 à 1973 ils recouvriraient les six fractions
+cantonales de `21387`, et la partition (`84`) ne donne chaque parcelle qu'à un propriétaire. Une
+coupe de niveau circo sur Marseille n'est pas possible non plus : `98` ne connaît qu'un niveau
+par clé, et la clé 13055 est cantonale. Question posée à Adrien.
+
+### Une ville coupée à deux niveaux : Marseille 1958-1986 (`189`)
+
+Adrien a choisi la découpe à deux niveaux. Chaque ligne de `coupe_ville` porte désormais son
+niveau (`niveau`, canton ou circo) ; les lignes électorales d'une ville cantonale vont dans un
+second fichier, `cartes/coupes_ville_circo.csv`, mêmes colonnes. `cible_ville`,
+`carte_coupe_ville` et `carte_coupe_ville_sur` prennent le niveau en dernier argument (les
+versions sans lui gardent le niveau de la clé) ; la recette de `98` juge chaque niveau à part ;
+`99` range les fractions d'une clé par niveau avant de les découper ; l'export compte les
+bornes des fractions au second niveau ; `pose_coupe.py --niveau circo`. Contrôle : la recette de
+`98` avant et après, les 326 autres villes à l'identique ; `check_coupe_partition` sur l'Allier
+en 1900 inchangé.
+
+`sql/189_marseille_circo_1958_1986.sql` pose huit fractions de la commune (`21387#58-1` à `#58-8`,
+même géométrie partagée que les fractions cantonales), six unités (13-01 à 13-05 et 13-07 de
+1958, absentes) et huit rattachements de 1958-01-01 à 1986-11-24. Joué deux fois dans la chaîne :
+avant `98` (les ancres référencent les fractions), et en fin de chaîne pour les rattachements
+(13-06 et 13-08 ne naissent qu'avec `113`). Les 35 lignes : les 33 limites entre arrondissements,
+tirées des IRIS (l'`atom_geom` des `A132xx` n'a que 222 sommets), et les deux partages de
+Gaudillère tracés dans la BD TOPO — le IVᵉ (Saint-Barnabé, Blancarde, Libération : 202 ha au
+nord à la 7ᵉ, 87 ha au sud à la 8ᵉ) et le VIᵉ (Fontange … Montée-Notre-Dame : 95 ha au nord à la
+1ʳᵉ, 112 ha au sud à la 2ᵉ ; la ligne s'arrête à 127 et 131 m des limites, le raccord de `98`
+les rejoint). Dix-huit ancres, une par morceau, datées sur le régime. Recette : `13055 circo`
+conforme, 8 fractions, 8 morceaux, 23 844,6 ha ; en 1960, 12 cantons et 8 circonscriptions
+découpés sans recouvrement.
+
+Une autre session a écrit `187` et `188` pendant ce travail : le numéro de ce fichier est 189.
+
+### Marseille 1986-2012 : les sept arrondissements divisés (`190`)
+
+Même mécanique que 1958, demandée par Adrien. Les contours d'arrondissement de la base sont
+trop grossiers pour être coupés eux-mêmes (`A13201` : 11 sommets ; 6 à 32 sommets selon
+l'arrondissement, jusqu'à 450 m des IRIS). `sql/190_marseille_circo_1986_2012.sql` pose donc
+huit fractions de la commune (`21387#86-1` à `#86-8`), leurs rattachements à `13-01@1986` …
+`13-08@1986` sur 1986-11-24 – 2012-06-10, et retire les neuf rattachements d'arrondissement
+entier que `28` posait sur la même période (gardés dans `p190_retire`, rendus par `defaire`).
+Un seul passage, avant `98` : les unités viennent de `28`. Les 41 lignes `13055-c86-…` : les 33
+limites d'arrondissement IRIS, reprises de 1958 sous de nouveaux identifiants, et huit lignes
+pour les sept partages, tracées dans la BD TOPO d'après les rues de Gaudillère :
+
+| arrondissement | partage | morceaux |
+|---|---|---|
+| Ier | Bourdet … Libération | est 83 ha → 1ʳᵉ, ouest 95 ha → 3ᵉ |
+| VIᵉ | Baille … Notre-Dame | nord 101 ha → 5ᵉ, sud 106 ha → 2ᵉ |
+| Xᵉ | Mauriac, Doize, Florian | ouest 486 ha → 5ᵉ, est 590 ha → 6ᵉ |
+| XIᵉ | Booth … Haute-Granière, deux lignes | est 3 089 ha → 8ᵉ ; ouest 178 + 85 ha → 6ᵉ |
+| XIIᵉ | Parette … Kaddouz | ouest 687 ha → 1ʳᵉ, est 718 ha → 8ᵉ |
+| XIIIᵉ | Merlan-à-la-Rose … Merle | est 2 613 ha → 8ᵉ, ouest 188 ha → 7ᵉ |
+| XVᵉ | Gavotte … autoroute | ouest 879 ha → 4ᵉ, est 786 ha → 7ᵉ |
+
+Le côté de chaque partie vient de la loi 86-1197 telle que la transcrit Wikipédia (pages des
+1ʳᵉ, 5ᵉ, 6ᵉ et 8ᵉ circonscriptions) : le JO du 25 novembre 1986 n'est pas dans `jorf_txt/`. Le
+XVᵉ seul est attribué par la contiguïté. La loi a aussi fixé deux tracés : le prolongement de
+la traverse de la Haute-Granière va « jusqu'à la limite du 10e » (plein sud, 777 m), et
+l'avenue William-Booth part de la limite du XIIᵉ (le premier tracé la prenait par l'autre
+bout). Concordances déduites des croisements : chemin de Pont-de-Vivaux à Saint-Tronc = rue
+François-Mauriac, chemin de Saint-Loup à Saint-Tronc = rue Pierre-Doize. Introuvables :
+avenue de la Figonne, rue de Charleroi, avenue des Aygalades. Tout est dans les notes des
+lignes et dans `docs/gaudillere/marseille_complet.md`.
+
+### Marseille 2012 : les cinq arrondissements divisés (`191`)
+
+Demandé par Adrien à la suite. Même modèle que `190`. Le texte vient de l'ordonnance 2009-935
+du 29 juillet 2009, tableau n° 1 (ratifiée par la loi 2010-165), lue dans le PDF que publie la
+Banque des Territoires (`cartes/sorties/decoupe_marseille/`, hors dépôt) ; Légifrance oppose
+une vérification anti-robot, le JO du 30 juillet 2009 reste à collationner. Les pages Wikipédia
+se contredisaient (le Vᵉ « à l'ouest » pour la 4ᵉ et pour la 5ᵉ, le Xᵉ « au nord » pour la 1ʳᵉ et
+pour la 6ᵉ) ; l'ordonnance tranche : l'autre circonscription a toujours la « partie non comprise ».
+
+`sql/191_marseille_circo_2012.sql` pose sept fractions (`21387#12-1` à `#12-7`), leurs
+rattachements à `13-01@2009` … `13-07@2009` sur 2012-06-10 – 2013-01-01, et retire les onze
+rattachements d'arrondissement entier de `27` (gardés dans `p191_retire`). Lignes `13055-c12-…` :
+les 33 limites IRIS et cinq partages tracés dans la BD TOPO :
+
+| arrondissement | partage | morceaux |
+|---|---|---|
+| Vᵉ | Progrès, Benoît-Malon, Vitalis, Saint-Pierre | ouest 27 ha → 4ᵉ, est 192 ha → 5ᵉ |
+| VIᵉ | Rome, Louis-Salvator, Bergers, Lodi, Baille | est 31 ha → 4ᵉ, ouest et sud 176 ha → 5ᵉ |
+| Xᵉ | Jean-Moulin … A50, Florian, Huveaune … Mangin, Valbarelle | nord 186 ha → 1ʳᵉ, sud 890 ha → 6ᵉ |
+| XIIᵉ | Montolivet, Gillet, Mazaudier, Félibres, Aiguillette, Kaddouz | sud 1 197 ha → 1ʳᵉ, nord 208 ha → 3ᵉ |
+| XIVᵉ | Cubbedu … Dorgelès | est 1 102 ha → 3ᵉ, ouest 535 ha → 7ᵉ |
+
+Introuvables dans la BD TOPO : rue d'André-Bardon (bretelle de l'A50 et plus court chemin
+jusqu'à l'avenue Florian) et place Guy-Duran (prise pour le carrefour traverse de la Roue /
+boulevard de Saint-Loup). « Résidence Lycée Est incluse » : la ligne suit le côté sud puis est de
+sa voie de desserte. Les résidences « Les Églantines » et « Les Rosiers », incluses dans la 3ᵉ,
+tombent à l'est de la ligne sans détour. L'avenue Prosper-Mérimée touche la limite du XIIIᵉ : la partie est du XIVᵉ sort en deux morceaux (986 et 116 ha), une ancre chacun ; la poche sud, sans ancre au premier passage de `98`, sortait perdue.
+
+**Un défaut de `99` trouvé en regardant l'image de 2012.** Après `191`, l'export n'avait plus de
+blanc à Marseille, mais chaque circonscription de 2012 y couvrait la commune entière (235 km²,
+sept fois superposée) ; même chose pour le régime de 1986 de 1999 à 2011 — l'image de 1990,
+seule regardée pour `190`, était juste. Depuis 1999, le sol de Marseille est porté par les seize
+atomes d'arrondissement (`A13201` …, canton 1399) : la mère 21387 n'est plus dans la sortie de
+`84`, la règle « mère vivante » de `99` ne trouvait rien à donner aux fractions, et l'export les
+faisait retomber sur leur géométrie partagée, la commune entière, sans découpe. Le compte des
+blancs ne voit pas un recouvrement. `99` reçoit une règle de plus : une fraction vivante dont la
+mère est absente reçoit l'union de ses arrondissements municipaux présents dans la sortie
+(Marseille 13201-13216 ; Lyon et Paris inscrits, la règle n'y joue à aucune date essayée).
+`check_coupe_partition` dit maintenant « 13055 découpée [circo] » en 2005 (8 fractions) et en
+2012 (7), sans recouvrement ; 1960 et 1990 inchangés.
+
+## 12 décembre 2026 — trous de Romegoux, Dompierre-sur-Mer et Périgny (`187`)
+
+Signalé par Adrien : « trou ROMEGOUX, Dompierre-sur-Mer » (17). Trois des cinq lignes de
+`p137_reste` du département.
+
+**Romegoux** (`29529`) était à Saint-Porchaire (1732) jusqu'en 1955 et depuis 1985, sans canton de
+1955 à 1968 et de 1973 à 1985, et à Saint-Savinien (1733) entre les deux. Elle manque à l'OCR du
+COG 1954 ; en 1968, Saint-Savinien est le canton 33 lu à la majorité de deux lectures, l'autre
+lisant 32 (`cog1968/communes_1968_fusion.csv` l. 6384). Aucun acte ne nomme Romegoux, ni pour la
+sortir de Saint-Porchaire ni pour l'y remettre, et elle touche cinq communes de Saint-Porchaire
+pour une seule de Saint-Savinien. On lit donc 32 : Saint-Porchaire de 1955 à 1985 sans
+interruption, les deux lignes de 1968-1973 retirées (gardées dans la trace). Circonscription
+`L1701@1945` posée sur 1955-1958 ; la 3ᵉ de 1958 était déjà là, la même pour les deux cantons.
+
+**Dompierre-sur-Mer** (`12013`) **et Périgny** (`26484`), même trou de 1973 à 1985 entre La
+Rochelle-Est (1723) et La Rochelle-VIII (1749). `137` cherchait « La Rochelle-VI II » (coquille
+de l'OCR pour VIII). Les deux décrets du trou les nomment : 73-655, art. 2 (JO du 17 juillet 1973,
+`JORF_19730717_164_col.txt` l. 1303-1334) met Dompierre dans La Rochelle-II et Périgny dans
+La Rochelle-IV, unités 1724 et 1742 d'après les ancres des fractions (`coupes_ville.csv`,
+17300-1973) ; 82-26 (JO du 16 janvier 1982, l. 1086-1094) les met toutes deux dans La Rochelle-V
+(1744), avec Esnandes, Marsilly, Saint-Xandre et Puilboreau, que la base y met déjà.
+
+`sql/187_romegoux_dompierre_perigny.sql` (numéroté 187 : `186` pris le même jour par Marseille)
+pose 8 périodes et en retire 2, gardes à blanc (trous entiers, chaînes fermées, voisines de 1982
+dans 1744). Appliqué, rejoué à l'identique ; inscrit dans `rejouer_apres_rebuild.sh` après `186`.
+Département 17 à réexporter.
+
+Vu en chemin, et corrigé à la demande d'Adrien (`188`) : de 1973 à 1982, la base gardait pour
+les communes rurales autour de La Rochelle les cantons d'avant 1973 (Est = 1723, Ouest = 1724,
+reconduits par numéro). Angoulins, Aytré, Châtelaillon-Plage, Lagord et Puilboreau étaient ainsi
+dans 1723, qui est La Rochelle-I pour les fractions de la ville et n'a aucune commune. Le décret
+73-655 met Lagord et Puilboreau dans II (1724), les trois autres dans IV (1742).
+`sql/188_la_rochelle_1973_communes.sql` retire les cinq lignes 1723 sur [1973-09-23, 1982-03-14)
+et pose les mêmes périodes dans 1724 ou 1742 ; circonscription inchangée (17-01@1958 partout).
+Recette bloquante : au 1er janvier 1975, I et III ne portent que leurs fractions, II porte les huit
+communes du décret, IV les quatre. Appliqué, rejoué à l'identique, défait puis réappliqué ;
+inscrit après `187`.
+
+Reste dans `p137_reste` pour le 17 : Yves (17483), sans canton de 1941 à 1968, entre
+Rochefort-Sud et Rochefort-Nord.
+
+Réexport du 12 décembre : 17 (`export_web.py 17 --partition --role histgis_carte`, log
+`build/export_188_2026-12-12.log`) ; code 0, 1 805 s, 184,9 Mo. Dans les fichiers exportés,
+Romegoux est à Saint-Porchaire en 1956, 1960, 1970, 1975, 1980 et 1983 (liste de 1945 en 1956,
+3ᵉ circonscription ensuite) ; Dompierre et Lagord sont dans 1724, Périgny, Angoulins, Aytré et
+Châtelaillon dans 1742 en 1975 et 1980 ; Dompierre et Périgny dans 1744 en 1983. Blancs mesurés
+(union des unités contre l'emprise maximale, de 1950 à 2012) : seul Yves reste, 26 km² de 1950 à
+1966 ; ensuite, rien au-dessus de 0,2 km² hors un îlot côtier (0,2 km²).
+
+## 13 décembre 2026 — réponses des archives des 10-12 décembre ; Chambéry 1973-2013, Saumur et Arras depuis l'an X
+
+Demande d'Adrien : traiter les dernières réponses des archives municipales et, si elles ne sont pas
+satisfaisantes, chercher soi-même les délimitations. Six courriels du 10 au 12 décembre (relevé dans
+`docs/demandes_archives_municipales_2026-11.md`, tableau de suivi mis à jour : 47 villes sur 80 ont
+répondu). Aucun ne donne de tracé. Aucun courriel envoyé.
+
+- **Aix-en-Provence** (12 décembre) : 1 F 58, plans des quartiers du recensement de 1968, sur place.
+  Le texte de 1801 est l'arrêté du 17 frimaire an X (Bulletin des lois n° 158, Gallica
+  `bpt6k6515730s`, celui qui a servi pour Arles) : Gallica oppose une vérification anti-robot, non
+  contournée ; absent des volumes de Rondonneau d'archive.org. **Page à ouvrir par Adrien.**
+- **Toulon** (11 décembre) : renvoi aux plans en ligne **6Fi121 et 6Fi122** (recherche « limites
+  cantons » sur archives.toulon.fr). Ce sont les deux plans de 1854 collés le 12 décembre (terrains
+  acquis par l'État, Pibou et Barlatier) : la cote est connue, rien de plus. Les régimes de 1964, 1973
+  et 1985 ont leurs décrets au disque et restent à tracer.
+- **Bailleul** (10 décembre, état civil) : Nord-Est = bureaux 01, 02, 03, 11 ; Sud-Ouest = 04 à 10 et
+  12 ; pas d'arrêté listant les rues par bureau. Confirme sans rues `59043-1801`.
+- **Chambéry, Arras, Saumur** : réponses génériques ou déjà vues ; tracées sur les textes officiels :
+
+**Chambéry 1973-2013** (`cartes/sorties/decoupe_chambery/`). Décret du 2 août 1973 (JO du 4 août,
+`jorf_txt/JORF_19730804_180_col.txt` l. 3267-3310) : Nord, Sud, Sud-Ouest cités l'un par l'autre ;
+décret du 23 janvier 1985 (JO du 24, `JORF_19850124_20_col.txt` l. 1389-1407) : le Nord est divisé en
+Nord et Est. Lignes A (Nord ou Est / Sud : Boisse-Leclerc … Faubourg-Montmélian, la limite de
+1860-1973 reprise), B (Sud / Sud-Ouest : Leclerc, Comte-Vert, Moutarde, Montjay, hôpital, Maché, avenue
+de Lyon, chemin de Jacob), C (Nord / Sud-Ouest : avenue de la Boisse, avenue des Landiers, rue Fleming,
+pont de La Motte), D en 1985 (Nord / Est : ligne droite depuis Bassens, Piochet, Trolles, Chantemerle,
+chemin rural de la Boisse). Lectures : la « rue du Cheminet » et l'« avenue du Bourget-du-Lac » de 1973
+n'existent plus ; l'avenue du Bourget-du-Lac est prise pour l'avenue des Landiers (route existante sur
+l'orthophoto 1965-1980 ; le nom ne survit que sur la N201), le Cheminet pour la rue Fleming jusqu'au pont
+de La Motte, par lesquels le décret de 1985 fait passer la limite ouest du Nord. L'« avenue Jean-Rostand »
+de 1985 est introuvable près de là (allée Jean-Rostand à 1 km). Écrit : 1973-1985 Nord 1 053,8 ha,
+Sud-Ouest 770,3 ha (non tiré : la base n'a pas le Sud-Ouest avant 1985, `a_inscrire` n° 40), Sud
+292,0 ha ; 1985-2013 Nord 778,8, Sud-Ouest 770,3, Sud 292,0, Est 275,0 ha. Populations légales 2011
+par fraction (`dep73.pdf`) : Est 14 293, Nord 13 918 (hors Sonnaz), Sud 13 972, Sud-Ouest 16 254.
+
+**Saumur 1801-1963** (`cartes/sorties/decoupe_saumur/`). Arrêté du 27 brumaire an X, Rondonneau t. 8,
+p. 584-585, image lue (`sources/`) : Sud = « la partie de la ville située sur la rive gauche de la Loire,
+jusqu'au Pont-Neuf » ; Nord-Est = « les maisons situées sur la droite, en allant du pont de la Croix-Verte
+au chemin qui conduit à Vernantes » ; Nord-Ouest = « l'île Poumau », les ponts et la gauche du même
+chemin. Le chemin est la rue de Rouen (route droite vers le nord-est sur la carte d'état-major). Lignes
+`49328-1801-loire` (rive sud des bras, comme `49328-1`) et `49328-1801-croix-verte` (rue de Rouen, axe
+du pont de la Croix-Verte, bras nord jusqu'à sa confluence) : Sud 942,2 ha, Nord-Ouest 191,9 ha,
+Nord-Est 133,4 ha. Première limite Nord-Est / Nord-Ouest de Saumur en base.
+
+**Arras 1801-1982** (`cartes/sorties/decoupe_arras/`). Arrêté du 9 brumaire an X, Rondonneau t. 8,
+p. 577 : « de la porte de Paris … rues de Paris, de le Pelletier, la place de la Révolution, les rues des
+Jongleurs, de Pythagore, de la Julienne, de Lille jusqu'à la porte de ce nom ; nord au premier, sud au
+second ». Le décret 82-35 ne divise que le Sud : la limite Nord de 1981 est celle de 1982 (voie ferrée
+à l'est de la place Foch, puis Gambetta, Ernestale, place du Théâtre, Jongleurs, Albert-Ier, Méaulens),
+et la rue des Jongleurs est dans les deux textes. `62041-1801-nord-sud` reprend cette ligne depuis 1801 :
+Nord 114,5 ha, Sud 1 078,1 ha. Contrôle : le Sud touche aussi Dainville, Duisans, Sainte-Catherine, Anzin
+(communes du Nord) — c'est ce que dit le décret 82-35. Concordances des noms révolutionnaires non
+vérifiées ; voie ferrée (1846) hors des murs sans texte avant 1846.
+
+Écriture en file (`cartes/sorties/ecrire_2026-12-13.sh` : quatre passes `--sans-rejouer`, puis un seul `98`
+sous `appliquer`, log `cartes/sorties/ecriture_2026-12-13_98.log`) : recette conforme pour 49328, 62041,
+73065 ; aucune ERROR. `carte_coupe_ville` contrôlée à 1980 et 1995 (Chambéry), 1900 (Saumur, Arras) :
+image `cartes/sorties/controle_2026-12-13.png`. Logements BD TOPO par canton de Chambéry en 1995 contre
+populations légales 2011 : Nord 18,4 % / 23,8 %, Sud 30,5 % / 23,9 %, Sud-Ouest 25,5 % / 27,8 %, Est
+25,7 % / 24,5 %. L'écart du Sud (centre ancien, petits logements) et du Nord n'est pas tranché par cette
+mesure : la ligne Nord-Est / Sud est celle de 1860-1973, la moins douteuse. Tables `public.chy_bat` et
+`public.sm_eau` supprimées. Départements 49, 62 et 73 à réexporter. Rien de commité.
+
+## 13 décembre 2026 — Arles avant 1870, Aix en 2012 (`99`, `193`)
+
+Signalé par Adrien : « il y a un trou dans Arles de 1815-1870, il manque les cantons de Marseille
+à partir de 1970 et Aix-en-Provence Nord-Est n'a pas de circonscription en 2012 ». Mesuré sur
+l'export du 12 décembre (`dep/13`), union des unités contre l'emprise maximale, par configuration.
+
+**Arles : une mère sans rattachement.** Le blanc fait 56 km² (59,4 dans la base), de 1815 à 1869,
+aux cantons comme aux circonscriptions, au sud-est de la commune : le sol de Port-Saint-Louis,
+détaché d'Arles en 1904. L'atome-mère 1256 ne vit qu'à partir de 1870 (circo L1301@1870) ; avant,
+seules ses fractions `#1303` et `#1304` vivent, et la partition (`84`) les dessine sur le repli
+GEOFLA de 2011, la commune d'aujourd'hui. L'ANR donne à Arles 1 030 km² jusqu'en 1904 ; ce que
+le repli n'a pas, personne ne le tient. Dès 1870 la mère, vivante, apporte son polygone ANR, et la
+règle « mère vivante » de `99` le donne aux fractions. `99` reçoit une règle de plus (motif
+`mere_anr`) : une fraction dont la mère est absente de la sortie et pourvue par ANR à la date
+reçoit ce polygone, moins tout ce que la sortie donne à d'autres que ses sœurs et moins les
+polygones ANR des atomes hors du département. Le sol ajouté n'était à personne : aucun
+recouvrement possible. `check_coupe_partition` : Arles découpée sur 1 028,9 km² en 1830 et en
+1860 (969,5 avant), recouvrement nul ; `check_partition('1860-12-01', '13')` à 0,000. Avignon
+en 1860 passe à 86,1 km² (son ANR), sans recouvrement. La règle joue partout où une mère est
+sans rattachement ; indice en 1860 (ANR de la mère hors repli des fractions) : Avignon 22 km²,
+Issoudun 9, Saint-Étienne 4, une trentaine de villes entre 1 et 3. Départements à réexporter :
+ligne ajoutée à `RESTE_A_FAIRE.md`.
+
+Vu en chemin : le recouvrement de 183 km² sur les cantons du 13 de 1815 à 1981 est Aix-Nord
+contre Aix-Sud, que rien ne découpe avant 1982 (lignes de `82-119` seulement). Ligne ajoutée à
+`RESTE_A_FAIRE.md`.
+
+**Aix 2012 (`193`).** La fraction d'Aix du canton Nord-Est (`320#1301`) n'avait pas de
+circonscription en 2012 : l'ordonnance 2009-935 (tableau n° 1, lue dans le PDF de la Banque des
+Territoires) partage le canton. La 11e reçoit la « portion délimitée, au nord, par la voie ferrée
+entre le passage à niveau de la Calade et la limite de Venelles, à l'est, par la limite de
+Venelles, l'autoroute A51, la route de Sisteron, l'ancienne route des Alpes jusqu'à la limite du
+canton Centre », la 14e le reste. Modèle de `191` : deux fractions de circonscription
+(`320#12-11`, `320#12-14`), leurs rattachements sur 2012-06-10 – 2013-01-01, et le retrait des
+rattachements de `320#1302` et `320#1347` posés par `27` sur la même fenêtre (`p193_retire`) :
+gardés, `99` les aurait rangés au niveau circo avec les nouvelles. Lignes `13001-c12-*` dans
+`coupes_ville_circo.csv` : les deux limites cantonales de 1982 reprises, et deux lignes tracées
+dans la BD TOPO (`cartes/sorties/decoupe_aix_2012/`) :
+- la voie ferrée Aix-Pertuis, 5 810 m, du croisement avec la D7N (893946, 6277532) — c'est aussi
+  le point où la limite du Sud-Ouest croise la voie, ce qui confirme le passage à niveau — au
+  contour de Venelles ;
+- 3 763 m : la chaussée sud de l'A51 sur 57 m, jusqu'à son croisement avec la route de Sisteron
+  juste avant Venelles, la route de Sisteron (D96) vers le sud, puis « l'ancienne route des
+  Alpes » prise pour l'artère des Alpes (nom collaboratif BD TOPO), jusqu'à la limite du Centre
+  (37 m de raccord). Lire l'A51 jusqu'à l'échangeur de la N296 mettrait dans la 11e une bande
+  d'environ 1,2 km sur 100 m entre l'autoroute et la route ; le texte ne cite ni la N296 ni
+  l'avenue de raccord.
+Cinq ancres, cinq morceaux : 11e = Sud-Ouest 10 939 ha + secteur de Nord-Est 1 566 ha ; 14e =
+Centre 389 ha, Nord-Est au nord de la voie ferrée 4 110 ha, à l'est de la route de Sisteron
+1 752 ha. Recette de `98` : `13001 circo` conforme (2012-06-10), `13001 canton` inchangé ;
+`check_coupe_partition('2012-07-01', '13')` : Aix découpée aux deux niveaux, recouvrement nul.
+`193` inscrit avant `98` dans `rejouer_apres_rebuild.sh` et dans `diag_passages`.
+
+**Marseille 1973-2012 : pas fait.** Aucun canton de Marseille en base de 1973 à 1998 ; de 1999 à
+2012, le pseudo-canton `1399` porte la ville entière. Il faut les unités (vingt cantons en 1973,
+décret 73-812 ; vingt-deux en 1982), leurs fractions et une quarantaine de lignes par régime,
+tracées sur les décrets (`jorf_txt/`). Gaudillère s'arrête en 1973 pour les cantons.
+
+Réexport du 13 décembre : 13 (`export_web.py 13 --partition --role histgis_carte`, log
+`build/export_193_2026-12-13.log`) ; code 0, 2 772 s, 76,4 Mo. Blancs mesurés sur l'export :
+Arles comblée de 1815 à 1869 (Arles-Ouest 614,6 km² en 1860, 556 avant) ; plus aucun blanc de
+circonscription en 2012 (Aix : `320#12-11` dans 13-11, `320#12-14` dans 13-14), recouvrement nul.
+Restent l'étang de Berre jusqu'en 1991, les îles, et Marseille sur les cantons de 1973 à 1998.
+
+**Aix-en-Provence 1801-1982** (même jour, `cartes/sorties/decoupe_aixp_1801/`). Adrien a fourni la page
+de l'arrêté du 17 frimaire an X (Bulletin des lois n° 158). Nord = « toute la partie de la ville d'Aix et
+son territoire située au nord » ; Sud = le territoire « au midi de la route d'Aix à Antibes, et de celle
+d'Aix à Avignon », et la ville au midi « de la rue d'Orbitelle, du cours, depuis la fontaine dite de la
+Miséricorde jusqu'à la grille de fer de la rue de la Miséricorde, de la rue dite Place Saint-Honoré, des
+rues des Baigners, des Boucheries, de la place du Marché, de la rue et place de la Maison-commune, de la
+rue du Grand-Horloge, de la place de l'Archevêché, de la rue Notre-Dame, et du boulevard jusqu'à la route
+d'Avignon ». Lecture sur la carte d'état-major et la BD TOPO : route d'Antibes = avenue Henri-Malacrida et
+cours Gambetta ; rue d'Orbitelle = rue d'Italie ; place Forbin, cours Mirabeau, rue Clémenceau (de la
+Miséricorde), place Saint-Honoré, rue des Bagniers, rue Méjanes (Boucheries), place Richelme (Marché),
+Hôtel de Ville, rue Gaston-de-Saporta (sous la tour de l'Horloge), rue Jacques-de-la-Roque (Notre-Dame),
+boulevard Jean-Jaurès ; route d'Avignon = avenue de Lattre et R.N. 7, reprises de `13001-1`. Ligne
+`13001-1801-nord-sud`, 16,1 km, 1801-12-08 → 1982-03-14 : Nord 7 398,8 ha, Sud 11 358,6 ha. Contrôle : le
+bout est tombe au point triple Le Tholonet (Nord, 8 m) / Meyreuil (Sud, 16 m). `--ancres-datees` a retiré
+les ancres non datées de `320#1301` et `#1302` : remises à la main, datées 1982-03-14 → 2013-01-01,
+avant `98`. Concordances des noms de 1801 non vérifiées dans un dictionnaire des rues.
+
+**Saujon dans le collège de Marennes, 1815-1820** (13 décembre, signalé par Adrien). La règle 1815 du 17
+reprenait les circonscriptions de 1876 (Saintes-1 + Saintes-2) : Saujon suivait Saintes. Elle porte
+maintenant `"deplacer": [(["Saujon"], "Marennes")]` (`circo/regles_1815_1870.py`), et
+`composition_1815_1870.csv` la seule ligne changée (CSV non régénéré : `remonte_1815.py --csv` perd les
+27 lignes de la Mayenne 1852-1870 ajoutées à la main). En base, `192` reclasse sur place les 14
+rattachements des atomes du canton 1736 de `17-Saintes@1815` à `17-Marennes@1815` (trace `p192_trace`) ;
+`106` n'est pas rejoué sur le 17, pour ne pas défaire `117`. Reste à voir 1831-1848, où Saujon est
+toujours dans la 7ᵉ (Saintes).
+
+Réexport du 13 décembre : 17 (`export_web.py 17 --partition --role histgis_carte`, log
+`build/export_192_2026-12-13.log`) ; code 0, 4 735 s (machine chargée), 186,9 Mo. Dans les fichiers
+exportés, les 14 atomes de Saujon sont dans `17-Marennes@1815` de 1815 à 1819 et dans `17-02@1820` en 1820.
+
+**Toulon 1973-2013** (même jour, `cartes/sorties/decoupe_toulon73/`). Sur le décret 73-771 du 2 août 1973
+(JO du 4 août, art. 1er : Toulon-I à IV et VI à IX décrits « par l'axe des voies » ; art. 2 : le 2e canton
+devient Toulon-V, sans limites redites). Douze lignes `83137-1973-A` à `-K` et `-R` (la voie ferrée, une
+seule voie à travers la gare), 1973-09-23 → 2013-01-01, ancres datées sur `37812#8327` (I) à `#8335` (IX).
+Lectures : le V prend par élimination tout ce que les huit autres ne prennent pas, dont l'Arsenal (« au
+Sud » des I et II ; enceinte du port militaire de la BD TOPO, raccord droit de 303 m depuis le carrefour
+Bon-Rencontre) ; trois voies sans nom BAN (Estienne-d'Orves, Alphonse-Juin, rond-point Bon-Rencontre) ajoutées
+dans une copie de la voirie ; « boulevard de l'Eygoutier » introuvable (223 m de rues). Deux départs que le
+texte ne donne pas, choisis par la population (IRIS 2012 au prorata des logements BD TOPO contre les
+populations légales 2011 par fraction) : la ligne idéale III/IV, orientée à 30° à l'est du nord depuis le
+carrefour Bianchi / Samaritaine (dans l'axe du boulevard Bianchi, le IV avait 14 728 habitants pour 10 597),
+et le chemin de la Beaucaire prolongé en ligne droite jusqu'à la limite d'Évenos (83053, que j'avais d'abord
+cherchée sous 83054 ; vers l'ouest, le III gardait 3 485 habitants du II). Écrit deux fois (la seconde avec
+ces deux départs). Aires en 2000 : I 70,1 ha, II 573,9, III 990,2, IV 435,3, V 322,7, VI 297,7, VII 906,4,
+VIII 523,0, IX 281,9. La base n'a les neuf fractions que depuis 1998 : 1973-1998 à inscrire (`a_inscrire`
+n° 46). Département 83 à réexporter. Rien de commité.
+
+Réexport du 13 décembre (soir) : 83, 73, 62, 49, 13 (`export_web.py <dep> --partition --role histgis_carte`,
+en file par `cartes/sorties/reexport_2026-12-13.sh`, logs `build/export_<dep>_2026-12-13b.log`) ; code 0
+partout : 83 en 760 s (80,0 Mo), 73 en 713 s (56,8 Mo), 62 en 2 367 s (126,3 Mo), 49 en 1 375 s
+(110,6 Mo), 13 en 1 712 s (76,4 Mo). Une première passe avait échoué faute de `psycopg2` dans le python du
+système : l'export se lance avec `~/miniforge3/envs/histgis/bin/python`. Vérifié sur l'export : Toulon en
+2000, neuf cantons (I 69,7 ha … IX 282,0 ; commune de l'export 4 472 ha contre 4 408 pour la cible, l'écart
+va au V et au VI, côtiers) ; Aix-Nord / Aix-Sud en 1900 ; Saumur trois cantons et Arras deux en 1900 ;
+Chambéry quatre en 1995. En 1980, Toulon (III, IV, V) et Chambéry (Nord, Sud) portent encore chacun la
+commune entière : trous de la base 1973-1998 et 1973-1985 (`a_inscrire` n° 46 et 40), pas des lignes.
+Tableau régénéré : 326 villes (261 faites, 50 partielles), 1 485 lignes.
+
+**Marseille 1973-2013 : les cantons** (13 décembre, demande d'Adrien : « il manque les cantons de
+marseille a partir de 1970 », puis « 1973-2012 » ; `cartes/sorties/decoupe_marseille/cantons/`).
+Trois régimes, trois fichiers SQL, des lignes de niveau canton dans `coupes_ville.csv`, ancres datées :
+- **1973-1982**, décret 73-812 (`jorf_txt/`) : vingt cantons Marseille-I à XX, unités provisoires
+  `C13-Marseille-I` … `-XX` et fractions `21387#73-*` (`194`) ; Allauch et Plan-de-Cuques passent de
+  `1324` (Marseille-12, mort en 1973) à `1335`. 22 lignes `13055-73-*` (`t73.py`).
+- **1982-2004**, décret 82-119 : XIV et XX divisés, six cantons redéfinis (`195`) ; `1399` (cantons
+  réunis) ne commence plus qu'en 2004. 29 lignes `13055-82-*`, beaucoup prises aux limites
+  d'arrondissement IRIS, que le texte nomme (« en suivant les limites entre les 11e et 12e »).
+- **2004-2013**, décret 2003-156 du 27 février 2003, texte collé par Adrien (Légifrance oppose une
+  vérification anti-robot ; copie `decret_2003_156.txt`) : vingt-cinq cantons nommés, chacun fait de
+  parts d'arrondissement (`196` : unités `C13-Marseille-<nom>`, fractions `21387#04-<code INSEE>`,
+  `1399` retiré). 57 lignes `13055-04-*` : les 33 limites d'arrondissement IRIS et 24 partages
+  (`t04.py`), 55 ancres pour 25 cantons (îles du Frioul et d'If à Saint-Lambert, Riou à la
+  Pointe-Rouge).
+Le routeur `route.py` du dossier remplace `trace_mixte()`, qui ne tenait pas sur une ville de cette
+taille. Deux fuites entre cantons venaient de bouts de ligne à 1 et 5 mm d'une limite, sans la
+toucher : `ST_Snap` ne déplace que des sommets ; les bouts sont maintenant insérés comme sommets
+exacts (`colle_bouts`).
+
+Contrôle de 2004 par les populations légales 2011 par canton (INSEE, `dep13`), contre la population
+IRIS 2012 répartie au prorata des logements BD TOPO (121 004 bâtiments, téléchargés par tuiles) :
+24 cantons sur 25 à ±6 %, 15 à ±2 %. Au prorata des surfaces, Notre-Dame-Limite paraissait court
+de 2 400 habitants dans le 14e ; aux logements, −1,1 %. Le contrôle a fait retrouver la « traverse
+Fonvert » (Fontvert dans la BD TOPO) : Saint-Just passe de −7,5 % à −3,4 %. Reste Mazargues −7,4 %
+/ Sainte-Marguerite +5,8 % : l'IRIS Sévigné-Trioulet (2 887 habitants) comblerait l'écart, mais à
+la lettre il est au nord de la ligne (avenue de l'Aviateur-Le-Brix depuis la limite 8|9) ; question
+posée à Adrien, note de `13055-04-mz9`. Introuvables : cité Saint-Joseph, rue de la Largarde,
+traverse Ratonneau, rue de Charleroi, rue Marie-de-Coulanges, avenue des Aygalades, chemin de la
+Rose-à-la-Grave ; la jonction cité des Micocouliers / chemin du Petit-Fontainieu est un segment
+droit de 414 m.
+
+`98` sous `appliquer` (deux fois, la seconde après la traverse Fontvert) : `13055 canton` conforme,
+aucune ERROR. `carte_coupe_ville('13055', d, 'canton')` : 20 fractions en 1980, 22 en 2000, 25 en
+2010, somme des aires égale à l'aire de l'union (23 844,6 ha). `194`, `195`, `196` inscrits avant
+`98` dans `rejouer_apres_rebuild.sh` et dans `diag_passages`. Rien de commité.
+
+**Marseille 2004 dans l'export** (14 décembre). Le premier réexport du 13 montrait les vingt-cinq
+cantons de 2004-2012 portant chacun la commune entière : `99` refusait la découpe (« aire perdue ou
+en trop », 6,54 ha). Il découpe le polygone ANR de la mère à la date (23 953 ha), où un morceau du 16e
+(Séon), sans ancre et bordé par la limite 15|16, sortait seul ; `98`, qui juge sur la cible
+(23 844,6 ha), était conforme. Le morceau venait de la tête de `vd15` (Littoral, Santi), reprise du
+tracé de 1973 : 514 m dans le 16e, tout entier à Verduron en 2004. Elle est retirée (`coupe_vd15()`
+de `t04.py`), la ligne part de la limite 15|16 ; deux ancres de Verduron devenues doubles sont
+retirées (55 morceaux). Une ancre de plus avait d'abord été essayée : `pose_coupe.py` la refusait
+(deux ancres d'une fraction dans un même morceau de la cible), et la chaîne, qui ne testait pas le
+code de retour de l'écriture, a rejoué `98` et réexporté sur l'état d'avant : sans dommage, mais
+une heure perdue.
+Bilan de `99` après correction : 25 fractions et aire rendue égale à l'aire de la commune à chaque
+1er juillet de 2004 à 2012 (et 20 en 1975, 22 en 1990). Réexport du 13 : dans chaque tranche
+(1973, 1982, 1992, 1999, 2004, 2005), la somme des aires des cantons de Marseille égale l'aire de
+leur union. Tableau régénéré (326 villes, 262 faites, 49 partielles). Tables `public.mc_*`
+supprimées, `mc_pop` et `mc_cible` gardées en `mc_pop_cible.sql` dans le dossier.
+
+## 14 décembre 2026 — Saint-Martin-de-Crau ; l'étang de Berre sort de la carte (`84`, `197`)
+
+Adrien : « saint martin de crau a des frontières étranges », capture à l'appui (bande étroite
+entre Aureille et Eyguières, doigt entre Mouriès et Aureille), et « enlever l'étang de Berre de
+1992 à 2012 ».
+
+**Saint-Martin-de-Crau : rien à corriger.** Son polygone ANR (33313, 1925-2020, 215,05 km², un seul
+tenant) est identique au contour actuel de l'IGN (ADMIN EXPRESS COG, service WFS de la
+Géoplateforme, code 13097) : différence symétrique 0,0003 km². La bande nord jusqu'aux Alpilles
+(9,2 km² entre x = 857 000 et 861 000) et le doigt entre Mouriès et Aureille (1,5 km²) y sont,
+comme dans GEOFLA 2011. Le contour est étrange, mais c'est le vrai.
+
+**L'étang de Berre.** Le 12 décembre on l'avait vu « blanc jusqu'en 1991 et couvert ensuite ».
+Le mécanisme, sur `partition_un_dep(…, '13')` :
+- en 1990, l'étang touche la mer par le chenal de Caronte : trou ouvert, pas de face, carte blanche ;
+- du 22 mars 1992 au 1er janvier 2013, Martigues (21437#1325, #1350) et Istres (17661#1311,
+  #1349) sont en fractions. Une fraction n'a pas d'ANR à elle et tombe sur son repli GEOFLA ;
+  celui de Martigues (75,2 km², d'un tenant) enjambe le chenal. L'étang devient une face fermée de
+  154,8 km², orpheline, et le comblement (§ e) la donnait d'un bloc à Berre-l'Étang, voisin de
+  plus long bord : 198,6 km² dessinés pour 43,8.
+En 1995 c'est la seule face comblée du 13 qu'aucun polygone ANR d'aucune date ni aucun polygone
+GEOFLA ne couvre ; les suivantes font 0,45 km² et moins, et sont couvertes.
+
+Remède : `84` crée une table `plan_eau` (vide, elle ne change rien) et le § (e) marque `eau` toute
+face orpheline dont le point intérieur y tombe ; elle sort du comblement et reste blanche. Une face
+qu'un polygone source réclame n'est pas touchée. `sql/197_etang_de_berre.sql` y pose l'étang : la
+face même du treillis de 1995, gardée par son aire (154,8 ± 1 km²) et par l'absence de tout polygone
+source. `84` et `99` rejoués, `197` appliqué (`build/p197.log`). Partition du 13 : l'étang est blanc
+en 1990, 1992-06-01, 2000 et 2012-07-01, Berre-l'Étang à 43,8 km² partout. `197` inscrit dans
+`rejouer_apres_rebuild.sh` (après `192`, donc après `84`) et dans `diag_passages`.
+
+Non retenu : donner aux fractions le polygone ANR de leur commune entière, qui suit le chenal et
+aurait laissé l'étang ouvert. C'est plus juste, mais cela change le contour de toutes les villes
+découpées de France et `99` découpe le polygone net que le treillis rend : à instruire à part.
+
+**Saint-Pierre-d'Oléron dans la circonscription de Marennes, 1928-1940** (14 décembre, signalé par
+Adrien : les circonscriptions de 1928-1940 du 17 doivent reprendre celles de 1815). Comparaison canton
+par canton entre les collèges de 1817 (`17-*@1815`, Saujon dans Marennes depuis `192`) et les
+circonscriptions de 1930 (`U1701@1928` à `U1706@1928`) : les 40 cantons concordent, sauf Saint-Pierre
+(1731), rangé dans La Rochelle (`U1702@1928`) alors qu'il est dans Marennes en 1815 et en 1876. `198`
+reclasse sur place ses quatre rattachements 1928-1941 (Saint-Denis-d'Oléron, Saint-Georges-d'Oléron,
+Saint-Pierre-d'Oléron, La Brée-les-Bains) dans `U1703@1928` (trace `p198_trace`). Ajouté à
+`rejouer_apres_rebuild.sh` (après `197`) et à `diag_passages`.
+
+Réexport du 14 décembre : 17 (`export_web.py 17 --partition --role histgis_carte`, Python de
+l'environnement conda `histgis`, log `build/export_198_2026-12-14.log`) ; code 0, 2 315 s, 186,9 Mo,
+48 configurations de circonscriptions. Dans les fichiers exportés, les quatre atomes du canton de
+Saint-Pierre sont dans `U1703@1928` de 1928 à 1940 (`L1701@1870` en 1926-1927, aucune circonscription en
+1941) ; Saujon reste dans `17-Marennes@1815` de 1815 à 1819.
+
+Vu au passage, sans correction : La Jard et Colombiers sont dans Saintes-Sud (1735) jusqu'au 10 mars 1985,
+puis dans Saintes-Est (1751), conformément au décret 85-128 ; Gaudillère diffère.
+
+## 15 décembre 2026 — Marseille, les quatre circonscriptions de 1876-1885 (`199`)
+
+Signalé par Adrien : « il manque le découpage des circonscriptions de Marseille de 1876 à 1885 ». La
+base mettait l'atome entier (21387) dans `U1380@1876` « Marseille (1-2-3-4) ». Source : le plan
+1876-1885 de Gaudillère (photo d'Adrien du 14 décembre 2026) et sa légende. Les traits épais
+donnent Marseille-1 = 1er + 3e cantons, Marseille-2 = 4e + 6e (avec Allauch et Plan-de-Cuques, déjà
+en base), Marseille-3 = 2e + partie urbaine du 5e, Marseille-4 = partie rurale du 5e (avec Aubagne,
+La Ciotat, Roquevaire, déjà en base). La loi (JO du 19 décembre 1875, p. 10535) désigne la partie
+urbaine par ses bureaux de vote (boulevard Chave, rue d'Oran) ; l'arrêté préfectoral du 12 février
+1876 n'a pas été retrouvé. Gaudillère donne « approximativement » la ligne : boulevard Sakakini, rues
+Saint-Pierre, A. Blanqui.
+
+Modèle de `189` (découpe à deux niveaux). `sql/199_marseille_circo_1876_1885.sql` crée quatre
+fractions de circo `21387#76-1` à `#76-4`, les unités `U1304@1876` Marseille-1 et `U1306@1876`
+Marseille-3 (absentes), quatre rattachements 1876-01-01 – 1885-01-01, et retire le rattachement de
+la mère à `U1380@1876` sur la fenêtre (gardé dans `p199_retire`). Lignes de niveau circo
+(`cartes/coupes_ville_circo.csv`) : les huit limites cantonales de 1801-1886 reprises sous
+`13055-c76-…` (même WKT) et `13055-c76-sp`, tracée dans la BD TOPO : 25 m de boulevard Sakakini
+depuis le sommet où la limite 4e / 5e le quitte, 711 m de rue Saint-Pierre, 604 m de rue
+Auguste-Blanqui jusqu'à la limite du 2e canton (sommets exacts aux deux bouts). La partie urbaine
+fait 90,6 ha. Sept ancres datées (une par morceau cantonal, deux pour Marseille-1, -2 et -3).
+Essai local de la découpe (raccord et calage de `98`) : sept morceaux ancrés, le reste des îles.
+Scripts et images dans `cartes/sorties/decoupe_marseille/circo76/`. `199` inscrit dans
+`rejouer_apres_rebuild.sh` (avant `98`, avec `190`-`193`) et dans `diag_passages`.
+
+## 15 décembre 2026 — réponse de Riom ; Belfort 1967-1982 et Poitiers 1982-2013 sur leurs décrets
+
+Demande d'Adrien : « traite les dernières réponses par mail ; si pas d'infos ou de réponse, cherche par toi-même les
+frontières des cantons ». Un seul courriel d'archives depuis le 13 : **Riom** (C. Broet, 14 décembre, réf. 2026-218),
+négatif. Il renvoie aux listes nominatives de recensement 1872-1936 classées par canton, en ligne aux AD 63, dont le site
+oppose une vérification anti-robot (non contournée). Riom reste écrite (`63300-1801`), avec le même doute sur l'extension
+nord. Suivi : `docs/demandes_archives_municipales_2026-11.md` (section du 14 décembre) et le tableau xlsx (48 réponses sur
+80). Aucun courriel envoyé.
+
+Pour chercher « par soi-même », on a pris les villes partielles du tableau dont le décret dort déjà dans `jorf_txt/`.
+
+**Belfort 1967-1982** (décret 67-672, JO du 10 août 1967). Quatre cantons, la base n'en a que deux (Centre, Est) jusqu'en
+1982. Les limites Nord/Centre, Savoureuse et Nord/Ouest de 1982 sont reprises (`90010-1967-NC`, `-CE`, `-NO`). La différence
+est le « quartier Hatry » : le Centre est borné « à l'Ouest par les limites du quartier Hatry et la ligne de chemin de fer »,
+l'Ouest « à l'Est par la ligne de chemin de fer (jusqu'à la rue Marchal), les limites du quartier Hatry, l'axe du boulevard
+du Général-Dubail ». Le quartier est le domaine du fort Hatry, à l'OUEST de la voie, entre l'allée Goldschmidt (la « rue
+Marchal » de 1967, qui atteint la voie), la rue Louis-Marchal et la rue du Fort-Hatry. Il va donc à l'Ouest, et le Centre
+garde le triangle de 6,2 ha entre le boulevard Dubail et la voie. La ligne `90010-1967-HATRY` (887 m) est montée à la main
+sur les tronçons : `trace_mixte` faisait un détour de 181 m. La voie ferrée de 1982 est coupée à la rue Michelet (`-FERS`,
+`-FERN`), sinon le triangle restait isolé (premier essai : cinq morceaux). L'autre lecture (Hatry au Centre) pèse 14,5 ha.
+Les notes de 1982 disaient le quartier « à l'est de la voie » : c'est faux, et c'est en 1982 que le triangle passe à
+l'Ouest-I. Écrit le 1967-09-24 → 1982-03-14, quatre morceaux dont deux sans fraction en base (`--vides-admis 2`). Les ancres
+non datées de Nord et Ouest tombent déjà au bon endroit (entrée 264 de `a_inscrire_en_base.md`).
+
+**Poitiers 1982-2013** (décret 82-94, JO du 28 janvier 1982, p. 394-395). Sept cantons, onze limites, la base a les sept
+fractions. `trace_mixte` donnait des lignes fausses : le Clain suivi hors de la commune, le boulevard Chasseigne remonté, la
+« porte de Paris » prise au premier pont ferroviaire au nord. On a repris le routeur de Marseille
+(`cartes/sorties/decoupe_marseille/cantons/route.py`, copié dans `decoupe_poitiers/` avec sa voirie compactée `prep.py`),
+script `t82.py`. Repères :
+- la porte de Paris (enceinte médiévale, quartier de la gare) est prise au pont ferroviaire sur le Clain, au départ de
+  l'avenue de Paris ;
+- la passerelle des Quatre-Roues est le tronçon « PAS DES 4 ROUES » ;
+- la rue de Marburg est « R DE MARBOURG », absente de la BAN ;
+- le canal des Oreillères est le bras nord du Clain, et son confluent est pris à sa tête amont ;
+- le prolongement de la rue du Capitaine-Bès est tracé dans l'axe, sur 466 m jusqu'au bord ;
+- la gare (au VI) est traversée par un segment droit de 87 m.
+
+Le premier essai est conforme : I 930,6 ha, II 177,7, III 544,1, IV 330,6, V 382,2, VI 337,4, VII 1 543,7. Écrit avec des
+ancres datées 1982-2013 (les ancres 1862-1973 de Nord et Sud restent). Le régime de 1973-1982 (décret 73-676, cinq cantons)
+reste sans fraction en base.
+
+`98` joué une fois pour les deux villes, après l'export des Bouches-du-Rhône d'une autre session.

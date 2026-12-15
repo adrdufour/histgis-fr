@@ -171,6 +171,89 @@ BEGIN
                         WHERE mm.atom_id = f.cassini AND mm.niveau = 'canton'
                           AND mm.periode @> p_date);
 
+    --      ET LA MÈRE TENUE PAR SES ARRONDISSEMENTS — 12 décembre 2026,
+    --      Marseille 1999-2012 (`190`, `191`). Depuis 1999, le sol de Marseille
+    --      est porté par les seize atomes d'arrondissement `A13201` … `A13216`
+    --      (canton 1399) ; la mère 21387 n'est plus dans la sortie, et les
+    --      fractions de circonscription `21387#86-*`, `#12-*` retombaient sur
+    --      la commune entière, toutes superposées, sans découpe. Même remède
+    --      que la mère vivante : la fraction reçoit l'union des polygones de
+    --      ses arrondissements municipaux présents dans la sortie.
+    INSERT INTO t99_part (atom_id, geom, source, motif, dedans)
+    SELECT f.atom_id,
+           ST_Multi(ST_CollectionExtract(ST_UnaryUnion(ST_Collect(ar.geom)), 3)),
+           'arrondissements', 'mere_vivante', true
+    FROM  (SELECT DISTINCT m.atom_id
+             FROM membership m
+             JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
+            WHERE m.periode @> p_date AND u.dep = p_dep) v
+    JOIN   atom f ON f.atom_id = v.atom_id AND f.atom_id LIKE '%#%'
+    JOIN  (VALUES ('13055', '13201', '13216'), ('69123', '69381', '69389'),
+                  ('75056', '75101', '75120')) c(insee, de, a)
+           ON c.insee = f.insee_geofla::text
+    JOIN   atom ar_a ON ar_a.insee_geofla::text BETWEEN c.de AND c.a
+                    AND ar_a.atom_id NOT LIKE '%#%'
+    JOIN   t99_part ar ON ar.atom_id = ar_a.atom_id
+    WHERE  NOT EXISTS (SELECT 1 FROM t99_part t WHERE t.atom_id = f.atom_id)
+      AND  NOT EXISTS (SELECT 1 FROM t99_part mo WHERE mo.atom_id = f.cassini)
+    GROUP  BY f.atom_id;
+
+    --      ET LA MÈRE SANS RATTACHEMENT, MAIS DESSINÉE PAR ANR — 13 décembre
+    --      2026, Arles avant 1870, signalé par Adrien (« un trou dans Arles de
+    --      1815-1870 »). L'atome-mère 1256 ne vit qu'à partir de 1870 (circo
+    --      L1301@1870) : avant, seules ses fractions #1303 et #1304 vivent, sur
+    --      le repli GEOFLA de 2011 (759 km²). Or Arles a 1 030 km² chez ANR
+    --      jusqu'en 1904 : Port-Saint-Louis n'en est pas encore détaché. Ce sol
+    --      n'a aucun propriétaire — 59,4 km² blancs en 1815-1869, couverts dès
+    --      1870 parce que la mère, vivante, apporte son polygone. Même remède,
+    --      sans la mère : une fraction dont la mère est absente de la sortie et
+    --      a un polygone ANR à la date reçoit ce polygone MOINS tout ce que la
+    --      sortie donne à d'autres que ses sœurs, et moins les polygones ANR à
+    --      la date des atomes hors du département (la sortie ne voit pas
+    --      au-delà). Le sol ajouté n'était à personne : aucun recouvrement
+    --      possible. La découpe (§ b) se fait ensuite sur le tout.
+    WITH mere AS (
+        SELECT DISTINCT a.cassini, ga.geom AS anr
+        FROM   t99_part t
+        JOIN   atom a ON a.atom_id = t.atom_id AND a.atom_id LIKE '%#%'
+        JOIN   atom_geom_anr ga ON ga.atom_id = a.cassini AND ga.periode @> p_date
+        WHERE  NOT EXISTS (SELECT 1 FROM t99_part mo WHERE mo.atom_id = a.cassini)
+          AND  NOT ST_IsEmpty(ga.geom)
+    ),
+    libre AS (
+        SELECT m.cassini,
+               ST_CollectionExtract(ST_Difference(m.anr, coalesce(
+                   (SELECT ST_UnaryUnion(ST_Collect(x.g)) FROM (
+                        SELECT o.geom AS g FROM t99_part o
+                         WHERE o.geom && m.anr
+                           AND o.atom_id NOT LIKE m.cassini || '#%'
+                        UNION ALL
+                        SELECT ox.geom FROM atom_geom_anr ox
+                         WHERE ox.periode @> p_date AND ox.geom && m.anr
+                           AND ox.atom_id <> m.cassini
+                           AND ox.atom_id NOT LIKE m.cassini || '#%'
+                           AND NOT EXISTS (SELECT 1 FROM t99_part o2
+                                            WHERE o2.atom_id = ox.atom_id)
+                           AND NOT EXISTS (SELECT 1 FROM membership mx
+                                            JOIN unit ux ON ux.unit_id = mx.unit_id
+                                                        AND ux.niveau = mx.niveau
+                                           WHERE mx.atom_id = ox.atom_id
+                                             AND mx.periode @> p_date
+                                             AND ux.dep = p_dep)) x),
+                   'GEOMETRYCOLLECTION EMPTY'::geometry)), 3) AS l
+        FROM   mere m
+    )
+    UPDATE t99_part t
+       SET geom  = ST_Multi(ST_CollectionExtract(
+                       ST_UnaryUnion(ST_Collect(t.geom, ST_SetSRID(l.l, 2154))), 3)),
+           motif = 'mere_anr'
+      FROM atom f, libre l
+     WHERE f.atom_id = t.atom_id
+       AND f.cassini = l.cassini
+       AND t.atom_id LIKE l.cassini || '#%'
+       AND NOT ST_IsEmpty(l.l)
+       AND ST_Area(ST_Difference(l.l, t.geom)) > 1.0;
+
     -- (a) Les communes à découper : fractions sorties du treillis, et une
     --     ligne valable à la date. Le polygone net est réuni sur la commune ;
     --     d'ordinaire toutes ses fractions portent le même.
@@ -178,36 +261,54 @@ BEGIN
     CREATE TEMP TABLE t99_ville ON COMMIT DROP AS
     -- LA CLÉ PEUT ÊTRE UN QUARTIER — 3 octobre 2026, Paris : `coupe_cle()` (98)
     -- rend `PQnn` pour les fractions de quartier (101), la commune sinon.
-    SELECT coupe_cle(a.cassini, a.insee_geofla::text)   AS insee,
-           array_agg(t.atom_id ORDER BY t.atom_id)      AS fractions,
-           bool_or(t.motif = 'mere_vivante')            AS par_la_mere,
-           ST_UnaryUnion(ST_Collect(t.geom))            AS g
-    FROM   t99_part t
-    JOIN   atom a ON a.atom_id = t.atom_id
-    WHERE  a.fraction
-      AND  a.atom_id LIKE '%#%'
-      AND  EXISTS (SELECT 1 FROM coupe_ville c
-                    WHERE c.insee = coupe_cle(a.cassini, a.insee_geofla::text)
+    -- ET UNE CLÉ PEUT AVOIR DEUX NIVEAUX — 12 décembre 2026, Marseille 1958-1973 :
+    -- six fractions cantonales et huit fractions de circonscription, chacune
+    -- découpée par ses propres lignes (`coupe_ville.niveau`, 98). Une fraction
+    -- va au niveau AUTRE que celui de la clé quand elle y a une appartenance à
+    -- la date et que la clé y a des lignes ; toutes les autres restent au niveau
+    -- de la clé, comme avant.
+    WITH f AS (
+        SELECT t.atom_id, t.geom, t.motif,
+               coupe_cle(a.cassini, a.insee_geofla::text) AS insee,
+               coalesce((SELECT min(c.niveau) FROM coupe_ville c
+                          WHERE c.insee = coupe_cle(a.cassini, a.insee_geofla::text)
+                            AND c.niveau <> coupe_niveau(coupe_cle(a.cassini, a.insee_geofla::text))
+                            AND c.periode @> p_date
+                            AND EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = t.atom_id
+                                          AND m.niveau = c.niveau AND m.periode @> p_date)),
+                        coupe_niveau(coupe_cle(a.cassini, a.insee_geofla::text))) AS niveau
+        FROM   t99_part t
+        JOIN   atom a ON a.atom_id = t.atom_id
+        WHERE  a.fraction
+          AND  a.atom_id LIKE '%#%'
+    )
+    SELECT f.insee, f.niveau,
+           array_agg(f.atom_id ORDER BY f.atom_id)      AS fractions,
+           bool_or(f.motif = 'mere_vivante')            AS par_la_mere,
+           ST_UnaryUnion(ST_Collect(f.geom))            AS g
+    FROM   f
+    WHERE  EXISTS (SELECT 1 FROM coupe_ville c
+                    WHERE c.insee = f.insee AND c.niveau = f.niveau
                       AND c.periode @> p_date)
-    GROUP  BY coupe_cle(a.cassini, a.insee_geofla::text);
+    GROUP  BY f.insee, f.niveau;
 
     -- (b) La découpe, sur le polygone net.
     DROP TABLE IF EXISTS t99_morceau;
     CREATE TEMP TABLE t99_morceau ON COMMIT DROP AS
-    SELECT v.insee, m.atom_id, m.geom
+    SELECT v.insee, v.niveau, m.atom_id, m.geom
     FROM   t99_ville v
-    CROSS  JOIN LATERAL carte_coupe_ville_sur(v.insee, p_date, v.g) m;
+    CROSS  JOIN LATERAL carte_coupe_ville_sur(v.insee, p_date, v.g, v.niveau) m;
 
     -- (c) Tout ou rien, ville par ville.
     DROP TABLE IF EXISTS t99_ok;
     CREATE TEMP TABLE t99_ok ON COMMIT DROP AS
     WITH b AS (
-        SELECT v.insee, v.fractions, v.par_la_mere,
+        SELECT v.insee, v.niveau, v.fractions, v.par_la_mere,
                ST_Area(v.g) AS m2_commune,
                coalesce((SELECT sum(ST_Area(m.geom)) FROM t99_morceau m
-                          WHERE m.insee = v.insee), 0)                  AS m2_rendu,
+                          WHERE m.insee = v.insee AND m.niveau = v.niveau), 0) AS m2_rendu,
                coalesce((SELECT array_agg(m.atom_id ORDER BY m.atom_id)
-                           FROM t99_morceau m WHERE m.insee = v.insee),
+                           FROM t99_morceau m WHERE m.insee = v.insee AND m.niveau = v.niveau),
                         '{}'::text[])                                   AS servies
         FROM   t99_ville v
     )
@@ -224,11 +325,11 @@ BEGIN
     CREATE TEMP TABLE IF NOT EXISTS t99_bilan (
         p_date date, dep text, insee text, fractions int, morceaux int,
         ha_commune numeric, ha_rendu numeric, refus text,
-        par_la_mere boolean) ON COMMIT DROP;
+        par_la_mere boolean, niveau text) ON COMMIT DROP;
     INSERT INTO t99_bilan
     SELECT p_date, p_dep, o.insee, cardinality(o.fractions), cardinality(o.servies),
            round((o.m2_commune / 1e4)::numeric, 2),
-           round((o.m2_rendu / 1e4)::numeric, 2), o.refus, o.par_la_mere
+           round((o.m2_rendu / 1e4)::numeric, 2), o.refus, o.par_la_mere, o.niveau
     FROM   t99_ok o;
 
     -- (d) La sortie : celle de 84, morceau à la place du polygone entier pour
@@ -244,7 +345,8 @@ BEGIN
     FROM   t99_part t
     LEFT   JOIN (SELECT mo.atom_id, mo.geom
                    FROM t99_morceau mo
-                   JOIN t99_ok o ON o.insee = mo.insee AND o.refus IS NULL) m
+                   JOIN t99_ok o ON o.insee = mo.insee AND o.niveau = mo.niveau
+                                AND o.refus IS NULL) m
            ON m.atom_id = t.atom_id;
 END $$;
 
@@ -364,7 +466,7 @@ BEGIN
     CREATE TEMP TABLE t99_bilan (
         p_date date, dep text, insee text, fractions int, morceaux int,
         ha_commune numeric, ha_rendu numeric, refus text,
-        par_la_mere boolean) ON COMMIT DROP;
+        par_la_mere boolean, niveau text) ON COMMIT DROP;
     DROP TABLE IF EXISTS t99_sortie;
     CREATE TEMP TABLE t99_sortie (
         insee text, atom_id text, geom geometry) ON COMMIT DROP;
@@ -403,8 +505,17 @@ BEGIN
               FROM t99_sortie x
               JOIN t99_sortie y ON y.insee = x.insee AND x.atom_id < y.atom_id
                                AND x.geom && y.geom AND ST_Intersects(x.geom, y.geom)
-             WHERE x.insee = b.insee),
+             WHERE x.insee = b.insee
+               -- deux niveaux (Marseille 1958-1973) : on ne compare que les
+               -- fractions d'un même niveau, celui de la ligne du bilan
+               AND (NOT EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee = b.insee
+                                   AND c.niveau <> b.niveau)
+                    OR (EXISTS (SELECT 1 FROM membership mx WHERE mx.atom_id = x.atom_id
+                                  AND mx.niveau = b.niveau AND mx.periode @> p_date)
+                        AND EXISTS (SELECT 1 FROM membership my WHERE my.atom_id = y.atom_id
+                                  AND my.niveau = b.niveau AND my.periode @> p_date)))),
            coalesce('LAISSÉE ENTIÈRE : ' || b.refus, 'découpée')
+           || CASE WHEN b.niveau <> coupe_niveau(b.insee) THEN ' [' || b.niveau || ']' ELSE '' END
            || CASE WHEN b.par_la_mere THEN ' (sol repris à la mère, vivante en circo)'
                    ELSE '' END
     FROM   t99_bilan b

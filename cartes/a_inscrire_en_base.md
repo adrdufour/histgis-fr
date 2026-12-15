@@ -111,6 +111,17 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   décrire ; Gaudillère ne divise Aix entre circonscriptions qu'en 1986. Source à fournir : arrêté
   du 17 frimaire an X, ou plan annexé au décret 82-119 (préfecture).
 - Le décret 82-119 est absent de `cantons/communes_coupees_1973_1984.csv`.
+- **13 décembre 2026** : les AM d'Aix (J.-C. Vaugoyeau, réf. 26_1012, 12 décembre) n'ont que 1 F 58
+  (plans des quartiers du recensement de 1968, sur place). Le texte de 1801 est l'arrêté du
+  17 frimaire an X, dans le même numéro du Bulletin des lois que celui d'Arles (n° 158, p. 209-213 ;
+  Gallica `ark:/12148/bpt6k6515730s`, vues 232-233 pour Arles, Aix juste avant ou après). Gallica
+  oppose une vérification anti-robot : **page à ouvrir par Adrien**. Absent des volumes de Rondonneau
+  sur archive.org (t. 8, `bub_gb_A25OAAAAYAAJ`, et deux autres cherchés).
+- **13 décembre 2026 (soir) : ligne Nord / Sud tracée de 1801 à 1982** (`13001-1801-nord-sud`) sur la
+  page de l'arrêté fournie par Adrien (`cartes/sorties/decoupe_aixp_1801/sources/`) : route d'Antibes,
+  rues de la ville d'Orbitelle au boulevard, route d'Avignon. Nord 7 398,8 ha, Sud 11 358,6 ha ; bout
+  est au point triple Le Tholonet / Meyreuil. Les ancres non datées de `320#1301` et `#1302` (celles de
+  1982-2013) sont désormais datées 1982-03-14 → 2013-01-01. Rien à inscrire.
 - **Ligne** : `13001-1` et `13001-2` valent depuis le 1982-03-14 ; à aligner sur la date retenue.
 
 ---
@@ -896,6 +907,15 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
   En 1961-1973, le morceau des terres annexées n'a pas d'ancre et n'est pas dessiné
   (`pose_coupe.py --vides-admis`).
+- **13 décembre 2026 : régimes de 1973 et de 1985 tracés** (décret du 2 août 1973, JO du 4 août,
+  `jorf_txt/JORF_19730804_180_col.txt` l. 3267-3310 ; décret du 23 janvier 1985, JO du 24 janvier,
+  `jorf_txt/JORF_19850124_20_col.txt` l. 1389-1407). Lignes `73065-1973-nord-sud`, `-sud-so`,
+  `-nord-so` (1973-09-23 → 1985-03-10) et `73065-1985-est-sud`, `-sud-so`, `-so-nord-est`,
+  `-nord-est` (1985-03-10 → 2013-01-01), fichiers dans `cartes/sorties/decoupe_chambery/`.
+  **Reste à inscrire** : Chambéry-Sud-Ouest (`7760#7331`) du **1973-09-23 au 1985-03-10** (la base
+  ne l'a qu'à partir de 1985), avec les communes que le décret de 1973 lui donne s'il y en a. Son
+  ancre est déjà posée, datée 1973-1985 : `7760#7331=POINT(925800 6501600)`. D'ici là, le morceau
+  Sud-Ouest (770 ha) n'est pas tiré de 1973 à 1985 (`--vides-admis 1`).
 
 ---
 
@@ -931,6 +951,13 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   L'impression de la visionneuse (3 280 × 1 738 px pour la double page) ne la laisse pas voir. À
   refaire par une capture zoomée sur Saumur et les îles, ou en demandant l'image en haute
   définition. Journal du 12 décembre.
+- **13 décembre 2026 : tracé de 1801 à 1963** sur l'arrêté du 27 brumaire an X (Rondonneau,
+  t. 8, p. 584-585, image lue ; `cartes/sorties/decoupe_saumur/sources/`) : Nord-Est = « les maisons
+  situées sur la droite, en allant du pont de la Croix-Verte au chemin qui conduit à Vernantes »,
+  Nord-Ouest = l'île Poumau, les ponts et la gauche du même chemin. Lignes `49328-1801-loire` (rive
+  sud des bras, comme `49328-1`) et `49328-1801-croix-verte` (rue de Rouen, axe du pont, bras nord),
+  1801-11-18 → 1963-05-30 : Sud 942,2 ha, Nord-Ouest 191,9 ha, Nord-Est 133,4 ha. Rien à inscrire ;
+  l'atlas de 1867 (1Fi190) servirait de contrôle.
 ---
 
 ## Le Mans (72181)
@@ -1052,6 +1079,22 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   (sections B 2e, D 2e et 3e feuilles : Saint-Roch, route de Marseille). Leurs lignes sont celles
   des terrains militaires, pas des cantons. Bon pour contrôler des ancres d'avant 1901, pas pour
   tracer. Journal du 12 décembre.
+- **13 décembre 2026** : cote trouvée, AM Toulon **6Fi121** (Pibou, 19 août 1854, « Canton ouest,
+  sections B2, D2, D3 ») et **6Fi122** (Barlatier, « Canton est, section B5 »), indiqués par les AM le
+  11 décembre en réponse à la demande du 29 novembre (recherche « limites cantons » dans
+  archives.toulon.fr). Le catalogue confirme qu'il s'agit des planches parcellaires des terrains acquis
+  par l'État, classées par canton : rien de plus que le 12 décembre.
+- **1973-2013 tracé le 13 décembre 2026** (`cartes/sorties/decoupe_toulon73/`) : décret 73-771 du 2 août
+  1973 (JO du 4 août, `jorf_txt/JORF_19730804_180_col.txt` l. 3395-3480), Toulon-I à IX ; douze lignes
+  `83137-1973-A` à `-K` et `-R` (voie ferrée), ancres datées 1973-09-23 → 2013-01-01 sur `37812#8327` (I) à
+  `#8335` (IX). **À inscrire** : la base n'a les neuf fractions qu'à partir du 15 mars 1998 ; de 1973 à 1998
+  elle n'a que `#8329`, `#8330` et `#8331` (sous les noms « Toulon-3 », « -4 », « 5e Canton ») : poser
+  `#8327`, `#8328`, `#8332` à `#8335` du 23 septembre 1973 au 15 mars 1998, et les noms Toulon-I à -IX
+  (La Valette, La Garde, Le Pradet et Le Revest forment le canton de La Valette, art. 1er). Les ancres
+  sont prêtes. Le 2e canton de 1964-1973 « prend le nom de Toulon-V » (art. 2) : vérifier que `#8331`
+  (5e) est bien sa suite, et non `#8328`.
+- **Bord ouest** : le décret fait toucher le II à La Seyne ; en base, Toulon ne touche pas La Seyne (136 m,
+  par la rade). Évenos (83053) borde bien Toulon au nord-ouest (3 km). Rien à inscrire.
 ---
 
 ## Alès (30007)
@@ -1425,6 +1468,45 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   à 1941 ; rien de 1941 à 1973. À inscrire.
 - **Source pour la suite** : décret 73-812 du 16 août 1973, vingt cantons, dans
   `cantons/communes_coupees_1973_1984.csv`.
+
+### 68 bis. Marseille 1973-2013 : les cantons des décrets 73-812, 82-119 et 2003-156
+
+- **Inscrit par `sql/194` et `sql/195` (13 décembre 2026)**, sur la demande d'Adrien (« 1973-2012 ») :
+  - `194` : vingt unités provisoires `C13-Marseille-I` à `-XX` et leurs fractions `21387#73-*`,
+    1973-09-23 – 1982-03-14 ; Allauch (27027) et Plan-de-Cuques (447) passent de `1324`
+    (Marseille-12, mort en 1973) à `1335` sur 1973-1992, et `1335` est nommé Allauch dès 1973
+    (décret 73-812, art. 1er : « canton d'Allauch comprenant les communes d'Allauch et de
+    Plan-de-Cuques ») ;
+  - `195` : 1982-03-14 – 2004-03-21, les dix-huit unités qui passent 1982 gardent leur fraction ;
+    `C13-Marseille-XIV-A`, `-XIV-B`, `-XX-A`, `-XX-B` et `21387#82-*` créées ; `1399` (cantons
+    réunis, seize arrondissements) ne commence plus qu'au 2004-03-21.
+- **Inscrit par `sql/196` (13 décembre 2026)**, sur le texte du décret n° 2003-156 du 27 février
+  2003 (JO du 28 février, JORFTEXT000000418871) transmis par Adrien (copie :
+  `cartes/sorties/decoupe_marseille/cantons/decret_2003_156.txt`) : vingt-cinq unités provisoires
+  `C13-Marseille-<nom>` (Belsunce, Notre-Dame-du-Mont, …, Vauban) et leurs fractions
+  `21387#04-<code>`, où `<code>` est le numéro INSEE du canton dans le département (13 =
+  Belsunce, 57 = Notre-Dame-Limite : populations légales 2011, `dep13`), 2004-03-21 – 2013-01-01 ;
+  `1399` et ses seize rattachements d'arrondissement sont retirés (gardés dans `p196_trace`).
+- **Lignes** : `13055-73-*` (22), `13055-82-*` (29) et `13055-04-*` (57 : les 33 limites
+  d'arrondissement IRIS, que le décret de 2003 prend pour limites puisqu'il définit chaque canton
+  par arrondissement, et 24 lignes de partage) dans `coupes_ville.csv`, ancres datées. Sources et
+  scripts : `cartes/sorties/decoupe_marseille/cantons/` (`t73.py`, `t82.py`, `t04.py`, notes).
+- **Contrôle de 2004 par la population** (populations légales 2011 par canton, INSEE, contre la
+  population IRIS 2012 répartie au prorata des logements BD TOPO) : vingt-quatre cantons sur vingt-cinq à ±6 %,
+  dont quinze à ±2 %. Il a fait retrouver la « traverse Fonvert » (traverse Fontvert de la BD
+  TOPO), qui rendait 1 450 habitants à Saint-Just. Reste **Mazargues / Sainte-Marguerite** :
+  35 679 et 38 344 habitants au tracé pour 38 526 et 36 250. L'IRIS Sévigné-Trioulet (2 887
+  habitants, au nord-ouest de l'avenue de l'Aviateur-Le-Brix) comblerait l'écart à lui seul, mais
+  à la lettre il est au nord de la ligne, qui part de la limite 8|9 par l'avenue Le-Brix : **à
+  trancher par Adrien** (plan du décret, ou la rue Marie-de-Coulanges, introuvable).
+- **Reste à inscrire** :
+  - les codes officiels des cantons dans `unit.code` (les unités `C13-Marseille-*` sont
+    provisoires ; `1313` est déjà Marseille-1 de 1815, d'où le code dans le nom de la fraction) ;
+  - le plan annexé au décret de 2003, s'il existe, trancherait la jonction des Micocouliers au
+    Petit-Fontainieu (14e), la traverse Fonvert, la rue de la Largarde, la traverse Ratonneau, la
+    rue de Charleroi, la rue Marie-de-Coulanges et le chemin de la Rose-à-la-Grave, introuvables ;
+  - le plan des lieux du décret de 1973 (préfecture) trancherait la Ménière, l'avenue du Rove,
+    l'avenue Auguste-Godon, la traverse de Chaudelle et le vallon de la Michèle, introuvables.
 ---
 
 ## Metz (57463)
@@ -2896,6 +2978,12 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Inscrit par `sql/112_villes_date_du_decret.sql`** : `27358#8621` et `27358#8622` du 1941-01-01 au 1973-09-23 ; l'atome entier 27358 quitte Poitiers-Sud sur 1968 → 1973-09-23.
 - **Reste** : le régime de 1973-1982 (Poitiers-1 à 5) : la base ne reprend qu'au 1982-03-14, avec sept cantons.
+- **15 décembre 2026** : les sept cantons de 1982-2013 sont tracés et écrits sur le décret 82-94 (JO du 28 janvier 1982,
+  `jorf_txt/JORF_19820128_23_col.txt`) : `86194-1982-A` à `-K`, ancres datées 1982-2013. Les fractions `27358#8621` et
+  `#8622` (I et II de 1982, d'après Migné-Auxances et Buxerolles) n'ont pas de nom dans `unit_version` de 1941 à 1999 ; les
+  ancres les étiquettent « Poitiers-Nord » et « Poitiers-Sud » : nommer Poitiers-I et Poitiers-II sur [1982-03-14, 1999-01-01)
+  (et III à VII pour 8633-8637, sans nom avant 1999). Le régime de 1973 (décret 73-676, `jorf_txt/JORF_19730717_164_col.txt`,
+  cinq cantons) reste à inscrire et à tracer.
 
 Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
@@ -5671,6 +5759,12 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Question** : avant 1982, aucun texte pour la limite Nord / Sud. Arras-Nord n'étant pas modifié en 1982, la limite de 1981 est
   celle du Nord avec Ouest + Sud (voie ferrée à l'est de la place Foch, puis rue Gambetta … rue Méaulens) ; reste à dater depuis quand.
   Fichiers : `cartes/sorties/decoupe_arras/`.
+- **13 décembre 2026 : tracé de 1801 à 1982** (`62041-1801-nord-sud`) : l'arrêté du 9 brumaire an X
+  (Rondonneau, t. 8, p. 577) fait passer la limite « par les rues de Paris, de le Pelletier, la place de
+  la Révolution, les rues des Jongleurs, de Pythagore, de la Julienne, de Lille » ; la rue des Jongleurs
+  est aussi dans le décret de 1982. Ligne de 1981 reprise depuis 1801 : Nord 114,5 ha, Sud 1 078,1 ha.
+  Concordances des noms révolutionnaires non vérifiées (dictionnaire des rues d'Arras à trouver) ;
+  la voie ferrée (1846) prolonge la limite hors des murs sans texte avant 1846. Rien à inscrire.
 
 ## Béthune (62119)
 
@@ -6545,9 +6639,14 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : Nord et Ouest de 1967 (cantonales) au 1982-03-14 ; les cinq cantons dès le 1982-03-14 (Ouest-I = #9009,
   Ouest-II = #9014) ; nom Belfort-Centre pour #9001 avant 1999.
 - **Déjà écrit** (15 novembre 2026) : `90010-1985-*` (lignes NC, CE, NO, OO, FER ; ancres #9001 POINT(989311 6734050), #9007
-  POINT(990739 6733983), #9008 POINT(987046 6735859), #9009 POINT(988143 6733777), #9014 POINT(988986 6732402)). Pour 1967-1982,
-  les mêmes lignes sans OO, la limite Centre/Ouest suivant alors le quartier Hatry, le boulevard Dubail et l'avenue Leclerc à
-  l'est de la voie ferrée (non tracé).
+  POINT(990739 6733983), #9008 POINT(987046 6735859), #9009 POINT(988143 6733777), #9014 POINT(988986 6732402)).
+- **Écrit le 15 décembre 2026** : `90010-1967-*` (NC, CE, NO reprises de 1982 ; FERS et FERN, la voie ferrée coupée à la rue
+  Michelet ; HATRY, rue du Fort-Hatry, boulevard Dubail, avenue Leclerc, rue Michelet), du 1967-09-24 au 1982-03-14, quatre
+  morceaux dont deux sans fraction en base (`--vides-admis 2`). Le « quartier Hatry » est le domaine du fort, à l'OUEST de la
+  voie ferrée (et non à l'est, comme le disaient l'entrée et les notes de 1982) : il va à l'Ouest, et le Centre garde le
+  triangle de 6,2 ha entre le boulevard Dubail et la voie. Les ancres non datées #9008 et #9009 tombent déjà dans le Nord
+  (582,1 ha) et l'Ouest (425,9 ha) de 1967 : il suffira d'inscrire les appartenances de #9008 et #9009 du 1967-09-24 au
+  1982-03-14 (et de rejouer `98`) pour que la ville soit coupée en quatre.
 
 ## Moselle : Saint-Avold (57606)
 

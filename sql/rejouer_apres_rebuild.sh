@@ -755,6 +755,86 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/181_creations_avant_98.sql" > "$RACINE/build/p181.log" 2>&1 \
         || { echo "  181 refusé — voir build/p181.log" >&2; exit 1; }
 
+    # Ajouté le 12 décembre 2026. `189`, premier passage : les huit fractions
+    # de circonscription de Marseille 1958-1986 (`21387#58-1` à `#58-8`) et les
+    # six unités marseillaises de 1958. AVANT `98` : ses ancres les référencent.
+    # Les rattachements attendent `113` (second passage, en fin de chaîne).
+    etape "189 — Marseille 1958-1986 : fractions et unités (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/189_marseille_circo_1958_1986.sql" > "$RACINE/build/p189a.log" 2>&1 \
+        || { echo "  189 refusé — voir build/p189a.log" >&2; exit 1; }
+
+    # Ajouté le 12 décembre 2026. `190` : les huit fractions de circonscription
+    # de Marseille 1986-2012 (`21387#86-1` à `#86-8`), leurs rattachements, et
+    # le retrait des neuf rattachements d'arrondissement entier posés par `28`.
+    # AVANT `98` : ses ancres les référencent. Un seul passage : les unités
+    # `13-0k@1986` viennent de `28`.
+    etape "190 — Marseille 1986-2012 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/190_marseille_circo_1986_2012.sql" > "$RACINE/build/p190.log" 2>&1 \
+        || { echo "  190 refusé — voir build/p190.log" >&2; exit 1; }
+
+    # Ajouté le 12 décembre 2026. `191` : les sept fractions de circonscription
+    # de Marseille en 2012 (`21387#12-1` à `#12-7`), leurs rattachements, et le
+    # retrait des onze rattachements d'arrondissement entier posés par `27`.
+    # AVANT `98` : ses ancres les référencent. Un seul passage : les unités
+    # `13-0k@2009` viennent de `27`.
+    etape "191 — Marseille 2012 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/191_marseille_circo_2012.sql" > "$RACINE/build/p191.log" 2>&1 \
+        || { echo "  191 refusé — voir build/p191.log" >&2; exit 1; }
+
+    # Ajouté le 13 décembre 2026. `193` : les deux fractions de circonscription
+    # d'Aix-en-Provence en 2012 (`320#12-11`, `320#12-14`), qui partagent le
+    # canton Nord-Est entre 11e et 14e (ordonnance 2009-935), leurs
+    # rattachements, et le retrait des rattachements de `320#1302` et
+    # `320#1347` posés par `27` sur la même fenêtre. AVANT `98` : ses ancres les
+    # référencent. Un seul passage : les unités `13-1k@2009` viennent de `27`.
+    etape "193 — Aix-en-Provence 2012 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/193_aix_circo_2012.sql" > "$RACINE/build/p193.log" 2>&1 \
+        || { echo "  193 refusé — voir build/p193.log" >&2; exit 1; }
+
+    # Ajouté le 15 décembre 2026. `199` : les quatre circonscriptions de
+    # Marseille de 1876 à 1885 (`21387#76-1` à `#76-4`, Gaudillère : le 5e canton
+    # partagé entre Marseille-3 et -4), les unités U1304@1876 et U1306@1876, et
+    # le retrait du rattachement de Marseille entière à U1380@1876. AVANT `98` :
+    # ses ancres les référencent. Un seul passage : U1305@1876 et U1307@1876
+    # viennent de la construction de base.
+    etape "199 — Marseille 1876-1885 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/199_marseille_circo_1876_1885.sql" > "$RACINE/build/p199.log" 2>&1 \
+        || { echo "  199 refusé — voir build/p199.log" >&2; exit 1; }
+
+    # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
+    # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
+    # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et
+    # Allauch / Plan-de-Cuques de `1324` à `1335` (1973-1992). AVANT `98` : ses
+    # ancres référencent les fractions.
+    etape "194 — Marseille 1973-1982 : vingt cantons et Allauch (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/194_marseille_cantons_1973.sql" > "$RACINE/build/p194.log" 2>&1 \
+        || { echo "  194 refusé — voir build/p194.log" >&2; exit 1; }
+
+    # Ajouté le 13 décembre 2026. `195` : les vingt-deux cantons de Marseille
+    # de 1982 (décret 82-119) — les unités de `194` qui passent 1982, quatre
+    # unités XIV-A, XIV-B, XX-A, XX-B et leurs fractions `21387#82-*`,
+    # rattachements 1982-03-14 – 2004-03-21 — et `1399` qui ne commence plus
+    # qu'en 2004. APRÈS `194`, AVANT `98`.
+    etape "195 — Marseille 1982-2004 : vingt-deux cantons (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/195_marseille_cantons_1982.sql" > "$RACINE/build/p195.log" 2>&1 \
+        || { echo "  195 refusé — voir build/p195.log" >&2; exit 1; }
+
+    # Ajouté le 13 décembre 2026. `196` : les vingt-cinq cantons de Marseille
+    # de 2004 (décret 2003-156) — unités `C13-Marseille-<nom>`, fractions
+    # `21387#04-<code INSEE>`, rattachements 2004-03-21 – 2013-01-01 — et
+    # `1399` retiré de la période (gardé dans la trace). APRÈS `195`, AVANT `98`.
+    etape "196 — Marseille 2004-2013 : vingt-cinq cantons (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/196_marseille_cantons_2004.sql" > "$RACINE/build/p196.log" 2>&1 \
+        || { echo "  196 refusé — voir build/p196.log" >&2; exit 1; }
+
     # --- les villes multicantonales -----------------------------------------
     # Cinquième prérequis hors chaîne, découvert le 23 septembre 2026 :
     # `iris_ville` — 4 219 IRIS, la trame d'accrochage des 119 villes à
@@ -1408,6 +1488,73 @@ etape "184 — Aveyron, décret du 2 août 1973, art. 3 et 4"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/184_aveyron_1973_articles_3_4.sql" > "$RACINE/build/p184.log" 2>&1 \
     || { echo "  184 refusé — voir build/p184.log" >&2; exit 1; }
+
+# Ajouté le 12 décembre 2026. `185` : Coudoux (13118) reste dans Berre-l'Étang
+# de 1973 à 1992 (le décret 73-812 ne touche pas Berre) et dans la 10e de 1958
+# jusqu'en 1986 ; pose dans les trous laissés par `120` et `137`.
+etape "185 — Coudoux dans Berre-l'Étang, 1973-1992"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/185_coudoux_berre_1973_1992.sql" > "$RACINE/build/p185.log" 2>&1 \
+    || { echo "  185 refusé — voir build/p185.log" >&2; exit 1; }
+
+# Ajouté le 12 décembre 2026. `186` : circonscription des six cantons de
+# Marseille de 1831 à 1870, reprise sur les plans de la ville (Gaudillère) ;
+# reclasse dix rattachements posés par `106`, que le 13 ne rejoue plus.
+etape "186 — Marseille, circonscriptions 1831-1870"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/186_marseille_circo_1831_1870.sql" > "$RACINE/build/p186.log" 2>&1 \
+    || { echo "  186 refusé — voir build/p186.log" >&2; exit 1; }
+
+# Ajouté le 12 décembre 2026. `187` : Romegoux (17302) à Saint-Porchaire de
+# 1955 à 1985 (absente du COG 1954, lecture 33 du COG 1968 retirée) ;
+# Dompierre-sur-Mer et Périgny dans La Rochelle-II / IV (décret 73-655) puis V
+# (décret 82-26) de 1973 à 1985. Pose dans les trous laissés par `137`.
+etape "187 — Romegoux, Dompierre-sur-Mer, Périgny"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/187_romegoux_dompierre_perigny.sql" > "$RACINE/build/p187.log" 2>&1 \
+    || { echo "  187 refusé — voir build/p187.log" >&2; exit 1; }
+
+# Ajouté le 12 décembre 2026. `188` : Lagord et Puilboreau dans La Rochelle-II
+# (1724), Angoulins, Aytré et Châtelaillon-Plage dans La Rochelle-IV (1742) de
+# 1973 à 1982 (décret 73-655), au lieu de 1723, reconduit d'avant 1973.
+etape "188 — La Rochelle 1973-1982, cinq communes replacées"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/188_la_rochelle_1973_communes.sql" > "$RACINE/build/p188.log" 2>&1 \
+    || { echo "  188 refusé — voir build/p188.log" >&2; exit 1; }
+
+# Ajouté le 12 décembre 2026. `189`, second passage : les huit rattachements
+# de circonscription des fractions de Marseille 1958-1986, maintenant que
+# `113` a créé 13-06@1958 et 13-08@1958. Les lignes sont de niveau circo
+# (`cartes/coupes_ville_circo.csv`, chargé par `98`).
+etape "189 — Marseille 1958-1986 : rattachements"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/189_marseille_circo_1958_1986.sql" > "$RACINE/build/p189.log" 2>&1 \
+    || { echo "  189 refusé — voir build/p189.log" >&2; exit 1; }
+
+# Ajouté le 13 décembre 2026. `192` : le canton de Saujon dans le collège de
+# Marennes de 1815 à 1820, et non dans celui de Saintes (règle de 1876) ;
+# reclasse quatorze rattachements posés par `106`, sans rejouer le 17.
+etape "192 — Saujon dans le collège de Marennes, 1815-1820"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/192_saujon_marennes_1815.sql" > "$RACINE/build/p192.log" 2>&1 \
+    || { echo "  192 refusé — voir build/p192.log" >&2; exit 1; }
+
+# Ajouté le 14 décembre 2026. `197` : l'étang de Berre dans `plan_eau`, que
+# le comblement de `84` (§ e) ne remplit plus. Après `84` (qui crée la table) :
+# sans lui, de 1992 à 2012, l'étang fermé par le repli GEOFLA de Martigues
+# était donné d'un bloc à Berre-l'Étang.
+etape "197 — l'étang de Berre n'est le sol de personne"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/197_etang_de_berre.sql" > "$RACINE/build/p197.log" 2>&1 \
+    || { echo "  197 refusé — voir build/p197.log" >&2; exit 1; }
+
+# Ajouté le 14 décembre 2026. `198` : le canton de Saint-Pierre (d'Oléron)
+# dans la circonscription de Marennes de 1928 à 1940, comme en 1815, et non
+# dans celle de La Rochelle ; reclasse quatre rattachements sur place.
+etape "198 — Saint-Pierre-d'Oléron dans la circonscription de Marennes, 1928-1940"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/198_saint_pierre_marennes_1928.sql" > "$RACINE/build/p198.log" 2>&1 \
+    || { echo "  198 refusé — voir build/p198.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit

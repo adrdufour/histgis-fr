@@ -91,6 +91,21 @@
 -- circonscriptions passent par ici : clé `PQnn`, niveau `circo`, fractions
 -- posées par `101_paris_fractions_quartier.sql` — voir `coupe_cle()` au § 4.
 --
+-- UNE VILLE COUPÉE À DEUX NIVEAUX — 12 décembre 2026, Marseille. De 1958 à
+-- 1973, Marseille a six cantons (fractions `21387#1313`…) ET huit
+-- circonscriptions tracées sur d'autres limites, les arrondissements. Une même
+-- clé (13055) porte donc deux jeux de lignes. Chaque ligne a désormais son
+-- NIVEAU (`coupe_ville.niveau`) :
+--   * `cartes/coupes_ville.csv`        le niveau de la clé, `coupe_niveau()` :
+--                                      canton pour une commune, circo pour un
+--                                      quartier de Paris ou une annexée ;
+--   * `cartes/coupes_ville_circo.csv`  mêmes colonnes, niveau `circo` quelle que
+--                                      soit la clé : la coupe électorale d'une
+--                                      ville déjà coupée en cantons.
+-- Les fractions d'un niveau sont celles qui y ont une appartenance à la date ;
+-- une ancre suit sa fraction. Les fonctions prennent le niveau en troisième
+-- argument ; sans lui, c'est le niveau de la clé, comme avant.
+--
 -- ÉTAT AU 23 SEPTEMBRE 2026 : une seule ville chargée, Vienne (38544), et sa
 -- ligne est un BANC D'ESSAI — la limite entre les grands quartiers INSEE 3-4
 -- et 1-2. Elle sépare bien un nord d'un sud, ce que les noms des deux cantons
@@ -145,6 +160,8 @@ CREATE TABLE IF NOT EXISTS coupe_ville (
     geom       geometry(LineString, 2154) NOT NULL
 );
 CREATE INDEX IF NOT EXISTS coupe_ville_insee_idx ON coupe_ville (insee);
+-- LE NIVEAU DE LA LIGNE — 12 décembre 2026, voir l'en-tête.
+ALTER TABLE coupe_ville ADD COLUMN IF NOT EXISTS niveau text;
 
 -- Une ancre par fraction : le point qui dit à quel atome revient le morceau
 -- qui le contient. Un point plutôt qu'un « côté gauche / côté droit », qui
@@ -207,11 +224,27 @@ CREATE TEMP TABLE csv_coupe(insee text, coupe_id text, valid_from date,
 CREATE TEMP TABLE csv_ancre(atom_id text, note text, wkt text, valid_from date, valid_to date) ON COMMIT DROP;
 \copy csv_ancre FROM 'cartes/coupes_ville_ancres.csv' WITH (FORMAT csv, HEADER true)
 
-INSERT INTO coupe_ville (coupe_id, insee, valid_from, valid_to, source, note, geom)
+CREATE TEMP TABLE csv_coupe_circo(insee text, coupe_id text, valid_from date,
+                                  valid_to date, source text, note text, wkt text)
+    ON COMMIT DROP;
+\copy csv_coupe_circo FROM 'cartes/coupes_ville_circo.csv' WITH (FORMAT csv, HEADER true)
+
+INSERT INTO coupe_ville (coupe_id, insee, valid_from, valid_to, source, note, geom, niveau)
 SELECT coupe_id, insee, valid_from, valid_to, source, note,
-       ST_SetSRID(ST_GeomFromText(wkt), 2154)
-  FROM csv_coupe;
-INSERT INTO p98_trace (quoi, cle) SELECT 'ligne', coupe_id FROM csv_coupe;
+       ST_SetSRID(ST_GeomFromText(wkt), 2154),
+       -- `coupe_niveau()` en clair : la fonction n'est posée qu'au § 4.
+       CASE WHEN insee LIKE 'PQ%' OR insee LIKE 'A%' THEN 'circo' ELSE 'canton' END
+  FROM csv_coupe
+UNION ALL
+SELECT coupe_id, insee, valid_from, valid_to, source, note,
+       ST_SetSRID(ST_GeomFromText(wkt), 2154), 'circo'
+  FROM csv_coupe_circo;
+INSERT INTO p98_trace (quoi, cle)
+SELECT 'ligne', coupe_id FROM csv_coupe
+UNION ALL SELECT 'ligne', coupe_id FROM csv_coupe_circo;
+ALTER TABLE coupe_ville ALTER COLUMN niveau SET NOT NULL;
+ALTER TABLE coupe_ville DROP CONSTRAINT IF EXISTS coupe_ville_niveau_check;
+ALTER TABLE coupe_ville ADD CONSTRAINT coupe_ville_niveau_check CHECK (niveau IN ('canton', 'circo'));
 
 INSERT INTO coupe_ville_ancre (atom_id, note, geom, valid_from, valid_to)
 SELECT atom_id, note, ST_SetSRID(ST_GeomFromText(wkt), 2154), valid_from, valid_to FROM csv_ancre;
@@ -351,7 +384,9 @@ $$ LANGUAGE sql IMMUTABLE;
 -- la ville ont un canton à cette date. Saumur 1968-1973 (l'atome entier dans le
 -- Sud, aucune fraction) n'est pas touché ; éprouvé sur toutes les villes
 -- coupées : seul Le Havre change.
-CREATE OR REPLACE FUNCTION cible_ville(p_insee text, p_date date)
+-- LE NIVEAU EN TROISIÈME ARGUMENT — 12 décembre 2026 (Marseille, voir
+-- l'en-tête). La version à deux arguments prend le niveau de la clé.
+CREATE OR REPLACE FUNCTION cible_ville(p_insee text, p_date date, p_niveau text)
 RETURNS geometry AS $$
   SELECT ST_UnaryUnion(ST_Collect(COALESCE(n.geom, nm.geom, g.geom)))
     FROM atom a
@@ -365,12 +400,17 @@ RETURNS geometry AS $$
           OR EXISTS (SELECT 1 FROM atom_geom_anr x
                       WHERE x.atom_id IN (a.atom_id, a.cassini) AND upper(x.periode) > p_date))
      AND NOT (EXISTS (SELECT 1 FROM membership m
-                       WHERE m.atom_id = a.cassini AND m.niveau = coupe_niveau(p_insee) AND m.periode @> p_date)
+                       WHERE m.atom_id = a.cassini AND m.niveau = p_niveau AND m.periode @> p_date)
               AND EXISTS (SELECT 1 FROM atom f
-                            JOIN membership mf ON mf.atom_id = f.atom_id AND mf.niveau = coupe_niveau(p_insee)
+                            JOIN membership mf ON mf.atom_id = f.atom_id AND mf.niveau = p_niveau
                                               AND mf.periode @> p_date
                            WHERE coupe_cle(f.cassini, f.insee_geofla::text) = p_insee AND f.atom_id LIKE '%#%'
                              AND f.cassini <> a.cassini));
+$$ LANGUAGE sql STABLE;
+
+CREATE OR REPLACE FUNCTION cible_ville(p_insee text, p_date date)
+RETURNS geometry AS $$
+  SELECT cible_ville(p_insee, p_date, coupe_niveau(p_insee));
 $$ LANGUAGE sql STABLE;
 
 -- Le découpage lui-même. Rend un morceau par ancre contenue ; une ville sans
@@ -387,7 +427,7 @@ $$ LANGUAGE sql STABLE;
 -- de la découpe : une correction faite ici vaut pour la carte comme pour la
 -- recette.
 CREATE OR REPLACE FUNCTION carte_coupe_ville_sur(p_insee text, p_date date,
-                                                 p_cible geometry)
+                                                 p_cible geometry, p_niveau text)
 RETURNS TABLE(atom_id text, geom geometry(MultiPolygon, 2154)) AS $$
 WITH cible AS (SELECT p_cible g),
      -- Le raccord se fait ICI, au tirage, et jamais au stockage. La ligne
@@ -420,14 +460,14 @@ WITH cible AS (SELECT p_cible g),
      -- quand il est colinéaire ; il faut que les sommets coïncident.
      reference AS (SELECT c.coupe_id, ST_Union(ST_Boundary((SELECT g FROM cible)),
                        coalesce((SELECT ST_Union(o.geom) FROM coupe_ville o
-                                  WHERE o.insee = p_insee AND o.coupe_id <> c.coupe_id
+                                  WHERE o.insee = p_insee AND o.niveau = p_niveau AND o.coupe_id <> c.coupe_id
                                     AND o.periode @> p_date),
                                 ST_GeomFromText('LINESTRING EMPTY', 2154))) r
-                     FROM coupe_ville c WHERE c.insee = p_insee AND c.periode @> p_date),
+                     FROM coupe_ville c WHERE c.insee = p_insee AND c.niveau = p_niveau AND c.periode @> p_date),
      lames AS (SELECT ST_UnaryUnion(ST_Collect(
                    ST_Snap(raccorde_ligne(c.geom, ref.r), ref.r, 1.0))) g
                  FROM coupe_ville c JOIN reference ref USING (coupe_id)
-                WHERE c.insee = p_insee AND c.periode @> p_date),
+                WHERE c.insee = p_insee AND c.niveau = p_niveau AND c.periode @> p_date),
      trait AS (SELECT ST_Node(ST_Union(
                    ST_Boundary((SELECT g FROM cible)),
                    COALESCE((SELECT g FROM lames),
@@ -443,16 +483,16 @@ WITH cible AS (SELECT p_cible g),
      actives AS (SELECT a.atom_id FROM atom a
                   WHERE coupe_cle(a.cassini, a.insee_geofla::text) = p_insee AND a.atom_id LIKE '%#%'
                     AND EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = a.atom_id
-                                  AND m.niveau = coupe_niveau(p_insee) AND m.periode @> p_date)),
+                                  AND m.niveau = p_niveau AND m.periode @> p_date)),
      -- … mais seulement les ancres de fractions qui ont un canton PENDANT la
      -- période des lignes du jour : Bourg-en-Bresse 1973-1982 (I, II, III)
      -- n'a aucune fraction en base, et les ancres de 1982 étiquetaient à tort
      -- les morceaux de 1973. Sans fraction, pas de morceau : c'est un trou de
      -- la base, la ligne reste rangée pour le jour où il sera comblé.
      portee AS (SELECT daterange(min(valid_from), max(valid_to), '[)') r
-                  FROM coupe_ville WHERE insee = p_insee AND periode @> p_date),
+                  FROM coupe_ville WHERE insee = p_insee AND niveau = p_niveau AND periode @> p_date),
      ancres AS (SELECT an.*, (SELECT min(lower(m.periode)) FROM membership m
-                                WHERE m.atom_id = an.atom_id AND m.niveau = coupe_niveau(p_insee)) premier
+                                WHERE m.atom_id = an.atom_id AND m.niveau = p_niveau) premier
                   FROM coupe_ville_ancre an
                   JOIN atom a ON a.atom_id = an.atom_id AND coupe_cle(a.cassini, a.insee_geofla::text) = p_insee
                  WHERE (an.valid_from IS NULL OR an.valid_from <= p_date)
@@ -466,7 +506,7 @@ WITH cible AS (SELECT p_cible g),
                         -- même dans un trou de la base.
                         AND (an.valid_from IS NOT NULL
                           OR EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = an.atom_id
-                                      AND m.niveau = coupe_niveau(p_insee)
+                                      AND m.niveau = p_niveau
                                       AND m.periode && (SELECT r FROM portee)))))),
      -- Dans un trou, deux ancres peuvent tomber dans un même morceau (Lisieux
      -- 1960-1968 : les lignes du 3e canton ne sont pas encore posées) : la
@@ -528,13 +568,24 @@ WITH cible AS (SELECT p_cible g),
 SELECT atom_id, ST_Multi(ST_Union(g))
   FROM (SELECT atom_id, g FROM attribue UNION ALL SELECT atom_id, g FROM ilots
         UNION ALL SELECT atom_id, g FROM rattrape) x
- WHERE EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee = p_insee AND c.periode @> p_date)
+ WHERE EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee = p_insee AND c.niveau = p_niveau AND c.periode @> p_date)
  GROUP BY atom_id;
+$$ LANGUAGE sql STABLE;
+
+CREATE OR REPLACE FUNCTION carte_coupe_ville_sur(p_insee text, p_date date,
+                                                 p_cible geometry)
+RETURNS TABLE(atom_id text, geom geometry(MultiPolygon, 2154)) AS $$
+SELECT * FROM carte_coupe_ville_sur(p_insee, p_date, p_cible, coupe_niveau(p_insee));
+$$ LANGUAGE sql STABLE;
+
+CREATE OR REPLACE FUNCTION carte_coupe_ville(p_insee text, p_date date, p_niveau text)
+RETURNS TABLE(atom_id text, geom geometry(MultiPolygon, 2154)) AS $$
+SELECT * FROM carte_coupe_ville_sur(p_insee, p_date, cible_ville(p_insee, p_date, p_niveau), p_niveau);
 $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION carte_coupe_ville(p_insee text, p_date date)
 RETURNS TABLE(atom_id text, geom geometry(MultiPolygon, 2154)) AS $$
-SELECT * FROM carte_coupe_ville_sur(p_insee, p_date, cible_ville(p_insee, p_date));
+SELECT * FROM carte_coupe_ville(p_insee, p_date, coupe_niveau(p_insee));
 $$ LANGUAGE sql STABLE;
 
 -- ---------------------------------------------------------------------------
@@ -558,17 +609,24 @@ $$ LANGUAGE sql STABLE;
 -- la base ne les fait commencer qu'au 22 mars 1992 —, on juge au premier
 -- jour, dans la période des lignes, où elle en a. La ligne garde la date du
 -- texte ; le trou est celui de `membership`, pas celui de la ligne.
+-- PAR CLÉ ET PAR NIVEAU — 12 décembre 2026, Marseille : la clé 13055 a des
+-- lignes de canton (1801-1973) et des lignes de circonscription (1958-1986).
+-- Chaque niveau est jugé à part, sur ses seules fractions. Quand une clé a des
+-- lignes aux deux niveaux (`multi`), une ancre ne compte que pour le niveau où
+-- sa fraction a une appartenance pendant la portée des lignes ; ailleurs rien
+-- ne change (Beauvais, Boulogne : des ancres posées pour un trou de la base).
 WITH villes0 AS (
-    SELECT c.insee, count(DISTINCT c.coupe_id) lignes, min(c.valid_from) d0, max(c.valid_to) f0
-      FROM coupe_ville c GROUP BY 1),
+    SELECT c.insee, c.niveau, count(DISTINCT c.coupe_id) lignes, min(c.valid_from) d0, max(c.valid_to) f0
+      FROM coupe_ville c GROUP BY 1, 2),
      villes AS (
-    SELECT v0.insee, v0.lignes,
+    SELECT v0.insee, v0.niveau, v0.lignes, v0.d0, v0.f0,
+           EXISTS (SELECT 1 FROM coupe_ville c WHERE c.insee = v0.insee AND c.niveau <> v0.niveau) multi,
            CASE WHEN EXISTS (SELECT 1 FROM atom a
-                  JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = coupe_niveau(v0.insee::text) AND m.periode @> v0.d0
+                  JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = v0.niveau AND m.periode @> v0.d0
                  WHERE coupe_cle(a.cassini, a.insee_geofla::text) = v0.insee::text AND a.atom_id LIKE '%#%')
                 THEN v0.d0
                 ELSE coalesce((SELECT min(lower(m.periode)) FROM atom a
-                  JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = coupe_niveau(v0.insee::text)
+                  JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = v0.niveau
                  WHERE coupe_cle(a.cassini, a.insee_geofla::text) = v0.insee::text AND a.atom_id LIKE '%#%'
                    AND lower(m.periode) > v0.d0 AND lower(m.periode) < coalesce(v0.f0, 'infinity')), v0.d0)
            END d
@@ -576,14 +634,16 @@ WITH villes0 AS (
      v AS (
     SELECT villes.*,
            (SELECT count(DISTINCT a.atom_id) FROM atom a
-              JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = coupe_niveau(villes.insee::text)
+              JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = villes.niveau
                                AND m.periode @> villes.d
              WHERE coupe_cle(a.cassini, a.insee_geofla::text) = villes.insee::text AND a.atom_id LIKE '%#%') fractions,
            (SELECT count(*) FROM atom a JOIN coupe_ville_ancre an ON an.atom_id = a.atom_id
-             WHERE coupe_cle(a.cassini, a.insee_geofla::text) = villes.insee::text) ancres,
+             WHERE coupe_cle(a.cassini, a.insee_geofla::text) = villes.insee::text
+               AND (NOT villes.multi OR EXISTS (SELECT 1 FROM membership mx WHERE mx.atom_id = a.atom_id
+                       AND mx.niveau = villes.niveau AND mx.periode && daterange(villes.d0, villes.f0)))) ancres,
            -- fractions qui ont un canton à la date SANS ancre valable à la date
            (SELECT count(DISTINCT a.atom_id) FROM atom a
-              JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = coupe_niveau(villes.insee::text)
+              JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = villes.niveau
                                AND m.periode @> villes.d
              WHERE coupe_cle(a.cassini, a.insee_geofla::text) = villes.insee::text AND a.atom_id LIKE '%#%'
                AND NOT EXISTS (SELECT 1 FROM coupe_ville_ancre an WHERE an.atom_id = a.atom_id
@@ -594,13 +654,16 @@ WITH villes0 AS (
              WHERE coupe_cle(a.cassini, a.insee_geofla::text) = villes.insee::text
                AND (an.valid_from IS NULL OR an.valid_from <= villes.d)
                AND (an.valid_to IS NULL OR villes.d < an.valid_to)
+               AND (NOT villes.multi OR EXISTS (SELECT 1 FROM membership mx WHERE mx.atom_id = a.atom_id
+                       AND mx.niveau = villes.niveau AND mx.periode && daterange(villes.d0, villes.f0)))
                AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = an.atom_id
-                                  AND m.niveau = coupe_niveau(villes.insee::text) AND m.periode @> villes.d)) absentes,
-           (SELECT count(*) FROM carte_coupe_ville(villes.insee, villes.d)) morceaux,
-           (SELECT sum(ST_Area(geom)) FROM carte_coupe_ville(villes.insee, villes.d)) m2_rendu,
-           ST_Area(cible_ville(villes.insee, villes.d)) m2_cible
+                                  AND m.niveau = villes.niveau AND m.periode @> villes.d)) absentes,
+           (SELECT count(*) FROM carte_coupe_ville(villes.insee, villes.d, villes.niveau)) morceaux,
+           (SELECT sum(ST_Area(geom)) FROM carte_coupe_ville(villes.insee, villes.d, villes.niveau)) m2_rendu,
+           ST_Area(cible_ville(villes.insee, villes.d, villes.niveau)) m2_cible
       FROM villes)
-SELECT insee, d AS a_la_date, lignes, fractions, ancres, morceaux,
+SELECT insee || CASE WHEN multi THEN ' ' || niveau ELSE '' END AS insee,
+       d AS a_la_date, lignes, fractions, ancres, morceaux,
        round((m2_rendu / 1e4)::numeric, 1) ha_rendu,
        round((m2_cible / 1e4)::numeric, 1) ha_cible,
        -- UNE FRACTION QUE LE TEXTE NE CONNAÎT PAS — 27 septembre 2026, Wattrelos :
@@ -623,7 +686,7 @@ SELECT insee, d AS a_la_date, lignes, fractions, ancres, morceaux,
             WHEN morceaux <> fractions THEN 'LIGNE QUI NE FERME PAS'
             WHEN abs(coalesce(m2_rendu, 0) - m2_cible) > 1.0 THEN 'AIRE PERDUE'
             ELSE 'conforme' END verdict
-  FROM v ORDER BY insee;
+  FROM v ORDER BY v.insee, v.niveau;
 
 \echo ''
 \echo '-- 5 b. Les lignes de banc d''essai, à refaire sur texte'

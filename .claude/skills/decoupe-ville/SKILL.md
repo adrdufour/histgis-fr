@@ -538,6 +538,113 @@ seul côté, c'est la rue.
   deux `--ecrire` ou deux `98` en même temps se marchent dessus. Si `98` rend une erreur de
   syntaxe inattendue, regarder sa date de modification : il peut être en cours d'édition dans une
   autre session ; attendre et rejouer.
+- **Des arrondissements en base trop grossiers pour être coupés** (Marseille 1986-2012, 12 décembre
+  2026 ; `sql/190`). Les atomes `A132xx` ont 6 à 32 sommets, jusqu'à 450 m des IRIS : on ne coupe
+  pas l'arrondissement, on coupe la COMMUNE au niveau circo (fractions `21387#86-k`, les 33 limites
+  d'arrondissement IRIS reprises sous un identifiant du régime, plus les lignes des partages), et on
+  retire les rattachements d'arrondissement entier sur la période, gardés pour `defaire`.
+  Un texte de circonscription qui ne donne que les rues (Gaudillère) ne dit pas de quel côté va
+  chaque partie : la loi le dit (« partie située à l'est d'une ligne … »), et Wikipédia la
+  transcrit dans les pages de chaque circonscription (API `action=parse`, quelques secondes entre
+  deux pages, sinon « too many requests »). Elle a aussi corrigé deux tracés : le BOUT par lequel
+  la première voie part (« à partir de la limite du 12e ») et la direction d'un prolongement
+  (« jusqu'à la limite du 10e »).
+  Pour 2012 (`sql/191`), Wikipédia se contredisait d'une page à l'autre (« au nord » pour les deux
+  circonscriptions qui se partagent le Xe) : l'ordonnance 2009-935 elle-même, tableau n° 1, se lit
+  dans le PDF que publie la Banque des Territoires (Légifrance oppose une vérification anti-robot,
+  ne pas la contourner). Le texte officiel dit « partie non comprise dans la Ne circonscription »
+  pour l'autre côté : il ne se contredit pas.
+  REGARDER L'IMAGE À UNE DATE DE CHAQUE TRANCHE de l'export, pas seulement le compte des blancs : de
+  1999 à 2012 les atomes d'arrondissement `A132xx` portent le sol de Marseille, et sans la règle
+  « mère tenue par ses arrondissements » de `99` les fractions retombaient sur la commune entière,
+  superposées — aucun blanc, mais aucune découpe. Contrôle : la somme des aires des circonscriptions
+  de la ville égale l'aire de leur union, dans chaque fichier `x_*.json` de l'export.
+- **Une ville coupée à DEUX niveaux** (Marseille 1958-1986, 12 décembre 2026 ; décision d'Adrien,
+  « découpe à deux niveaux »). Quand les circonscriptions d'une ville suivent d'autres limites que
+  ses cantons, à la même date : des fractions de circonscription de la commune (même `cassini`,
+  géométrie partagée copiée d'une fraction cantonale, rattachement `circo` seul ; `sql/189`), et des
+  lignes de niveau circo dans `cartes/coupes_ville_circo.csv` (mêmes colonnes que
+  `coupes_ville.csv`). `98` et `99` découpent chaque niveau avec ses lignes et ses fractions ;
+  `cible_ville`, `carte_coupe_ville` et `carte_coupe_ville_sur` prennent le niveau en dernier
+  argument (sans lui : celui de la clé). `pose_coupe.py --niveau circo` éprouve et écrit dans le
+  bon fichier. Les ancres restent dans `coupes_ville_ancres.csv`, DATÉES sur le régime électoral.
+  Créer les fractions AVANT `98` dans la chaîne (clé étrangère des ancres), quitte à poser leurs
+  rattachements plus tard (`189` joué deux fois). Pour des circonscriptions par arrondissements,
+  les limites viennent de `iris_ville` (union des IRIS par `code_insee` 132xx : 56 ha d'écart à
+  l'ANR) et non de `atom_geom` des `A132xx`, généralisé (222 sommets pour 16 arrondissements).
+- **Un canton partagé entre deux circonscriptions dans une ville à plusieurs cantons** (Aix 2012,
+  13 décembre 2026 ; `sql/193`). Même modèle que Marseille : des fractions de circonscription de
+  la commune (`320#12-11`, `320#12-14`), et le retrait des rattachements de circo des fractions
+  CANTONALES sur la fenêtre (sinon `99` § a les range au niveau circo avec les nouvelles, et la
+  ville sort laissée entière). Les lignes de circo reprennent les lignes cantonales utiles sous
+  des `coupe_id` du régime (`13001-c12-so`…) ; une ligne qui sépare deux morceaux d'une même
+  circonscription ne gêne pas : une ancre par morceau, même atome, `98` les réunit.
+- **Une fraction dont la mère n'a aucun rattachement à la date** (Arles avant 1870, 13 décembre
+  2026) : la partition donnait aux fractions le repli GEOFLA de 2011 ; le sol que la commune avait
+  encore (Port-Saint-Louis, détaché en 1904) ne revenait à personne, 59 km² blancs. `99` donne
+  désormais aux fractions le polygone ANR de leur mère moins ce que tiennent les autres (motif
+  `mere_anr`). Si une ville d'avant 1870 sort trop petite, regarder d'abord `atom_geom_anr` de la mère.
+- **Une grande ville à vingt cantons** (Marseille 1973 et 1982, 13 décembre 2026 ; `sql/194`, `195`,
+  scripts dans `cartes/sorties/decoupe_marseille/cantons/`). `trace_mixte()` ne tient pas : le routeur
+  `route.py` de ce dossier (voies dans l'ordre, hors voie ×6, `("pt", x, y)`, `("rues", x, y)` = par
+  les rues jusqu'au point, `("eau", mot)`, `("fer",)`, `("wkt", fichier)`, `("bord",)`) trace une
+  chaîne par limite, `t73.py` / `t82.py` les rejouent. Ce qui a servi :
+  - **les rues d'un texte de 1982 portent souvent les DEUX codes d'arrondissement** (Faïenciers
+    13211/13212, Jules-Isaac 13208/13209) : le texte suit une limite d'arrondissement, et il le dit
+    parfois (« en suivant les limites entre les 11e et 12e »). Prendre alors la limite IRIS entière
+    (`arr/NN-MM.wkt`) et chiffrer la part de chaque voie citée qui y est. Le décret suivant relit
+    le précédent : celui de 1982 a donné la Ménière de 1973, introuvable, par la limite 11|12 ;
+  - **un cours d'eau couvert n'a plus de nom** (le Jarret sous Jean-Moulin et Rabatau) : la BD TOPO
+    garde un tracé d'eau sans toponyme, à prendre par `("eau", "")` entre deux points ;
+  - **un vallon** est un thalweg BD TOPO (`detail_orographique` donne le nom et un point) ; le
+    chaîner à la main, segment par segment, quand le réseau d'eau n'est pas noué ;
+  - **`98` cale chaque ligne à 1 m sur les autres** : un départ à 45 cm d'un sommet d'une autre ligne
+    a été déplacé et a ouvert un passage entre XI et XIX. Faire partir une ligne du SOMMET exact de
+    l'autre, et éprouver aussi par une découpe locale qui rejoue `raccorde_ligne` + `ST_Snap`
+    (`essai98.sh`, quelques secondes, contre un quart d'heure pour `pose_coupe.py` sur Marseille) ;
+  - **deux lignes sur une même voie ferrée** (les emprises de la gare et la voie de Paris) laissent
+    une poche entre deux voies parallèles : couper la chaîne au croisement d'une rue et repartir
+    du même point ;
+  - une unité qui garde son nom d'un décret à l'autre garde sa fraction ; les lignes de l'ancien
+    régime que le nouveau ne touche pas sont reposées sous un identifiant du nouveau.
+  - **un décret qui définit chaque canton par arrondissement** (Marseille 2003-156 : « une partie du
+    8e arrondissement municipal située au sud d'une ligne… », « la partie non comprise dans… ») :
+    reprendre les 33 limites d'arrondissement IRIS sous l'identifiant du régime (`13055-04-a_NN-MM`)
+    et ne tracer que les partages ; plusieurs morceaux d'un canton reçoivent chacun une ancre de la
+    même fraction (56 ancres pour 25 cantons). Le code INSEE du canton (13 = Belsunce) va dans le
+    nom de la fraction (`21387#04-13`) quand il est déjà pris comme `unit_id` (`1313`, Marseille-1) ;
+  - **un bout à 1 mm d'une ligne ne se noue pas** : `ST_Snap` ne déplace que les sommets, et un bout
+    à 0,001 m d'un segment, sans sommet en face, n'est ni coupé ni raccordé (deux cantons soudés,
+    Montolivet et La Rose). Insérer le bout comme SOMMET EXACT de la ligne qu'il rejoint
+    (`colle_bouts` de `t04.py`, qui réécrit aussi la copie de la limite d'arrondissement) ;
+  - **les populations légales par canton se recalculent par arrondissement** : un canton fait de
+    deux parts d'arrondissement (Notre-Dame-Limite : 14e nord-ouest et 15e) se partage par
+    différence avec les cantons entiers (16e = Verduron moins sa part du 15e…). Cela localise
+    l'écart à une seule ligne. Répartir les IRIS au prorata des LOGEMENTS, pas des surfaces : dans
+    les grands IRIS de colline (Fontainieu), les surfaces donnaient à Notre-Dame-Limite 3 700
+    habitants du 14e pour 6 071 ; les logements en donnent 5 401, et le canton tombe à −1,1 %.
+    Les bâtiments d'une grande ville se téléchargent par tuiles de 3 km avec reprise (une requête
+    WFS d'un seul tenant a expiré au bout de vingt minutes) ;
+  - **le contrôle fait retrouver des voies** : un canton à −7 % a désigné la « traverse Fonvert »
+    du texte, que la BD TOPO écrit Fontvert ; sans elle, la ligne descendait la mauvaise branche
+    d'une allée en réseau (Marcel-Soulat, 2 km de branches). Chercher par fragment (`fontvert`,
+    `crinas` pour « Crimas ») avant de déclarer une voie introuvable ;
+  - **`98` conforme ne veut pas dire `99` accepte** (Marseille 2004, 14 décembre 2026). `99` découpe
+    le polygone ANR de la mère à la date (23 953 ha), pas la cible de `pose_coupe.py` (23 844,6 ha) ;
+    un morceau de 6,5 ha du 16e, sans ancre et bordé par une ligne, y sortait seul, et `99` refusait
+    toute la ville (« aire perdue ou en trop ») : les vingt-cinq cantons portaient chacun la commune
+    entière dans l'export. Contrôle : la somme des aires des cantons de la ville égale l'aire de leur
+    union dans chaque `c_*.json` exporté, ou `t99_bilan` après `partition_coupe_un_dep(date, dep)`
+    dans une transaction. Cause : la tête de `vd15`, reprise du tracé de 1973, courait 514 m dans le
+    16e, tout entier à Verduron en 2004 ; son bout libre, sur le rivage de la cible mais pas sur
+    celui de l'ANR, découpait un triangle. Remède : retirer d'une ligne ce qui court à l'intérieur
+    d'une seule fraction, la faire partir de la limite d'arrondissement. Une ancre de plus ne
+    marche pas : sur la cible, elle tombe dans un morceau déjà ancré, et `pose_coupe.py` refuse deux
+    ancres d'une même fraction dans un morceau (« une ligne ne ferme pas ») ;
+  - **une voie qui ne figure plus dans la BD TOPO entre deux voies citées** (cité Les Micocouliers
+    → chemin du Petit-Fontainieu) : le plus court chemin par les rues revient sur ses pas et la
+    règle anti-boucle efface la voie citée. Joindre par un segment droit au bout de la voie
+    suivante qui permet de la suivre en entier, et le dire.
 - **Paris : un quartier coupé entre deux circonscriptions** (3 octobre 2026). La clé de la coupe
   est l'atome du quartier (`PQ62`, dans la colonne `insee` de `coupes_ville.csv`), le niveau est
   `circo`, et les fractions (`PQ62#58N`, une par côté de la ligne, pas par régime) se déclarent
@@ -1847,3 +1954,49 @@ seul côté, c'est la rue.
   d'Échirolles ». La loi fait foi (2,81 ha). Une ligne tracée sur une liste se réécrit dès que la loi est lue :
   mesurer d'abord, voie par voie, la longueur de la ligne à moins de 5 m de chaque rue du texte
   (`ST_Intersection(ligne, ST_Buffer(voie, 5))`) ; ce qui colle se garde tel quel, seule la note change.
+- **Un décret qui ne divise qu'un canton donne la limite d'avant pour l'autre** (Arras, 13 décembre
+  2026) : « le canton d'Arras-Sud est divisé en deux » (82-35) laisse le Nord intact, donc la limite
+  Nord de 1981 est la réunion de ses limites de 1982 avec les deux nouveaux cantons. L'arrêté de
+  l'an X, qui cite la même rue des Jongleurs, a permis de la faire remonter à 1801 (concordances
+  dites dans la note). Contrôle par les contacts : un morceau peut toucher des communes rurales de
+  l'autre canton quand le texte le veut ainsi (le Sud urbain d'Arras touche Dainville, du Nord).
+- **Une voie de 1973 disparue sous une voie rapide** (Chambéry : « avenue du Bourget-du-Lac », nom qui
+  ne survit que sur la N201) : regarder l'orthophoto 1965-1980 du WMS de la Géoplateforme
+  (`https://data.geopf.fr/wms-r/wms`, couche `ORTHOIMAGERY.ORTHOPHOTOS.1965-1980`, PNG en EPSG:2154 ;
+  aussi `.1950-1965`, `GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40`, `…SCAN50.1950`) pour trouver la route
+  d'alors, et lire le décret suivant (1985), qui redit souvent la même limite avec les noms nouveaux.
+- **Attendre la fin du `98` d'une autre session** : `pgrep -f 98_coupe_ville` dans une boucle se trouve
+  lui-même (la chaîne est dans sa propre ligne de commande) et ne finit jamais. Regarder plutôt
+  `pg_stat_activity` (`wait_event_type = 'Lock'` sur ses propres requêtes) ou `pgrep -f "psql.*98_coupe"`
+  hors de la boucle. Un essai à blanc lancé pendant ce `98` attend son verrou (un quart d'heure).
+- **Une passe datée retire les ancres NON datées des mêmes fractions** (Aix, 13 décembre 2026) : une ancre
+  sans date vaut toujours, donc elle « chevauche » toute passe `--ancres-datees`. Poser 1801-1982 a retiré
+  les ancres de 1982-2013 de `320#1301` et `#1302`. Écrire avec `--sans-rejouer`, remettre ces ancres
+  datées (régime suivant) dans `coupes_ville_ancres.csv` (CRLF), puis jouer `98`.
+- **Un tronçon sans nom BAN** (Toulon : avenue d'Estienne-d'Orves, avenue Alphonse-Juin, rond-point Bon-Rencontre,
+  nommés seulement dans `nom_collaboratif_gauche`) : `trace_mixte` ne les trouve pas (il ne lit que
+  `nom_voie_ban*`). Copier la voirie dans le dossier de la ville, y ajouter ces tronçons comme voies nommées,
+  et mettre `VOIRIE = "<dossier>/voirie/"` en tête du script de tracé (13 décembre 2026).
+- **Un canton que le décret ne décrit pas** (Toulon 1973 : « le deuxième canton prend le nom de Toulon-V ») :
+  ses limites sont celles des autres, et ce qu'aucun texte ne prend lui revient (l'Arsenal, « au Sud » des I
+  et II, va au V). L'enceinte d'un repère comme l'Arsenal est dans `zone_d_activite_ou_d_interet` ; le dire
+  dans la note : c'est l'enceinte d'aujourd'hui.
+- **Vérifier le code INSEE d'une voisine par son nom** (`noms_geofla`) avant de conclure qu'elle ne touche pas
+  la ville : Toulon, Évenos cherchée sous 83054 (La Farlède) au lieu de 83053 ; la ligne II/III est d'abord
+  partie vers Ollioules. Et une « ligne idéale » sans direction se choisit par la population (Toulon :
+  rotation de 0 à 40°, 30° rend au IV sa population légale à 80 habitants près).
+- **`--ecrire` sans `--ancres-datees` remplace TOUTES les ancres des mêmes atomes**, datées comprises (Poitiers,
+  15 décembre 2026 : `27358#8621` et `#8622` avaient des ancres 1862-1973 ; une passe 1982-2013 non datée les aurait
+  effacées). Avant d'écrire, `grep '<atome>#' cartes/coupes_ville_ancres.csv` : s'il y a des ancres datées, passer
+  `--ancres-datees`. Inversement, quand les ancres non datées d'un autre régime tombent déjà dans le bon morceau
+  (Belfort 1967 : les points de 1982 conviennent), ne PAS dater la passe, qui les retirerait.
+- **Le routeur de Marseille vaut pour toute ville** (Poitiers, 15 décembre 2026) : copier
+  `decoupe_marseille/cantons/route.py` et `prep.py` dans le dossier de la ville, remplacer `13055` par l'INSEE et
+  le chemin `ICI`, lancer `prep.py` (voirie compactée en `voirie.pkl`). Python : `~/miniforge3/envs/histgis/bin/python`
+  (shapely 2.1, psycopg2). `trace_mixte` s'était égaré sur six des onze limites de Poitiers. Le routeur a tout tracé
+  en un passage, conforme au premier essai. Les tronçons
+  sans nom BAN se prennent par `("tron", "PAS DES 4 ROUES")` : chercher les noms des tronçons quand `cherche()` ne
+  trouve rien (« rue de Marburg » = `R DE MARBOURG`).
+- **Une ligne de l'ancien régime coupée par un repère du nouveau** (Belfort 1967 : la voie ferrée de 1982 n'est
+  pas limite entre la rue Michelet et la rue Marchal en 1967) : la couper en deux lignes au sommet exact où l'autre
+  ligne la rejoint, sinon un morceau sans ancre reste isolé (premier essai à cinq morceaux).

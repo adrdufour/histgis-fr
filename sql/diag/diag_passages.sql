@@ -167,6 +167,18 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (168, '168_aveyron_sebrazac_sebazac_avant_1870.sql', 'p168_trace', 'Sébrazac 1815-1870 et Sébazac 1815-1820, muets avant 1870 ; 9 poses'),
   (169, '169_successeurs_avant_naissance.sql', 'p169_trace', 'Druelle et Combrimont avant leur naissance ANR, successeurs de communes sans atome ; 10 poses (après 168)'),
   (175, '175_val_de_marne_1976_1985.sql', 'p175_trace', 'Villejuif, Fontenay, Vincennes 1976-1985 (décret 76-77) ; C94-Vincennes-Fontenay-Sud et 5 fractions créées, 9 poses, 2 noms de 9430 (avant 98)'),
+  (185, '185_coudoux_berre_1973_1992.sql', 'p185_trace', 'Coudoux dans Berre-l''Etang 1973-1992 et la 10e de 1958 jusqu''en 1986 ; 2 poses dans des trous'),
+  (186, '186_marseille_circo_1831_1870.sql', 'p186_trace', 'circo des six cantons de Marseille 1831-1870 sur les plans de la ville ; 10 rattachements de 106 reclasses'),
+  (189, '189_marseille_circo_1958_1986.sql', 'p189_trace', 'Marseille 1958-1986 : 8 fractions de circo 21387#58-*, 6 unites, 8 rattachements ; lignes de niveau circo dans coupes_ville_circo.csv'),
+  (190, '190_marseille_circo_1986_2012.sql', 'p190_trace', 'Marseille 1986-2012 : 8 fractions de circo 21387#86-*, 8 rattachements ; 9 rattachements d''arrondissement de 28 retires (p190_retire)'),
+  (191, '191_marseille_circo_2012.sql', 'p191_trace', 'Marseille 2012 : 7 fractions de circo 21387#12-*, 7 rattachements ; 11 rattachements d''arrondissement de 27 retires (p191_retire)'),
+  (193, '193_aix_circo_2012.sql', 'p193_trace', 'Aix-en-Provence 2012 : 2 fractions de circo 320#12-11 et 320#12-14, 2 rattachements ; 2 rattachements de 320#1302 et 320#1347 de 27 retires (p193_retire)'),
+  (194, '194_marseille_cantons_1973.sql', 'p194_trace', 'Marseille 1973-1982 (decret 73-812) : 20 unites C13-Marseille-I a XX, 20 fractions 21387#73-*, 20 rattachements ; Allauch et Plan-de-Cuques de 1324 a 1335 (1973-1992), nom de 1335 des 1973'),
+  (195, '195_marseille_cantons_1982.sql', 'p195_trace', 'Marseille 1982-2004 (decret 82-119) : 18 unites de 194 reprises, 4 unites XIV-A, XIV-B, XX-A, XX-B et 4 fractions 21387#82-*, 22 rattachements ; 1399 et ses 16 arrondissements commencent en 2004'),
+  (196, '196_marseille_cantons_2004.sql', 'p196_trace', 'Marseille 2004-2013 (decret 2003-156) : 25 unites C13-Marseille-<nom>, 25 fractions 21387#04-<code INSEE>, 25 rattachements ; 1399 retire (16 rattachements et son nom, gardes dans la trace)'),
+  (197, '197_etang_de_berre.sql', 'p197_trace', 'etang de Berre dans plan_eau : la partition (84 § e) ne le comble plus a Berre-l''Etang de 1992 a 2012 ; 1 plan d''eau, aucune donnee de rattachement'),
+  (198, '198_saint_pierre_marennes_1928.sql', 'p198_trace', 'canton de Saint-Pierre (d''Oleron) dans U1703@1928 (Marennes) et non U1702@1928 (La Rochelle), comme en 1815 ; 4 rattachements reclasses'),
+  (199, '199_marseille_circo_1876_1885.sql', 'p199_trace', 'Marseille 1876-1885 : 4 fractions de circo 21387#76-*, unites U1304@1876 et U1306@1876, 4 rattachements ; rattachement de 21387 a U1380@1876 retire (p199_retire)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

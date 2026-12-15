@@ -258,6 +258,16 @@ géographie il devrait relever de la 1ère ou de la 3ème — cette dernière é
 réduite au seul 7ème arrondissement, ce qui serait inhabituel pour une
 circonscription. **À vérifier sur la carte avant tout chargement.**
 
+**Tranché le 12 décembre 2026 : la 3ème = 2ème et 7ème arrondissements.**
+L'ordonnance 58-945 (JO du 14 octobre 1958,
+`jorf_txt/JORF_19581014_241_col.txt`, l. 822-860) range les circonscriptions
+par arrondissements : son OCR a perdu les numéros, mais les deux lignes « 2e
+arrondissement municipal de Marseille » et « 7e arrondissement municipal de
+Marseille » se suivent dans un même article, entre celui des 8e et 9e (2ème) et
+celui des 14e, 15e, 16e (4ème). Sur le plan, les deux arrondissements se
+touchent à l'entrée du Vieux-Port, et le « 7 » est une flèche vers le IIIème,
+pas vers le IIème. Les 16 arrondissements sont donc couverts.
+
 ### Ce qui serait posable
 
 Treize arrondissements relèvent d'une circonscription unique et sans ambiguïté :
@@ -311,6 +321,24 @@ couche circonscriptions à une source extérieure — les cantons dissous de Gay
 portent que les cantons, le contrôle IGN ne couvre que les cantons modernes — et
 elle valide à la fois le traitement et le refus de trancher.
 
+**Posé le 12 décembre 2026** (`sql/190_marseille_circo_1986_2012.sql`, lignes
+`13055-c86-…` de `cartes/coupes_ville_circo.csv`). Le côté de chaque partie vient
+de la loi 86-1197 telle que Wikipédia la transcrit (pages des 1re, 5e, 6e et
+8e circonscriptions) — à collationner sur le JO du 25 novembre 1986, absent de
+`jorf_txt/`. Concordances retenues :
+
+- le « chemin de Pont-de-Vivaux à Saint-Tronc » est la rue François-Mauriac,
+  le « chemin de Saint-Loup à Saint-Tronc » la rue Pierre-Doize, et la « voie de
+  ce chemin à l'avenue Florian » le boulevard de Saint-Loup (déduit des
+  croisements, non lu) ;
+- la traverse de la Haute-Granière est prise de sa jonction avec le boulevard du
+  Plateau à son bout sud ; son prolongement en ligne droite va plein sud,
+  777 m, jusqu'à la limite du Xe, comme le dit la loi ;
+- avenue de la Figonne, rue de Charleroi (XIIe) et avenue des Aygalades (XVe)
+  sont introuvables dans la BD TOPO : plus court chemin entre leurs voisines ;
+- le partage du XVe n'est pas lu dans la loi : ouest à la 4e, est à la 7e, par
+  la contiguïté.
+
 ## 2. Le découpage de 1958, largement constructible
 
 L'atlas établit deux choses décisives. Les circonscriptions de 1958 et 1986 se
@@ -350,3 +378,12 @@ différentiels ; et l'auteur reconnaît lui-même avoir reconstruit
 
 La seule voie vers des polygones reste le géoréférencement des cartes de
 l'atlas, avec une précision à déclarer — de l'ordre de la centaine de mètres.
+
+## 2012 (hors Gaudillère)
+
+Gaudillère (1995) s'arrête avant. Le régime de 2012 vient de l'ordonnance n° 2009-935 du
+29 juillet 2009, tableau n° 1, Bouches-du-Rhône (texte : `cartes/sorties/decoupe_marseille/`,
+hors dépôt ; à collationner sur le JO du 30 juillet 2009). Cinq arrondissements divisés : Vᵉ
+(ouest à la 4ᵉ), VIᵉ (est à la 4ᵉ), Xᵉ (nord à la 1ʳᵉ), XIIᵉ (sud à la 1ʳᵉ), XIVᵉ (est à la 3ᵉ) ;
+l'autre partie va chaque fois à « la partie non comprise ». Posé le 12 décembre 2026 par
+`sql/191_marseille_circo_2012.sql`, lignes `13055-c12-…`.
