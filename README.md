@@ -298,13 +298,15 @@ réunir les sources et rejouer la chaîne. La procédure est décrite dans
 │  │                         reconstruction ; notes thématiques (outre-mer,
 │  │                         circonscriptions, 1943-2012) et BASE_POUR_QGIS.md
 │  ├─ images/                l'illustration du README et son script
-│  └─ gaudillere/            Marseille : protocole de géoréférencement
+│  ├─ gaudillere/            Marseille : protocole de géoréférencement
+│  └─ journal/               journal d'août-novembre 2026, récits sortis d'ETAT.md
 │
 ├─ LISEZMOI.md               carte détaillée du dossier de travail, par l'auteur
 ├─ METHODE.md                la référence : architecture, sources, limites, règles de travail
 ├─ ETAT.md                   où en est chaque couche, avec ses effectifs mesurés
 ├─ RESTE_A_FAIRE.md          la file d'attente, classée par valeur
-├─ JOURNAL.md                le récit chronologique complet (plus de 11 000 lignes)
+├─ JOURNAL.md                le récit chronologique depuis décembre 2026 ;
+│                            août-novembre dans docs/journal/
 │
 ├─ environment.yml           environnement conda (Python, GDAL, tesseract…)
 ├─ geom_correspondance.csv   correspondances communes disparues → polygone, saisies à la main
@@ -313,19 +315,18 @@ réunir les sources et rejouer la chaîne. La procédure est décrite dans
 │  │                         trfgis_fetch_inspect.py (téléchargement depuis Harvard Dataverse)
 │  ├─ anr/                   arbitrage des variantes de la trame ANR (→ build/anr_variantes.csv)
 │  └─ hac/                   filiation communale extraite de HAC (contrôle indépendant)
-├─ sql/                      LA CHAÎNE : fichiers 01 à 143, scripts de reconstruction
+├─ sql/                      LA CHAÎNE : fichiers 01 à 202, scripts de reconstruction
 │  ├─ diag/                  diagnostics en lecture seule
 │  └─ bancs/                 bancs d'essai sur base jetable
 ├─ cantons/                  registre des mouvements cantonaux : décrets, Journal officiel,
 │  └─ wikipedia/             Légifrance, annexe VII de Gaudillère, récolte Wikipédia
 ├─ circo/                    circonscriptions législatives (1815-1870, 1958-1986, 1986,
 │                            2010, outre-mer) et tout Paris/la Seine depuis 1815
-├─ cog1954/  cog1968/        dépouillement OCR des recensements de 1954 et 1968
+├─ cog1954/ cog1962/ cog1968/  dépouillement des recensements de 1954, 1962 et 1968
 ├─ cartes/                   découpe des villes multicantonales, export de la carte
 │  └─ web/                   la carte interactive et l'export vers Wikimedia Commons
 ├─ outils/                   code partagé : connexion à la base, clé des noms
 ├─ jorf_txt/                 texte OCR des Journaux officiels utilisés
-├─ archives/                 premières explorations et planches PDF, conservées pour mémoire
 └─ .claude/skills/           procédure outillée pour la découpe d'une ville
 ```
 
@@ -401,7 +402,7 @@ réutilisation doit citer ces sources, en particulier TRF-GIS (CC BY 4.0).
 
 ---
 
-## Où en est le projet (novembre 2026)
+## Où en est le projet (décembre 2026)
 
 | couche | état |
 |---|---|
@@ -411,7 +412,7 @@ réutilisation doit citer ces sources, en particulier TRF-GIS (CC BY 4.0).
 | cantons 1999-2012 | complète, contrôlée contre GEOFLA 2014 |
 | circonscriptions | 1815-1870 (département par département), 1870-1940 (TRF-GIS), 1945-1958 (listes départementales), 1958-1986 (74 départements), 1986-2010 et 2010-2013 ; Paris et la Seine depuis 1815 |
 | trame géométrique | deux trames : GEOFLA 2011 (une forme par commune) et ANR-COMMUNES (formes datées) |
-| villes partagées entre plusieurs cantons | 315 villes repérées ; 154 communes et 15 quartiers de Paris ont déjà leurs lignes de coupe, tracées dans la voirie (854 lignes dans `cartes/coupes_ville.csv`) |
+| villes partagées entre plusieurs cantons | 328 communes (dont les quartiers de Paris) ont leurs lignes de coupe, tracées dans la voirie : 1 613 lignes dans `cartes/coupes_ville.csv` au 16 décembre 2026 ; les coupes de circonscription (Marseille 1876-1940 notamment) sont dans `cartes/coupes_ville_circo.csv` |
 | outre-mer | traité dans un espace séparé (`om_*`), Pacifique compris |
 
 Le détail et les chiffres sont dans `ETAT.md`. Les limites connues, **à

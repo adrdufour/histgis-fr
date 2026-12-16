@@ -154,12 +154,11 @@ bruit :
 # Carte web interactive (plusieurs heures pour la France entière)
 python3 cartes/export_web.py --jobs 4
 python3 cartes/web/servir.py                # http://127.0.0.1:8765/index.html
-
-# Planches PDF imprimables (par département, et Paris) : scripts archivés,
-# voir archives/LISEZMOI.md pour les rejouer
-python3 archives/planches/cartes_cantons.py
-python3 archives/planches/cartes_paris.py
 ```
+
+Les planches PDF imprimables (par département, et Paris) venaient de
+`archives/planches/`, retiré du dépôt le 15 décembre 2026 (commit `5bbadb6`) ;
+`git show 5bbadb6^:archives/planches/cartes_cantons.py` les rend.
 
 Pour une carte ponctuelle, le plus simple est d'ouvrir la base dans QGIS et
 d'ajouter une requête comme couche
