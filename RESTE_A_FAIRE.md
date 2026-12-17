@@ -152,7 +152,7 @@ avant 1860).
 | tâche | état | qui |
 |---|---|---|
 | **L'arrondissement de Grasse avant 1860-1863** | 59 atomes du 06 sans rien (voulu dans `t106_absent`) ; les cantons existent | seul, 1-2 h, mais **Adrien** pour le département de l'unité |
-| Villeurbanne avant 1852 ; Lyon, Marseille, Strasbourg à reprendre à l'atome | `circo/verif_1815_1870.md` l. 180-190 | selon la source |
+| Villeurbanne avant 1852 ; Lyon, Marseille, Strasbourg à reprendre à l'atome | `circo/verif_1815_1870.md` l. 180-190. **Lyon : 1815-1863 fait le 17 décembre** (`203`, `204` : Vaise, La Croix-Rousse, La Guillotière, circos 1831-1848 et 1852-1863) ; restent 1863-1870 (cartes de Gaudillère à relire) | selon la source |
 
 ---
 

@@ -182,6 +182,8 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (200, '200_marseille_circo_1889_1902.sql', 'p200_trace', 'Marseille 1889-1902 : 5 fractions de circo 21387#89-*, unites U1304@1889 a U1306@1889, 5 rattachements ; rattachement de 21387 a U1380@1889 retire (p200_retire)'),
   (201, '201_marseille_circo_1902_1919.sql', 'p201_trace', 'Marseille 1902-1919 : 6 fractions de circo 21387#02-*, unites U1304, U1305, U1306 et U1308@1902, 6 rattachements ; rattachement de 21387 a U1380@1902 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1307@1902 (p201_retire)'),
   (202, '202_marseille_circo_1928_1940.sql', 'p202_trace', 'Marseille 1928-1940 : 8 fractions de circo 21387#28-*, unites U1304 a U1307 et U1310@1928, 8 rattachements ; rattachement de 21387 a U1380@1928 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1308@1928 (p202_retire)'),
+  (203, '203_lyon_circo_1852_1863.sql', 'p203_trace', 'Lyon 1852-1863 : 2 fractions de circo 20464#52-1 et 20464#52-2, 4 rattachements ; 18 rattachements de circo des fractions cantonales 20464#69.. retires (p203_retire)'),
+  (204, '204_lyon_cantons_1815_1973.sql', 'p204_trace', 'Lyon 1815-1973 : Vaise (38585), La Guillotiere (16440), La Croix-Rousse (11174#6913, #6914) avant 1852 ; 4 unites (C69-La-Guillotiere, C69-Lyon-13, 69-02 et 69-03@1831), 6 atomes, 37 rattachements ; 28 modifies (p204_modif), 9 retires (p204_retire)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

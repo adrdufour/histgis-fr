@@ -833,6 +833,32 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/202_marseille_circo_1928_1940.sql" > "$RACINE/build/p202.log" 2>&1 \
         || { echo "  202 refusé — voir build/p202.log" >&2; exit 1; }
 
+    # Ajouté le 17 décembre 2026. `203` : les deux circonscriptions de Lyon de
+    # 1852 à 1863 (`20464#52-1`, `#52-2`, Gaudillère p. 521-522 : le 2e canton
+    # partagé par les rues Chenavard, de Brest, Zola), leurs rattachements, et le
+    # retrait des rattachements de circo des fractions cantonales `20464#69..`
+    # sur la fenêtre. AVANT `98` : les ancres des lignes `69123-c52-*` les
+    # référencent.
+    etape "203 — Lyon 1852-1863 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/203_lyon_circo_1852_1863.sql" > "$RACINE/build/p203.log" 2>&1 \
+        || { echo "  203 refusé — voir build/p203.log" >&2; exit 1; }
+
+    # Ajouté le 17 décembre 2026. `204` : Lyon de 1815 à 1973 (a_inscrire
+    # n° 279, points 1 à 5) — Vaise, La Croix-Rousse (deux fractions, 3e et 4e
+    # cantons) et La Guillotière avant 1852 sur leurs polygones ANR ; Lyon-7 et
+    # Lyon-8 à partir de 1854 et 1862 ; canton de La Guillotière 1843-1854
+    # (`20464#43-G` après l'annexion) ; `20464#6933` du 22 juin 1854 au 10 avril
+    # 1914, date portée à toutes les fractions ; Lyon-1, 5, 10 de 1941 à 1973 et
+    # Lyon-13 (`20464#64-13`) ; circonscriptions 1831-1848 (69-02 et 69-03@1831
+    # créées). APRÈS `203` (il modifie des lignes que `203` a laissées), AVANT
+    # `98` (ancres de `#43-G` et `#64-13`). Lit deux CSV de
+    # `circo/` (lyon_annexees_1790_1852.csv, lyon_croix_rousse_1801.csv).
+    etape "204 — Lyon 1815-1973 : annexées, cantons, circos 1831 (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/204_lyon_cantons_1815_1973.sql" > "$RACINE/build/p204.log" 2>&1 \
+        || { echo "  204 refusé — voir build/p204.log" >&2; exit 1; }
+
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
     # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
     # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et

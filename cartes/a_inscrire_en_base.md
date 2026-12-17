@@ -6847,18 +6847,55 @@ extrait par quartier `75PQnn_*.geojson`.
   5. les circonscriptions 1831-1848 par canton (1er-2e / 3e-4e / 5e-6e), et les fractions de circonscription
      des régimes où un canton est coupé (1852-1863 : 2e canton ; 1986 : 1er, 5e, 12e, 13e), sur le modèle de
      Marseille (`sql/189`).
+  - **Points 1 à 4 et circonscriptions 1831-1848 : FAIT le 17 décembre 2026 au soir** (demande d'Adrien :
+    « la suite de Lyon »), `sql/204_lyon_cantons_1815_1973.sql` sous appliquer (rejouable, `defaire` ;
+    déclaré dans `rejouer_apres_rebuild.sh` après `203` et dans `diag_passages.sql`), puis `98` rejoué.
+    1. Vaise (`38585`), La Guillotière (`16440`) : atomes sur leurs polygones ANR (`circo/lyon_annexees_1790_1852.csv`,
+       tiré du GeoPackage ; union avec le Lyon de 1790 = Lyon de 1852 à 0 ha près). La Croix-Rousse : deux
+       fractions SANS atome-mère, `11174#6913` (59 ha) et `11174#6914` (238 ha), coupées par la ligne A-B de
+       la découpe de 1852 (`circo/lyon_croix_rousse_1801.csv`), polygones dans `atom_geom_anr` (source
+       `anr+coupe_204`) — une mère dessinée par ANR rendrait la commune entière à chaque moitié (`99`,
+       `mere_anr`), et la clé `A11174` ne tient pas dans `coupe_ville.insee`.
+    2. `#6917` à partir du 22 juin 1854, `#6918` du 6 juillet 1862 ; leurs circos d'avant retirées.
+    3. Unité provisoire `C69-La-Guillotiere` : La Guillotière du 24 juillet 1843 à 1852, puis la fraction
+       `20464#43-G` jusqu'au 22 juin 1854 (ancre POINT(844500 6519000)). `#6933` du 22 juin 1854 au 10 avril
+       1914 ; le passage au régime de 1914 est au 10 avril pour toutes les fractions (il était au 1er janvier).
+    4. `#6911`, `#6915`, `#6920` de 1941 au 1973-09-23 (circos : liste 1945-1958 ; 1958-1973, 1re pour le 1er
+       et le 10e, 2e pour le 5e). Lyon-13 : unité provisoire `C69-Lyon-13`, fraction `20464#64-13`
+       (1964-01-28 – 1973-09-23, 1re circonscription, prise au 12e), ancres datées 1964-1999.
+    5. 1831-1848 : `69-02@1831` et `69-03@1831` créées ; 1re = 1er, 2e, La Guillotière ; 2e = 3e, 4e,
+       La Croix-Rousse ; 3e = 5e, 6e, Vaise.
+    Reste : les circonscriptions 1863-1870 (cartes seules, lecture à reprendre sur la photo), et 1986 (ci-dessous).
+     - **1852-1863 : FAIT le 17 décembre 2026** (inscrit à la demande d'Adrien : `203` sous appliquer, lignes
+       `69123-c52-*` écrites, `98` rejoué), `sql/203_lyon_circo_1852_1863.sql` (à blanc par défaut ;
+       déclaré dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`). Deux fractions `20464#52-1` (1re) et
+       `#52-2` (2e), rattachées à 69-0k@1852 puis 69-0k@1857 ; retrait des 18 rattachements de circo des
+       fractions cantonales sur la fenêtre (la base mettait tout Lyon à la 1re, et `#6933` à la 3e en 1852-1857).
+       Lignes de niveau circo prêtes, éprouvées à blanc (sept morceaux, 1re 1 723 ha, 2e 2 713 ha) :
+       `cartes/sorties/decoupes/69123_lyon/passe_c52.sh --ecrire` (joué après `203`).
+       Nouvelle ligne : Chenavard – Brest – Zola (`l1852/chen.wkt`, 724 m).
+     - **1986-2012 : non préparé.** La base rattache des atomes d'arrondissement (`A69385` à la 1re ; `A69381`,
+       `A69384` à la 2e ; `A69387` à la 3e ; `A69386` à la 4e) et rien pour les IIe, IIIe, VIIIe, IXe. La clé
+       du ministère (`circo/circo_1986.csv`, `circo_1986_indetermine.csv`) donne Lyon par cantons, mais avec des
+       codes que la base n'a pas (6936 au VIIe partagé 1re/3e, 6954 au IIIe à la 4e, 6955 au VIIIe partagé 1re/3e,
+       pas de 6912), et un 13e canton partagé entre 1re et 3e là où la transcription de Gaudillère lit « 1ère et
+       2ème ». Il faut d'abord : la liste des cantons de Lyon en 1986 (13 ou 14 ? les codes 6936/6954/6955), le
+       tableau de la loi 86-1197 pour le Rhône (Lyon, 1re à 4e), et une lecture de la p. 527 à meilleure
+       définition. Les quatre lignes de partage de Gaudillère (1er : voie ferrée ; 5e : Marietton, Grande-Rue de
+       Vaise, Saint-Pierre-de-Vaise, Saint-Exupéry, Observance ; 12e : Feuillat, M.-Basilé ?, Santy, passage
+       Comtois, Général-Frère ; 13e : Berthelot, Cazeneuve, Pressensé) ne suffisent pas sans elles.
 - **Lignes qui en dépendent** (toutes écrites, ancres datées sur le régime) :
   - `69123-1801-*` (1801-11-06 / 1852-03-24, cinq lignes sur Lyon 1790 : Saône, K-L, A-B, C-D, E-F) : six ancres
-    `#6911` à `#6916`. Lyon-7 et Lyon-8 ont un canton en base à ces dates et pas d'ancre (point 2) ; Vaise,
-    La Croix-Rousse et La Guillotière hors de la cible (point 1).
+    `#6911` à `#6916`. Lyon-7 et Lyon-8 n'ont plus de canton à ces dates depuis `204` ; Vaise,
+    La Croix-Rousse et La Guillotière, hors de la cible, sont des atomes à part depuis `204`.
   - `69123-1852-*` (1852-03-24 / 1854-06-22, six lignes, + Rhône) : six ancres ; la rive gauche (2 554 ha, canton de
-    La Guillotière) reste sans ancre, à poser sur l'unité du point 3 (POINT(844500 6519000)).
+    La Guillotière) : ancre `20464#43-G` posée le 17 décembre (`204`).
   - `69123-1854-*` (1854-06-22 / 1862-07-06, + fortifications) : `#6911` à `#6917` et `#6933` (POINT(847000 6518500)).
   - `69123-1862-*` (1862-07-06 / 1867-07-17, + C-D de 1862) : `#6911` à `#6918` et `#6933`.
   - `69123-1867-*` (1867-07-17 / 1914-04-10, 2/3 et 3/4 par les limites d'arrondissement, cours Lafayette) : idem.
-  - `69123-1914-*` (1914-04-10 / 1964-01-28, dix lignes) : `#6911` à `#6922`. De 1941 à 1964, Lyon-1, 5 et 10 n'ont
-    pas de canton en base : leurs morceaux (282, 631 et 252 ha) ne sont pas tirés tant que le point 4 n'est pas inscrit.
+  - `69123-1914-*` (1914-04-10 / 1964-01-28, dix lignes) : `#6911` à `#6922`. Lyon-1, 5 et 10 ont
+    leur canton de 1941 à 1973 depuis `204` (morceaux de 282, 631 et 252 ha).
   - `69123-1964a-*` (1964-01-28 / 1964-08-12) et `69123-1964b-*` (1964-08-12 / 1999-01-01, limite 5/6 alignée sur
     V/IX) : onze lignes, + 12/13 (Berliet, Santy, Beauvisage) ; douze ancres `#6911` à `#6922` (12e déplacé à
-    POINT(846500 6517000)) ; le 13e (959 ha, Gerland) sans ancre, à poser à POINT(843500 6515800) quand Lyon-13
-    existera. 1973-1999 : aucune appartenance en base, les ancres datées jouent seules.
+    POINT(846500 6517000)) ; le 13e (959 ha, Gerland) : ancres `20464#64-13` à POINT(843500 6515800) posées le 17 décembre
+    (`204`). 1973-1999 : aucune appartenance en base, les ancres datées jouent seules.

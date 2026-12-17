@@ -1852,18 +1852,18 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 20464#6920,canton Lyon-10 (point explicite),POINT(843500 6518200),1914-04-10,1964-01-28
 20464#6921,canton Lyon-11 (point explicite),POINT(845500 6519000),1914-04-10,1964-01-28
 20464#6922,canton Lyon-12 (point explicite),POINT(845000 6516500),1914-04-10,1964-01-28
-20464#6911,canton Lyon-1 (point explicite),POINT(841900 6518700),1801-11-06,1852-03-24
-20464#6912,canton Lyon-2 (point explicite),POINT(842500 6519700),1801-11-06,1852-03-24
-20464#6913,canton Lyon-3 (point explicite),POINT(842800 6520700),1801-11-06,1852-03-24
-20464#6914,canton Lyon-4 (point explicite),POINT(842000 6520600),1801-11-06,1852-03-24
-20464#6915,canton Lyon-5 (point explicite),POINT(839752 6519778),1801-11-06,1852-03-24
-20464#6916,canton Lyon-6 (point explicite),POINT(841295 6518981),1801-11-06,1852-03-24
-20464#6911,canton Lyon-1 (point explicite),POINT(841900 6518700),1852-03-24,1854-06-22
-20464#6912,canton Lyon-2 (point explicite),POINT(842500 6519700),1852-03-24,1854-06-22
-20464#6913,canton Lyon-3 (point explicite),POINT(842800 6520700),1852-03-24,1854-06-22
-20464#6914,canton Lyon-4 (point explicite),POINT(842000 6520600),1852-03-24,1854-06-22
-20464#6915,canton Lyon-5 (point explicite),POINT(839752 6519778),1852-03-24,1854-06-22
-20464#6916,canton Lyon-6 (point explicite),POINT(841295 6518981),1852-03-24,1854-06-22
+20464#6911,canton Lyon-1 (point explicite),POINT(841900 6518700),1801-11-06,1852-01-01
+20464#6912,canton Lyon-2 (point explicite),POINT(842500 6519700),1801-11-06,1852-01-01
+20464#6913,canton Lyon-3 (point explicite),POINT(842800 6520700),1801-11-06,1852-01-01
+20464#6914,canton Lyon-4 (point explicite),POINT(842000 6520600),1801-11-06,1852-01-01
+20464#6915,canton Lyon-5 (point explicite),POINT(839752 6519778),1801-11-06,1852-01-01
+20464#6916,canton Lyon-6 (point explicite),POINT(841295 6518981),1801-11-06,1852-01-01
+20464#6911,canton Lyon-1 (point explicite),POINT(841900 6518700),1852-01-01,1854-06-22
+20464#6912,canton Lyon-2 (point explicite),POINT(842500 6519700),1852-01-01,1854-06-22
+20464#6913,canton Lyon-3 (point explicite),POINT(842800 6520700),1852-01-01,1854-06-22
+20464#6914,canton Lyon-4 (point explicite),POINT(842000 6520600),1852-01-01,1854-06-22
+20464#6915,canton Lyon-5 (point explicite),POINT(839752 6519778),1852-01-01,1854-06-22
+20464#6916,canton Lyon-6 (point explicite),POINT(841295 6518981),1852-01-01,1854-06-22
 20464#6911,canton Lyon-1 (point explicite),POINT(841900 6518700),1964-01-28,1964-08-12
 20464#6912,canton Lyon-2 (point explicite),POINT(842500 6519700),1964-01-28,1964-08-12
 20464#6913,canton Lyon-3 (point explicite),POINT(842400 6520500),1964-01-28,1964-08-12
@@ -1914,3 +1914,13 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 20464#6917,canton Lyon-7 (point explicite),POINT(843612 6521094),1867-07-17,1914-04-10
 20464#6918,canton Lyon-8 (point explicite),POINT(843624 6518555),1867-07-17,1914-04-10
 20464#6933,canton Villeurbanne (point explicite),POINT(847000 6518500),1867-07-17,1914-04-10
+20464#52-1,circo Rhône 1re circonscription (point explicite),POINT(839752 6519778),1852-01-01,1863-01-01
+20464#52-1,circo Rhône 1re circonscription (point explicite),POINT(842000 6520600),1852-01-01,1863-01-01
+20464#52-1,circo Rhône 1re circonscription (point explicite),POINT(842346 6519646),1852-01-01,1863-01-01
+20464#52-1,circo Rhône 1re circonscription (point explicite),POINT(841900 6518700),1852-01-01,1863-01-01
+20464#52-2,circo Rhône 2e circonscription (point explicite),POINT(842800 6520700),1852-01-01,1863-01-01
+20464#52-2,circo Rhône 2e circonscription (point explicite),POINT(842730 6519644),1852-01-01,1863-01-01
+20464#52-2,circo Rhône 2e circonscription (point explicite),POINT(844500 6519000),1852-01-01,1863-01-01
+20464#43-G,canton de La Guillotière (rive gauche ; 204),POINT(844500 6519000),1852-01-01,1854-06-22
+20464#64-13,canton Lyon-13 (Gerland ; 204),POINT(843500 6515800),1964-01-28,1964-08-12
+20464#64-13,canton Lyon-13 (Gerland ; 204),POINT(843500 6515800),1964-08-12,1999-01-01

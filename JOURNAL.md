@@ -1322,3 +1322,59 @@ Redenne » est la traverse de la Redonne. `sql/202_marseille_circo_1928_1940.sql
 la commune étant détachée d'Allauch en 1937) : les deux communes, qui touchent le 12e nord et le 7e
 est, passent à Marseille-5 (`U1308@1928`), périodes gardées (décision d'Adrien, 16 décembre 2026 ;
 bloc à la fin de `202`, rattachements retirés dans `p202_retire`). `U1381@1928` est vide.
+
+## 17 décembre 2026 — Lyon : circonscriptions 1852-1863 (`203`) et le reste du n° 279 (`204`)
+
+**Matin (session « Découpe de Lyon »).** Les sept autres régimes cantonaux de Lyon écrits dans la nuit (1801 à
+1964-1999, voir `cartes/sorties/decoupes/69123_lyon/ETAT.md`). Puis, à la demande d'Adrien, `203` : les deux
+circonscriptions de 1852-1863 (Gaudillère p. 521-522 : le 2e canton coupé par les rues Chenavard, de Brest, Zola),
+fractions `20464#52-1` (1re, 1 723 ha) et `#52-2` (2e, 2 713 ha), 18 rattachements de circo des fractions
+cantonales retirés sur la fenêtre (`p203_retire`), six lignes `69123-c52-*`, sept ancres. Recette de `98` au niveau
+circo : conforme (4 436 ha).
+
+**Soir : `sql/204_lyon_cantons_1815_1973.sql`** (demande d'Adrien : « la suite de Lyon », n° 279 de
+`a_inscrire_en_base.md`, points 1 à 4 et circonscriptions 1831-1848).
+
+- **Les trois communes annexées en 1852 avaient disparu avant 1852.** ANR les dessine : Vaise (Cassini 38585,
+  339 ha), La Croix-Rousse (11174, 297 ha), La Guillotière (16440, 2 555 ha puis 2 550 ha après 1822). Avec le
+  Lyon de 1790 (1 251 ha) elles pavent exactement le Lyon de 1852 : 4 436 ha, différence symétrique nulle, aucun
+  recouvrement. Jusqu'ici la carte dessinait à leur place les fractions de Lyon sur leur repli GEOFLA, huit cantons
+  superposés sur 4 371 ha, et la recette de `98` disait « fraction sans ancre » (Lyon-7 et 8 dès 1815). Atomes posés
+  sur le modèle de `89` (les annexées de Paris), polygones extraits du GeoPackage dans
+  `circo/lyon_annexees_1790_1852.csv`. Vaise au 5e canton ; La Guillotière au 1er, puis canton de
+  La Guillotière (ordonnance du 24 juillet 1843, unité provisoire `C69-La-Guillotiere`).
+- **La Croix-Rousse est coupée entre 3e et 4e cantons** par la ligne A-B (Grande-Rue, place de la Croix-Rousse).
+  La coupe est tirée de la découpe de 1852, qui trace déjà cette ligne sur le même sol : 59 ha à l'est (3e), 238 ha
+  à l'ouest (4e), une composante chacune (`circo/lyon_croix_rousse_1801.csv`). Ce sont deux fractions `11174#6913` et
+  `#6914` **sans atome-mère**, polygones dans `atom_geom_anr` (source `anr+coupe_204`). Une mère dessinée par ANR et
+  sans rattachement rendrait la commune entière à chaque moitié (`99`, règle `mere_anr` du 13 décembre). Et la clé
+  de découpe d'une annexée, `A` + Cassini, ne tient pas dans `coupe_ville.insee` (char(5)) pour un Cassini à cinq
+  chiffres. Écart déclaré dans l'en-tête.
+- **Lyon-7 et Lyon-8** ne commencent plus qu'au 22 juin 1854 et au 6 juillet 1862 ; leurs circos d'avant
+  (8 rattachements) sont retirées. **`20464#6933`** (part de Lyon au canton de Villeurbanne) va du 22 juin 1854
+  au 10 avril 1914, au lieu de 1852-1914 ; son rattachement à la liste de 1848 est retiré. **Le passage au
+  régime de 1914 est porté au 10 avril pour les douze fractions** : il était au 1er janvier, alors que les lignes
+  `69123-1867-*` valent jusqu'au 10 avril. **Fraction `20464#43-G`** : le canton de La Guillotière dans Lyon,
+  1852-01-01 – 1854-06-22, ancre sur la rive gauche.
+- **Lyon-1, 5 et 10 de 1941 à 1973** (la carte de 1914 vaut jusqu'en 1964), avec leurs circos : liste
+  départementale en 1945-1958 ; en 1958-1973, la 1re pour le 1er et le 10e, la 2e pour le 5e (Gaudillère p. 526,
+  comme leurs voisins en base). **Lyon-13** (décret du 28 janvier 1964) : unité provisoire `C69-Lyon-13`, fraction
+  `20464#64-13` jusqu'au 1973-09-23. Il est mis dans la 1re circonscription, celle du 12e dont il est tiré.
+  Ancres datées 1964-1999.
+- **Circonscriptions 1831-1848** (Gaudillère p. 520) : `69-02@1831` et `69-03@1831` créées (la base n'avait que la
+  1re, la 4e et la 5e de 1831). 1re = 1er, 2e, La Guillotière (2 877 ha) ; 2e = 3e, 4e, La Croix-Rousse (453 ha) ;
+  3e = 5e, 6e, Vaise (1 073 ha).
+
+Bilan : 6 atomes, 4 unités, 37 rattachements posés, 28 modifiés (`p204_modif`), 9 retirés (`p204_retire`). Joué à
+blanc, appliqué, puis rejoué sous `appliquer` à l'identique. Trois ancres ajoutées à `coupes_ville_ancres.csv` (le
+fichier est en CRLF ; une ligne en LF fait échouer le `\copy` de `98`). `98` rejoué : Lyon passe de « fraction sans
+ancre » à **conforme** au niveau canton (6 fractions, 6 morceaux, 1 250,9 ha), le reste de la recette est inchangé
+(326 conformes, défauts connus : 29019, 33063, 90010, PQ46, PQ62, PQ69). Partition du 69 à neuf dates (1830 à
+1965) : un morceau par canton vivant, La Croix-Rousse 59 + 238 ha, Lyon-13 944 ha en 1965. Comme avant `204`,
+Lyon cède une lisière à ses voisines par comblement : 33 ha en 1830 à 31388 et 37122, 96 ha en 1853. Ses
+fractions sont dessinées sur leur repli. `204` est inscrit dans `rejouer_apres_rebuild.sh` (après `203`, avant `98`)
+et dans `diag_passages.sql`. Sauvegarde des tables touchées avant le passage :
+`build/sauvegarde_avant_204_2026-12-17.dump`.
+
+Reste pour Lyon : rien en base de 1973 à 1999 ; les circonscriptions 1863-1870 (cartes seules de Gaudillère, à
+relire sur la photo) et 1986 (cantons de 1986 à établir, n° 279 point 5) ; les cartes du 69 à réexporter.
