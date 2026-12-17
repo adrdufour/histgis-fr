@@ -32,7 +32,7 @@ les limites de cantons, et la fiche du catalogue.
   au 1/18 000) : Nord, Ouest, Centre, Est. Tracé.
 
 Roubaix 1994-2013, quatre lignes, source `main`, ancres datées 1994-03-20 →
-2013-01-01 (`cartes/sorties/decoupe_roubaix/`). Trait épais extrait de l'image,
+2013-01-01 (`cartes/sorties/decoupes/59512_roubaix/`). Trait épais extrait de l'image,
 recalé par ICP (polynôme de degré 3) sur le contour communal et les lignes de
 1892 (écart médian 8 m), puis suivi dans les tronçons BD TOPO (méthode ajoutée au
 skill decoupe-ville). Nord / Ouest et Ouest / Centre : les lignes de 1892
@@ -122,7 +122,7 @@ texte sur la bande de la route de Béthune.
 
 La base n'a pas la fraction Lens-Nord-Ouest de 1968 à 1992 (entrée 274 de
 `a_inscrire_en_base.md`) : le morceau n'est pas tiré sur ces années.
-Fichiers : `cartes/sorties/decoupe_lens/` (lignes, notes, `lignes.sql`).
+Fichiers : `cartes/sorties/decoupes/62498_lens/` (lignes, notes, `lignes.sql`).
 Pas-de-Calais (62) réexporté : `/usr/bin/python3 cartes/export_web.py 62
 --partition --role histgis_carte --jobs 6`, log `build/export_62_2026-12-05.log`,
 code 0, aucune erreur ; tableau des villes régénéré (326 villes, 249 faites).
@@ -131,7 +131,7 @@ code 0, aucune erreur ; tableau des villes régénéré (326 villes, 249 faites)
 
 Les « 17 villes dont le texte est sur Gallica » de `RESTE_A_FAIRE.md` § 2
 étaient les arrêtés de l'an X : ils sont déjà dans l'OCR de Rondonneau t. 8
-(`cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`). Sur les 26 villes
+(`cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`). Sur les 26 villes
 « à faire » du tableau (15 hors Paris), dix se tracent sans rien télécharger :
 Toul, Avesnes-sur-Helpe, Bailleul, Hazebrouck, Le Quesnoy, Riom,
 Saint-Maixent, Carpentras, Dourdan (an X) et Castelsarrasin (décret 73-676 du
@@ -264,7 +264,7 @@ départements restent à réexporter (`RESTE_A_FAIRE.md` § 0 bis).
   du 9 février 1919 lu le 6 décembre. Conforme au 1930-01-01 : Nice-1 56,7 ha,
   Nice-2 869,4, Nice-3 1 160,0, Nice-4 5 293,5. Le décret de 1955 appuie la
   lecture du chemin de grande communication n° 14 (avenue du Ray, avenue de
-  Gairaut). Log : `cartes/sorties/decoupe_nice/ecriture_1919.log`.
+  Gairaut). Log : `cartes/sorties/decoupes/06088_nice/ecriture_1919.log`.
 - **Grenoble** : la ligne Nord / Est du 30 novembre suit la loi du 14 avril
   1891 rue par rue (Barnave, Sainte-Claire = Pierre-Duclot, Pertusière =
   Alphand, rue du Lycée = bout de la rue Raoul-Blanchard, Général-Marchand,
@@ -276,7 +276,7 @@ départements restent à réexporter (`RESTE_A_FAIRE.md` § 0 bis).
   lignes passent en source `texte`. Reste ouvert : la loi nomme Échirolles
   parmi les voisines de l'Est, que l'avenue Jean-Perrot n'atteint pas (plan
   annexé à voir). Anciennes notes et WKT gardés (`*_30nov.txt`, `NS_s.wkt`) ;
-  image `cartes/sorties/decoupe_grenoble/avant1973/ns_loi1891_gambetta.png`.
+  image `cartes/sorties/decoupes/38185_grenoble/avant1973/ns_loi1891_gambetta.png`.
 - Tableau des villes régénéré (326 villes, 249 faites, 51 partielles). Alpes-Maritimes
   (06) et Isère (38) réexportés : `/usr/bin/python3 cartes/export_web.py 06 38
   --partition --role histgis_carte --jobs 6`, log `build/export_06_38_2026-12-07.log`,
@@ -287,7 +287,7 @@ départements restent à réexporter (`RESTE_A_FAIRE.md` § 0 bis).
 Textes trouvés la veille (Rondonneau t. 8, ordonnance de Lunéville) ; tracés
 dans la BD TOPO, contrôlés par la population IRIS 2012 répartie au prorata des
 logements contre les fractions légales 2011. Travail dans
-`cartes/sorties/decoupe_anx/` (scripts `t_*.py`, WKT, notes, `pop.sql`).
+`cartes/sorties/decoupes/lot_an-x/` (scripts `t_*.py`, WKT, notes, `pop.sql`).
 
 - **Hazebrouck** (`59295-1801`) : rue d'Aire, place, rue de Bailleul, route de
   Borre ; la D642 sortait de la commune. Sud 30,3 % contre 38,9 % légal : l'IRIS 4
@@ -414,7 +414,7 @@ touchés : 01 02 03 08 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 32 33 35 37 
 
 Arrêtés de l'an X lus sur l'IMAGE de Rondonneau t. 8 (archive.org `bub_gb_A25OAAAAYAAJ`,
 feuillet = page + 58). Écrits par `pose_coupe.py --ecrire --sans-rejouer` ; `98` reste à jouer
-une fois, après la passe d'export nationale en cours. Travail dans `cartes/sorties/decoupe_anx/`.
+une fois, après la passe d'export nationale en cours. Travail dans `cartes/sorties/decoupes/lot_an-x/`.
 
 - **Toul** (`54528-1801`, p. 651) : une vraie ligne (rue du Temple, montée du Murot, place
   Croix-de-Fue, rue du Collège jusqu'au rempart, faubourg de la Moselle). Rue du Temple lue comme
@@ -461,7 +461,7 @@ recette vide. `a_inscrire_en_base.md` § 277 close. Départements 54 et 59 réex
 (`build/export_54_59_173_2026-12-07.log`).
 
 **Castelsarrasin 1973 écrit** (`82033-1973`, décret 73-676 art. 2 ; travail dans
-`cartes/sorties/decoupe_castelsarrasin/`, scripts `trace73.py`, `ext73.py`, note `notes/82033-1973.txt`).
+`cartes/sorties/decoupes/82033_castelsarrasin/`, scripts `trace73.py`, `ext73.py`, note `notes/82033-1973.txt`).
 Les cinq voies du décret sont la traversée de l'ancienne RN 113 : avenue de Moissac (aujourd'hui
 avenue du Maréchal-Leclerc puis route de Moissac), le nord et l'est du tour du centre ancien
 (boulevards du 4-Septembre et de la République, D45E/D45), avenue de Toulouse. Le texte ne ferme pas
@@ -493,7 +493,7 @@ régime absent de la base) : déviation de la R.N. 16 (D316) depuis la limite de
 puis route de Groslay jusqu'à la limite de Groslay ; Écouen-Lochères au sud-est (475,7 ha),
 Sarcelles-Centre au nord-ouest (367,0 ha). `a_inscrire` n° 52 corrigé : il disait Sarcelles
 entière de 1964 à 1976, le décret la coupe de 1964 à 1968. **Argenteuil 1964** reste non tracé
-(aucun bout dit, rues de la Chaussée et Vignol absentes de la BD TOPO : `decoupe_argenteuil/ETAT.md`)
+(aucun bout dit, rues de la Chaussée et Vignol absentes de la BD TOPO : `decoupes/95018_argenteuil/ETAT.md`)
 et **Corbeil-Essonnes 1964** n'a qu'un « tracé vert » et un « tracé rouge » sur le plan annexé
 (art. 8) : sans source traçable. `98` rejoué, tableau régénéré, 42 et 95 réexportés.
 
@@ -820,7 +820,7 @@ lignes et dans `docs/gaudillere/marseille_complet.md`.
 
 Demandé par Adrien à la suite. Même modèle que `190`. Le texte vient de l'ordonnance 2009-935
 du 29 juillet 2009, tableau n° 1 (ratifiée par la loi 2010-165), lue dans le PDF que publie la
-Banque des Territoires (`cartes/sorties/decoupe_marseille/`, hors dépôt) ; Légifrance oppose
+Banque des Territoires (`cartes/sorties/decoupes/13055_marseille/`, hors dépôt) ; Légifrance oppose
 une vérification anti-robot, le JO du 30 juillet 2009 reste à collationner. Les pages Wikipédia
 se contredisaient (le Vᵉ « à l'ouest » pour la 4ᵉ et pour la 5ᵉ, le Xᵉ « au nord » pour la 1ʳᵉ et
 pour la 6ᵉ) ; l'ordonnance tranche : l'autre circonscription a toujours la « partie non comprise ».
@@ -925,7 +925,7 @@ répondu). Aucun ne donne de tracé. Aucun courriel envoyé.
   12 ; pas d'arrêté listant les rues par bureau. Confirme sans rues `59043-1801`.
 - **Chambéry, Arras, Saumur** : réponses génériques ou déjà vues ; tracées sur les textes officiels :
 
-**Chambéry 1973-2013** (`cartes/sorties/decoupe_chambery/`). Décret du 2 août 1973 (JO du 4 août,
+**Chambéry 1973-2013** (`cartes/sorties/decoupes/73065_chambery/`). Décret du 2 août 1973 (JO du 4 août,
 `jorf_txt/JORF_19730804_180_col.txt` l. 3267-3310) : Nord, Sud, Sud-Ouest cités l'un par l'autre ;
 décret du 23 janvier 1985 (JO du 24, `JORF_19850124_20_col.txt` l. 1389-1407) : le Nord est divisé en
 Nord et Est. Lignes A (Nord ou Est / Sud : Boisse-Leclerc … Faubourg-Montmélian, la limite de
@@ -941,7 +941,7 @@ Sud-Ouest 770,3 ha (non tiré : la base n'a pas le Sud-Ouest avant 1985, `a_insc
 292,0 ha ; 1985-2013 Nord 778,8, Sud-Ouest 770,3, Sud 292,0, Est 275,0 ha. Populations légales 2011
 par fraction (`dep73.pdf`) : Est 14 293, Nord 13 918 (hors Sonnaz), Sud 13 972, Sud-Ouest 16 254.
 
-**Saumur 1801-1963** (`cartes/sorties/decoupe_saumur/`). Arrêté du 27 brumaire an X, Rondonneau t. 8,
+**Saumur 1801-1963** (`cartes/sorties/decoupes/49328_saumur/`). Arrêté du 27 brumaire an X, Rondonneau t. 8,
 p. 584-585, image lue (`sources/`) : Sud = « la partie de la ville située sur la rive gauche de la Loire,
 jusqu'au Pont-Neuf » ; Nord-Est = « les maisons situées sur la droite, en allant du pont de la Croix-Verte
 au chemin qui conduit à Vernantes » ; Nord-Ouest = « l'île Poumau », les ponts et la gauche du même
@@ -950,7 +950,7 @@ chemin. Le chemin est la rue de Rouen (route droite vers le nord-est sur la cart
 du pont de la Croix-Verte, bras nord jusqu'à sa confluence) : Sud 942,2 ha, Nord-Ouest 191,9 ha,
 Nord-Est 133,4 ha. Première limite Nord-Est / Nord-Ouest de Saumur en base.
 
-**Arras 1801-1982** (`cartes/sorties/decoupe_arras/`). Arrêté du 9 brumaire an X, Rondonneau t. 8,
+**Arras 1801-1982** (`cartes/sorties/decoupes/62041_arras/`). Arrêté du 9 brumaire an X, Rondonneau t. 8,
 p. 577 : « de la porte de Paris … rues de Paris, de le Pelletier, la place de la Révolution, les rues des
 Jongleurs, de Pythagore, de la Julienne, de Lille jusqu'à la porte de ce nom ; nord au premier, sud au
 second ». Le décret 82-35 ne divise que le Sud : la limite Nord de 1981 est celle de 1982 (voie ferrée
@@ -960,10 +960,10 @@ Nord 114,5 ha, Sud 1 078,1 ha. Contrôle : le Sud touche aussi Dainville, Duisan
 (communes du Nord) — c'est ce que dit le décret 82-35. Concordances des noms révolutionnaires non
 vérifiées ; voie ferrée (1846) hors des murs sans texte avant 1846.
 
-Écriture en file (`cartes/sorties/ecrire_2026-12-13.sh` : quatre passes `--sans-rejouer`, puis un seul `98`
-sous `appliquer`, log `cartes/sorties/ecriture_2026-12-13_98.log`) : recette conforme pour 49328, 62041,
+Écriture en file (`cartes/sorties/_divers/ecrire_2026-12-13.sh` : quatre passes `--sans-rejouer`, puis un seul `98`
+sous `appliquer`, log `cartes/sorties/_divers/ecriture_2026-12-13_98.log`) : recette conforme pour 49328, 62041,
 73065 ; aucune ERROR. `carte_coupe_ville` contrôlée à 1980 et 1995 (Chambéry), 1900 (Saumur, Arras) :
-image `cartes/sorties/controle_2026-12-13.png`. Logements BD TOPO par canton de Chambéry en 1995 contre
+image `cartes/sorties/_divers/controle_2026-12-13.png`. Logements BD TOPO par canton de Chambéry en 1995 contre
 populations légales 2011 : Nord 18,4 % / 23,8 %, Sud 30,5 % / 23,9 %, Sud-Ouest 25,5 % / 27,8 %, Est
 25,7 % / 24,5 %. L'écart du Sud (centre ancien, petits logements) et du Nord n'est pas tranché par cette
 mesure : la ligne Nord-Est / Sud est celle de 1860-1973, la moins douteuse. Tables `public.chy_bat` et
@@ -1006,7 +1006,7 @@ canton Centre », la 14e le reste. Modèle de `191` : deux fractions de circonsc
 rattachements de `320#1302` et `320#1347` posés par `27` sur la même fenêtre (`p193_retire`) :
 gardés, `99` les aurait rangés au niveau circo avec les nouvelles. Lignes `13001-c12-*` dans
 `coupes_ville_circo.csv` : les deux limites cantonales de 1982 reprises, et deux lignes tracées
-dans la BD TOPO (`cartes/sorties/decoupe_aix_2012/`) :
+dans la BD TOPO (`cartes/sorties/decoupes/13001_aix-en-provence/2012/`) :
 - la voie ferrée Aix-Pertuis, 5 810 m, du croisement avec la D7N (893946, 6277532) — c'est aussi
   le point où la limite du Sud-Ouest croise la voie, ce qui confirme le passage à niveau — au
   contour de Venelles ;
@@ -1033,7 +1033,7 @@ Arles comblée de 1815 à 1869 (Arles-Ouest 614,6 km² en 1860, 556 avant) ; plu
 circonscription en 2012 (Aix : `320#12-11` dans 13-11, `320#12-14` dans 13-14), recouvrement nul.
 Restent l'étang de Berre jusqu'en 1991, les îles, et Marseille sur les cantons de 1973 à 1998.
 
-**Aix-en-Provence 1801-1982** (même jour, `cartes/sorties/decoupe_aixp_1801/`). Adrien a fourni la page
+**Aix-en-Provence 1801-1982** (même jour, `cartes/sorties/decoupes/13001_aix-en-provence/1801/`). Adrien a fourni la page
 de l'arrêté du 17 frimaire an X (Bulletin des lois n° 158). Nord = « toute la partie de la ville d'Aix et
 son territoire située au nord » ; Sud = le territoire « au midi de la route d'Aix à Antibes, et de celle
 d'Aix à Avignon », et la ville au midi « de la rue d'Orbitelle, du cours, depuis la fontaine dite de la
@@ -1063,7 +1063,7 @@ Réexport du 13 décembre : 17 (`export_web.py 17 --partition --role histgis_car
 `build/export_192_2026-12-13.log`) ; code 0, 4 735 s (machine chargée), 186,9 Mo. Dans les fichiers
 exportés, les 14 atomes de Saujon sont dans `17-Marennes@1815` de 1815 à 1819 et dans `17-02@1820` en 1820.
 
-**Toulon 1973-2013** (même jour, `cartes/sorties/decoupe_toulon73/`). Sur le décret 73-771 du 2 août 1973
+**Toulon 1973-2013** (même jour, `cartes/sorties/decoupes/83137_toulon/1973/`). Sur le décret 73-771 du 2 août 1973
 (JO du 4 août, art. 1er : Toulon-I à IV et VI à IX décrits « par l'axe des voies » ; art. 2 : le 2e canton
 devient Toulon-V, sans limites redites). Douze lignes `83137-1973-A` à `-K` et `-R` (la voie ferrée, une
 seule voie à travers la gare), 1973-09-23 → 2013-01-01, ancres datées sur `37812#8327` (I) à `#8335` (IX).
@@ -1081,7 +1081,7 @@ VIII 523,0, IX 281,9. La base n'a les neuf fractions que depuis 1998 : 1973-1998
 n° 46). Département 83 à réexporter. Rien de commité.
 
 Réexport du 13 décembre (soir) : 83, 73, 62, 49, 13 (`export_web.py <dep> --partition --role histgis_carte`,
-en file par `cartes/sorties/reexport_2026-12-13.sh`, logs `build/export_<dep>_2026-12-13b.log`) ; code 0
+en file par `cartes/sorties/_divers/reexport_2026-12-13.sh`, logs `build/export_<dep>_2026-12-13b.log`) ; code 0
 partout : 83 en 760 s (80,0 Mo), 73 en 713 s (56,8 Mo), 62 en 2 367 s (126,3 Mo), 49 en 1 375 s
 (110,6 Mo), 13 en 1 712 s (76,4 Mo). Une première passe avait échoué faute de `psycopg2` dans le python du
 système : l'export se lance avec `~/miniforge3/envs/histgis/bin/python`. Vérifié sur l'export : Toulon en
@@ -1092,7 +1092,7 @@ commune entière : trous de la base 1973-1998 et 1973-1985 (`a_inscrire` n° 46 
 Tableau régénéré : 326 villes (261 faites, 50 partielles), 1 485 lignes.
 
 **Marseille 1973-2013 : les cantons** (13 décembre, demande d'Adrien : « il manque les cantons de
-marseille a partir de 1970 », puis « 1973-2012 » ; `cartes/sorties/decoupe_marseille/cantons/`).
+marseille a partir de 1970 », puis « 1973-2012 » ; `cartes/sorties/decoupes/13055_marseille/cantons/`).
 Trois régimes, trois fichiers SQL, des lignes de niveau canton dans `coupes_ville.csv`, ancres datées :
 - **1973-1982**, décret 73-812 (`jorf_txt/`) : vingt cantons Marseille-I à XX, unités provisoires
   `C13-Marseille-I` … `-XX` et fractions `21387#73-*` (`194`) ; Allauch et Plan-de-Cuques passent de
@@ -1220,7 +1220,7 @@ depuis le sommet où la limite 4e / 5e le quitte, 711 m de rue Saint-Pierre, 604
 Auguste-Blanqui jusqu'à la limite du 2e canton (sommets exacts aux deux bouts). La partie urbaine
 fait 90,6 ha. Sept ancres datées (une par morceau cantonal, deux pour Marseille-1, -2 et -3).
 Essai local de la découpe (raccord et calage de `98`) : sept morceaux ancrés, le reste des îles.
-Scripts et images dans `cartes/sorties/decoupe_marseille/circo76/`. `199` inscrit dans
+Scripts et images dans `cartes/sorties/decoupes/13055_marseille/circo76/`. `199` inscrit dans
 `rejouer_apres_rebuild.sh` (avant `98`, avec `190`-`193`) et dans `diag_passages`.
 
 ## 15 décembre 2026 — réponse de Riom ; Belfort 1967-1982 et Poitiers 1982-2013 sur leurs décrets
@@ -1250,7 +1250,7 @@ non datées de Nord et Ouest tombent déjà au bon endroit (entrée 264 de `a_in
 **Poitiers 1982-2013** (décret 82-94, JO du 28 janvier 1982, p. 394-395). Sept cantons, onze limites, la base a les sept
 fractions. `trace_mixte` donnait des lignes fausses : le Clain suivi hors de la commune, le boulevard Chasseigne remonté, la
 « porte de Paris » prise au premier pont ferroviaire au nord. On a repris le routeur de Marseille
-(`cartes/sorties/decoupe_marseille/cantons/route.py`, copié dans `decoupe_poitiers/` avec sa voirie compactée `prep.py`),
+(`cartes/sorties/decoupes/13055_marseille/cantons/route.py`, copié dans `decoupes/86194_poitiers/` avec sa voirie compactée `prep.py`),
 script `t82.py`. Repères :
 - la porte de Paris (enceinte médiévale, quartier de la gare) est prise au pont ferroviaire sur le Clain, au départ de
   l'avenue de Paris ;
@@ -1273,11 +1273,11 @@ partie sud du 5e, Marseille-4 = 6e + 8e (trait fin entre eux ; communes de l'est
 Marseille-5 = 7e (Aubagne, La Ciotat, Roquevaire en base). Cantons de 1886-1901, `21387#1313` à
 `#1320`. Partage du 5e selon la légende (arrêté préfectoral du 2 septembre 1889) : rue Bénédit,
 boulevards Camille-Flammarion, Cassini, du Jardin-Zoologique, tracé par le routeur de
-`decoupe_marseille/cantons/route.py` de la limite 4e / 5e à la limite sud du 5e (1 203 m ; partie sud
+`decoupes/13055_marseille/cantons/route.py` de la limite 4e / 5e à la limite sud du 5e (1 203 m ; partie sud
 92,7 ha). `sql/200_marseille_circo_1889_1902.sql` sur le modèle de `199` : fractions `21387#89-1` à
 `#89-5`, unités `U1304@1889` à `U1306@1889`, cinq rattachements 1889-01-01 – 1902-01-01, retrait du
 rattachement de la mère (`p200_retire`). Onze lignes `13055-c89-…` (les dix limites cantonales de
-1886-1901 et la ligne du 5e), neuf ancres datées. Scripts dans `cartes/sorties/decoupe_marseille/circo89/`.
+1886-1901 et la ligne du 5e), neuf ancres datées. Scripts dans `cartes/sorties/decoupes/13055_marseille/circo89/`.
 
 **Marseille, les six circonscriptions de 1902-1919** (`201`, même jour). La base mettait Marseille
 entière dans `U1380@1902` « Marseille (1-2-3-4-5-6) ». Plan 1902-1919 de Gaudillère (p. 161) et sa
@@ -1294,7 +1294,7 @@ la Femme Morte » passe par le point de ce nom de la BD TOPO, puis va droit au p
 De-Lattre et Michelet. `sql/201_marseille_circo_1902_1919.sql` sur le modèle de `200` ; vingt-deux
 lignes `13055-c02-…` (quatorze limites cantonales, bouts des partages insérés comme sommets, et huit
 lignes de partage `13055-c02-p…`), vingt et une ancres. Scripts dans
-`cartes/sorties/decoupe_marseille/circo02/`. `U1381@1902`, sans nom, portait Allauch et
+`cartes/sorties/decoupes/13055_marseille/circo02/`. `U1381@1902`, sans nom, portait Allauch et
 Plan-de-Cuques de 1902 à 1919 : les deux communes passent à Marseille-4 (`U1307@1902`), comme sur le
 plan (décision d'Adrien, 16 décembre 2026 ; bloc à la fin de `201`, les rattachements retirés gardés
 dans `p201_retire`). `U1381@1902` est vide.
@@ -1317,7 +1317,7 @@ raccord droit de 907 m mène du canal de Marseille à la route d'Allauch ; l'« 
 introuvable est remplacée par un raccord de 80 m du ruisseau à la limite 5e / 7e ; la « traverse de la
 Redenne » est la traverse de la Redonne. `sql/202_marseille_circo_1928_1940.sql` sur le modèle de
 `201` ; vingt-quatre lignes `13055-c28-…` (quatorze limites cantonales, dix lignes de partage
-`13055-c28-p…`), vingt-quatre ancres. Scripts dans `cartes/sorties/decoupe_marseille/circo28/`.
+`13055-c28-p…`), vingt-quatre ancres. Scripts dans `cartes/sorties/decoupes/13055_marseille/circo28/`.
 `U1381@1928`, sans nom, portait Allauch (1928-1941) et Plan-de-Cuques (1928-1937, puis 1937-1941,
 la commune étant détachée d'Allauch en 1937) : les deux communes, qui touchent le 12e nord et le 7e
 est, passent à Marseille-5 (`U1308@1928`), périodes gardées (décision d'Adrien, 16 décembre 2026 ;

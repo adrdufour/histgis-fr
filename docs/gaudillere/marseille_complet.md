@@ -382,7 +382,7 @@ l'atlas, avec une précision à déclarer — de l'ordre de la centaine de mètr
 ## 2012 (hors Gaudillère)
 
 Gaudillère (1995) s'arrête avant. Le régime de 2012 vient de l'ordonnance n° 2009-935 du
-29 juillet 2009, tableau n° 1, Bouches-du-Rhône (texte : `cartes/sorties/decoupe_marseille/`,
+29 juillet 2009, tableau n° 1, Bouches-du-Rhône (texte : `cartes/sorties/decoupes/13055_marseille/`,
 hors dépôt ; à collationner sur le JO du 30 juillet 2009). Cinq arrondissements divisés : Vᵉ
 (ouest à la 4ᵉ), VIᵉ (est à la 4ᵉ), Xᵉ (nord à la 1ʳᵉ), XIIᵉ (sud à la 1ʳᵉ), XIVᵉ (est à la 3ᵉ) ;
 l'autre partie va chaque fois à « la partie non comprise ». Posé le 12 décembre 2026 par

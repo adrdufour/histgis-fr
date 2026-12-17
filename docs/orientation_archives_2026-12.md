@@ -17,7 +17,7 @@ Le suivi des 80 demandes est dans `docs/suivi_archives_municipales_2026-12.xlsx`
 
 ## Melun (77288)
 
-Rondonneau, t. 8, note de l'arrêté de l'an X (`cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`, l. 33057) :
+Rondonneau, t. 8, note de l'arrêté de l'an X (`cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`, l. 33057) :
 « La Seine sert de délimitation pour le territoire de la ville de Melun : la partie qui se trouve sur la rive droite forme la division du nord ; et celle située sur la rive gauche forme la division du sud. »
 
 Le décret du 28 octobre 1975 (déjà tracé, `77288-1`) est le premier changement trouvé.
@@ -105,7 +105,7 @@ Les textes complets sont dans les articles Wikipédia :
 - Nice-5 : Malausséna, place de la Libération, Borriglione, av. du Ray, av. et chemin de Gairaut, l'Ariane et le Paillon.
 - Nice-6 : le reste ; pas de texte sur Wikipédia.
 
-**4 décembre 2026** : 1860 tracé et éprouvé à blanc (Paillon, de l'embouchure à la limite de La Trinité, 5 989 m ; Est 926 ha, Ouest 6 454 ha), non écrit : le décret de 1860 n'est connu que par Wikipédia. Commande prête : `cartes/sorties/decoupe_nice/cmd_1860.sh`. 1919 était déjà tracé (`cmd_1919.sh`). 1955 n'est pas en base (la base garde les quatre cantons de 1919 jusqu'en 1973).
+**4 décembre 2026** : 1860 tracé et éprouvé à blanc (Paillon, de l'embouchure à la limite de La Trinité, 5 989 m ; Est 926 ha, Ouest 6 454 ha), non écrit : le décret de 1860 n'est connu que par Wikipédia. Commande prête : `cartes/sorties/decoupes/06088_nice/cmd_1860.sh`. 1919 était déjà tracé (`cmd_1919.sh`). 1955 n'est pas en base (la base garde les quatre cantons de 1919 jusqu'en 1973).
 
 ## Orange (84087)
 
@@ -144,7 +144,7 @@ Sur Légifrance, le seul décret suivant pour le Tarn-et-Garonne est le 91-220 d
 
 La limite de 1973 vaut donc jusqu'en 2015. Trois voies seulement : c'est la ville la plus rapide à faire.
 
-**4 décembre 2026** : la ligne urbaine est tracée (voie ferrée, boulevards Camille-Delthil et Pierre-Delbrel, avenue Henri-Cayrou, Tarn ; 896 m, `cartes/sorties/decoupe_moissac/ville.wkt`). Mais la commune fait 86 km² et le texte ne dit rien hors de la ville : le point triple Saint-Paul-d'Espis (I) / Montesquieu (II) est à 9 km au nord-ouest, et le sud du Tarn ne touche que des communes d'autres cantons. Prolongement à décider (populations dans le compte rendu). La base n'a les fractions qu'à partir de 1992.
+**4 décembre 2026** : la ligne urbaine est tracée (voie ferrée, boulevards Camille-Delthil et Pierre-Delbrel, avenue Henri-Cayrou, Tarn ; 896 m, `cartes/sorties/decoupes/82112_moissac/ville.wkt`). Mais la commune fait 86 km² et le texte ne dit rien hors de la ville : le point triple Saint-Paul-d'Espis (I) / Montesquieu (II) est à 9 km au nord-ouest, et le sud du Tarn ne touche que des communes d'autres cantons. Prolongement à décider (populations dans le compte rendu). La base n'a les fractions qu'à partir de 1992.
 
 **Écrite le 4 décembre** (`82112-1973`), variante D choisie par Adrien : au nord, une droite plein nord du bout de la ligne urbaine jusqu'à la limite communale (6,8 km) ; au sud, toute la rive gauche du Tarn à Moissac-I, la ligne suivant le Tarn jusqu'au point où il devient limite communale. I : 3 976 ha, II : 4 615 ha ; I a 47 % de la population (46,3 % en population légale). Coût : I touche Montesquieu (canton II) sur 5,2 km. Le trou 1973-1992 de la base est l'entrée n° 273 de `a_inscrire_en_base.md`.
 

@@ -64,6 +64,17 @@ que les IRIS.
 | `cartes/pont_qgis.py` | shell | `villes` (les 315), `ping`, captures d'écran |
 | `sql/98_coupe_ville.sql` | psql | charge les CSV, dérive les polygones au tirage |
 
+**Dossier de travail d'une ville : `cartes/sorties/decoupes/<insee>_<nom>/`** (hors dépôt), par
+exemple `13001_aix-en-provence/`. Code INSEE de la commune (2A/2B pour la Corse), nom COG en
+minuscules sans accents, mots liés par des tirets (`saint-martin-d-heres`, `le-puy-en-velay`). Un
+seul dossier par commune : un second régime ou une seconde campagne va dans un sous-dossier daté
+(`1801/`, `1973/`, `2012/`) ou nommé (`cantons/`, `circo28/`), jamais dans un dossier voisin. Pas
+d'abréviation : `aix` a désigné Aix-les-Bains à côté d'Aix-en-Provence, `vitry` Vitry-le-François à
+côté de Vitry-sur-Seine. Un lot de plusieurs villes : `decoupes/lot_<thème>/`. Les anciens noms
+`decoupe_<ville>/` ont été convertis le 17 décembre 2026 (table dans
+`docs/journal/renommage_decoupes_2026-12-17.csv`). Le bâti BD TOPO (`batiments.geojson`) se
+supprime une fois la ville écrite : il se retélécharge.
+
 **Les calculs de tracé tournent hors du QGIS de l'utilisateur**, par `qgis_sans_ihm.py`, qui
 fournit `trace*()` déjà chargés. Le 25 septembre 2026, une intersection de deux réseaux entiers
 lancée par `execute_code` a fait tomber GEOS et avec lui le QGIS ouvert d'Adrien. Son QGIS sert à
@@ -307,7 +318,7 @@ pas pour la demander. Ne pas commiter sans qu'il le demande.
 
 Roubaix 1994 (3 décembre 2026, AM Roubaix 6Fi82/15) : un plan colorié, aucun texte. Lire les rues
 à l'œil sur une photocopie au 1/18 000 laissait des doutes de 30 à 50 m à chaque pâté de maisons.
-Ce qui a marché, scripts dans `cartes/sorties/decoupe_roubaix/` (hors dépôt, à reprendre tels
+Ce qui a marché, scripts dans `cartes/sorties/decoupes/59512_roubaix/` (hors dépôt, à reprendre tels
 quels en changeant les chemins) :
 
 1. **Extraire le trait** (`extrait.py`) : l'image native du PDF (`pdfimages -j`, pas
@@ -585,7 +596,7 @@ seul côté, c'est la rue.
   désormais aux fractions le polygone ANR de leur mère moins ce que tiennent les autres (motif
   `mere_anr`). Si une ville d'avant 1870 sort trop petite, regarder d'abord `atom_geom_anr` de la mère.
 - **Une grande ville à vingt cantons** (Marseille 1973 et 1982, 13 décembre 2026 ; `sql/194`, `195`,
-  scripts dans `cartes/sorties/decoupe_marseille/cantons/`). `trace_mixte()` ne tient pas : le routeur
+  scripts dans `cartes/sorties/decoupes/13055_marseille/cantons/`). `trace_mixte()` ne tient pas : le routeur
   `route.py` de ce dossier (voies dans l'ordre, hors voie ×6, `("pt", x, y)`, `("rues", x, y)` = par
   les rues jusqu'au point, `("eau", mot)`, `("fer",)`, `("wkt", fichier)`, `("bord",)`) trace une
   chaîne par limite, `t73.py` / `t82.py` les rejouent. Ce qui a servi :
@@ -690,10 +701,10 @@ seul côté, c'est la rue.
   trouvée par Wikipédia ne garantit pas un texte de limite : il faut alors Gaudillère.
 - **Wikipédia transcrit parfois le texte** (Nice, loi du 7 février 1919) : on peut tracer et
   éprouver dessus, mais on n'écrit pas avant d'avoir lu le JO. Garder lignes, notes et commande
-  hors du scratchpad (`cartes/sorties/decoupe_nice/`) et consigner dans `a_inscrire_en_base.md`.
+  hors du scratchpad (`cartes/sorties/decoupes/06088_nice/`) et consigner dans `a_inscrire_en_base.md`.
 - **`trace_mixte()` rend des lignes non simples dans une grande ville à relief** (Nice : l'épine
   centrale, Gairaut avec 13 boucles retirées). Un plus court chemin écrit pour Nice sur PostGIS,
-  `cartes/sorties/decoupe_nice/route.py` (voies dans l'ordre, tronçon hors voie compté six fois,
+  `cartes/sorties/decoupes/06088_nice/route.py` (voies dans l'ordre, tronçon hors voie compté six fois,
   réseaux eau et fer, segments et contours à la main), a tracé les 29 lignes ; il lit les tables
   `public.nice_bd_*`. À reprendre pour Nice 1860 et 1955, et à généraliser avant une autre ville.
 - **Un texte qui nomme un quartier ou un parc sans le borner** (Nice : « parc Liserb », « quartier
@@ -1007,7 +1018,7 @@ seul côté, c'est la rue.
   inverse (« route de Romans »). Si elle longe ensuite le bord, la ligne s'arrête où elle le touche.
 - **Une avenue à giratoires** (Émile-Zola, chaussée double) : `trace_mixte` y laisse des boucles et
   rend une ligne non simple. Assembler en SQL les parties de `ST_Dump(voie)` dans l'ordre, un seul
-  côté de chaque giratoire (`cartes/sorties/decoupe_romans/assemble.sql`), et chiffrer les îlots.
+  côté de chaque giratoire (`cartes/sorties/decoupes/26281_romans-sur-isere/assemble.sql`), et chiffrer les îlots.
 - **Rondonneau t. 8 : feuillet = page + 58** (Saintes p. 577 = n635, Confolens p. 696 = n754, Crest
   p. 616 = n674) : `page/n<p+58>_w1400.jpg` directement. L'OCR peut se tromper de numéro d'acte
   (Crest : « 1106 » dans l'OCR, 1206 sur l'image) : citer l'image.
@@ -1156,7 +1167,7 @@ seul côté, c'est la rue.
   en 1973) ; la note chiffre l'écart.
 - **Grande ville : `trace_mixte` est trop lent** (Toulouse, 21 octobre 2026, 121 Mo de tronçons).
   Charger la BD TOPO dans `public.<ville>_*` et router en PostGIS + Python : le Dijkstra « en
-  couches » (nœud, voie k, voie entamée) de `cartes/sorties/decoupe_toulouse/route.py` impose
+  couches » (nœud, voie k, voie entamée) de `cartes/sorties/decoupes/31555_toulouse/route.py` impose
   chaque voie dans l'ordre. Sans l'état « voie entamée », il sautait des voies entières (route de
   Saint-Simon sur 3,4 km à la place de cinq voies).
 - **Une autoroute à échangeur ne se route pas par son numéro seul** (rocade de Toulouse) : les
@@ -1184,7 +1195,7 @@ seul côté, c'est la rue.
 - **Un nom de résidence peut couvrir des immeubles aux noms trompeurs** : les immeubles
   « Napoléon, Lucien, Laetitia » de la BD TOPO sont aux Jardins de l'Empereur, pas dans la
   « résidence Napoléon » du décret. Le contour `zone_d_habitation` de la résidence sert de limite.
-- **Le routeur PostGIS par voie imposée** (`cartes/sorties/decoupe_ajaccio/route.py`) fait des
+- **Le routeur PostGIS par voie imposée** (`cartes/sorties/decoupes/2A004_ajaccio/route.py`) fait des
   épingles quand un point de passage n'est pas un nœud : le remplacer par le nœud le plus proche
   (sauf aux bouts et aux droites), puis `desboucle.py`.
 - **Une voie ferrée déposée peut survivre comme route sans nom** (Quimper, ligne de Pont-l'Abbé) :
@@ -1205,10 +1216,10 @@ seul côté, c'est la rue.
   chiffrés) que la transcription Wikipédia saute : lire Légifrance avant de router un
   « prolongement » ou une « ligne de N mètres ».
 - **Un décret-liste (1973) se trace par un Voronoi des voies listées** (Bastia : densifier à 8 m,
-  contours des lieux-dits, `cartes/sorties/decoupe_bastia/construit_1973.sh`), puis contrôle de
+  contours des lieux-dits, `cartes/sorties/decoupes/2B033_bastia/construit_1973.sh`), puis contrôle de
   population ; les contraintes d'un autre texte (2014, 1982) s'appliquent après.
 - **Les arrêtés de l'an X qui ÉNUMÈRENT rues et hameaux** (Dourdan, Avesnes, Le Quesnoy, 7 décembre
-  2026) se tracent pareil : `cartes/sorties/decoupe_anx/voronoi.sql` (graines N/S : voies BAN,
+  2026) se tracent pareil : `cartes/sorties/decoupes/lot_an-x/voronoi.sql` (graines N/S : voies BAN,
   tronçons, lieux-dits, bord communal étiqueté par le canton de la voisine), `vor_ligne.sql` (la
   frontière, plus longue composante), `vor_rendu.py` (image avec les logements). **Le bord comme
   graine** fait aboutir la ligne aux points triples (Avesnes, Le Quesnoy : 0 à 34 m) ; il laisse des
@@ -1508,7 +1519,7 @@ seul côté, c'est la rue.
   déjà posées pour la période d'annexion (`42218-3`, `-5`). Une ligne ancienne prolongée hors de la
   commune (A-B jusqu'au contour de 1855) se coupe là où elle touche la limite.
 - **Le routeur à voies imposées laisse des épingles aux points de passage** (Saint-Étienne, cinq
-  lignes) : `cartes/sorties/decoupe_saint_etienne/nettoie.py` retire les sommets où la ligne fait
+  lignes) : `cartes/sorties/decoupes/42218_saint-etienne/nettoie.py` retire les sommets où la ligne fait
   demi-tour (angle > 150°), puis `desboucle.py`. Une avenue en lacet (Benoît-Charvet, 312 m) se
   coupe par sa corde et se chiffre (0,58 ha).
 - **La base de population IRIS 2012 convertie en CSV** a deux lignes d'en-tête : la sixième
@@ -1541,14 +1552,14 @@ seul côté, c'est la rue.
   tracer chaque limite commune une seule fois (18 lignes pour dix cantons), puis réutiliser les
   mêmes WKT sous les `coupe_id` du régime suivant, sans les lignes devenues intérieures (le boulevard
   Schuman au Sud du Cens, la limite V / VI dans Nantes-XI). Le routeur en couches de Toulouse
-  (`decoupe_toulouse/route.py`) se copie tel quel en changeant le préfixe des tables. Les lignes déjà
+  (`decoupes/31555_toulouse/route.py`) se copie tel quel en changeant le préfixe des tables. Les lignes déjà
   posées pour le régime d'avant (Erdre, canal Saint-Félix, bras de la Madeleine) se reprennent en
   sous-lignes plutôt que de les retracer.
 - **Des tables `public.<ville>_*` d'un essai antérieur** : `ogr2ogr -nln` sur une table existante
   AJOUTE les lignes (Nantes : `nantes_voies` doublée). Lister `pg_tables` avant de charger, et
   prendre un préfixe à soi (`nt_`). Pour réparer : supprimer les `ogc_fid` au-delà du compte d'origine.
 - **Le WFS des bâtiments coupe les grosses réponses** (Nantes, `IncompleteRead` à 2,9 Mo) :
-  télécharger par tuiles (5 × 5) et dédoublonner par `cleabs` (`decoupe_nantes/batiments_tuiles.py`).
+  télécharger par tuiles (5 × 5) et dédoublonner par `cleabs` (`decoupes/44109_nantes/batiments_tuiles.py`).
 - **La population IRIS 2012 dépasse la légale 2011** (Nantes : +1,3 %) : corriger de ce rapport avant
   de lire un écart par canton.
 - **Un numéro de route nationale qu'aucune donnée ne porte** (Rezé, 4 novembre 2026 : la « RN 23 bis »
@@ -1627,7 +1638,7 @@ seul côté, c'est la rue.
   habitants. Une part qui ne touche aucune commune de son canton s'écrit en ligne fermée.
 
 - **L'OCR de Rondonneau t. 8 est déjà dans le dépôt** (Agen, 8 novembre 2026) :
-  `cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`. `tr -s ' ' < … | grep -n "sera divisée"`
+  `cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`. `tr -s ' ' < … | grep -n "sera divisée"`
   donne les villes partagées par les arrêtés de l'an X sans rien télécharger. Celui de Lot-et-Garonne
   (7 brumaire an X) borne Agen par des rues que le décret de 1973 recite (Pont-Long, Garonne,
   Cornières) : lire l'an X avec le texte de 1973 sous les yeux.
@@ -1662,7 +1673,7 @@ seul côté, c'est la rue.
 - **`pose_coupe.py` sans `--coupe-id` numérote les lignes `<insee>-1`, `-2`…** (Angers, 8 novembre
   2026) : sur une ville déjà découpée, il écraserait les lignes d'un autre régime de même numéro.
   Toujours un `--coupe-id` par ligne (`49007-1985-riv`), et un script de passes
-  (`decoupe_angers/passes.sh`) qui sert à blanc puis avec `--ecrire`.
+  (`decoupes/49007_angers/passes.sh`) qui sert à blanc puis avec `--ecrire`.
 - **Un décret « sur plan » (1964) se lit par le décret suivant qui renomme sans redécrire** (Angers :
   « le canton d'Angers-Est prend le nom d'Angers-III ») : les limites de III, décrites par ses voisins
   en 1973, sont celles de l'Est de 1964.
@@ -1728,7 +1739,7 @@ seul côté, c'est la rue.
   (82-32, qui ne crée que Reims-IX) ; c'est 85-147 du 31 janvier 1985. Lire le décret avant de
   dater, et chercher le numéro dans `TABLE_ANALYTIQUE_JORF_<année>` quand la date ne donne rien.
 - **Les étiquettes de `rendu_sans_ihm` ne s'affichent pas sur des voies multi-parties** : pour
-  reconstituer l'ordre d'un texte, `cartes/sorties/decoupe_chalons/carte_num.py` (matplotlib du python
+  reconstituer l'ordre d'un texte, `cartes/sorties/decoupes/51108_chalons-en-champagne/carte_num.py` (matplotlib du python
   système) dessine les voies citées numérotées, la voirie en gris et des couches SQL en vert
   (`carte_num.py sortie.png liste.txt extra.sql xmin,xmax,ymin,ymax`, liste `n|nom BAN`).
 - **Deux limites de 1985 qui partagent une voie** (Châlons : le boulevard Léon-Blum, limite II / III
@@ -1736,7 +1747,7 @@ seul côté, c'est la rue.
   (`ST_LineLocatePoint` du dernier point à moins de 1,5 m), sinon une lanière sans surface.
 - **Logements contre population, encore** : à Châlons les logements BD TOPO donnaient 34,5 % au canton
   du centre contre 27,4 % légal ; la population IRIS 2012 répartie au prorata des logements, 28,4 %.
-  Pour une ville COG, `infra-population-2012.zip` est dans `cartes/sorties/decoupe_romans/insee/`.
+  Pour une ville COG, `infra-population-2012.zip` est dans `cartes/sorties/decoupes/26281_romans-sur-isere/insee/`.
 - **Un texte « côté par côté »** (Épernay, décret 73-665 : « rue Comte-de-Lambertye côté Nord, rue de
   l'Hôpital côté Ouest, rue Comte-de-Lambertye côté Sud… ») décrit un périmètre de maisons, avec des
   allers-retours d'une largeur de rue. Ramené aux axes, l'aller-retour disparaît ; ne pas chercher
@@ -1770,7 +1781,7 @@ seul côté, c'est la rue.
   Camille) : chercher si une limite d'IRIS suit le reste du texte (ici le boulevard Henri-Dunant et le
   contour du groupe scolaire, 669 m sur 1 073) et la prendre ; la population le confirme (Nord-Est 4 559
   par la rue voisine, 3 460 par l'IRIS, 3 066 légaux).
-- **Population par morceau avant d'écrire** : `cartes/sorties/decoupe_saintdizier/pop_morceaux.sql`
+- **Population par morceau avant d'écrire** : `cartes/sorties/decoupes/52448_saint-dizier/pop_morceaux.sql`
   (`-v lignes="l1#l2#…"`) découpe comme `pose_coupe` (`raccorde_ligne`, calage, `ST_Polygonize`) et rend
   hectares, logements et population IRIS 2012 de chaque morceau ; tables `public.<ville>_bat`, `_iris`, `_pop`.
 - **« À l'est de la rivière et au sud du ruisseau »** (Château-Gontier, 84-1233) : situer chaque élément
@@ -1830,12 +1841,12 @@ seul côté, c'est la rue.
   comparer rue par rue avec les noms de l'époque (rue Saint-Léger = Maréchal-Joffre, rue de la Préfecture =
   Verdun, avenue de Cambolle = Foch). Sans écart visible, ne pas retoucher la géométrie : citer le plan dans la
   note et étendre la PÉRIODE si le plan la dit plus longue que le texte (ici 1815 au lieu de 1870,
-  `--date-test 1850-06-01`). Copier le plan dans `decoupe_<ville>/`.
+  `--date-test 1850-06-01`). Copier le plan dans le dossier de la ville (`cartes/sorties/decoupes/<insee>_<nom>/`).
 - **Des limites de sections cadastrales dans un décret de 1982** (Clermont-Ferrand, 30 novembre 2026 : « limites des
   sections cadastrales MW-MY, MT-MS… ») : le Parcellaire Express garde souvent les lettres de 1982 (WFS
   `CADASTRALPARCELS.PARCELLAIRE_EXPRESS:feuille`, `cql="code_insee='…'"`, union par `section`). La limite d'une paire =
   `ST_Intersection(ST_Boundary(a), ST_Buffer(b, 0.5))`. Pour enchaîner plusieurs paires, les mettre bout à bout dans
-  l'ordre en orientant chacune (`decoupe_clermont/trace_clermont.py`, `sec()`) : un `ST_LineMerge` de leur union se casse
+  l'ordre en orientant chacune (`decoupes/63113_clermont-ferrand/trace_clermont.py`, `sec()`) : un `ST_LineMerge` de leur union se casse
   en plusieurs composantes et une sous-chaîne n'en garde qu'une (416 m au lieu de 1 145).
 - **Un plan des archives « découpage cantonal » tranche les incohérences du décret** (Clermont, plan AM 1930 W 7) :
   « la limite MR-MO » du texte séparait deux sections du même canton (la limite réelle passe au nord de MR) ; la
@@ -1924,8 +1935,8 @@ seul côté, c'est la rue.
   la population (II 51,3 % contre 52,5 %), la question posée dans le compte rendu. Une rue du texte
   qui finit en cul-de-sac (rue de l'Usine, arrêtée au canal) laisse un bout pendant que `98`
   raccorde : un troisième morceau de 10 ha ; la sortir de la ligne et le dire.
-- **`carte_num.py` (decoupe_chalons) rétrécit la carte quand une étiquette tombe hors du cadre**
-  (`tight_layout`) : la version de `decoupe_moissac/` passe `clip_on=True` aux textes, fixe l'aspect
+- **`carte_num.py` (decoupes/51108_chalons-en-champagne) rétrécit la carte quand une étiquette tombe hors du cadre**
+  (`tight_layout`) : la version de `decoupes/82112_moissac/` passe `clip_on=True` aux textes, fixe l'aspect
   avant les limites et dessine en noir les couches SQL étiquetées `LIGNE`.
 - **Une requête sur `coupe_ville_ancre` pendant que `98` tourne sous `appliquer`** attend le verrou
   (onze minutes, 4 décembre 2026) : regarder `pg_stat_activity` avant, et `pg_cancel_backend` sa propre
@@ -1935,10 +1946,10 @@ seul côté, c'est la rue.
   (WMS `https://data.geopf.fr/wms-r/wms`, couche `ORTHOIMAGERY.ORTHOPHOTOS.1950-1965`). Demander une
   PETITE emprise (1 km) en 2 000 px pour avoir 0,5 m/px : à 2 m/px, une première saisie était
   30 m à côté des rails, sur une allée d'arbres parallèle. Prendre le milieu du faisceau et dire
-  l'incertitude (10 à 25 m). Script de grille : `cartes/sorties/decoupe_lens/gridz.py`.
+  l'incertitude (10 à 25 m). Script de grille : `cartes/sorties/decoupes/62498_lens/gridz.py`.
 - **Les populations légales par fraction tranchent une bande que le texte et les IRIS se
   disputent** : le PDF INSEE `dep<NN>.pdf` (2011, lien `insee.fr/fr/statistiques/fichier/2119747/`)
-  donne la population de chaque fraction ; les IRIS 2012 (`decoupe_romans/insee/infra-population-2012.zip`,
+  donne la population de chaque fraction ; les IRIS 2012 (`decoupes/26281_romans-sur-isere/insee/infra-population-2012.zip`,
   converti par `soffice --convert-to csv`) se somment par groupe de noms. Comparer à proportion
   (les totaux diffèrent d'un an) : à Lens, 1 400 habitants de trop dans le groupe Nord-Ouest = la
   bande entre la plate-forme et la route de Béthune, que le texte met au Nord-Est.
@@ -1991,7 +2002,7 @@ seul côté, c'est la rue.
   `--ancres-datees`. Inversement, quand les ancres non datées d'un autre régime tombent déjà dans le bon morceau
   (Belfort 1967 : les points de 1982 conviennent), ne PAS dater la passe, qui les retirerait.
 - **Le routeur de Marseille vaut pour toute ville** (Poitiers, 15 décembre 2026) : copier
-  `decoupe_marseille/cantons/route.py` et `prep.py` dans le dossier de la ville, remplacer `13055` par l'INSEE et
+  `decoupes/13055_marseille/cantons/route.py` et `prep.py` dans le dossier de la ville, remplacer `13055` par l'INSEE et
   le chemin `ICI`, lancer `prep.py` (voirie compactée en `voirie.pkl`). Python : `~/miniforge3/envs/histgis/bin/python`
   (shapely 2.1, psycopg2). `trace_mixte` s'était égaré sur six des onze limites de Poitiers. Le routeur a tout tracé
   en un passage, conforme au premier essai. Les tronçons
@@ -2002,7 +2013,7 @@ seul côté, c'est la rue.
   ligne la rejoint, sinon un morceau sans ancre reste isolé (premier essai à cinq morceaux).
 - **L'an X de Rondonneau redonne souvent le texte de Gaudillère** (Vienne, 16 décembre 2026 : l'arrêté du
   9 brumaire an X récite la limite de la ligne `38544-1`, posée seulement depuis 1815). Avant de tracer une ville
-  partielle dont le trou commence en 1801, `grep -n "<Ville>" cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`
+  partielle dont le trou commence en 1801, `grep -n "<Ville>" cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`
   et comparer au texte déjà posé : si c'est le même, étendre la ligne à la date de l'arrêté plutôt que d'en tracer une
   autre. Le partage de Laval (la Mayenne) et le cœur de Poitiers se sont trouvés de la même façon.
 - **Les noms des parties de l'an X peuvent contredire les points cardinaux** (Montauban, arrêté du 13 brumaire an X :
@@ -2031,7 +2042,7 @@ seul côté, c'est la rue.
   le Bas-de-Loyasse. Construire les paires (`ST_Intersection(ST_Boundary(a), ST_Buffer(b, 0.5))` sur l'union des
   IRIS par `code_insee`), fusionner les rivières par `ST_LineMerge(ST_Union(ST_SnapToGrid(…, 1)))` après avoir jeté
   les bouts de moins de 5 m (des pointes d'1 m aux nœuds empêchent la fusion), et ne tracer que le reste. Dix lignes,
-  conformes au premier essai. Tables `public.ly_*`, outils dans `cartes/sorties/decoupe_lyon/`.
+  conformes au premier essai. Tables `public.ly_*`, outils dans `cartes/sorties/decoupes/69123_lyon/`.
 - **Le plan fixe le bout d'une « voie ferrée » sans repère** (Lyon 1914, E-F) : le plus court chemin depuis le
   cours Lafayette partait vers Villeurbanne, puis vers Saint-Fons ; le plan de Gaudillère met F sur le Rhône, en face
   du 1er canton : c'est la ligne de Perrache. Regarder le plan avant de choisir l'arrivée.

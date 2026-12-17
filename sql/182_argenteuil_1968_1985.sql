@@ -22,7 +22,7 @@
 -- AVANT : l'atome 1196 sans canton du 1964-03-08 au 1985-03-10.
 -- APRÈS : `1196#9502`, `#9501`, `#9504` (créée par `181`) du 1968-01-01 au
 -- 1985-03-10, et leurs noms. 1964-1968 reste vide : le régime n'est pas tracé
--- (`cartes/sorties/decoupe_argenteuil/ETAT.md`).
+-- (`cartes/sorties/decoupes/95018_argenteuil/ETAT.md`).
 -- Ancres datées dans `coupes_ville_ancres.csv` ; celles de 1985 (9501, 9502,
 -- 9536), sans date jusqu'ici, sont datées 1985-2013 pour ne pas tomber dans
 -- les morceaux de 1968-1985.

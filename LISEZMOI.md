@@ -78,7 +78,8 @@ projet_carte/                              28 Go au 16 décembre 2026
 ├─ cartes/               découpe des villes, export et page web
 │  ├─ coupes_ville*.csv  les lignes de coupe (cantons, circonscriptions, ancres)
 │  ├─ web/               la carte interactive ; donnees/ (7,4 Go) régénérable, hors git
-│  └─ sorties/           7,4 Go hors git : voirie/ (4,6 Go) et 245 dossiers decoupe_* (2,8 Go)
+│  └─ sorties/           6,2 Go hors git : voirie/ (4,6 Go), decoupes/<insee>_<nom>/ (241 villes, 1,6 Go),
+│                        _divers/ (journaux et files d'écriture ponctuels)
 ├─ docs/                 glossaire, modèle de données, reconstruction, notes thématiques
 │  ├─ journal/           journal août-novembre 2026, récits sortis d'ETAT.md
 │  ├─ gaudillere/        Marseille : protocole de géoréférencement, cantons
@@ -138,7 +139,7 @@ découpe en cours.
 | | poids | ce que c'est | ce qui casse si on l'ôte |
 |---|---|---|---|
 | `sources/JORF/tables/` | 4,4 Go | les 50 tables annuelles du JO en PDF | rien : leur texte est dans `jorf_txt/` ; seul `cantons/tables_jo.py` (refaire le texte) les lit |
-| `cartes/sorties/decoupe_*` d'avant décembre | 2,2 Go | dossiers de travail des villes écrites (PNG de contrôle, WKT, scripts) | rien : les lignes sont dans `cartes/coupes_ville*.csv` ; quelques scripts y sont cités en exemple par `SKILL.md` |
+| `cartes/sorties/decoupes/` | 1,6 Go | dossiers de travail des villes (PNG de contrôle, WKT, scripts), un par commune, nommés `<insee>_<nom>` depuis le 17 décembre 2026 | rien : les lignes sont dans `cartes/coupes_ville*.csv` ; quelques scripts y sont cités en exemple par `SKILL.md` ; garder les villes en cours |
 | `sources/rp1968/` | 680 Mo | fascicules de 1968, dépouillés | rejouer l'extraction de `cog1968/` |
 | `sources/archives_municipales/`, `rp1954/`, volumes Gallica isolés | ~0,7 Go | pièces lues, aucun script ne les ouvre | rien |
 | `sources/JORF/*.pdf` (hors tables) | 3,6 Go | numéros du JO lus | refaire les `_col.txt` (`cantons/jorf_colonnes.py`) ou relire un décret |

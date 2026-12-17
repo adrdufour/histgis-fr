@@ -118,7 +118,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   oppose une vérification anti-robot : **page à ouvrir par Adrien**. Absent des volumes de Rondonneau
   sur archive.org (t. 8, `bub_gb_A25OAAAAYAAJ`, et deux autres cherchés).
 - **13 décembre 2026 (soir) : ligne Nord / Sud tracée de 1801 à 1982** (`13001-1801-nord-sud`) sur la
-  page de l'arrêté fournie par Adrien (`cartes/sorties/decoupe_aixp_1801/sources/`) : route d'Antibes,
+  page de l'arrêté fournie par Adrien (`cartes/sorties/decoupes/13001_aix-en-provence/1801/sources/`) : route d'Antibes,
   rues de la ville d'Orbitelle au boulevard, route d'Avignon. Nord 7 398,8 ha, Sud 11 358,6 ha ; bout
   est au point triple Le Tholonet / Meyreuil. Les ancres non datées de `320#1301` et `#1302` (celles de
   1982-2013) sont désormais datées 1982-03-14 → 2013-01-01. Rien à inscrire.
@@ -166,7 +166,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 7. Le régime 1973-1982 n'est ni en base ni tracé
 
 - **Inscrit par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : quatre fractions 0805/0815/0832/0833 de 1973 à 1982 (décret 73-715) ; communes rurales remises au décret (Damouzy, Houldizy à 0832 ; La Francheville et les sept communes rangées sous 0837 Villers-Semeuse, qui ne naît qu'en 1982, à 0833) ; La Grandville, sans canton, posée à 0833. AUCUNE LIGNE 1973-1982 (voir alertes).
-- **Lignes 1973-1982 écrites (16 novembre 2026)** : `08105-1973-co-est` (Mézières-Centre-Ouest / Mézières-Est, décret 73-715 : voie ferrée du pont du Theux, rues Anatole-France, Jean-Moulin, Marceau, avenue Carnot, rues des Haybions et Pierre-Brossolette, droite vers Prix), 1973-09-23 → 1982-03-14 ; `08105-1`, `-2`, `-5` (limites de Charleville-Centre et de La Houillère, même décret, inchangées en 1982) avancées au 1973-09-23. Ancres non datées du régime 1982, chacune dans son morceau. Fichiers : `cartes/sorties/decoupe_charleville73/`.
+- **Lignes 1973-1982 écrites (16 novembre 2026)** : `08105-1973-co-est` (Mézières-Centre-Ouest / Mézières-Est, décret 73-715 : voie ferrée du pont du Theux, rues Anatole-France, Jean-Moulin, Marceau, avenue Carnot, rues des Haybions et Pierre-Brossolette, droite vers Prix), 1973-09-23 → 1982-03-14 ; `08105-1`, `-2`, `-5` (limites de Charleville-Centre et de La Houillère, même décret, inchangées en 1982) avancées au 1973-09-23. Ancres non datées du régime 1982, chacune dans son morceau. Fichiers : `cartes/sorties/decoupes/08105_charleville-mezieres/`.
 
 - **Source** : décret n° 73-715 du 23 juillet 1973 (JO du 25 juillet 1973) : Charleville-La
   Houillère, Mézières-Centre-Ouest… (`cantons/communes_coupees_1973_1984.csv`).
@@ -911,7 +911,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   `jorf_txt/JORF_19730804_180_col.txt` l. 3267-3310 ; décret du 23 janvier 1985, JO du 24 janvier,
   `jorf_txt/JORF_19850124_20_col.txt` l. 1389-1407). Lignes `73065-1973-nord-sud`, `-sud-so`,
   `-nord-so` (1973-09-23 → 1985-03-10) et `73065-1985-est-sud`, `-sud-so`, `-so-nord-est`,
-  `-nord-est` (1985-03-10 → 2013-01-01), fichiers dans `cartes/sorties/decoupe_chambery/`.
+  `-nord-est` (1985-03-10 → 2013-01-01), fichiers dans `cartes/sorties/decoupes/73065_chambery/`.
   **Reste à inscrire** : Chambéry-Sud-Ouest (`7760#7331`) du **1973-09-23 au 1985-03-10** (la base
   ne l'a qu'à partir de 1985), avec les communes que le décret de 1973 lui donne s'il y en a. Son
   ancre est déjà posée, datée 1973-1985 : `7760#7331=POINT(925800 6501600)`. D'ici là, le morceau
@@ -952,7 +952,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   refaire par une capture zoomée sur Saumur et les îles, ou en demandant l'image en haute
   définition. Journal du 12 décembre.
 - **13 décembre 2026 : tracé de 1801 à 1963** sur l'arrêté du 27 brumaire an X (Rondonneau,
-  t. 8, p. 584-585, image lue ; `cartes/sorties/decoupe_saumur/sources/`) : Nord-Est = « les maisons
+  t. 8, p. 584-585, image lue ; `cartes/sorties/decoupes/49328_saumur/sources/`) : Nord-Est = « les maisons
   situées sur la droite, en allant du pont de la Croix-Verte au chemin qui conduit à Vernantes »,
   Nord-Ouest = l'île Poumau, les ponts et la gauche du même chemin. Lignes `49328-1801-loire` (rive
   sud des bras, comme `49328-1`) et `49328-1801-croix-verte` (rue de Rouen, axe du pont, bras nord),
@@ -1084,7 +1084,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   11 décembre en réponse à la demande du 29 novembre (recherche « limites cantons » dans
   archives.toulon.fr). Le catalogue confirme qu'il s'agit des planches parcellaires des terrains acquis
   par l'État, classées par canton : rien de plus que le 12 décembre.
-- **1973-2013 tracé le 13 décembre 2026** (`cartes/sorties/decoupe_toulon73/`) : décret 73-771 du 2 août
+- **1973-2013 tracé le 13 décembre 2026** (`cartes/sorties/decoupes/83137_toulon/1973/`) : décret 73-771 du 2 août
   1973 (JO du 4 août, `jorf_txt/JORF_19730804_180_col.txt` l. 3395-3480), Toulon-I à IX ; douze lignes
   `83137-1973-A` à `-K` et `-R` (voie ferrée), ancres datées 1973-09-23 → 2013-01-01 sur `37812#8327` (I) à
   `#8335` (IX). **À inscrire** : la base n'a les neuf fractions qu'à partir du 15 mars 1998 ; de 1973 à 1998
@@ -1133,7 +1133,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 - **Inscrit par `sql/114_villes_lot_2.sql` (13 octobre 2026)** : Nord et Sud de 1941 à 1968, les quatre fractions de 1982 à 1992. Reste : rien.
 - **16 novembre 2026 : plan de 1889 fourni par Adrien** (Quettier, annoté d'après les almanachs des AD de l'Eure,
-  `cartes/sorties/decoupe_evreux/plan_quettier_1889_annote.jpg`) : il suit les mêmes rues que `27229-1`. La ligne
+  `cartes/sorties/decoupes/27229_evreux/plan_quettier_1889_annote.jpg`) : il suit les mêmes rues que `27229-1`. La ligne
   vaut désormais de 1815 (début des fractions en base) à 2013. Rien à inscrire en base.
   Ce qui suit est l'entrée d'avant l'inscription.
 
@@ -1203,7 +1203,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   Saint-Jean, Saint-Loup, L'Union) ; les noms Toulouse-I à IV dès 1973.
 - **Tracé (écrit le 21 octobre 2026)** : `31555-1973-G`, `-AB`, `-CD` (lignes de Gaudillère
   reprises) et `-L1` à `-L12`, 1973-09-23 → 2013-01-01 ; ancres datées (points dans
-  `cartes/sorties/decoupe_toulouse/commande.sh`), qui joueront quand les appartenances 1973-1998
+  `cartes/sorties/decoupes/31555_toulouse/commande.sh`), qui joueront quand les appartenances 1973-1998
   seront inscrites. CONFORME au 2000-01-01 (15 morceaux) et au 1980-01-01 (`--morceaux 15`).
 ---
 
@@ -1258,7 +1258,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   régime, écrites le 28 octobre 2026 : Centre POINT(525800 6701900), Nord / Nord-Est
   POINT(527500 6704500), Nord-Ouest POINT(525300 6705500), Ouest POINT(524000 6700500), Sud
   POINT(525500 6700300), Est POINT(526800 6700900), Val-du-Cher POINT(526500 6698500).
-  Fichiers : `cartes/sorties/decoupe_tours_1973/`.
+  Fichiers : `cartes/sorties/decoupes/37261_tours/`.
 ---
 
 ## Avignon (84007)
@@ -1482,7 +1482,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     réunis, seize arrondissements) ne commence plus qu'au 2004-03-21.
 - **Inscrit par `sql/196` (13 décembre 2026)**, sur le texte du décret n° 2003-156 du 27 février
   2003 (JO du 28 février, JORFTEXT000000418871) transmis par Adrien (copie :
-  `cartes/sorties/decoupe_marseille/cantons/decret_2003_156.txt`) : vingt-cinq unités provisoires
+  `cartes/sorties/decoupes/13055_marseille/cantons/decret_2003_156.txt`) : vingt-cinq unités provisoires
   `C13-Marseille-<nom>` (Belsunce, Notre-Dame-du-Mont, …, Vauban) et leurs fractions
   `21387#04-<code>`, où `<code>` est le numéro INSEE du canton dans le département (13 =
   Belsunce, 57 = Notre-Dame-Limite : populations légales 2011, `dep13`), 2004-03-21 – 2013-01-01 ;
@@ -1490,7 +1490,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 - **Lignes** : `13055-73-*` (22), `13055-82-*` (29) et `13055-04-*` (57 : les 33 limites
   d'arrondissement IRIS, que le décret de 2003 prend pour limites puisqu'il définit chaque canton
   par arrondissement, et 24 lignes de partage) dans `coupes_ville.csv`, ancres datées. Sources et
-  scripts : `cartes/sorties/decoupe_marseille/cantons/` (`t73.py`, `t82.py`, `t04.py`, notes).
+  scripts : `cartes/sorties/decoupes/13055_marseille/cantons/` (`t73.py`, `t82.py`, `t04.py`, notes).
 - **Contrôle de 2004 par la population** (populations légales 2011 par canton, INSEE, contre la
   population IRIS 2012 répartie au prorata des logements BD TOPO) : vingt-quatre cantons sur vingt-cinq à ±6 %,
   dont quinze à ±2 %. Il a fait retrouver la « traverse Fonvert » (traverse Fontvert de la BD
@@ -1671,7 +1671,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   Saint-Priest-en-Jarez ; Nord-Ouest-I = Villars ; Nord-Ouest-II = Saint-Genest-Lerpt,
   Roche-la-Molière et l'ancienne commune de Saint-Victor-sur-Loire ; Sud-Est-I = l'ancienne commune
   de Rochetaillée ; Nord-Est-I = l'ancienne Terrenoire. Aucun texte ne retouche la ville avant 2015.
-  Populations légales 2011 par fraction : INSEE 2119747, `cartes/sorties/decoupe_roanne/dep42.pdf`.
+  Populations légales 2011 par fraction : INSEE 2119747, `cartes/sorties/decoupes/42187_roanne/dep42.pdf`.
 - **Base** :
   - du 1973-09-23 au 1985-03-10, seulement `31635#4219` à `#4222`, sous leurs noms de 1860
     (Nord-Est, Sud-Est, Nord-Ouest, Sud-Ouest) ; 4219 porte Saint-Jean-Bonnefonds (Nord-Est-II
@@ -1692,7 +1692,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   4236 `POINT(810000 6481500)`, 4237 `POINT(809800 6482600)`, 4238 `POINT(807000 6482000)`,
   4239 `POINT(808000 6480500)`. De 1973 à 1985, `carte_coupe_ville` tire les quatre fractions de la
   base sur les morceaux de NE-I, NE-II, NO-I et NO-II (4222 avec Saint-Victor), et les cinq morceaux
-  du sud restent vides. Fichiers : `cartes/sorties/decoupe_saint_etienne/`.
+  du sud restent vides. Fichiers : `cartes/sorties/decoupes/42218_saint-etienne/`.
 - **Constaté en passant** : la recette de `98` juge la ville au 1857-01-01, où la base a quatre
   fractions sous `C42-Saint-Étienne-Est` et `-Ouest` (1815-1863) mais aucune ancre (les ancres de
   42218-1 et -2 commencent en 1860) : « LIGNE QUI NE FERME PAS », 0 morceau. Antérieur au 3 novembre.
@@ -1738,7 +1738,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     appartenance : à vérifier.
 - **Tracé (24 octobre 2026)** : `35238-1973-*` (17 lignes, 1973-09-23 → 1982-03-14,
   `--morceaux 10`) et `35238-1982-*` (18 lignes, 1982-03-14 → 2013-01-01) ; ancres datées dans
-  `cartes/sorties/decoupe_rennes/COMMANDES.sh`.
+  `cartes/sorties/decoupes/35238_rennes/COMMANDES.sh`.
 ---
 
 ## Béziers (34032)
@@ -1769,7 +1769,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 - **Tracé (24 octobre 2026)** : `34032-1973-I`, `-II-III`, `-III-IV`, `-II-IV` (1973-09-23 →
   1985-03-10, `--morceaux 4`) et `34032-1985-*` (1985-03-10 → 2013-01-01) ; ancres datées
   3404 POINT(718091 6249702), 3405 POINT(722094 6251772), 3438 POINT(714500 6250500),
-  3439 POINT(717500 6246500). Sources et scripts : `cartes/sorties/decoupe_beziers/`.
+  3439 POINT(717500 6246500). Sources et scripts : `cartes/sorties/decoupes/34032_beziers/`.
 ---
 
 ## Montpellier (34172)
@@ -1804,7 +1804,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   - `unit_version` des unités 3440 à 3449 ne commence qu'en 1999.
 - **Tracé (24 octobre 2026)** : `34172-1973-*` (12 lignes, 1973-09-23 → 1985-03-10,
   `--morceaux 10`) et `34172-1985-*` (18 lignes, 1985-03-10 → 2013-01-01) ; ancres datées dans
-  `cartes/sorties/decoupe_montpellier/cmd_1973.sh` et `cmd_1985.sh`.
+  `cartes/sorties/decoupes/34172_montpellier/cmd_1973.sh` et `cmd_1985.sh`.
 ---
 
 ## Sarcelles (95585)
@@ -1992,7 +1992,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   Bouillargues et Rodilhan n'ont rien de 1973 à 1992.
 - **Tracé** : `30189-3`/`-4` (1880-1973, HYPOTHESE, source `main` : la loi du 13 mars 1880 n'a pas
   été lue ; limite 1/3 prise sur I/IV + IV/V de 1973), `-5` à `-8` (1973-1982, `--morceaux 5`),
-  `-9` à `-14` (1982-2013). Lignes, notes, commandes : `cartes/sorties/decoupe_nimes/`.
+  `-9` à `-14` (1982-2013). Lignes, notes, commandes : `cartes/sorties/decoupes/30189_nimes/`.
 - **Les deux « à vérifier » de 1801** : le sud au-delà du Vistre est à Nîmes-V en 1973 (ancien
   1er) et à La Vistrenque en 1982 ; le lobe du Mont Duplan (Rangueil, Crucimèle, Bonfa, Rostand,
   Vincent-Faïta) est récité tel quel par IV en 1973 et en 1982.
@@ -2390,9 +2390,9 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     `jorf_txt/JORF_19850201_27_col.txt`), art. 1er et 2 : nouvelles limites de Nice-I, II, III ;
     l'est de l'avenue Sainte-Marguerite passe de Nice-XIV à Nice-X ;
   - décret du 19 janvier 1955 (JO du 21 janvier 1955, p. 807) : six cantons — **LU le 6 décembre
-    2026** (PDF déposé par Adrien), texte dans `cartes/sorties/decoupe_nice/decret_1955_01_19_jo_p807.txt` ;
+    2026** (PDF déposé par Adrien), texte dans `cartes/sorties/decoupes/06088_nice/decret_1955_01_19_jo_p807.txt` ;
     loi du 7 février 1919 (JO du 9 février 1919, Gallica `bpt6k6361179m`, vue 4) — **LUE le 6 décembre
-    2026** sur l'image, `cartes/sorties/decoupe_nice/loi_1919_02_07_jo.txt` ; décret impérial
+    2026** sur l'image, `cartes/sorties/decoupes/06088_nice/loi_1919_02_07_jo.txt` ; décret impérial
     n° 8364 du 24 octobre 1860 (Bulletin des lois, 11e série, t. XVI, p. 960) — non lu.
 - **Base** :
   - aucune fraction de Nice n'a de canton du 1973-09-23 au 1998-03-15 ; rien non plus de 1941 à
@@ -2459,7 +2459,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   (lue le 6 décembre 2026) dit « les deux cantons actuels de Nice Est et de Nice Ouest » et donne
   La Trinité-Victor à la justice de paix Est en 1919 : ce qui ne dit rien de 1860, mais rend
   vraisemblable une Trinité à l'Ouest avant 1919, comme la base.
-- **Tracé, non écrit** : `cartes/sorties/decoupe_nice/wkt/paillon_1860.wkt` (paillon_bas +
+- **Tracé, non écrit** : `cartes/sorties/decoupes/06088_nice/wkt/paillon_1860.wkt` (paillon_bas +
   paillon de 1919, 5 989 m), commande `cmd_1860.sh`, note `notes/1860_paillon.txt` ;
   conforme à blanc au 1900-06-01 (Est 926 ha, Ouest 6 454 ha).
 
@@ -2533,7 +2533,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Nord 987 habitants, Sud 7 426, soit 11,7 % ; logements BD TOPO au Nord : 17,1 % pour A, 22,2 %
   pour la ligne écrite), mais donne au Sud dix fois la « vingtaine de maisons » de Galeron. La
   ville close a été rebâtie après 1944 : aucun des deux contrôles n'est décisif. Géométrie de A
-  gardée dans `cartes/sorties/decoupe_falaise/hypA.wkt`.
+  gardée dans `cartes/sorties/decoupes/14258_falaise/hypA.wkt`.
 - **Déductions à confirmer** : la borne est de la Frenaye (le texte dit « près de quatorze
   hectares », le parc BD TOPO en fait 21,6 : 7 ha d'incertitude ; la Ferme de la Vallée reste au
   Sud) ; l'Ante sur 760 m jusqu'au bord ; la validité de la limite de 1826 jusqu'en 2013 (aucun
@@ -2599,7 +2599,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Tronquières » sans « jusqu'à la limite de la commune » ; la ligne est prolongée dans l'axe sur
   1 306 m. L'autre lecture (arrêt au bout de l'avenue, raccord de 289 m vers l'est) donnerait
   37,9 ha de plus au II, sans habitation ; sa géométrie est dans
-  `cartes/sorties/decoupe_aurillac/15014-6_variante_texte.wkt`. Seul le plan annexé au décret
+  `cartes/sorties/decoupes/15014_aurillac/15014-6_variante_texte.wkt`. Seul le plan annexé au décret
   82-51 trancherait. À confirmer aussi : la rue de Marmiesse de 1973 prolongée par le chemin du
   Bousquet (993 m) ; le « chemin du cimetière » pris sur la D453 ; la place Malhard et le
   Palais-de-Justice de 1801, si quelqu'un sait où ils étaient.
@@ -2635,7 +2635,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **À part** : pour le décret n° 2014-149 (Saint-Flour-1 et -2, 2015), Légifrance met
   Saint-Flour-1 « à l'ouest » de la ligne et Wikipédia « à l'est » : à corriger d'un côté ou de
   l'autre. Sa ligne, tracée pour comparaison, diffère de la limite IRIS de 81 ha
-  (`cartes/sorties/decoupe_saintflour/h2014.wkt`).
+  (`cartes/sorties/decoupes/15187_saint-flour/h2014.wkt`).
 
 ## Angoulême (16015)
 
@@ -2643,7 +2643,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Inscrit par `sql/109_ville_angouleme.sql`** : `853#1602` et `853#1603` sur 1941 → 1982-03-14 (l'atome entier quitte 1603 en 1968-1973) ; noms Angoulême-Ville-I et -Ville-II de 1973 à 1982, Angoulême-Est (1602), -Nord (1603) et -Ouest (1634) dès le 1982-03-14. La ligne `16015-1` (1876-1982) se tire maintenant jusqu'en 1982.
 - **Régime de 1982 tracé le même jour** (décret n° 82-25, `jorf_txt/JORF_19820116_13_col.txt`, l. 938-990), ancres datées 1982-03-14 → 2013 : `16015-2` Nord / Ouest (la Charente, son bras sud jusqu'au pont de Saint-Cybard, avenue de Cognac, rues Léonard-Jarraud et de la Corderie), `16015-3` Ouest / Est (rues de Montmoreau, de la Quintinie, de Clérac à Sillac, Pierre-Grenet, voie de l'Europe, puis une droite de 916 m jusqu'au carrefour du boulevard de Bigorre et de la rue du Petit-Montbron, et 133 m jusqu'au bord), `16015-4` Nord / Est (avenue Gambetta, boulevards de la République, René-Chabasse, Liédot, Chanzy). Ouest 1 038,8 ha, `#1634` POINT(476911 6509218) ; Est 648,4 ha, `#1602` POINT(479300 6508700) ; Nord 483,8 ha, `#1603` POINT(479658 6510400). Populations estimées 15 371, 12 666 et 13 973 pour 14 917, 12 869 et 13 990 à l'INSEE (fractions cantonales, 2011).
-- **Reste** : (a) « le prolongement de la rue Pierre-Grenet jusqu'à la limite » est lu par le décret n° 2014-195 du 20 février 2014 (Légifrance, JORFTEXT000028638343, art. 2 : « ligne droite dans le prolongement de la rue Pierre-Grenet jusqu'à l'intersection du boulevard de Bigorre et de la rue du Petit-Montbron, chemin des Eaux-Claires au pont Valto ») : un texte d'un autre régime, qui diffère en amont ; les deux autres lectures (droite dans l'axe de la rue, 34 ha vides de moins à l'Ouest ; voie de l'Europe vers le sud, `cartes/sorties/decoupe_angouleme/B_sud.wkt`, 58 ha de plus et 700 habitants d'écart avec l'INSEE) sont dans la note ; le plan annexé au décret de 1982 trancherait ; (b) « l'Anguienne depuis son embouchure jusqu'au pont de Saint-Cybard » prise pour le bras sud de la Charente ; (c) **1815-1876 reste sans coupe** : il faut le texte d'avant 1876 (arrêté de l'an X, décret du 16 mai 1863 « Fix. limites Angoulême-1 et 2 », ou Gaudillère) ; (d) le sens de la Charente et l'attribution 1er / 2e de la ligne `16015-1`, toujours déduits.
+- **Reste** : (a) « le prolongement de la rue Pierre-Grenet jusqu'à la limite » est lu par le décret n° 2014-195 du 20 février 2014 (Légifrance, JORFTEXT000028638343, art. 2 : « ligne droite dans le prolongement de la rue Pierre-Grenet jusqu'à l'intersection du boulevard de Bigorre et de la rue du Petit-Montbron, chemin des Eaux-Claires au pont Valto ») : un texte d'un autre régime, qui diffère en amont ; les deux autres lectures (droite dans l'axe de la rue, 34 ha vides de moins à l'Ouest ; voie de l'Europe vers le sud, `cartes/sorties/decoupes/16015_angouleme/B_sud.wkt`, 58 ha de plus et 700 habitants d'écart avec l'INSEE) sont dans la note ; le plan annexé au décret de 1982 trancherait ; (b) « l'Anguienne depuis son embouchure jusqu'au pont de Saint-Cybard » prise pour le bras sud de la Charente ; (c) **1815-1876 reste sans coupe** : il faut le texte d'avant 1876 (arrêté de l'an X, décret du 16 mai 1863 « Fix. limites Angoulême-1 et 2 », ou Gaudillère) ; (d) le sens de la Charente et l'attribution 1er / 2e de la ligne `16015-1`, toujours déduits.
 
 Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
@@ -3382,7 +3382,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   conforme au 1982-03-14) ; ancres datées `9804#1613` POINT(440985.47 6517020.4), 836,5 ha, et
   `9804#1633` POINT(440324.55 6515296.2), 652,4 ha. `carte_coupe_ville` la tire déjà en 1975 par
   les ancres datées. Logements BD TOPO au Nord 48,7 %, population INSEE 2011 de la fraction Nord
-  47,0 % (8 746 / 9 865). Travail : `cartes/sorties/decoupe_cognac/`.
+  47,0 % (8 746 / 9 865). Travail : `cartes/sorties/decoupes/16102_cognac/`.
 - **Lectures non tranchées** : (a) « pont de Crouin » pris pour le pont de la D941 sur la
   Charente, « rivière la Charente » pour le bras est : l'île entre canal et rivière (21,3 ha,
   90 logements) est au Nord, elle irait au Sud si la rivière du texte était le canal ; (b) « rue
@@ -3400,7 +3400,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Source** : arrêté du 9 pluviôse an X (29 janvier 1802), Bulletin des lois (Gallica
   ark:/12148/bpt6k6566855n/f192 ; page fournie en image par Adrien le 13 octobre 2026, collationnée),
   lu d'abord dans Rondonneau, Collection générale des lois, t. 8, p. 696 (archive.org
-  bub_gb_A25OAAAAYAAJ, feuillet n754 ; `cartes/sorties/decoupe_confolens/ocr/`) : Confolens (Nord)
+  bub_gb_A25OAAAAYAAJ, feuillet n754 ; `cartes/sorties/decoupes/16106_confolens/ocr/`) : Confolens (Nord)
   = « la partie de cette commune située sur la rive gauche de la Vienne » + Ansac, Lessac,
   Ambernac, Hiesse, Epenède, Pleuville, Manot ; Confolens (Sud) = « la partie de Confolens située
   sur la rive droite de la Vienne » + Saint-Germain, Abzac, Oradour-Fanais, Brillac, Esse,
@@ -3429,7 +3429,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Sources** : loi du 29 juin 1852 (Bulletin des lois, Xe série, t. 9, bull. 546, n° 4177, p. 1529 ;
   Gallica ark:/12148/bpt6k486128d/f1578, collationnée le 13 octobre 2026 sur l'image fournie par
-  Adrien ; lue d'abord sur l'OCR archive.org bub_gb_KEmBvs4jnukC, extrait dans `cartes/sorties/decoupe_rochefort/ocr/`) : Nord = section
+  Adrien ; lue d'abord sur l'OCR archive.org bub_gb_KEmBvs4jnukC, extrait dans `cartes/sorties/decoupes/17299_rochefort/ocr/`) : Nord = section
   urbaine nord + Breuil-Magné, Loire ; Sud = section urbaine sud + Saint-Laurent-de-la-Prée,
   Fouras, Île-d'Aix, Yves, Vergeroux. Décret n° 85-128 du 29 janvier 1985, art. 2
   (`jorf_txt/JORF_19850130_25_col.txt`, l. 2362-2421) : « en remplacement des cantons de
@@ -3474,7 +3474,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Sources** : arrêté du 27 brumaire an X (18 novembre 1801), Bulletin des lois, 3e série, n° 146,
   n° 1126 (lu sur l'image de Rondonneau, Collection générale des lois, t. 8, p. 577-578, archive.org
-  bub_gb_A25OAAAAYAAJ, feuillets n635-n636, copies dans `cartes/sorties/decoupe_saintes/ocr/` ;
+  bub_gb_A25OAAAAYAAJ, feuillets n635-n636, copies dans `cartes/sorties/decoupes/17415_saintes/ocr/` ;
   Gallica ark:/12148/bpt6k6515730s/f37 À COLLATIONNER) : la ville divisée « par la route de
   Rochefort […] en suivant la rue de la Commune, celle de la Préfecture, jusqu'à la rivière, au
   port appelé le Petit-Saint-Jean », gauche = Nord (Bussac, Chaniers, La Chapelle-des-Pots, Le
@@ -3519,7 +3519,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   décret n° 82-52 du 20 janvier 1982 (JO du 22 janvier 1982, p. 335 ;
   `jorf_txt/JORF_19820122_18_col.txt`, l. 245-300) : Bourges-V détaché de Bourges-I (art. 1er),
   canton de Saint-Doulchard (Saint-Doulchard, La Chapelle-Saint-Ursin, Marmagne) détaché de
-  Mehun-sur-Yèvre (art. 2). Copie : `cartes/sorties/decoupe_bourges/sources.txt`. Textes lus sur
+  Mehun-sur-Yèvre (art. 2). Copie : `cartes/sorties/decoupes/18033_bourges/sources.txt`. Textes lus sur
   l'OCR du JO, non collationnés sur Légifrance.
 - **Base** : atome entier `5289` dans 1805 de 1815 au 1973-09-23 ; **aucune appartenance
   cantonale de Bourges du 1973-09-23 au 1982-03-14** ; cinq fractions `5289#1805`, `#1831`,
@@ -3552,7 +3552,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Sources** : arrêté du 27 brumaire an X (Bulletin des lois, 3e série, bull. 146, n° 1126 ; lu sur
   l'image de Rondonneau, Collection générale des lois, t. 8, p. 575-576, archive.org
-  bub_gb_A25OAAAAYAAJ, `cartes/sorties/decoupe_larochelle/ocr/` ; Gallica
+  bub_gb_A25OAAAAYAAJ, `cartes/sorties/decoupes/17300_la-rochelle/ocr/` ; Gallica
   ark:/12148/bpt6k6515730s/f37 À COLLATIONNER) : Est = Angoulins, Aytré, Cognehors, Dompierre,
   Lagord, Périgny, La Rochelle (part sud) ; Ouest = Esnandes, L'Houmeau, Laleu, Marsilly,
   Saint-Maurice, Nieul, La Rochelle (part nord), Saint-Xandre. Loi du 21-29 mai 1858 (Bulletin des
@@ -3581,7 +3581,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   des successeurs) ; (d) les communes de Cognehors (Est) et de Saint-Maurice (Ouest) jusqu'en
   1858, Puilboreau créée en 1858 ; (e) les noms.
 - **Lignes écrites** le 13 octobre 2026 (commandes dans
-  `cartes/sorties/decoupe_larochelle/commandes.sh`) : `17300-1985-A` à `-H` (1985-03-10 → 2013,
+  `cartes/sorties/decoupes/17300_la-rochelle/commandes.sh`) : `17300-1985-A` à `-H` (1985-03-10 → 2013,
   source `texte`, conformes), ancres datées `18407#1723` POINT(376500 6570600), 712,6 ha ; `#1724`
   POINT(377000 6571800), 118,5 ha ; `#1741` POINT(378700 6571600), 155,4 ha ; `#1742`
   POINT(378800 6570700), 279,9 ha ; `#1744` POINT(380500 6572200), 135,3 ha ; `#1745`
@@ -3621,7 +3621,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   (Nançay, Neuvy-sur-Barangeon, Vouzeron, Saint-Laurent, Vignoux-sur-Barangeon, Massay,
   Saint-Hilaire-de-Court, Méry-sur-Cher, Thénioux et le reste de la ville) ; Saint-Laurent passe
   de Mehun-sur-Yèvre à Vierzon-II (art. 3). Aucun autre texte jusqu'au décret n° 2014-206.
-  Copie : `cartes/sorties/decoupe_vierzon/sources.txt`. Texte lu sur l'OCR du JO.
+  Copie : `cartes/sorties/decoupes/18279_vierzon/sources.txt`. Texte lu sur l'OCR du JO.
 - **Base** : atome entier `39847` dans 1829 de 1815 au 1973-09-23 ; **aucune appartenance
   cantonale de Vierzon du 1973-09-23 au 1982-03-14** ; fractions `39847#1829` et `#1830` du
   1982-03-14 à 2013, justes (1830 porte les neuf communes rurales du texte dès le 1973-09-23 ;
@@ -3649,7 +3649,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Source** : arrêté des consuls du 5 brumaire an X (27 octobre 1801), Bulletin des lois, 3e série,
   B. 125, n° 967 (selon Rondonneau ; Wikipédia donne « n° 225 ») ; lu sur l'image dans Rondonneau,
   Collection générale des lois, t. 8 (1818), p. 482-484 (archive.org bub_gb_A25OAAAAYAAJ, feuillets
-  n540-n542 ; `cartes/sorties/decoupe_dinan/sources/`). Deux justices de paix, Dinan (Est) = le midi
+  n540-n542 ; `cartes/sorties/decoupes/22050_dinan/sources/`). Deux justices de paix, Dinan (Est) = le midi
   de la ville + Saint-Hélen, Lanvallay, Léhon, Pleudihen, Saint-Solain, Tressaint ; Dinan (Ouest) =
   le nord + Aucaleuc, Bobital, Brusvily, Calorguen, Saint-Carné, le Hinglé, Plouër, Quévert,
   Saint-Samson, Taden, Trélivan, Trévron. Aucun acte ensuite pour la ville avant le décret 2014-150
@@ -3694,7 +3694,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Jugeals-Nazareth), Malemort (Varetz, Ussac, Malemort, Venarsal, La Chapelle-aux-Brocs,
   Dampniat). Décret n° 85-129 du 29 janvier 1985 (JO du 30 janvier 1985, p. 1275 ;
   `jorf_txt/JORF_19850130_25_col.txt`, l. 2472-2508) : limite Nord-Ouest / Sud-Ouest déplacée.
-  Copie : `cartes/sorties/decoupe_brive/sources.txt`, images `sources/jo_*.png`.
+  Copie : `cartes/sorties/decoupes/19031_brive-la-gaillarde/sources.txt`, images `sources/jo_*.png`.
 - **Base** : atome `6008` entier dans 1906 (« Brives ») de 1815 au 1982-03-14 ; **rien du
   1982-03-14 au 1985-03-10** ; fractions `6008#1906` (NE), `#1930` (SE), `#1931` (Centre),
   `#1932` (NO), `#1933` (SO) du 1985-03-10 à 2013 (`fraction_cog`). Communes rurales :
@@ -3793,7 +3793,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Sainte-Marie, Sainte-Suzanne, Semondans, Le Vernoy et le reste de la ville). Aucun autre texte
   jusqu'au décret de 2014 (82-55 ne touche pas la ville ; en 2015 la ville est entière dans le
   canton de Montbéliard). Le décret renvoie aux « plans des lieux » déposés à la préfecture du Doubs
-  (non vus). Copie : `cartes/sorties/decoupe_montbeliard/sources.txt`.
+  (non vus). Copie : `cartes/sorties/decoupes/25388_montbeliard/sources.txt`.
 - **Base** : atome entier `23194` dans 2514 jusqu'au 1955-01-01, puis **aucune appartenance
   cantonale de la ville du 1955-01-01 au 1982-03-14** (ses communes rurales sont dans 2514 sans
   trou de 1955 à 1973) ; fractions `23194#2514` et `#2530` (source `fraction_cog`) du 1982-03-14 à
@@ -3856,7 +3856,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Émile-Zola, route de Génissieux ; Romans-sur-Isère-II = Saint-Paul-lès-Romans, Génissieux,
   Triors, Châtillon-Saint-Jean, Saint-Bonnet-de-Valclérieux, Le Chalon, Saint-Laurent-d'Onay,
   Saint-Michel, Parnans, Crépol, Miribel, Montmiral + le reste de la ville. Aucun autre texte
-  avant le décret de 2014. Copie : `cartes/sorties/decoupe_romans/sources.txt`.
+  avant le décret de 2014. Copie : `cartes/sorties/decoupes/26281_romans-sur-isere/sources.txt`.
 - **Base** : atome entier `29521` dans 2621 jusqu'au 1973-09-23 ; **aucune appartenance
   cantonale de la ville du 1973-09-23 au 1985-03-10** ; fractions `29521#2621` (I) et `#2635`
   (II) du 1985-03-10 au 2013-01-01, justes (communes rurales conformes au décret dès le
@@ -3883,7 +3883,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Source** : arrêté des consuls du 9 frimaire an X (30 novembre 1801), Bulletin des lois B. 156,
   n° 1206 ; lu sur l'image de Rondonneau, *Collection générale des lois*, t. 8, p. 615-616
   (archive.org `bub_gb_A25OAAAAYAAJ`, feuillets n673-n674 ; copie dans
-  `cartes/sorties/decoupe_crest/src/`) : « La rivière de Drôme servira de ligne de démarcation » ;
+  `cartes/sorties/decoupes/26108_crest/src/`) : « La rivière de Drôme servira de ligne de démarcation » ;
   Nord sur la rive droite, Sud sur la rive gauche. Aucun acte ensuite jusqu'au décret 2014-191 (la
   commune entière dans le canton de Crest). Gallica (`bpt6k6515730s/f202`) non collationné.
 - **Base** : fractions `11045#2607` (Nord) et `#2608` (Sud) de 1815 au 1973-09-23 et du 1985-03-10
@@ -4061,7 +4061,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   cité des Champsbourgs et rue du Colonel-Léo-Levasseur, le long de la voie Paris-Le Havre ;
   population au Nord 34,5 % contre 33,9 % légale ; l'autre lecture, rue Claude-Monet, 46,1 %) ;
   le prolongement sans texte jusqu'à Port-Villez par la voie ferrée (variante par la rue du
-  Croquet : 9,1 ha, 64 logements). Fichiers de travail : `cartes/sorties/decoupe_vernon/`.
+  Croquet : 9,1 ha, 64 logements). Fichiers de travail : `cartes/sorties/decoupes/27681_vernon/`.
 
 ---
 
@@ -4096,7 +4096,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Logements BD TOPO à 1,8 point au plus des populations légales 2011. Questions ouvertes : le
   départ sur la limite de Montreuil (lecture de 2014) alors que 1982 dit Chérisy ; la sente 74 et
   la « rue La Fayette » (1,44 ha, 10 logements), que les plans du décret, à la préfecture,
-  trancheraient. Fichiers de travail : `cartes/sorties/decoupe_dreux/`.
+  trancheraient. Fichiers de travail : `cartes/sorties/decoupes/28134_dreux/`.
 
 ---
 
@@ -4126,7 +4126,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   lignes, `--morceaux 5`) avec ancres datées prêtes : I POINT(1172000 6107500), II POINT(1176650
   6108100), III POINT(1176450 6108900), IV POINT(1173000 6110500), V POINT(1178500 6109800). Passe
   1982 (`2A004-1982-*`, sept lignes). La limite IV / V de 1973 est une DÉDUCTION des listes de voies
-  du décret (27,2 ha d'écart avec 1982). Fichiers de travail : `cartes/sorties/decoupe_ajaccio/`.
+  du décret (27,2 ha d'écart avec 1982). Fichiers de travail : `cartes/sorties/decoupes/2A004_ajaccio/`.
 
 ---
 
@@ -4153,7 +4153,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   `--morceaux 2`, ancres datées I POINT(171000 6792000) au nord, II POINT(172500 6787500) au sud :
   lecture de « à gauche » d'une ligne parcourue d'ouest en est, à confirmer) ; `29232-2` et
   `29232-3` (1985-03-10 → 2013-01-01 ; III ancré deux fois, lobe sud de 193 ha). Logements BD TOPO
-  à 1,2 point au plus des populations légales 2011. Fichiers : `cartes/sorties/decoupe_quimper/`.
+  à 1,2 point au plus des populations légales 2011. Fichiers : `cartes/sorties/decoupes/29232_quimper/`.
 
 ---
 
@@ -4165,7 +4165,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Sources** : arrêté du 7 brumaire an X (Rondonneau t. 8 p. 512, feuillet n570) ; décret 73-720
   (JO du 25 juillet 1973) ; décret 85-74 (JO du 23 janvier 1985) ; décret 91-211 du 27 février 1991
-  (texte intégral lu sur Légifrance, `cartes/sorties/decoupe_brest/decret_91-211.txt`).
+  (texte intégral lu sur Légifrance, `cartes/sorties/decoupes/29019_brest/decret_91-211.txt`).
 - **Base** : trois fractions de 1815 à 1941 sur 573 ha ; aucune fraction entre 1941 et 1973, et
   l'atome 5761 entier sous Brest-3 de 1968-01-01 à 1973-09-23 (artefact : trois cantons après la
   fusion du 29 avril 1945) ; aucune appartenance pour Brest, Bohars, Guilers, Gouesnou, Guipavas,
@@ -4185,7 +4185,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Lignes** : écrites le 23 octobre 2026, source `texte` : dix lignes 1991 (1992-03-22 →
   2013-01-01), dix 1985 (`--morceaux 9 --vides-admis 5`), six 1973 (`--morceaux 7 --vides-admis 3`).
   Population des IRIS au prorata des surfaces à 0,7 point au plus des fractions 2011. Fichiers :
-  `cartes/sorties/decoupe_brest/`.
+  `cartes/sorties/decoupes/29019_brest/`.
 
 ---
 
@@ -4221,7 +4221,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   tracées à mi-distance des voies listées (Voronoi), bornées par la limite Bastia-1 / 2 de 2014 et
   le V de 1982 ; population à 1,4 point au plus des fractions 2011. Questions : le Macchione
   (33,6 ha, environ 907 habitants) donné au III / IV contre la liste de 1973 ; les parcelles de
-  1982 (droite de 434 m). Fichiers : `cartes/sorties/decoupe_bastia/`.
+  1982 (droite de 434 m). Fichiers : `cartes/sorties/decoupes/2B033_bastia/`.
 
 ---
 
@@ -4243,7 +4243,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   1982-03-14 ; 26588 entier en 3335 sur la même période.
 - **Lignes** : aucune n'en dépend. `33318-1` (décret 82-29, 1982-03-14 → 2013-01-01) écrite le
   25 octobre 2026, ancres 26588#3335 POINT(413500 6418500), 26588#3362 POINT(406000 6417000).
-  Fichiers : `cartes/sorties/decoupe_pessac/`.
+  Fichiers : `cartes/sorties/decoupes/33318_pessac/`.
 
 ---
 
@@ -4263,7 +4263,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **À inscrire** (après lecture du décret de 1957 et de celui de 1973 pour la Gironde) : la
   commune entière en 3351 sur les périodes manquantes, si les textes le confirment.
 - **Lignes** : aucune n'en dépend. `33281-1` (1982-03-14 → 2013-01-01) écrite le 25 octobre 2026,
-  ancres 22085#3351 = nord, 22085#3361 = sud. Fichiers : `cartes/sorties/decoupe_merignac/`.
+  ancres 22085#3351 = nord, 22085#3361 = sud. Fichiers : `cartes/sorties/decoupes/33281_merignac/`.
 
 ---
 
@@ -4288,7 +4288,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   POINT(506400 6289300), 3203 POINT(504000 6284000). Passe 1973 (→ 2013-01-01), quatre lignes,
   ancres 3202 POINT(508000 6288500), 3203 POINT(507500 6284500), 3230 POINT(500000 6286000),
   3231 POINT(504000 6284000) : elles joueront dès l'inscription. Fichiers :
-  `cartes/sorties/decoupe_auch/`.
+  `cartes/sorties/decoupes/32013_auch/`.
 
 ---
 
@@ -4310,7 +4310,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Lignes** : `34301-1973` (1973-09-23 → 1985-03-10, `--morceaux 2`) et `34301-1985`
   (→ 2013-01-01), écrites le 26 octobre 2026, ancres datées 3436 POINT(756700 6256300), 3437
   POINT(754500 6257000) : celles de 1973 joueront dès l'inscription. Fichiers :
-  `cartes/sorties/decoupe_sete/`.
+  `cartes/sorties/decoupes/34301_sete/`.
 
 ---
 
@@ -4336,7 +4336,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   Saint-Malo-Nord / Sud dès 1967 ; les dates de l'ANR de 1967.
 - **Lignes** : `35288-1` (ancienne limite communale de Saint-Servan, 1967-10-26 → 2013-01-01),
   écrite le 26 octobre 2026, ancres 3537 POINT(333672 6850905), 3539 POINT(333032 6847484).
-  Fichiers : `cartes/sorties/decoupe_saintmalo/`.
+  Fichiers : `cartes/sorties/decoupes/35288_saint-malo/`.
 
 ---
 
@@ -4351,7 +4351,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Base** : une seule ANR pour l'atome 14453, 1790-2020, 1 043 ha ; le transfert n'y figure pas.
 - **À inscrire** : à voir avec la trame ANR (mineur).
 - **Lignes** : aucune n'en dépend. `35115-1` (HYPOTHÈSE, bureaux de vote, 1815 → 2013) écrite le
-  26 octobre 2026. Fichiers : `cartes/sorties/decoupe_fougeres/`.
+  26 octobre 2026. Fichiers : `cartes/sorties/decoupes/35115_fougeres/`.
 
 ---
 
@@ -4375,7 +4375,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   devient Est : la ligne et les ancres valent pour les deux régimes.
 - **Lignes** : `35360-1` (HYPOTHÈSE, bureaux de vote, 1815 → 2013), écrite le 27 octobre 2026,
   ancres 3543 POINT(386856 6790239), 3542 POINT(387500 6787500). Fichiers :
-  `cartes/sorties/decoupe_vitre/`.
+  `cartes/sorties/decoupes/35360_vitre/`.
 
 ---
 
@@ -4386,7 +4386,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Inscrit en partie par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : 38 `unite` de 1815 à 1941 : 11 communes de 3612 à 3613 et 8 de 3613 à 3612. Avec elles, la base de 1815-1941 rejoint celle d'après 1954 et la géographie : Ambrault, Bommiers et Saint-Aubin sont au sud-ouest, Reuilly et Sainte-Lizaigne au nord. Elles comblent aussi 19 trous de 1941 à 1985, par l'unité qui suit chaque trou. Reste : Les Bordes, comptées deux fois de 1870 à 1912 (ANR).
 
 - **Sources** : arrêté rectificatif du 26 floréal an X (III, B. 228 bis, n° 11 ; Rondonneau, t. 8,
-  p. 908-909, images n966-n967 dans `cartes/sorties/decoupe_issoudun/` ; Gallica
+  p. 908-909, images n966-n967 dans `cartes/sorties/decoupes/36088_issoudun/` ; Gallica
   `bpt6k6566855n/f175` à collationner) ; décret 85-133 (JO du 30 janvier 1985).
 - **Base, 1850-1930** : 3612 Issoudun-Nord = Ambrault, Bommiers, Brives, Chouday, Condé,
   Meunet-Planches, Migny, Pruniers, Saint-Aubin, Saint-Georges, Ségry, Thizay, Vouillon (et Les
@@ -4427,7 +4427,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Lignes** : `36044-1973-CE/-CS/-CO/-ES/-SO` (`--morceaux 4`, ancres datées 1973-09-23 →
   1985-03-10 : Centre POINT(600500 6635400), Est POINT(602500 6635500), Ouest POINT(598000
   6635000), Sud POINT(600000 6633000)) et `36044-1985-*` (mêmes points), écrites le 27 octobre
-  2026. Fichiers : `cartes/sorties/decoupe_chateauroux/`.
+  2026. Fichiers : `cartes/sorties/decoupes/36044_chateauroux/`.
 
 ---
 
@@ -4450,7 +4450,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   1976-03-07.
 - **Lignes** : `37122-1`, 1985-03-10 → 2013-01-01, ancres Nord `17916#3728=nord`, Sud
   `17916#3735=sud`, écrite le 28 octobre 2026 ; aucune ligne ne dépend de l'inscription (la ville
-  est entière avant 1985). Fichiers : `cartes/sorties/decoupe_joue/`.
+  est entière avant 1985). Fichiers : `cartes/sorties/decoupes/37122_joue-les-tours/`.
 
 ---
 
@@ -4478,7 +4478,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   fractions d'Échirolles de 1985 à 1998 ; noms Échirolles-Est / -Ouest dès 1985.
 - **Lignes** : `38151-1`, 1985-03-10 → 2013-01-01, ancres Ouest `12421#3854` POINT(912300 6453000),
   Est `12421#3847` POINT(914700 6453400), écrite le 28 octobre 2026. La recette juge la ville au
-  15 mars 1998 tant que le trou reste. Fichiers : `cartes/sorties/decoupe_echirolles/`.
+  15 mars 1998 tant que le trou reste. Fichiers : `cartes/sorties/decoupes/38151_echirolles/`.
 
 ---
 
@@ -4490,7 +4490,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 - **Sources** : arrêté du 9 brumaire an X (Bulletin des lois, an X, p. 433 ; Rondonneau, *Collection
   générale des lois*, t. 8, p. 527-528, archive.org `bub_gb_A25OAAAAYAAJ`, OCR dans
-  `cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`) ; loi du 14 avril 1891 (JO du 16 avril
+  `cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`) ; loi du 14 avril 1891 (JO du 16 avril
   1891 ; Bulletin des lois 1891, 1er semestre, p. 541), « fixation des limites » des trois cantons,
   non lue ; décret 73-766 du 2 août 1973 (JO du 4 août, p. 8535-8536) ; décret 85-92 du
   24 janvier 1985, art. 3 (JO du 25 janvier, p. 1045-1046).
@@ -4512,7 +4512,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   à `-g` (1985-03-10 → 2013-01-01), ancres datées, écrites le 28 octobre 2026 : I POINT(915000
   6457500), II POINT(914300 6457800), III POINT(914300 6455800) en 1973 et POINT(914300 6456200)
   en 1985, IV POINT(913750 6457600), V POINT(912406 6457905), VI POINT(913300 6455300). Fichiers :
-  `cartes/sorties/decoupe_grenoble/`.
+  `cartes/sorties/decoupes/38185_grenoble/`.
 - **1801-1973** : l'arrêté de l'an X décrit le Nord et l'Est par une ligne de rues de la ville
   close (chemin de la Bastille, montée de Chalemont, pont de bois, rue Marchande, Poissonnerie,
   Pérollerie, Sainte-Claire, Perrière ?, rue Neuve, jusqu'au Gouvernement) et donne au troisième
@@ -4523,9 +4523,9 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   1 BIB 588 ; état des noms vers 1896-1900). Ancres datées Est POINT(915000 6458700), Nord POINT(914230 6458370), Sud
   POINT(912800 6457900). Le sud de la commune (aérodrome, Villeneuve) n'a aucune voie listée : le Nord y va jusqu'au bord,
   environ 194 ha qu'un Voronoi des voies partagerait entre Est et Sud. La loi du 14 avril 1891 (Bulletin des lois 1891,
-  1er semestre, p. 541, Gallica `bpt6k2147845/f575`) trancherait : non lue. Fichiers : `cartes/sorties/decoupe_grenoble/avant1973/`.
+  1er semestre, p. 541, Gallica `bpt6k2147845/f575`) trancherait : non lue. Fichiers : `cartes/sorties/decoupes/38185_grenoble/avant1973/`.
 - **Loi du 14 avril 1891 lue le 6 décembre 2026** (PDF déposé par Adrien, collationné sur l'image ;
-  `cartes/sorties/decoupe_grenoble/loi_1891_04_14.txt`). Elle décrit les trois cantons :
+  `cartes/sorties/decoupes/38185_grenoble/loi_1891_04_14.txt`). Elle décrit les trois cantons :
   - **Sud / Nord** : « l'axe du boulevard Gambetta et du chemin d'Echirolles », de l'Isère à la limite
     de la commune. Le Sud est à l'ouest (Drac, Isère, limite de la commune).
   - **Nord / Est** : ligne intérieure des remparts du fort, montée de Chalemont, pont suspendu, rues de
@@ -4570,7 +4570,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   les fractions Nord et Sud.
 - **Lignes** : `38421-1`, 1985-03-10 → 2013-01-01, ancres Nord `21449#3852=nord`, Sud
   `21449#3859=sud`, écrite le 28 octobre 2026 ; elle jouera de 1985 à 1998 quand les fractions
-  seront inscrites. Fichiers : `cartes/sorties/decoupe_smh/`.
+  seront inscrites. Fichiers : `cartes/sorties/decoupes/38421_saint-martin-d-heres/`.
 
 ---
 
@@ -4590,7 +4590,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   1989-02-15 à 1998-03-15.
 - **Lignes** : `38567-1` (source `main` : ancienne limite ANR de Saint-Martin-d'Uriage), 1989-02-15 →
   2013-01-01, ancres Domène POINT(927015 6452072), Vizille POINT(927413 6450538), écrite le
-  28 octobre 2026. Fichiers : `cartes/sorties/decoupe_chamrousse/`.
+  28 octobre 2026. Fichiers : `cartes/sorties/decoupes/38567_chamrousse/`.
 
 ---
 
@@ -4606,7 +4606,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   `#4029` est Dax-Sud dès 1973.
 - **À inscrire** : le nom Dax-Nord pour 4004 dès 1973-09-23.
 - **Lignes** : `40088-1` (Adour), 1973-09-23 → 2013-01-01, ancres Nord `=nord`, Sud `=sud`, écrite
-  le 28 octobre 2026 ; ne dépend pas de l'inscription. Fichiers : `cartes/sorties/decoupe_dax/`.
+  le 28 octobre 2026 ; ne dépend pas de l'inscription. Fichiers : `cartes/sorties/decoupes/40088_dax/`.
 
 ---
 
@@ -4623,7 +4623,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   deux fois.
 - **À inscrire** : retirer l'appartenance de `37107` entier de 1968 à 1973.
 - **Lignes** : `40313-1` (Midouze), 1801-10-19 → 2013-01-01, ancres Est `=est`, Ouest
-  POINT(392805 6312000), écrite le 28 octobre 2026. Fichiers : `cartes/sorties/decoupe_tartas/`.
+  POINT(392805 6312000), écrite le 28 octobre 2026. Fichiers : `cartes/sorties/decoupes/40313_tartas/`.
 
 ---
 
@@ -4648,9 +4648,9 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   puis le 1er novembre 2026 : 25 lignes `87085-1973-*` (1973-09-23 → 1982-03-14, `--morceaux 12`),
   27 lignes `87085-1982-*` (→ 1985-03-10, `--morceaux 14`), 29 lignes `87085-1985-*` (→ 1987-02-13,
   `--morceaux 16`), toutes à ancres datées sur les codes de 1988 (points dans
-  `cartes/sorties/decoupe_limoges/reg.py` et `commande87.sh`). Elles joueront de 1973 à 1988 quand
+  `cartes/sorties/decoupes/87085_limoges/reg.py` et `commande87.sh`). Elles joueront de 1973 à 1988 quand
   les appartenances seront inscrites. Reste avant 1973 (Nord / Sud, quatre cantons de 1901), sans
-  texte. Fichiers : `cartes/sorties/decoupe_limoges/`.
+  texte. Fichiers : `cartes/sorties/decoupes/87085_limoges/`.
 
 ---
 
@@ -4698,7 +4698,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   IV `POINT(573300 6722350)`, V `#4127` `POINT(571500 6723000)`. Éprouvé au 2000-06-01, où la
   base a les cinq fractions : I 436,2 ha, II 647,1, III 1 878,5, IV 150,3, V 645,9. De 1982 à
   1992, la carte ne montrait que I et II avant `140`.
-  Fichiers : `cartes/sorties/decoupe_blois/`.
+  Fichiers : `cartes/sorties/decoupes/41018_blois/`.
 
 ---
 
@@ -4726,7 +4726,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   datées Nord `POINT(604629 6699003)`, Sud `POINT(606229 6694175)`. Elles jouent déjà dans le trou
   de 1985 à 1992 (règle de Boulogne) : `carte_coupe_ville` rend au 1988-06-01 Nord 3 498,0 ha et
   Sud 1 006,1 ha, comme en 2000. De 1973 à 1985, la ville manque sur la carte. Fichiers :
-  `cartes/sorties/decoupe_romorantin/`.
+  `cartes/sorties/decoupes/41194_romorantin-lanthenay/`.
 
 ## Vendôme (41269)
 
@@ -4750,7 +4750,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Déjà écrit** (2 novembre 2026) : `41269-1982-fer`, du 1982-03-14 au 2013-01-01, ancres non
   datées I `POINT(553800 6748500)`, II `POINT(556500 6743800)`. `carte_coupe_ville` rend déjà au
   1985-01-01 I 1 271,7 ha et II 1 113,0 ha, comme en 1995 et 2012. De 1973 à 1982, la ville manque
-  sur la carte. Fichiers : `cartes/sorties/decoupe_vendome/`.
+  sur la carte. Fichiers : `cartes/sorties/decoupes/41269_vendome/`.
 
 ## Roanne (42187)
 
@@ -4777,7 +4777,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Déjà écrit** (2 novembre 2026) : `42187-1973-nord-sud`, du 1973-09-23 au 2013-01-01, ancres
   non datées Nord `POINT(783500 6551500)` et `POINT(782258 6547171)` (bande de rive droite au
   sud-ouest, 10,8 ha), Sud `POINT(782000 6547900)`. `carte_coupe_ville` rend déjà au 1975-01-01
-  Nord 1 230,6 ha et Sud 379,4 ha, comme en 1990 et 2012. Fichiers : `cartes/sorties/decoupe_roanne/`.
+  Nord 1 230,6 ha et Sud 379,4 ha, comme en 1990 et 2012. Fichiers : `cartes/sorties/decoupes/42187_roanne/`.
 
 ## Saint-Chamond (42207)
 
@@ -4799,7 +4799,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 - **Déjà écrit** (2 novembre 2026) : `42207-1985-nord-sud`, du 1985-03-10 au 2013-01-01, rognée à
   10 m, ancres non datées Nord `POINT(816500 6490000)`, Sud `POINT(817000 6483500)`. Recette
   conforme (Nord 2 444,4 ha, Sud 3 067,4 ha). De 1973 à 1985, la ville manque sur la carte.
-  Fichiers : `cartes/sorties/decoupe_saint_chamond/`.
+  Fichiers : `cartes/sorties/decoupes/42207_saint-chamond/`.
 
 ---
 
@@ -4826,7 +4826,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   du 1965-01-01 au 2013-01-01, source `main`, ancres non datées Cayres `POINT(754320 6423810)`,
   Saugues `POINT(752381 6423878)`. `carte_coupe_ville` tire déjà les deux fractions en 1970 et en
   1980 ; en 1968-1973 la commune entière y est aussi, sous Saugues. Fichiers :
-  `cartes/sorties/decoupe_alleyras/`.
+  `cartes/sorties/decoupes/43005_alleyras/`.
 
 ---
 
@@ -4848,15 +4848,15 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
   4305 dès le 1985-03-10.
 - **Déjà écrit** (3 novembre 2026) : `43040-1985-nord-sud`, du 1985-03-10 au 2013-01-01, ancres non
   datées Nord `POINT(730300 6467500)`, Sud `POINT(730300 6465500)`. Recette conforme (Nord 707,3 ha,
-  Sud 642,4 ha). Fichiers : `cartes/sorties/decoupe_brioude/`.
+  Sud 642,4 ha). Fichiers : `cartes/sorties/decoupes/43040_brioude/`.
 
 ---
 
 ## Paris (75056) — les quartiers partagés entre deux circonscriptions
 
 Tracé le 3 octobre 2026. Lignes, morceaux, points d'ancre et remarques :
-`cartes/sorties/paris_coupes_quartiers.csv` (18 lignes, 17 coupes dont une en deux variantes) ;
-image `cartes/sorties/paris_coupes_quartiers.png` ; en base, tables de travail
+`cartes/sorties/decoupes/75056_paris/paris_coupes_quartiers.csv` (18 lignes, 17 coupes dont une en deux variantes) ;
+image `cartes/sorties/decoupes/75056_paris/paris_coupes_quartiers.png` ; en base, tables de travail
 `public.paris_coupe_essai` et `public.paris_coupe_morceaux`. Voirie : `75056_*.geojson` et un
 extrait par quartier `75PQnn_*.geojson`.
 
@@ -4871,7 +4871,7 @@ extrait par quartier `75PQnn_*.geojson`.
   rend 7 quartiers découpés, recouvrement nul.
 - **Reste hors base**, faute d'attribution ou de texte : Grandes-Carrières 1986 (ligne `PQ69-1`
   rangée sans fraction), Javel 1986 (deux variantes dans
-  `cartes/sorties/paris_coupes_quartiers.csv`), Grenelle et Javel 1928-1940 (§ 2), Épinettes
+  `cartes/sorties/decoupes/75056_paris/paris_coupes_quartiers.csv`), Grenelle et Javel 1928-1940 (§ 2), Épinettes
   1958-1986 (§ 3). Tant qu'ils n'ont pas de rattachement, le treillis de `84` donne leur sol
   aux quartiers voisins (motif `comblement`).
 
@@ -4938,7 +4938,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (4 novembre 2026) : `44143-1973-rn23bis`, du 1973-09-23 au 2013-01-01, ancres non
   datées Rezé `POINT(354661 6686274)`, Bouaye `POINT(356081 6684532)`. `carte_coupe_ville` tire
   déjà les deux morceaux en 1980, 1990 et 2010 (1 078,0 et 485,7 ha) ; il manque en 1973-1985 les
-  appartenances. Fichiers : `cartes/sorties/decoupe_reze/`.
+  appartenances. Fichiers : `cartes/sorties/decoupes/44143_reze/`.
 
 ---
 
@@ -4960,7 +4960,7 @@ extrait par quartier `75PQnn_*.geojson`.
   1982-03-14 ; `32239#4452` et `32239#4455` dès le 1982-03-14.
 - **Déjà écrit** (4 novembre 2026) : `44162-1982-est-ouest`, du 1982-03-14 au 2013-01-01, ancres non
   datées Est `POINT(351026 6690069)`, Ouest-Indre `POINT(348726 6690978)`. Fichiers :
-  `cartes/sorties/decoupe_saint_herblain/`.
+  `cartes/sorties/decoupes/44162_saint-herblain/`.
 
 ---
 
@@ -4987,7 +4987,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (4 novembre 2026) : `44184-1973-A` (1973-09-23 → 1982-03-14), `44184-1982-A` et
   `44184-1982-B` (1982-03-14 → 1985-03-10), `44184-1985-A` et `44184-1985-D` (1985-03-10 → 2013-01-01),
   ancres datées par régime : Est `POINT(307182 6700352)`, Centre `POINT(302350 6700986)`, Ouest
-  `POINT(301266 6696761)`. Fichiers : `cartes/sorties/decoupe_saint_nazaire/`.
+  `POINT(301266 6696761)`. Fichiers : `cartes/sorties/decoupes/44184_saint-nazaire/`.
 
 ---
 
@@ -5021,7 +5021,7 @@ extrait par quartier `75PQnn_*.geojson`.
   `45234-1982-*` (→ 2013-01-01), ancres datées par régime : Est / Bourgogne `POINT(618600 6756300)`,
   Ouest / Carmes `POINT(617700 6756300)`, Nord-Ouest / III `POINT(617200 6757500)`, Nord-Est / IV
   `POINT(619500 6757500)`, Sud / V / Saint-Marceau `POINT(618000 6754500)`, Bannier 1982
-  `POINT(617500 6757600)`, La Source `POINT(620000 6748500)`. Fichiers : `cartes/sorties/decoupe_orleans/`.
+  `POINT(617500 6757600)`, La Source `POINT(620000 6748500)`. Fichiers : `cartes/sorties/decoupes/45234_orleans/`.
 
 ---
 
@@ -5041,7 +5041,7 @@ extrait par quartier `75PQnn_*.geojson`.
   `46042-1985-T/W/E/N` (1985-03-10 → 2013-01-01) ; T du texte de l'an X, W et E en `main`
   (prolongements hors de la ville pris au décret de 2014), N du décret 84-1231. Ancres datées :
   Nord / Nord-Est `POINT(575700 6374500)` puis `POINT(576421 6374685)`, Nord-Ouest
-  `POINT(575300 6374500)`, Sud `POINT(576500 6371500)`. Fichiers : `cartes/sorties/decoupe_cahors/`.
+  `POINT(575300 6374500)`, Sud `POINT(576500 6371500)`. Fichiers : `cartes/sorties/decoupes/46042_cahors/`.
 
 ---
 
@@ -5058,7 +5058,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À chercher** : la page de Gaudillère ou un plan des sections de 1790 ; la ligne actuelle
   (`46102-iris`, source `iris`) suit le contour du Centre ancien et de la Zone urbaine Est, en îlot.
 - **Déjà écrit** (4 novembre 2026) : `46102-iris` (1815-01-01 → 2013-01-01), ancres non datées Est
-  `POINT(623592 6390632)`, Ouest `POINT(621000 6389000)`. Fichiers : `cartes/sorties/decoupe_figeac/`.
+  `POINT(623592 6390632)`, Ouest `POINT(621000 6389000)`. Fichiers : `cartes/sorties/decoupes/46102_figeac/`.
 
 ---
 
@@ -5089,7 +5089,7 @@ extrait par quartier `75PQnn_*.geojson`.
   avant 1973 ; ensuite Centre `148#4701=POINT(509900 6347300)`, Est / Nord-Est
   `148#4702=POINT(511300 6349200)`, Nord `148#4736=POINT(509800 6349000)`, Ouest
   `148#4737=POINT(509400 6346300)`, Sud-Est `148#4740=POINT(511300 6347400)`. Fichiers :
-  `cartes/sorties/decoupe_agen/`.
+  `cartes/sorties/decoupes/47001_agen/`.
 
 ---
 
@@ -5114,7 +5114,7 @@ extrait par quartier `75PQnn_*.geojson`.
   Les ancres non datées font déjà tirer les deux morceaux de 1973 à 1988, sans appartenance en base.
 - **Déjà écrit** (8 novembre 2026) : `47157-1973-M` et `47157-1973-L` (1973-09-23 → 2003-02-03),
   `47157-2003-M` (2003-02-03 → 2013-01-01). Ancres non datées : Est `21271#4719=POINT(477500 6383500)`,
-  Ouest `21271#4738=POINT(472000 6383000)`. Fichiers : `cartes/sorties/decoupe_marmande/`.
+  Ouest `21271#4738=POINT(472000 6383000)`. Fichiers : `cartes/sorties/decoupes/47157_marmande/`.
 
 ---
 
@@ -5133,7 +5133,7 @@ extrait par quartier `75PQnn_*.geojson`.
   communes rurales de 4739 y sont déjà depuis le 1973-09-23.
 - **Déjà écrit** (8 novembre 2026) : `47323-1973-lot` (1973-09-23 → 2013-01-01), ancres non datées
   Nord `40317#4734=POINT(519873.9 6373385.15)`, Sud `40317#4739=POINT(519791.6 6368656.75)`.
-  Fichiers : `cartes/sorties/decoupe_villeneuve/`.
+  Fichiers : `cartes/sorties/decoupes/47323_villeneuve-sur-lot/`.
 
 ---
 
@@ -5156,7 +5156,7 @@ extrait par quartier `75PQnn_*.geojson`.
   (1982-1999) pour 4825. Le nom n'affecte pas le tirage.
 - **Déjà écrit** (8 novembre 2026) : `48095-1982-nord-sud` (1982-03-14 → 2013-01-01), ancres non
   datées Nord `21932#4814=POINT(739600 6380700)`, Sud `21932#4825=POINT(739680 6379950)`.
-  Fichiers : `cartes/sorties/decoupe_mende/`.
+  Fichiers : `cartes/sorties/decoupes/48095_mende/`.
 
 ---
 
@@ -5189,7 +5189,7 @@ extrait par quartier `75PQnn_*.geojson`.
   `POINT(434460 6714270)`, Centre / III `POINT(432950 6713350)`, IV `POINT(432950 6711800)`, Trélazé
   `POINT(434434 6712004)`, Sud / V `POINT(431692 6711609)`, Ouest / VI `POINT(429559 6713878)`, Nord /
   VII `POINT(432922 6717326)`, Nord-Ouest / VIII `POINT(431190 6716140)`. Fichiers :
-  `cartes/sorties/decoupe_angers/` (`passes.sh`, `notes.py`, `trace_angers.py`).
+  `cartes/sorties/decoupes/49007_angers/` (`passes.sh`, `notes.py`, `trace_angers.py`).
 - **Décision d'Adrien (8 novembre 2026)** : garder l'île Saint-Aubin au Nord-Est de 1801 à 1964 (ligne
   `49007-1` inchangée). Conséquence : l'île (638 ha) passe du Nord-Est à l'Ouest en 1964 sans texte qui le
   dise ; à revoir si le plan de 1964 ou Gaudillère montre autre chose. Contexte : Le texte de 1973 met la limite I / VII sur la Sarthe (île
@@ -5227,7 +5227,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (8 novembre 2026) : lignes `49099-1961-OE` (1961-08-10 → 1973-09-23) et
   `49099-1973-A`, `-B`, `-C` (1973-09-23 → 2013-01-01), ancres datées : Ouest / I (`9424#4935`)
   `POINT(404500 6670500)`, Est / II (`9424#4912`) `POINT(407000 6670500)`, III (`9424#4940`)
-  `POINT(405500 6667500)`. Fichiers : `cartes/sorties/decoupe_cholet/` (`passes.sh`, `notes.py`,
+  `POINT(405500 6667500)`. Fichiers : `cartes/sorties/decoupes/49099_cholet/` (`passes.sh`, `notes.py`,
   `trace_cholet.py`).
 
 ## Jullouville (50066)
@@ -5256,7 +5256,7 @@ extrait par quartier `75PQnn_*.geojson`.
   Saint-Michel-des-Loups et Carolles, 6 810 m) et `50066-1999-anciennes` (1999-01-01 → 2013-01-01, Bouillon
   contre Saint-Michel-des-Loups, 4 580 m), source `main`, ancres non datées : Granville (`5135#5015`)
   `POINT(366150 6862235)`, Sartilly (`5135#5042`) `POINT(368105 6860386)`. Fichiers :
-  `cartes/sorties/decoupe_jullouville/` (`passes.sh`, notes, WKT).
+  `cartes/sorties/decoupes/50066_jullouville/` (`passes.sh`, notes, WKT).
 
 ## Cherbourg-Octeville (50129)
 
@@ -5281,7 +5281,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (9 novembre 2026) : lignes `50129-1973-nose` (1973-09-23 → 2013-01-01) et
   `50129-2000-octeville` (2000-01-01 → 2013-01-01), ancres non datées : Nord-Ouest (`9198#5011`)
   `POINT(365300 6958700)`, Sud-Est (`9198#5049`) `POINT(366700 6958000)`, Sud-Ouest (`9198#5025`)
-  `POINT(364240 6957173)`. Fichiers : `cartes/sorties/decoupe_cherbourg/` (`passes.sh`, `trace_nose.py`,
+  `POINT(364240 6957173)`. Fichiers : `cartes/sorties/decoupes/50129_cherbourg-octeville/` (`passes.sh`, `trace_nose.py`,
   `route.py`, notes).
 
 ## Saint-Lô (50502)
@@ -5299,7 +5299,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : `32990` entier à 5035 du 1973-09-23 au 1982-03-14 ; nom Saint-Lô-Est pour 5035 dès 1982.
 - **Déjà écrit** (9 novembre 2026) : ligne `50502-1982-eo` (1982-03-14 → 2013-01-01), ancres non datées :
   Ouest (`32990#5052`) `POINT(399800 6897500)`, Est (`32990#5035`) `POINT(404000 6898000)`. Fichiers :
-  `cartes/sorties/decoupe_saint_lo/` (`passes.sh`, `trace_sl.py`, `route.py`, note).
+  `cartes/sorties/decoupes/50502_saint-lo/` (`passes.sh`, `trace_sl.py`, `route.py`, note).
 
 ## Saint-Ovin (50531)
 
@@ -5322,7 +5322,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (10 novembre 2026) : lignes `50531-1973-anciennes` (1973-01-01 → 1984-01-01, 4 887 m) et
   `50531-1984-anciennes` (1984-01-01 → 2013-01-01, 2 088 m), source `main`, ancres non datées : Avranches
   (`33887#5001`) `POINT(386980 6850243)`, Ducey (`33887#5013`) `POINT(389746 6850073)`. Fichiers :
-  `cartes/sorties/decoupe_saint_ovin/`.
+  `cartes/sorties/decoupes/50531_saint-ovin/`.
 
 ## Vesly (50629)
 
@@ -5342,7 +5342,7 @@ extrait par quartier `75PQnn_*.geojson`.
   au 1982-03-14 ; fin de l'appartenance propre de `15405` au 1973-01-01.
 - **Déjà écrit** (11 novembre 2026) : ligne `50629-1973-anciennes` (1973-01-01 → 2013-01-01, 2 354 m), source
   `main`, ancres non datées : Lessay (`39643#5020`) `POINT(372551 6913890)`, La Haye-du-Puits (`39643#5016`)
-  `POINT(373370 6917257)`. Fichiers : `cartes/sorties/decoupe_vesly/`.
+  `POINT(373370 6917257)`. Fichiers : `cartes/sorties/decoupes/50629_vesly/`.
 
 ## Châlons-en-Champagne (51108)
 
@@ -5368,7 +5368,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (11 novembre 2026) : lignes `51108-1973-I-II` et `51108-1973-III` (1973-09-23 → 1985-03-10,
   ancres datées), `51108-1985-III`, `51108-1985-I-II`, `51108-1985-I-IV` (1985-03-10 → 2013-01-01, ancres
   datées). Ancres, aux deux régimes : I `POINT(800000 6873500)`, II `POINT(800300 6875500)`, III
-  `POINT(798700 6873500)` ; IV (1985) `POINT(800300 6872300)`. Fichiers : `cartes/sorties/decoupe_chalons/`.
+  `POINT(798700 6873500)` ; IV (1985) `POINT(800300 6872300)`. Fichiers : `cartes/sorties/decoupes/51108_chalons-en-champagne/`.
 
 ## Épernay (51230)
 
@@ -5387,7 +5387,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (11 novembre 2026) : lignes `51230-1973-I-II` et `51230-1973-nord` (1973-09-23 →
   2013-01-01), ancres non datées : I `POINT(769600 6882500)`, II `POINT(770923 6881787)` et
   `POINT(771566 6883545)` (bande nord entre voie ferrée et Marne, et rive droite). Fichiers :
-  `cartes/sorties/decoupe_epernay/`.
+  `cartes/sorties/decoupes/51230_epernay/`.
 
 ## Vitry-le-François (51649)
 
@@ -5412,7 +5412,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (11 novembre 2026) : lignes `51649-1973-ilot` (fermée) et `51649-1973-sud`
   (1973-09-23 → 2013-01-01), ancres non datées : Est `POINT(816400 6847850)` (îlot nord-ouest) et
   `POINT(817300 6847400)` (bande sud), Ouest `POINT(816900 6848800)`. Fichiers :
-  `cartes/sorties/decoupe_vitry/`.
+  `cartes/sorties/decoupes/51649_vitry-le-francois/`.
 
 ## Chaumont (52121)
 
@@ -5434,7 +5434,7 @@ extrait par quartier `75PQnn_*.geojson`.
   à Chaumont-Nord) et Foulain (Luzy-sur-Marne à Chaumont-Nord, Crenay à Chaumont-Sud), communes coupées
   par leurs communes associées.
 - **Déjà écrit** (11 novembre 2026) : ligne `52121-1973-nord-sud` (1973-09-23 → 2013-01-01), ancres non
-  datées : Nord `POINT(859000 6782500)`, Sud `POINT(859000 6777000)`. Fichiers : `cartes/sorties/decoupe_chaumont/`.
+  datées : Nord `POINT(859000 6782500)`, Sud `POINT(859000 6777000)`. Fichiers : `cartes/sorties/decoupes/52121_chaumont/`.
 
 ## Saint-Dizier (52448)
 
@@ -5463,7 +5463,7 @@ extrait par quartier `75PQnn_*.geojson`.
   `POINT(843000 6839300)`, Nord-Est `POINT(845000 6840300)`, Sud-Est `POINT(846300 6836500)` ; régime 1973-1982,
   lignes `52448-1973-ouest-nord`, `-ouest-sud`, `-est`, écrites avec `--morceaux 4` sans ancre (à poser quand le
   régime sera inscrit : Ouest aux deux mêmes points, Centre `POINT(843000 6839300)`, Est `POINT(846300 6836500)`).
-  Fichiers : `cartes/sorties/decoupe_saintdizier/` (`ETAT.md` résume les concordances).
+  Fichiers : `cartes/sorties/decoupes/52448_saint-dizier/` (`ETAT.md` résume les concordances).
 
 ## Château-Gontier (53062)
 
@@ -5486,7 +5486,7 @@ extrait par quartier `75PQnn_*.geojson`.
   sans ancre ; ancres à poser : Est `POINT(423500 6754200)`, Ouest `POINT(422300 6754300)`) ; `53062-1989-est`
   (ligne fermée, 1989-01-01 → 2013-01-01), ancres non datées Est `POINT(423500 6754200)`, Ouest `POINT(420000 6755000)`.
   Écart à l'INSEE : 9,6 ha et 574 habitants de l'ancienne Bazouges comptés à Est par l'IRIS. Fichiers :
-  `cartes/sorties/decoupe_chateaugontier/`.
+  `cartes/sorties/decoupes/53062_chateau-gontier/`.
 
 ## Laval (53130)
 
@@ -5521,7 +5521,7 @@ extrait par quartier `75PQnn_*.geojson`.
   1985-2013 : 5317 `POINT(420600 6782300)`, 5318 `POINT(417500 6782000)`, 5328 `POINT(420000 6780500)`,
   5329 `POINT(417500 6779000)`, 5330 `POINT(421800 6779200)`). Points pour les régimes absents : Sud-Est 1973
   `POINT(420000 6780500)`, Sud-Ouest `POINT(417500 6779000)`, Saint-Nicolas 1982 `POINT(421800 6779200)`.
-  Fichiers : `cartes/sorties/decoupe_laval/`.
+  Fichiers : `cartes/sorties/decoupes/53130_laval/`.
 
 ## Vandœuvre-lès-Nancy (54547)
 
@@ -5539,7 +5539,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : la commune à Nancy-Ouest de 1941 à 1973 (à vérifier), au canton de Vandœuvre-lès-Nancy du 1973 au
   1998-03-15 (unité à créer ou à retrouver ; la commune entière, sans fraction).
 - **Déjà écrit** (11 novembre 2026) : ligne `54547-1998-est-ouest` (1998-03-15 → 2013-01-01), ancres non datées Est
-  `POINT(934800 6844800)`, Ouest `POINT(931500 6843800)`. Fichiers : `cartes/sorties/decoupe_vandoeuvre/`.
+  `POINT(934800 6844800)`, Ouest `POINT(931500 6843800)`. Fichiers : `cartes/sorties/decoupes/54547_vandoeuvre-les-nancy/`.
 
 ## Bar-le-Duc (55029)
 
@@ -5554,7 +5554,7 @@ extrait par quartier `75PQnn_*.geojson`.
   fractions `2763#5502` (Nord, « Bar-le-Duc » jusqu'en 1999) et `#5529` (Sud) à partir du 1998-03-15.
 - **À inscrire** : les deux fractions du 1973-09-23 au 1998-03-15 ; le nom « Bar-le-Duc-Nord » de 5502 dès 1973.
 - **Déjà écrit** (11 novembre 2026) : ligne `55029-1973-ornain` (1973-09-23 → 2013-01-01), ancres non datées 5502 = nord,
-  5529 = sud. Fichiers : `cartes/sorties/decoupe_barleduc/`.
+  5529 = sud. Fichiers : `cartes/sorties/decoupes/55029_bar-le-duc/`.
 
 ## Verdun (55545)
 
@@ -5571,7 +5571,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (11 novembre 2026) : `55545-1973-meuse` (`--morceaux 2`, sans ancre ; à poser : Est `POINT(876500 6897000)`,
   Ouest `POINT(871433 6896325)`) ; `55545-1982-ouest-centre`, `-ouest-est`, `-centre-est` (1982-03-14 → 2013-01-01), ancres non
   datées Ouest `POINT(871433 6896325)`, Centre `POINT(873500 6896500)`, Est `POINT(876500 6897000)`.
-  Fichiers : `cartes/sorties/decoupe_verdun/`.
+  Fichiers : `cartes/sorties/decoupes/55545_verdun/`.
 
 ## Lorient (56121)
 
@@ -5587,7 +5587,7 @@ extrait par quartier `75PQnn_*.geojson`.
   la commune de Ploemeur au canton de Ploemeur dès 1982 (à vérifier).
 - **Déjà écrit** (11 novembre 2026) : `56121-1982-*` (1982-03-14 → 1985-03-10, `--morceaux 3`, Sud sans ancre) et `56121-1985-*`
   (1985-03-10 → 2013-01-01), mêmes lignes, ancres datées 5617 `POINT(223600 6757300)`, 5618 `POINT(222500 6759600)`,
-  5641 `POINT(222059 6757265)`. Régime 1815-1982 non tracé (texte de l'an X non lu). Fichiers : `cartes/sorties/decoupe_lorient/`.
+  5641 `POINT(222059 6757265)`. Régime 1815-1982 non tracé (texte de l'an X non lu). Fichiers : `cartes/sorties/decoupes/56121_lorient/`.
 
 ## Vannes (56260)
 
@@ -5601,7 +5601,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : Vannes-Centre (5639) dès le 1982-03-14.
 - **Déjà écrit** (11 novembre 2026) : `56260-1982-ouest`, `-est` (1982-03-14 → 1985-03-10, `--morceaux 3`, Centre sans ancre) et
   `56260-1985-ouest`, `-est` (1985-03-10 → 2013-01-01), ancres datées Est `POINT(270841 6744853)`, Ouest `POINT(266155 6743750)`,
-  Centre `POINT(267300 6744600)`. Régime 1815-1982 non tracé. Fichiers : `cartes/sorties/decoupe_vannes/`.
+  Centre `POINT(267300 6744600)`. Régime 1815-1982 non tracé. Fichiers : `cartes/sorties/decoupes/56260_vannes/`.
 
 ## Thionville (57672)
 
@@ -5616,7 +5616,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : la commune au canton de Thionville de 1973 à 1985 ; les deux fractions du 1985-03-10 au 1992-03-22.
 - **Déjà écrit** (11 novembre 2026) : ligne `57672-1985-est-ouest` (1985-03-10 → 2013-01-01), ancres non datées Est
   `POINT(929409 6921068)`, Ouest `POINT(925167 6924516)` et `POINT(931971 6927002)` (exclave nord-est, mise à l'Ouest d'après
-  les populations légales). Fichiers : `cartes/sorties/decoupe_thionville/`.
+  les populations légales). Fichiers : `cartes/sorties/decoupes/57672_thionville/`.
 
 ## Cosne-Cours-sur-Loire (58086)
 
@@ -5631,7 +5631,7 @@ extrait par quartier `75PQnn_*.geojson`.
   (Sud, « Cosne » jusqu'en 1999) et `#5831` (Nord) à partir du 1985-03-10.
 - **À inscrire** : la commune entière au canton de Cosne (5807) du 1973-09-23 au 1985-03-10 (à vérifier : fusion Cosne + Cours ?).
 - **Déjà écrit** (11 novembre 2026) : ligne `58086-1985-nord-sud` (1985-03-10 → 2013-01-01), ancres non datées 5831 = nord,
-  5807 = sud. Fichiers : `cartes/sorties/decoupe_cosne/`.
+  5807 = sud. Fichiers : `cartes/sorties/decoupes/58086_cosne-cours-sur-loire/`.
 
 ## Nevers (58194)
 
@@ -5646,7 +5646,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : les quatre fractions dès le 1973-09-23 (5829 sous le nom « Nevers-Rural » jusqu'en 1985) et leurs communes
   rurales.
 - **Déjà écrit** (11 novembre 2026) : lignes `58194-1973-centre-nord`, `-centre-sud`, `-centre-est`, `-nord-sud` (1973-09-23 →
-  2013-01-01), ancres non datées. Fichiers : `cartes/sorties/decoupe_nevers/`.
+  2013-01-01), ancres non datées. Fichiers : `cartes/sorties/decoupes/58194_nevers/`.
 
 ## Villeneuve-d'Ascq (59009)
 
@@ -5662,7 +5662,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : la commune entière au canton de Villeneuve-d'Ascq du 1982-03-14 jusqu'à la mise en œuvre du décret de 1991
   (1992 ou 1994, à vérifier), puis les deux fractions.
 - **Déjà écrit** (11 novembre 2026) : ligne `59009-1994-nord-sud` (1994-03-20 → 2013-01-01), ancres non datées nord / sud.
-  Fichiers : `cartes/sorties/decoupe_villeneuvedascq/`.
+  Fichiers : `cartes/sorties/decoupes/59009_villeneuve-d-ascq/`.
 
 ## Cambrai (59122)
 
@@ -5674,7 +5674,7 @@ extrait par quartier `75PQnn_*.geojson`.
   une appartenance à Cambrai-Ouest (5914) de 1968 à 1982 ; à vérifier (Morenchies, rattachée le 1er février 1971 ?).
 - **Source de la limite** : Wikipédia seulement (articles des cantons, sans référence) ; texte primaire à trouver.
 - **Déjà écrit** (11 novembre 2026) : ligne `59122-1815-est-ouest` (1815-01-01 → 2013-01-01), ancres non datées Est `POINT(717033 7006743)`,
-  Ouest `POINT(717419 7008876)`. Fichiers : `cartes/sorties/decoupe_cambrai/`.
+  Ouest `POINT(717419 7008876)`. Fichiers : `cartes/sorties/decoupes/59122_cambrai/`.
 
 ## Seclin (59560)
 
@@ -5686,7 +5686,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `35807` est à Seclin (5957) jusqu'au 1982-03-14, puis **sans canton jusqu'au 1994-03-20** ; fractions `#5957` (Sud,
   « Seclin » jusqu'en 1999) et `#5978` (Nord) à partir du 1994-03-20.
 - **À inscrire** : la commune entière à Seclin de 1982 à la mise en œuvre du décret de 1991.
-- **Déjà écrit** (11 novembre 2026) : ligne `59560-1994-nord-sud`, ancres nord / sud. Fichiers : `cartes/sorties/decoupe_seclin/`.
+- **Déjà écrit** (11 novembre 2026) : ligne `59560-1994-nord-sud`, ancres nord / sud. Fichiers : `cartes/sorties/decoupes/59560_seclin/`.
 
 ## Compiègne (60159)
 
@@ -5701,7 +5701,7 @@ extrait par quartier `75PQnn_*.geojson`.
   (Nord, « Compiègne » jusqu'en 1999), `#6037` (Sud-Est), `#6041` (Sud-Ouest) à partir du 1998-03-15.
 - **À inscrire** : 1973-1982 Nord (6009) et Sud (code à créer) ; 1982-1998 les trois fractions.
 - **Déjà écrit** (11 novembre 2026) : `60159-1973-nord-sud` (`--morceaux 2`), `60159-1982-nord` et `60159-1982-se-so` (1982-2013), ancres
-  non datées. Fichiers : `cartes/sorties/decoupe_compiegne/`.
+  non datées. Fichiers : `cartes/sorties/decoupes/60159_compiegne/`.
 
 ## Alençon (61001)
 
@@ -5715,7 +5715,7 @@ extrait par quartier `75PQnn_*.geojson`.
   **rien de 1941 à 1982**.
 - **À inscrire** : la fraction Est (6101) du 1941-01-01 au 1982-03-14.
 - **Déjà écrit** (11 novembre 2026) : `61001-1815-est-ouest` (1815-1982), `61001-1982-i-ii` et `-ii-iii` (1982-2013), ancres datées.
-  Fichiers : `cartes/sorties/decoupe_alencon/`.
+  Fichiers : `cartes/sorties/decoupes/61001_alencon/`.
 
 ## Argentan (61006)
 
@@ -5727,7 +5727,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `1192` est à Argentan (6103) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6103` (Est,
   « Argentan » jusqu'en 1999) et `#6139` (Ouest) à partir du 1982-03-14.
 - **À inscrire** : la commune entière au canton d'Argentan du 1941 au 1982.
-- **Déjà écrit** (11 novembre 2026) : ligne `61006-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupe_argentan/`.
+- **Déjà écrit** (11 novembre 2026) : ligne `61006-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupes/61006_argentan/`.
 
 ## Flers (61169)
 
@@ -5739,7 +5739,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `13986` est à Flers (6115) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6115`
   (Nord, « Flers » jusqu'en 1999) et `#6140` (Sud) à partir du 1982-03-14.
 - **À inscrire** : la commune entière au canton de Flers du 1941 au 1982.
-- **Déjà écrit** (11 novembre 2026) : ligne `61169-1982-nord-sud`, ancres non datées. Fichiers : `cartes/sorties/decoupe_flers/`.
+- **Déjà écrit** (11 novembre 2026) : ligne `61169-1982-nord-sud`, ancres non datées. Fichiers : `cartes/sorties/decoupes/61169_flers/`.
 
 ## L'Aigle (61214)
 
@@ -5751,7 +5751,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `18354` est à Laigle (6118) jusqu'au 1941-01-01, puis **sans canton jusqu'au 1982-03-14** ; fractions `#6118`
   (Est, « Laigle » jusqu'en 1999) et `#6137` (Ouest) à partir du 1982-03-14.
 - **À inscrire** : la commune entière au canton de L'Aigle du 1941 au 1982.
-- **Déjà écrit** (11 novembre 2026) : ligne `61214-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupe_laigle/`.
+- **Déjà écrit** (11 novembre 2026) : ligne `61214-1982-est-ouest`, ancres non datées. Fichiers : `cartes/sorties/decoupes/61214_l-aigle/`.
 
 ## Arras (62041)
 
@@ -5768,7 +5768,7 @@ extrait par quartier `75PQnn_*.geojson`.
   AIRE PERDUE à la recette) et `62041-1992-*` (1992-2013). Ancre Ouest à reposer pour 1982 : `1348#6258=POINT(682182 7021844)`.
 - **Question** : avant 1982, aucun texte pour la limite Nord / Sud. Arras-Nord n'étant pas modifié en 1982, la limite de 1981 est
   celle du Nord avec Ouest + Sud (voie ferrée à l'est de la place Foch, puis rue Gambetta … rue Méaulens) ; reste à dater depuis quand.
-  Fichiers : `cartes/sorties/decoupe_arras/`.
+  Fichiers : `cartes/sorties/decoupes/62041_arras/`.
 - **13 décembre 2026 : tracé de 1801 à 1982** (`62041-1801-nord-sud`) : l'arrêté du 9 brumaire an X
   (Rondonneau, t. 8, p. 577) fait passer la limite « par les rues de Paris, de le Pelletier, la place de
   la Révolution, les rues des Jongleurs, de Pythagore, de la Julienne, de Lille » ; la rue des Jongleurs
@@ -5796,7 +5796,7 @@ extrait par quartier `75PQnn_*.geojson`.
   1973-1992, Est 1992-2008 d'après les textes) ; décider si la cible 1993-1997 doit englober Beuvry.
 - **Déjà écrit** (12 novembre 2026) : `62119-1973-nord-sud` (sans ancre ; Nord = morceau nord, ancre à poser
   `4023#6212=POINT(674141 7048627)`, Sud `4023#6253=POINT(673784 7046952)`), `62119-1992-voie-ferree-verquin`,
-  `62119-1992-est-nord` (ancres non datées). Fichiers : `cartes/sorties/decoupe_bethune/`.
+  `62119-1992-est-nord` (ancres non datées). Fichiers : `cartes/sorties/decoupes/62119_bethune/`.
 
 ## Bruay-la-Buissière (62178)
 
@@ -5810,7 +5810,7 @@ extrait par quartier `75PQnn_*.geojson`.
   (Bruay-la-Buissière) et `#6228` (Houdain) à partir du 1992-03-22. Labuissière, fusionnée en 1987, n'est pas distinguée.
 - **À inscrire** : la commune au canton de Bruay(-en-Artois, puis -la-Buissière) de 1973 à 1992 ; vérifier le canton de Labuissière
   avant 1987 (si elle était à Houdain, la ville est coupée de 1987 à 1992 par l'ancienne limite communale).
-- **Déjà écrit** (12 novembre 2026) : ligne `62178-1992-bruay-houdain`, ancres non datées. Fichiers : `cartes/sorties/decoupe_bruay/`.
+- **Déjà écrit** (12 novembre 2026) : ligne `62178-1992-bruay-houdain`, ancres non datées. Fichiers : `cartes/sorties/decoupes/62178_bruay-la-buissiere/`.
 
 ## Calais (62193)
 
@@ -5827,7 +5827,7 @@ extrait par quartier `75PQnn_*.geojson`.
   84-1236, avec les ancres déjà prêtes : Est `34088#6254=POINT(621696 7096954)`, Sud-Est `34088#6266=POINT(622416 7094226)`.
 - **Déjà écrit** (12 novembre 2026) : lignes `62193-1985-*` (1985-1992, morceaux Est et Sud-Est sans ancre, AIRE PERDUE à la
   recette) et `62193-1992-*` (1992-2013). **Question** : pas de texte pour la limite Nord-Ouest / Sud-Est de 1887-1941 et 1968-1973,
-  ni pour Nord-Ouest / Centre en 1973-1985 (le décret 73-818 ne décrit que Calais-Est). Fichiers : `cartes/sorties/decoupe_calais/`.
+  ni pour Nord-Ouest / Centre en 1973-1985 (le décret 73-818 ne décrit que Calais-Est). Fichiers : `cartes/sorties/decoupes/62193_calais/`.
 
 ## Hénin-Beaumont (62427)
 
@@ -5840,7 +5840,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `16935` est au canton 6248 jusqu'au 1973-09-23, puis **sans canton jusqu'au 1992-03-22** ; fractions `#6248`
   (Hénin-Beaumont) et `#6274` (Montigny-en-Gohelle) à partir du 1992-03-22.
 - **À inscrire** : la commune au canton d'Hénin-Beaumont de 1973 à 1992 (vérifier qu'elle n'y était pas déjà coupée).
-- **Déjà écrit** (12 novembre 2026) : ligne `62427-1992-henin-montigny`, ancres non datées. Fichiers : `cartes/sorties/decoupe_henin/`.
+- **Déjà écrit** (12 novembre 2026) : ligne `62427-1992-henin-montigny`, ancres non datées. Fichiers : `cartes/sorties/decoupes/62427_henin-beaumont/`.
 
 ## Lens (62498)
 
@@ -5862,7 +5862,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (4 décembre 2026) : `62498-1964-no-e`, `-no-ne`, `-e-ne` (1964-03-08 → 1992-03-22) et `62498-1992-no-e`,
   `-no-ne`, `-e-ne` (1992-03-22 → 2013-01-01), ancres datées sur les deux périodes : Est POINT(687700 7036600), Nord-Est
   POINT(687500 7038500), Nord-Ouest POINT(686000 7037500). De 1968 à 1992, le morceau Nord-Ouest (354 ha) n'est pas tiré,
-  faute de fraction. Fichiers : `cartes/sorties/decoupe_lens/`.
+  faute de fraction. Fichiers : `cartes/sorties/decoupes/62498_lens/`.
 
 ## Liévin (62510)
 
@@ -5879,7 +5879,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Question** : le fossé Sigier n'est pas dans la BD TOPO ; il est pris sur la limite IRIS sud du quartier Saint-Albert, d'après
   la population (Nord 13 515 contre 14 348 légal ; 11 907 avec un fossé tiré droit au nord).
 - **Déjà écrit** (12 novembre 2026) : `62510-1982-nord-sud` (AIRE PERDUE à la recette) et `62510-1992-nord-sud`.
-  Fichiers : `cartes/sorties/decoupe_lievin/`.
+  Fichiers : `cartes/sorties/decoupes/62510_lievin/`.
 
 ## Idron (64269)
 
@@ -5895,7 +5895,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : fin des fractions au 2001-03-11 (défusion) et Idron entière à Pau-Est ensuite ; la commune fusionnée de 1973
   à 1982 (sans fraction en base, alors que Sendets est à Morlaàs et les trois autres à Pau).
 - **Déjà écrit** (12 novembre 2026) : `64269-1982-sendets` (1982-1988) et `64269-1988-sendets` (1988-2000), ancres datées.
-  Fichiers : `cartes/sorties/decoupe_idron/`.
+  Fichiers : `cartes/sorties/decoupes/64269_idron/`.
 
 ## Lacq (64300)
 
@@ -5907,7 +5907,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : atomes `1721` (Audéjos) et `18261` (Lacq) aux cantons d'Arthez et de Lagor jusqu'au 1973-09-23, puis **sans canton
   jusqu'au 1982-03-14** ; fractions `18261#6403` (Arthez) et `#6415` (Lagor) à partir du 1982-03-14.
 - **À inscrire** : les deux fractions dès le 1973-09-23 (ou dès l'association, 1972-09-01).
-- **Déjà écrit** (12 novembre 2026) : `64300-1982-audejos`, ancres non datées. Fichiers : `cartes/sorties/decoupe_lacq/`.
+- **Déjà écrit** (12 novembre 2026) : `64300-1982-audejos`, ancres non datées. Fichiers : `cartes/sorties/decoupes/64300_lacq/`.
 
 ## Nay (64417)
 
@@ -5921,7 +5921,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : l'atome `24637` est entier à Nay-Est de 1968 à 1973, sans canton de 1973 à 1982 ; fractions `#6425` (Est) et `#6426`
   (Ouest) du 1982-03-14 au 2013-01-01 (juste).
 - **À inscrire** : les deux fractions dès 1863 (au moins dès 1968 à la place de Nay entière à Nay-Est) et de 1973 à 1982.
-- **Déjà écrit** (12 novembre 2026) : `64417-1982-clarac` (1982-2013), ancres non datées. Fichiers : `cartes/sorties/decoupe_nay/`.
+- **Déjà écrit** (12 novembre 2026) : `64417-1982-clarac` (1982-2013), ancres non datées. Fichiers : `cartes/sorties/decoupes/64417_nay/`.
 
 ## Oloron-Sainte-Marie (64422)
 
@@ -5936,14 +5936,14 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : avant 1858, Oloron entière au canton d'Oloron (6427) et Sainte-Marie, commune distincte, au canton de
   Sainte-Marie (6428) ; les fractions seulement à partir de 1858.
 - **Déjà écrit** (12 novembre 2026) : `64422-1858-est-ouest` (1858-2013), ancres non datées. Fichiers :
-  `cartes/sorties/decoupe_oloron/`.
+  `cartes/sorties/decoupes/64422_oloron-sainte-marie/`.
 
 ## Lourdes (65286)
 
 ### 211. Lourdes sans fractions de 1973 à 1982
 
 - **Inscrit par `sql/144_villes_lot_4.sql` (15 novembre 2026)** : 2 fractions 1973-09-23→1982-03-14 ; nom Lourdes-Est 1973-1999 en sus. Pas de ligne avant 1982 (alerte).
-- **Lignes écrites (16 novembre 2026)** : `65286-1973-est-ouest` sur le texte de 73-729 (1973-09-23 → 1976-03-07 ; Lourdes-Est 911,8 ha, 83,2 ha de plus qu'en 1974) ; `65286-1982-est-ouest` (texte de 74-769) avancée au 1976-03-07. Fichiers : `cartes/sorties/decoupe_lourdes/` (`trace73.py`, `note73.txt`).
+- **Lignes écrites (16 novembre 2026)** : `65286-1973-est-ouest` sur le texte de 73-729 (1973-09-23 → 1976-03-07 ; Lourdes-Est 911,8 ha, 83,2 ha de plus qu'en 1974) ; `65286-1982-est-ouest` (texte de 74-769) avancée au 1976-03-07. Fichiers : `cartes/sorties/decoupes/65286_lourdes/` (`trace73.py`, `note73.txt`).
 
 - **Sources** : décret 73-729 du 23 juillet 1973 (JO du 25 juillet 1973) : Lourdes-Est et Lourdes-Ouest ; limite réécrite par le
   décret 74-769 du 2 septembre 1974 (JO du 11 septembre 1974, `jorf_txt/JORF_19740911_213_col.txt`).
@@ -5951,7 +5951,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : les deux fractions dès 1973 ; la ligne de 1974 est déjà écrite pour 1982-2013 (le décret de 1973 en différait
   un peu, à relire si l'on veut 1973-1976).
 - **Déjà écrit** (12 novembre 2026) : `65286-1982-est-ouest`, ancres non datées (deux pour l'Ouest, dont l'enclave nord-ouest).
-  Fichiers : `cartes/sorties/decoupe_lourdes/`.
+  Fichiers : `cartes/sorties/decoupes/65286_lourdes/`.
 
 ## Colmar (68066)
 
@@ -5964,7 +5964,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : fractions `9899#6804` (« Colmar », Colmar-Nord en 1999) et `#6828` du 1968-01-01 au 2013-01-01 ; l'unité 6828 porte
   le nom **« Delle »** jusqu'en 1999 (Delle est un canton du Territoire de Belfort) ; rien de 1958 à 1968.
 - **À inscrire** : le nom Colmar-Sud pour 6828 ; les fractions dès 1958.
-- **Déjà écrit** (12 novembre 2026) : `68066-1958-nord-sud` (1968-2013), ancres non datées. Fichiers : `cartes/sorties/decoupe_colmar/`.
+- **Déjà écrit** (12 novembre 2026) : `68066-1958-nord-sud` (1968-2013), ancres non datées. Fichiers : `cartes/sorties/decoupes/68066_colmar/`.
 
 ## Mulhouse (68224)
 
@@ -5979,7 +5979,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : les noms Mulhouse-Est (6829) et Mulhouse-Ouest (6830) ; les quatre fractions dès 1958, avec les ancres prêtes :
   Sud `12088#6817=POINT(1023350 6745949)`, Ouest `12088#6830=POINT(1022604 6747268)`.
 - **Déjà écrit** (12 novembre 2026) : `68224-1968-*` (morceaux Ouest et Sud sans ancre, AIRE PERDUE) et `68224-1988-*`.
-  Fichiers : `cartes/sorties/decoupe_mulhouse/`.
+  Fichiers : `cartes/sorties/decoupes/68224_mulhouse/`.
 
 ## Villeurbanne (69266)
 
@@ -5993,7 +5993,7 @@ extrait par quartier `75PQnn_*.geojson`.
   (Centre) à partir du 1985-03-10.
 - **À inscrire** : la fraction Nord de 1968 à 1985 (texte de la limite Nord / Sud d'avant 1982 à trouver).
 - **Question** : écart de population Nord / Centre d'environ 3 000 habitants (grande-rue des Charpennes introuvable).
-- **Déjà écrit** (12 novembre 2026) : `69266-1985-nord`, `69266-1985-centre-sud`. Fichiers : `cartes/sorties/decoupe_villeurbanne/`.
+- **Déjà écrit** (12 novembre 2026) : `69266-1985-nord`, `69266-1985-centre-sud`. Fichiers : `cartes/sorties/decoupes/69266_villeurbanne/`.
 
 ## Adelans-et-le-Val-de-Bithaine (70004)
 
@@ -6005,7 +6005,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : fractions `125#7023` (Saulx) et `#7031` (Lure-Nord) dès le **1985-03-10**, et l'atome `125` entier à Lure-Nord de 1985 à
   1999 en même temps ; Bithaine (`4357`) à Saulx jusqu'au 1993-01-01.
 - **À inscrire** : les fractions à partir de 1994 seulement ; Adelans entière à Lure-Nord avant.
-- **Déjà écrit** (12 novembre 2026) : `70004-1993-bithaine` (1993-2013). Fichiers : `cartes/sorties/decoupe_adelans/`.
+- **Déjà écrit** (12 novembre 2026) : `70004-1993-bithaine` (1993-2013). Fichiers : `cartes/sorties/decoupes/70004_adelans-et-le-val-de-bithaine/`.
 
 ## Haute-Saône : Héricourt (70285), Lure (70310), Vesoul (70550)
 
@@ -6045,12 +6045,12 @@ extrait par quartier `75PQnn_*.geojson`.
   témoignage de F. Metrot (Archives municipales, 30 novembre 2026) : pont Saint-Laurent, rues du Pont, Philibert-Laguiche,
   de la Barre, Rambuteau ; l'arrêté du 17 frimaire an X ne dit que « la partie du nord de la ville ». Ancres datées Nord
   POINT(841145 6580484) et POINT(841060 6586272) (enclave Sennecé / Saint-Jean après 1971), Sud POINT(840731 6579383).
-  Fichiers : `cartes/sorties/decoupe_macon/avant1973/`.
+  Fichiers : `cartes/sorties/decoupes/71270_macon/avant1973/`.
 - **Constat** : Saint-Clément-lès-Mâcon (au Sud en l'an X, annexée en 1856, 689 ha) n'a ni atome ni appartenance : de
   1815 à 1856 ce territoire n'a pas de canton en base. La page Wikipédia « Canton de Mâcon-Nord » met Charnay au Nord
   jusqu'en 1973, sans source ; l'an X et la base la mettent au Sud.
 - **Déjà écrit** (12 novembre 2026) : `71270-1973-*` (Centre sans ancre, AIRE PERDUE) et `71270-1985-*`. Fichiers :
-  `cartes/sorties/decoupe_macon/`.
+  `cartes/sorties/decoupes/71270_macon/`.
 
 ## Albertville (73011)
 
@@ -6061,7 +6061,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Sources** : décret 73-770 du 2 août 1973, art. 4 (JO du 4 août 1973) : Albertville-Nord et -Sud.
 - **Base** : fractions `10140#7305` (« Albertville », Nord en 1999) et `#7330` (Sud) seulement à partir du 1985-03-10.
 - **À inscrire** : les fractions dès le 1973-09-23.
-- **Déjà écrit** (12 novembre 2026) : `73011-1985-nord-sud`. Fichiers : `cartes/sorties/decoupe_albertville/`.
+- **Déjà écrit** (12 novembre 2026) : `73011-1985-nord-sud`. Fichiers : `cartes/sorties/decoupes/73011_albertville/`.
 
 ## Annecy (74010)
 
@@ -6074,7 +6074,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Base** : aucune fraction avec canton au 1985-01-01 ; `891#7403` et `#7404` nommées « Annecy-Nord » et « Annecy-Sud » jusqu'en
   1999 (puis Centre et Nord-Est) ; `#7429` (Nord-Ouest) à partir du 1998-03-15.
 - **À inscrire** : Centre (7403), Nord-Est (7404), Nord-Ouest (7429) dès le 1973-09-23, avec les ancres prêtes.
-- **Déjà écrit** (12 novembre 2026) : `74010-1973-*` (régime absent) et `74010-1998-*`. Fichiers : `cartes/sorties/decoupe_annecy/`.
+- **Déjà écrit** (12 novembre 2026) : `74010-1973-*` (régime absent) et `74010-1998-*`. Fichiers : `cartes/sorties/decoupes/74010_annecy/`.
 
 ## Annemasse (74012)
 
@@ -6110,7 +6110,7 @@ extrait par quartier `75PQnn_*.geojson`.
   de Chelles et de Vaires-sur-Marne (premier conseiller de Vaires élu en 1976, Wikipédia).
 - **Base** : fractions `9090#7730` (Chelles) et `#7736` (Vaires-sur-Marne) seulement à partir du 1994-03-20.
 - **À inscrire** : les fractions dès mars 1976.
-- **Déjà écrit** (12 novembre 2026) : `77108-1994-chelles-vaires`. Fichiers : `cartes/sorties/decoupe_chelles/`.
+- **Déjà écrit** (12 novembre 2026) : `77108-1994-chelles-vaires`. Fichiers : `cartes/sorties/decoupes/77108_chelles/`.
 
 ## Yvelines : Poissy (78498), Saint-Germain-en-Laye (78551)
 
@@ -6155,7 +6155,7 @@ extrait par quartier `75PQnn_*.geojson`.
   Montauban-I à -IV et leurs fractions du 1973-09-23 au 1992-03-22 ; 3) les noms Montauban-I (8215) et -II (8216) de 1992
   à 1999 à la place de Est / Ouest.
 - **Déjà écrit** (12 novembre 2026) : le régime 1992-2013 (six lignes `82121-1`… ; ancres I 8215, II 8216, III 8227,
-  IV 8228, V 8229, VI 8230). Le régime 1973 n'est pas tracé : `decoupe_montauban/ETAT.md`.
+  IV 8228, V 8229, VI 8230). Le régime 1973 n'est pas tracé : `decoupes/82121_montauban/ETAT.md`.
 
 ## Tarn-et-Garonne : Moissac (82112)
 
@@ -6188,7 +6188,7 @@ extrait par quartier `75PQnn_*.geojson`.
   ville délimitée par la rue de l'Usine, l'avenue de Moissac, les boulevards du 4-Septembre et de la
   République et l'avenue de Toulouse) ; Castelsarrasin-II (Les Barthes, Labastide-du-Temple, Meauzac,
   Barry-d'Islemade, Albefeuille-Lagarde et le reste de la ville). Populations légales 2011 : I 6 201,
-  II 6 853 (`cartes/sorties/decoupe_castelsarrasin/sources/dep82.txt`).
+  II 6 853 (`cartes/sorties/decoupes/82033_castelsarrasin/sources/dep82.txt`).
 - **Base** (7 décembre 2026) : `7140` (Castelsarrasin entière) au canton 8204 jusqu'au **1955-01-01**,
   en circonscription L8201@1945 jusqu'au 1955-01-01, puis **rien** ; `7140#8204` et `7140#8225`
   seulement à partir du 1992-03-22 (canton) et du 1986-11-24 (circonscription 82-02@1986). Les cinq
@@ -6534,7 +6534,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Sources** : décret du 28 janvier 1964 (Seine-et-Oise, JO du 30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt` l. 2042-2058, art. 14) : Argenteuil-Nord / Argenteuil-Sud (avec Bezons) ; décret 67-593 du 20 juillet 1967 (n° 14-16) : Argenteuil-Nord, Argenteuil-Centre et une part d'Argenteuil au canton de Bezons ; décret 76-78 du 22 janvier 1976 (art. 9) : Argenteuil-Est (ex-Nord), Argenteuil-Centre, Argenteuil-Bezons ; décret 85-153 du 31 janvier 1985 (art. 1er) : Nord, Est, Ouest (Bezons redevient la seule commune de Bezons).
 - **Base** : atome 1196 entier à 7801 (Argenteuil) jusqu'au 1964-03-08, puis aucun canton jusqu'au 1985-03-10 ; ensuite 1196#9501 (Nord), #9502 (Est), #9536 (Ouest).
 - **À inscrire** : 1964-1968 deux fractions (Nord, Sud) ; 1968-1976 trois fractions (Nord, Centre, part du canton de Bezons) ; 1976-1985 trois fractions (Est, Centre, part d'Argenteuil-Bezons). Points pour les ancres : 1968-1976 Nord POINT(644537 6873312), Centre POINT(645161 6872115), Bezons POINT(643458 6871389) ; 1976-1985 Est POINT(646151 6872621), Centre POINT(643434 6873064), Bezons POINT(643284 6871153).
-- **Déjà écrit** (12 novembre 2026, file d'écriture 98) : `95018-1967-nord` et `95018-1967-bezons`, `95018-1976-est` et `95018-1976-bezons` (3 morceaux sans ancre), `95018-1985-est` et `95018-1985-nord` (3 ancres). Le régime 1964-1968 n'est pas tracé (voir `cartes/sorties/decoupe_argenteuil/ETAT.md`).
+- **Déjà écrit** (12 novembre 2026, file d'écriture 98) : `95018-1967-nord` et `95018-1967-bezons`, `95018-1976-est` et `95018-1976-bezons` (3 morceaux sans ancre), `95018-1985-est` et `95018-1985-nord` (3 ancres). Le régime 1964-1968 n'est pas tracé (voir `cartes/sorties/decoupes/95018_argenteuil/ETAT.md`).
 
 ### 256. Cergy sans appartenance de 1976 à 1985
 
@@ -6694,13 +6694,13 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Inscrit en partie par `sql/167_villes_lot_5.sql` (1er décembre 2026)** : l'atome entier `12297` retiré de 5925 et de 59-11@1958 de 1968 au 1982-03-14 (doublon des fractions). Petite-Synthe garde son appartenance (règle de l'entrée 78). Reste : 1982-2013 non tracé.
 
 - **Sources** : arrêté du 15 vendémiaire an X (Bulletin des lois III, B. 111, n° 898 ; Rondonneau t. 8, p. 398, image
-  `cartes/sorties/decoupe_dunkerque/rondonneau_t8_p398.jpg`) ; plans Est / Ouest coloriés par le Service commun des
+  `cartes/sorties/decoupes/59183_dunkerque/rondonneau_t8_p398.jpg`) ; plans Est / Ouest coloriés par le Service commun des
   archives de Dunkerque d'après les recensements de 1851 et 1936 (envoi du 30 novembre 2026,
   `sources/archives_municipales/dunkerque/`) ; décret 82-128 (JO du 5 février 1982, `jorf_txt/JORF_19820205_30_col.txt`
   l. 439-519 ; `ETAT.md` le dit absent à tort).
 - **Écrit le 30 novembre 2026** : `59183-1801` (1801-10-07 → 1875-02-03, texte), `59183-1875` (→ 1971-01-01, plan de 1936,
   source `main`), `59183-1971` (→ 1982-03-14, prolongée par l'ancienne limite Dunkerque / Rosendaël, hypothèse) ; ancres
-  datées Est `12297#5925=POINT(656500 7104700)`, Ouest `#5926=POINT(656100 7103650)`. Fichiers : `cartes/sorties/decoupe_dunkerque/`.
+  datées Est `12297#5925=POINT(656500 7104700)`, Ouest `#5926=POINT(656100 7103650)`. Fichiers : `cartes/sorties/decoupes/59183_dunkerque/`.
 - **Base** :
   - l'atome entier `12297` est à Dunkerque-Est (5925) de 1968 au 1982-03-14, en même temps que les fractions `#5925` et
     `#5926` : il semble compté deux fois ;
@@ -6724,7 +6724,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Déjà écrit** (1er décembre 2026) : `62765-1801-ns` (an X, 1801-10-31 → 2013-01-01, ancres datées Nord POINT(646800 7075500),
   Sud POINT(647400 7072600)) et `62765-1985-arques` (l'Aa, 1985-03-10 → 2013-01-01, ancre datée Arques POINT(649000 7074500)).
   De 1985 à 1992, le morceau d'Arques (environ 900 ha) n'a pas de fraction en base : AIRE PERDUE au tirage.
-  Fichiers : `cartes/sorties/decoupe_saintomer/`.
+  Fichiers : `cartes/sorties/decoupes/62765_saint-omer/`.
 
 ## Nancy 1973 (54395)
 
@@ -6733,7 +6733,7 @@ extrait par quartier `75PQnn_*.geojson`.
 - **Écrit le 1er décembre 2026** : `54395-1973-NO`, `-NE`, `-EO`, `-OS`, `-SE` (décret 73-768, art. 3, JO du 4 août 1973),
   1973-09-23 → 2013-01-01, ancres datées Nord POINT(933300 6849300), Ouest POINT(933000 6848000), Est POINT(935000 6848000),
   Sud POINT(934500 6846700). Géométrie reprise des lignes 1801-1973 (Gaudillère), corrigée au nord-est (pont de Malzéville)
-  et au sud-est (n° 108 du boulevard Lobau). Fichiers : `cartes/sorties/decoupe_nancy/1973/`.
+  et au sud-est (n° 108 du boulevard Lobau). Fichiers : `cartes/sorties/decoupes/54395_nancy/1973/`.
 - **À vérifier** : l'INSEE compte 27 787 habitants à l'Est et 23 109 au Sud (2011) ; la lettre du texte donne, par les IRIS
   2012, 16 065 et 33 495. L'écart (environ 11 000) correspond aux IRIS René-II Bonsecours, Pichon Place des Vosges, Lionnois
   Hôpital, moitié d'Olry Lobau et Prouvé République. Le plan des lieux du décret (préfecture) trancherait.
@@ -6811,7 +6811,7 @@ extrait par quartier `75PQnn_*.geojson`.
 ### 279. Lyon 1801-1986 : les régimes que Gaudillère décrit et que la base n'a pas
 
 - **Source** : Gaudillère, *Atlas des circonscriptions électorales* (1995), p. 520-527, photographiées par Adrien
-  le 16 décembre 2026 ; transcription dans `cartes/sorties/decoupe_lyon/gaudillere/TRANSCRIPTION.md`.
+  le 16 décembre 2026 ; transcription dans `cartes/sorties/decoupes/69123_lyon/gaudillere/TRANSCRIPTION.md`.
 - **Base (16 décembre 2026)** :
   - huit fractions `20464#6911` à `#6918` (Lyon-1 à Lyon-8) de 1815 à 1914, sur toute la ville ;
   - Vaise, La Croix-Rousse et La Guillotière n'ont **aucun atome avant 1852** : l'ANR de Lyon passe de 1 251 ha

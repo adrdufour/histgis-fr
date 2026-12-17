@@ -18,7 +18,7 @@
 --
 -- LA SOURCE. Ordonnance n° 2009-935 du 29 juillet 2009, tableau n° 1,
 -- Bouches-du-Rhône (ratifiée par la loi n° 2010-165), lue dans le PDF de la
--- Banque des Territoires (`cartes/sorties/decoupe_marseille/`, hors dépôt), à
+-- Banque des Territoires (`cartes/sorties/decoupes/13055_marseille/`, hors dépôt), à
 -- collationner sur le JO du 30 juillet 2009 :
 --
 --   11e  « Aix-en-Provence Nord-Est (partie comprenant la portion de
