@@ -179,6 +179,9 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (197, '197_etang_de_berre.sql', 'p197_trace', 'etang de Berre dans plan_eau : la partition (84 § e) ne le comble plus a Berre-l''Etang de 1992 a 2012 ; 1 plan d''eau, aucune donnee de rattachement'),
   (198, '198_saint_pierre_marennes_1928.sql', 'p198_trace', 'canton de Saint-Pierre (d''Oleron) dans U1703@1928 (Marennes) et non U1702@1928 (La Rochelle), comme en 1815 ; 4 rattachements reclasses'),
   (199, '199_marseille_circo_1876_1885.sql', 'p199_trace', 'Marseille 1876-1885 : 4 fractions de circo 21387#76-*, unites U1304@1876 et U1306@1876, 4 rattachements ; rattachement de 21387 a U1380@1876 retire (p199_retire)'),
+  (200, '200_marseille_circo_1889_1902.sql', 'p200_trace', 'Marseille 1889-1902 : 5 fractions de circo 21387#89-*, unites U1304@1889 a U1306@1889, 5 rattachements ; rattachement de 21387 a U1380@1889 retire (p200_retire)'),
+  (201, '201_marseille_circo_1902_1919.sql', 'p201_trace', 'Marseille 1902-1919 : 6 fractions de circo 21387#02-*, unites U1304, U1305, U1306 et U1308@1902, 6 rattachements ; rattachement de 21387 a U1380@1902 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1307@1902 (p201_retire)'),
+  (202, '202_marseille_circo_1928_1940.sql', 'p202_trace', 'Marseille 1928-1940 : 8 fractions de circo 21387#28-*, unites U1304 a U1307 et U1310@1928, 8 rattachements ; rattachement de 21387 a U1380@1928 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1308@1928 (p202_retire)'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

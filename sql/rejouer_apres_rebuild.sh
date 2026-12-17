@@ -806,6 +806,33 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/199_marseille_circo_1876_1885.sql" > "$RACINE/build/p199.log" 2>&1 \
         || { echo "  199 refusé — voir build/p199.log" >&2; exit 1; }
 
+    # Ajouté le 15 décembre 2026. `200` : les cinq circonscriptions de
+    # Marseille de 1889 à 1902 (`21387#89-1` à `#89-5`, Gaudillère : le 5e canton
+    # partagé entre Marseille-2 et -3), les unités U1304@1889 à U1306@1889, et le
+    # retrait du rattachement de Marseille entière à U1380@1889. AVANT `98`.
+    etape "200 — Marseille 1889-1902 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/200_marseille_circo_1889_1902.sql" > "$RACINE/build/p200.log" 2>&1 \
+        || { echo "  200 refusé — voir build/p200.log" >&2; exit 1; }
+
+    # Ajouté le 15 décembre 2026. `201` : les six circonscriptions de
+    # Marseille de 1902 à 1919 (`21387#02-1` à `#02-6`, Gaudillère : huit cantons
+    # partagés), les unités U1304, U1305, U1306 et U1308@1902, et le retrait du
+    # rattachement de Marseille entière à U1380@1902. AVANT `98`.
+    etape "201 — Marseille 1902-1919 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/201_marseille_circo_1902_1919.sql" > "$RACINE/build/p201.log" 2>&1 \
+        || { echo "  201 refusé — voir build/p201.log" >&2; exit 1; }
+
+    # Ajouté le 16 décembre 2026. `202` : les huit circonscriptions de
+    # Marseille de 1928 à 1940 (`21387#28-1` à `#28-8`, Gaudillère : onze cantons
+    # partagés), les unités U1304 à U1307 et U1310@1928, et le retrait du
+    # rattachement de Marseille entière à U1380@1928. AVANT `98`.
+    etape "202 — Marseille 1928-1940 : fractions et rattachements (avant 98)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/202_marseille_circo_1928_1940.sql" > "$RACINE/build/p202.log" 2>&1 \
+        || { echo "  202 refusé — voir build/p202.log" >&2; exit 1; }
+
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
     # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
     # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et

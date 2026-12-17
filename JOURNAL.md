@@ -1265,3 +1265,60 @@ ancres datées 1982-2013 (les ancres 1862-1973 de Nord et Sud restent). Le régi
 reste sans fraction en base.
 
 `98` joué une fois pour les deux villes, après l'export des Bouches-du-Rhône d'une autre session.
+
+**Marseille, les cinq circonscriptions de 1889-1902** (`200`, même jour, à la suite). La base mettait
+Marseille entière dans `U1380@1889` « Marseille (1-2-3-4-5) ». Plan 1889-1902 de Gaudillère (photo
+d'Adrien) : Marseille-1 = 1er + 3e cantons, Marseille-2 = 4e + partie nord du 5e, Marseille-3 = 2e +
+partie sud du 5e, Marseille-4 = 6e + 8e (trait fin entre eux ; communes de l'est déjà en base),
+Marseille-5 = 7e (Aubagne, La Ciotat, Roquevaire en base). Cantons de 1886-1901, `21387#1313` à
+`#1320`. Partage du 5e selon la légende (arrêté préfectoral du 2 septembre 1889) : rue Bénédit,
+boulevards Camille-Flammarion, Cassini, du Jardin-Zoologique, tracé par le routeur de
+`decoupe_marseille/cantons/route.py` de la limite 4e / 5e à la limite sud du 5e (1 203 m ; partie sud
+92,7 ha). `sql/200_marseille_circo_1889_1902.sql` sur le modèle de `199` : fractions `21387#89-1` à
+`#89-5`, unités `U1304@1889` à `U1306@1889`, cinq rattachements 1889-01-01 – 1902-01-01, retrait du
+rattachement de la mère (`p200_retire`). Onze lignes `13055-c89-…` (les dix limites cantonales de
+1886-1901 et la ligne du 5e), neuf ancres datées. Scripts dans `cartes/sorties/decoupe_marseille/circo89/`.
+
+**Marseille, les six circonscriptions de 1902-1919** (`201`, même jour). La base mettait Marseille
+entière dans `U1380@1902` « Marseille (1-2-3-4-5-6) ». Plan 1902-1919 de Gaudillère (p. 161) et sa
+légende : huit des douze cantons de 1901 sont partagés (arrêté préfectoral du 9 avril 1902). Lecture :
+Marseille-1 = 3e, 1er ouest (cours Belsunce), 4e ouest (rue d'Aix) ; Marseille-2 = 5e, 7e ouest ;
+Marseille-3 = 1er et 4e est, 2e nord-est, 6e ouest (Cassini, Jardin-Zoologique), 8e ouest (Dormoy …
+Ferrari) ; Marseille-4 = 6e, 7e, 8e est, 12e nord (Valbarelle … Millière) ; Marseille-5 = 11e, 2e
+sud-ouest, 10e sud-ouest (D559, Lachamp, De-Lattre, Michelet, Prado) ; Marseille-6 = 9e, 2e sud-est,
+10e nord-est, 12e sud. Le 2e est coupé par deux lignes (Berlioz / Dragon / Paradis, puis la rue de Rome
+depuis leur carrefour). Deux déductions au 7e : la branche du canal vers Longchamp, absente de la BD
+TOPO, est un segment droit de 2,1 km (rue Eugène-Cas → avenue du Merlan) ; le « chemin du Vallon de
+la Femme Morte » passe par le point de ce nom de la BD TOPO, puis va droit au point où la limite 7e /
+12e atteint le bord, comme le trait du plan. Le « ruisseau de la Gouffonne » est un conduit busé sous
+De-Lattre et Michelet. `sql/201_marseille_circo_1902_1919.sql` sur le modèle de `200` ; vingt-deux
+lignes `13055-c02-…` (quatorze limites cantonales, bouts des partages insérés comme sommets, et huit
+lignes de partage `13055-c02-p…`), vingt et une ancres. Scripts dans
+`cartes/sorties/decoupe_marseille/circo02/`. `U1381@1902`, sans nom, portait Allauch et
+Plan-de-Cuques de 1902 à 1919 : les deux communes passent à Marseille-4 (`U1307@1902`), comme sur le
+plan (décision d'Adrien, 16 décembre 2026 ; bloc à la fin de `201`, les rattachements retirés gardés
+dans `p201_retire`). `U1381@1902` est vide.
+
+**Marseille, les huit circonscriptions de 1928-1940** (`202`, 16 décembre 2026). De 1919 à 1927, le
+scrutin de liste départemental ne coupe rien. La base mettait Marseille entière dans `U1380@1928`
+« Marseille (1-2-3-4-5-6-7-8) ». Plan 1928-1940 de Gaudillère (p. 162) et sa légende : onze des douze
+cantons de 1901-1941 sont partagés. Lecture : Marseille-1 = 3e, 1er ouest (Belsunce), 2e nord-ouest
+(Fort-Notre-Dame, Corderie), 11e nord (Corse … Vallon-des-Auffes) ; Marseille-2 = 5e nord-est, 7e ouest ;
+Marseille-3 = 4e ouest (rue d'Aix), 5e sud-ouest (boulevard National, Magnan, Portail, Caravelle,
+ruisseau des Aygalades) ; Marseille-4 = 1er et 4e est, 2e nord-est (Aubagne, Estelle, Grignan, Paradis,
+Dragon, Berlioz), 6e et 8e ouest (lignes de 1902 reprises) ; Marseille-5 = 7e est, 12e nord ;
+Marseille-6 = 6e et 8e est, 9e nord (Sète, Lauze, Capelette, Jean-Moulin), 12e sud (Dominique … route
+d'Allauch) ; Marseille-7 = 2e centre, 10e ouest (Prado, Huveaune, est du parc Borély, Callelongue …
+Parangon), 11e sud ; Marseille-8 = 9e sud, 10e est. Déductions dites dans les notes : au 7e, la ligne
+droite part du bout nord du chemin de la Commanderie, sur la voie ferrée, et finit par le vallon des
+Peyrards au bord ; au 10e, la traverse Parangon s'arrête à 2,7 km de la mer, segment plein sud jusqu'à
+la côte ; au 12e, le chemin des Campanules est pris par les allées de la résidence de ce nom, et un
+raccord droit de 907 m mène du canal de Marseille à la route d'Allauch ; l'« avenue des Aygalades »
+introuvable est remplacée par un raccord de 80 m du ruisseau à la limite 5e / 7e ; la « traverse de la
+Redenne » est la traverse de la Redonne. `sql/202_marseille_circo_1928_1940.sql` sur le modèle de
+`201` ; vingt-quatre lignes `13055-c28-…` (quatorze limites cantonales, dix lignes de partage
+`13055-c28-p…`), vingt-quatre ancres. Scripts dans `cartes/sorties/decoupe_marseille/circo28/`.
+`U1381@1928`, sans nom, portait Allauch (1928-1941) et Plan-de-Cuques (1928-1937, puis 1937-1941,
+la commune étant détachée d'Allauch en 1937) : les deux communes, qui touchent le 12e nord et le 7e
+est, passent à Marseille-5 (`U1308@1928`), périodes gardées (décision d'Adrien, 16 décembre 2026 ;
+bloc à la fin de `202`, rattachements retirés dans `p202_retire`). `U1381@1928` est vide.

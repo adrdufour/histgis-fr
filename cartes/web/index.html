@@ -316,6 +316,7 @@
         <label><input type="checkbox" id="c-communes" checked> limites communales</label>
         <label><input type="checkbox" id="c-cantons" checked> <span id="c-cantons-lib">limites cantonales</span></label>
         <label><input type="checkbox" id="c-numeros" checked> <span id="c-numeros-lib">numéros</span></label>
+        <label title="Agrandit en cartouche, à côté de la carte, les unités trop petites à l'échelle du département (villes coupées : Marseille, Lyon, Lille…)"><input type="checkbox" id="c-zoom" checked> zoom sur les villes</label>
       </div>
       </div>
       <!-- Carte d'une liste de communes (AOP, intercommunalité…) : voir
@@ -2050,6 +2051,14 @@ python3 cartes/web/servir.py</pre>
 const COMMONS = {
   licence: "{{self|cc-by-sa-4.0}}",
   largeurMax: 1100,               // côté le plus long de l'image, en pixels
+  // Cartouches des villes coupées (Marseille, Lyon, Lille…) : voir
+  // « Cartouches » plus bas. `seuil` : rayon libre (px) en deçà duquel une
+  // unité est petite ; `ecart` : distance (px) qui lie deux petites unités en
+  // grappe ; `cote` : côté du cartouche, en part du côté de la carte ;
+  // `facteurMin` : agrandissement en deçà duquel le cartouche n'apporte rien.
+  // `coteMax` : côté permis, au besoin, pour atteindre `facteurMin`.
+  // `cible` : rayon libre (px) voulu, dans le cartouche, pour la fraction médiane.
+  zoom: { seuil: 14, cible: 18, ecart: 25, cote: 0.42, coteMax: 0.7, facteurMin: 2, facteurMax: 10, max: 3 },
   // Catégories par défaut. `{dep}` : nom ACTUEL du département (c'est sous
   // lui que Commons range les cartes, même historiques) ; `{periode}` : la
   // catégorie du régime, ci-dessous.
@@ -2572,25 +2581,394 @@ function miseEnLignes(t, d, { max = 15, min = 7, coupe = 9 } = {}) {
   return { lignes, taille: Math.max(min, Math.round(f * 2) / 2) };
 }
 
-function fabriqueSVG(o) {
-  const canton = o.niveau === "canton";
-  const kx = S.cfgCirco, kc = S.cfgCanton, kp = canton ? kc : kx;
-  const unites = unitesDe(o.niveau);
-  const P = fabriqueProjection(unites.map(u => u.g));
-  const cible = o.type === "situation" ? unites.find(u => u.id === o.unite) : null;
-  const L = [];
-  L.push(`<?xml version="1.0" encoding="UTF-8"?>`);
-  L.push(`<svg xmlns="http://www.w3.org/2000/svg" version="1.1" ` +
-         `width="${P.W}" height="${P.H}" viewBox="0 0 ${P.W} ${P.H}">`);
-  L.push(`<title>${xmlEsc(o.titre)}</title>`);
-  L.push(`<desc>${xmlEsc(o.desc)}</desc>`);
+// ---------------------------------------------------------------------------
+// Cartouches : les petites unités d'une ville
+//
+// Ajouté le 16 décembre 2026. À l'échelle du département, les circonscriptions
+// ou les cantons taillés dans une grande ville (Marseille, Lyon, Lille…) tiennent
+// en quelques pixels : ni leurs limites ni leurs numéros ne se lisent. On les
+// reprend donc en cartouche, agrandies, à côté de la carte, et leur emprise est
+// encadrée sur la carte elle-même.
+//
+// On part des communes réellement coupées entre plusieurs unités : une
+// fraction est « petite » quand le disque libre autour de son point
+// d'étiquette a un rayon inférieur à `COMMONS.zoom.seuil` pixels ; les petites
+// fractions voisines se regroupent, et une grappe d'au moins deux fait un
+// cartouche. Partir des unités elles-mêmes prenait deux cantons ruraux étroits
+// pour une ville, et manquait la circonscription qui court de Lyon à la
+// campagne.
+//
+// Le cartouche est la même carte vue par une fenêtre : la projection est celle
+// de l'image, multipliée et décalée — rien ne bouge d'une vue à l'autre. Les
+// formes sont coupées au cadre (Sutherland-Hodgman) avant d'être agrandies :
+// sans cela, chaque circonscription qui touche la ville serait écrite en entier
+// à dix fois l'échelle, et le fichier avec.
+// ---------------------------------------------------------------------------
 
+// Une « vue » : de quoi dessiner une géométrie (`chemin`) et trouver son point
+// d'étiquette (`pole`, avec son rayon libre `d`), dans un repère en pixels.
+function vuePleine(P) {
+  const poles = new Map();
+  return {
+    W: P.W, H: P.H,
+    chemin: g => cheminPx(g, P),
+    pole: g => {
+      if (!poles.has(g)) poles.set(g, poleInterieur(g, P));
+      return poles.get(g);
+    },
+  };
+}
+const IDENTITE = { px: (x, y) => [x, y] };
+
+// Un anneau coupé à un rectangle. Un anneau qui contient tout le rectangle
+// devient le rectangle ; un anneau tout dehors disparaît (null). Les arêtes
+// dégénérées que l'algorithme laisse le long du bord sont hors du cadre visible
+// (le rectangle de coupe déborde de quelques pixels) et le `clipPath` les tait.
+function coupeAnneau(r, x0, y0, x1, y1) {
+  let pts = r.length > 1 && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1]
+    ? r.slice(0, -1) : r.slice();
+  const inter = (a, b, k, v) => {
+    const t = (v - a[k]) / (b[k] - a[k]);
+    return k ? [a[0] + t * (b[0] - a[0]), v] : [v, a[1] + t * (b[1] - a[1])];
+  };
+  for (const [k, v, dedans] of [[0, x0, p => p[0] >= x0], [0, x1, p => p[0] <= x1],
+                                [1, y0, p => p[1] >= y0], [1, y1, p => p[1] <= y1]]) {
+    if (pts.length < 3) return null;
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const da = dedans(a), db = dedans(b);
+      if (da) out.push(a);
+      if (da !== db) out.push(inter(a, b, k, v));
+    }
+    pts = out;
+  }
+  if (pts.length < 3) return null;
+  pts.push(pts[0]);
+  return pts;
+}
+
+// La vue d'un cartouche `z` : `z.r` le cadre sur la carte (pixels de la carte),
+// `z.k` le facteur d'agrandissement, `z.w` × `z.h` sa taille.
+function vueCartouche(z, P) {
+  const e = 3, [rx, ry] = z.r;
+  const px = (lon, lat) => {
+    const q = P.px(lon, lat);
+    return [(q[0] - rx) * z.k, (q[1] - ry) * z.k];
+  };
+  const coupes = new Map(), poles = new Map();
+  const coupe = g => {
+    if (coupes.has(g)) return coupes.get(g);
+    let res = null;
+    // Rejet par l'emprise d'abord : la projection est séparable en longitude
+    // et en latitude, l'emprise projetée est donc celle des coins.
+    const b = bboxDe(g), p = px(b[0], b[3]), q = px(b[2], b[1]);
+    if (!(q[0] < -e || p[0] > z.w + e || q[1] < -e || p[1] > z.h + e)) {
+      const polys = [];
+      for (const poly of polygonesDe(g)) {
+        const anneaux = [];
+        for (const r of poly) {
+          const c = coupeAnneau(r.map(c => px(c[0], c[1])), -e, -e, z.w + e, z.h + e);
+          if (c) anneaux.push(c);
+          else if (!anneaux.length) break;      // extérieur dehors : trous inutiles
+        }
+        if (anneaux.length) polys.push(anneaux);
+      }
+      if (polys.length) res = { type: "MultiPolygon", coordinates: polys };
+    }
+    coupes.set(g, res);
+    return res;
+  };
+  return {
+    W: z.w, H: z.h,
+    chemin: g => { const c = coupe(g); return c ? cheminPx(c, IDENTITE) : ""; },
+    pole: g => {
+      if (!poles.has(g)) { const c = coupe(g); poles.set(g, c ? poleInterieur(c, IDENTITE) : null); }
+      return poles.get(g);
+    },
+  };
+}
+
+// Emprise en pixels de la carte du polygone qui porte le point d'étiquette —
+// pas de toute l'unité : une circonscription faite d'un quartier de Lyon et
+// d'une enclave lointaine ne doit pas étirer le cartouche jusqu'à l'enclave.
+function emprisePole(g, P, pole) {
+  let meilleur = null;
+  for (const poly of polygonesDe(g)) {
+    const r = poly[0].map(c => P.px(c[0], c[1]));
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    r.forEach(([x, y]) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y);
+                            b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); });
+    const contient = pole[0] >= b[0] && pole[0] <= b[2] && pole[1] >= b[1] && pole[1] <= b[3];
+    if (contient && (!meilleur || (b[2] - b[0]) * (b[3] - b[1]) < (meilleur[2] - meilleur[0]) * (meilleur[3] - meilleur[1])))
+      meilleur = b;
+  }
+  return meilleur;
+}
+
+// Les communes réellement coupées, et leurs fractions : une commune (code
+// INSEE) dont les atomes, de formes DISTINCTES, sont rattachés à plusieurs
+// unités. Les cantons de Lyon en 1898 ne comptent pas : leurs atomes portent
+// tous le polygone de la ville entière — la coupe n'est pas tracée, un
+// agrandissement n'y montrerait que des aplats empilés.
+// Rend, par commune, son nom typographié et ses fractions {u, g}.
+function villesCoupees(kp) {
+  const parC = new Map();
+  for (const [aid, uid] of Object.entries(kp.rattachement)) {
+    const c = S.communes[aid], vg = versionA(c, S.annee);
+    if (!vg || !vg.g) continue;
+    const code = villeDe(c.i || aid.split("#")[0]);
+    if (!parC.has(code)) parC.set(code, { aid, code, formes: new Set(), parU: new Map() });
+    const v = parC.get(code);
+    v.formes.add(vg.k || vg.g);
+    if (!v.parU.has(uid)) v.parU.set(uid, []);
+    v.parU.get(uid).push(vg.g);
+  }
+  const out = [];
+  for (const v of parC.values()) {
+    if (v.parU.size < 2 || v.formes.size < 2) continue;
+    out.push({
+      nom: PLM[v.code] || nomVille(v.aid),
+      fractions: [...v.parU].map(([uid, gs]) =>
+        ({ uid, g: { type: "GeometryCollection", geometries: gs } })),
+    });
+  }
+  return out;
+}
+// Les arrondissements de Paris, Lyon et Marseille ont chacun leur code
+// INSEE (69381…) : ils comptent pour leur ville, sans quoi Lyon partagée entre
+// quatre circonscriptions selon ses arrondissements ne paraîtrait pas coupée.
+const PLM = { 75056: "Paris", 69123: "Lyon", 13055: "Marseille" };
+function villeDe(code) {
+  const c = String(code);
+  return /^751(0[1-9]|1\d|20)$/.test(c) ? "75056" : /^6938[1-9]$/.test(c) ? "69123"
+       : /^132(0[1-9]|1[0-6])$/.test(c) ? "13055" : c;
+}
+// Capitales de GEOFLA : le COG s'il concorde, une casse de titre sinon (comme
+// `nomCommuneWiki`, sans signaler le nom deviné au paragraphe).
+function nomVille(aid) {
+  const c = S.communes[aid];
+  let nom = nomA(c, S.annee);
+  if (!nom) return null;
+  if (nom === nom.toUpperCase()) {
+    const cog = CX.cog && CX.cog[c.i];
+    nom = cog && sansAccents(cog) === sansAccents(nom) ? cog : casseTitre(nom);
+  }
+  return nom;
+}
+
+function cartouches(o, unites, P, vue) {
+  const Z = COMMONS.zoom, kp = o.niveau === "canton" ? S.cfgCanton : S.cfgCirco;
+  const cible = o.type === "situation" ? unites.find(u => u.id === o.unite) : null;
+  const parId = new Map(unites.map(u => [u.id, u]));
+  // Les petites fractions : celles dont le disque libre, à l'échelle de la
+  // carte, a un rayon inférieur au seuil.
+  const petites = [];
+  for (const v of villesCoupees(kp))
+    for (const f of v.fractions) {
+      const u = parId.get(f.uid);
+      if (!u) continue;
+      const p = poleInterieur(f.g, P);
+      if (!p || p.d >= Z.seuil) continue;
+      const b = emprisePole(f.g, P, p);
+      if (b) petites.push({ u, b, d: p.d, ville: v.nom });
+    }
+  // Et les petites unités entières, coupe de ville ou non : en 1890, les
+  // trois circonscriptions de Lille ne sont pas séparées en base (« Lille
+  // (1-2-3) » tient toute la ville), mais elle, Lille-5 et Lille-6 tiennent
+  // chacune en quelques pixels.
+  for (const u of unites) {
+    if (petites.some(x => x.u === u)) continue;
+    const p = vue.pole(u.g);
+    if (!p || p.d >= Z.seuil) continue;
+    const b = emprisePole(u.g, P, p);
+    if (b) petites.push({ u, b, d: p.d, ville: null });
+  }
+  // Grappes : deux petites fractions dont les emprises sont à moins de
+  // `Z.ecart` pixels l'une de l'autre vont ensemble (union-find) — Lille,
+  // Roubaix et Tourcoing dans un même cartouche.
+  const pere = petites.map((_, i) => i);
+  const racine = i => pere[i] === i ? i : (pere[i] = racine(pere[i]));
+  for (let i = 0; i < petites.length; i++)
+    for (let j = 0; j < i; j++) {
+      const a = petites[i].b, b = petites[j].b;
+      if (a[0] - Z.ecart <= b[2] && b[0] - Z.ecart <= a[2] &&
+          a[1] - Z.ecart <= b[3] && b[1] - Z.ecart <= a[3]) pere[racine(i)] = racine(j);
+    }
+  const grappes = new Map();
+  petites.forEach((x, i) => {
+    const k = racine(i);
+    if (!grappes.has(k)) grappes.set(k, []);
+    grappes.get(k).push(x);
+  });
+  const cote = Z.cote * Math.max(P.W, P.H), coteMax = Z.coteMax * Math.max(P.W, P.H);
+  const out = [];
+  // Le cadre (pixels de la carte) d'un ensemble de fractions : un peu de
+  // pourtour, et pas plus de deux fois plus long que large — on élargit le
+  // petit côté, ce qui donne les faubourgs.
+  const cadre = xs => {
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    xs.forEach(({ b }) => { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]);
+                            x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); });
+    const pad = 0.1 * Math.max(x1 - x0, y1 - y0) + 6;
+    x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+    let w = x1 - x0, h = y1 - y0;
+    if (w < h / 2) { x0 -= (h / 2 - w) / 2; w = h / 2; }
+    if (h < w / 2) { y0 -= (w / 2 - h) / 2; h = w / 2; }
+    return [x0, y0, w, h];
+  };
+  for (const g of grappes.values()) {
+    if (g.length < 2) continue;
+    if (cible && !g.some(x => x.u === cible)) continue;
+    // L'agrandissement se règle sur la fraction médiane : il doit lui donner
+    // un rayon libre de `Z.cible` pixels. Le cadre part de la plus petite et
+    // prend les autres, par taille croissante, tant qu'il reste assez serré
+    // pour cet agrandissement à la taille `coteMax`. À Marseille en 1890, le
+    // cadre de toute la ville ne grandissait que trois fois, et Marseille-1 et
+    // -3, au centre, y restaient de trois pixels. Mais réglé sur la plus
+    // petite (Lille-Sud-Est en 1890, 1,6 px), il ne gardait que le centre de
+    // Lille et laissait Roubaix et Tourcoing entassés sur la carte.
+    g.sort((a, b) => a.d - b.d);
+    const dMed = g[Math.floor((g.length - 1) / 2)].d;
+    const voulu = Math.min(Z.facteurMax,
+      Math.max(Z.facteurMin, Z.cible / Math.max(dMed, 0.5)));
+    const garde = [g[0]];
+    for (const x of g.slice(1))
+      if (coteMax / Math.max(...cadre([...garde, x]).slice(2)) >= voulu) garde.push(x);
+    const [x0, y0, w, h] = cadre(garde);
+    // Le côté ordinaire s'il suffit ; sinon un cartouche plus grand, qui ira
+    // à côté de la carte plutôt que dans un coin.
+    let k = Math.min(Z.facteurMax, cote / Math.max(w, h));
+    if (k < voulu) k = Math.min(voulu, coteMax / Math.max(w, h));
+    if (k < Z.facteurMin * 0.8) continue;
+    // Les villes, la plus coupée d'abord.
+    const n = new Map();
+    garde.forEach(x => x.ville && n.set(x.ville, (n.get(x.ville) || 0) + 1));
+    // Pas de ville coupée entre unités dans le cadre : les communes qui y
+    // sont le plus découpées en atomes (Lille en compte huit en 1890, une
+    // par canton, toutes dans « Lille (1-2-3) »), à défaut la plus étendue.
+    if (!n.size) {
+      const ids = new Set(garde.map(x => x.u.id)), parC = new Map();
+      for (const [aid, uid] of Object.entries(kp.rattachement)) {
+        if (!ids.has(uid)) continue;
+        const c = S.communes[aid], vg = versionA(c, S.annee);
+        if (!vg || !vg.g) continue;
+        const code = villeDe(c.i || aid.split("#")[0]), b = bboxDe(vg.g);
+        const e = parC.get(code) || { aid, n: 0, aire: 0 };
+        e.n++; e.aire += (b[2] - b[0]) * (b[3] - b[1]);
+        parC.set(code, e);
+      }
+      const rang = [...parC].sort((a, b) => b[1].n - a[1].n || b[1].aire - a[1].aire);
+      const coupees = rang.filter(([, e]) => e.n >= 2);
+      for (const [code, e] of (coupees.length ? coupees : rang).slice(0, 3)) {
+        const nom = PLM[code] || nomVille(e.aid);
+        if (nom) n.set(nom, e.n);
+      }
+    }
+    const noms = [...n].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([v]) => v);
+    // Les numéros laissés au cartouche : ceux des unités elles-mêmes petites
+    // (une circonscription toute en ville) et dont le cadre tient la fraction.
+    // Celle qui court de la ville à la campagne garde le sien sur la carte.
+    const enVille = [...new Set(garde.map(x => x.u))]
+      .filter(u => { const p = vue.pole(u.g); return p && p.d < Z.seuil; });
+    // Il faut au moins deux unités elles-mêmes petites. Une ville partagée
+    // entre de grandes circonscriptions rurales (Valenciennes en 1890, Avesnes
+    // entre deux cantons) se lit sans cartouche : c'est la carte qui compte,
+    // pas le détail de la coupe dans la ville.
+    if (enVille.length < 2) continue;
+    out.push({ r: [x0, y0, w, h], k, w: Math.round(w * k), h: Math.round(h * k),
+               unites: enVille, noms, n: garde.length, voulu });
+  }
+  return out.sort((a, b) => b.n - a.n).slice(0, Z.max);
+}
+
+// Place les cartouches : dans un coin de la carte qui ne couvre rien, à
+// défaut en réduisant d'un quart s'il reste assez agrandi, à défaut en
+// élargissant l'image — à droite, ou en bas pour une carte en largeur. Rend
+// la taille finale de l'image.
+function placeCartouches(zooms, unites, P) {
+  let W = P.W, H = P.H;
+  if (!zooms.length) return { W, H };
+  const anneaux = [];
+  for (const u of unites)
+    for (const poly of polygonesDe(u.g)) {
+      const r = poly[0].map(c => P.px(c[0], c[1]));
+      r.b = [Infinity, Infinity, -Infinity, -Infinity];
+      r.forEach(([x, y]) => { r.b[0] = Math.min(r.b[0], x); r.b[1] = Math.min(r.b[1], y);
+                              r.b[2] = Math.max(r.b[2], x); r.b[3] = Math.max(r.b[3], y); });
+      anneaux.push(r);
+    }
+  const dedans = (x, y) => anneaux.some(r => {
+    if (x < r.b[0] || x > r.b[2] || y < r.b[1] || y > r.b[3]) return false;
+    let c = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++)
+      if ((r[i][1] > y) !== (r[j][1] > y) &&
+          x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c;
+    return c;
+  });
+  const couvre = (x, y, w, h) => dedans(x + w / 2, y + h / 2) || anneaux.some(r =>
+    !(r.b[2] < x || r.b[0] > x + w || r.b[3] < y || r.b[1] > y + h) &&
+    r.some(([px, py]) => px >= x && px <= x + w && py >= y && py <= y + h));
+  const m = 8;
+  // Rien ne doit couvrir un cadre de zoom, ni un autre cartouche.
+  const pris = zooms.map(z => z.r.slice());
+  const chevauche = (x, y, w, h) => pris.some(([a, b, c, d]) =>
+    x < a + c + m && a < x + w + m && y < b + d + m && b < y + h + m);
+  const dehors = [];
+  for (const z of zooms) {
+    let place = null;
+    // Réduit d'un quart pour tenir dans un coin, s'il reste assez agrandi
+    // (trois fois, et ce que demande sa plus petite fraction) ;
+    // sinon à côté de la carte, en grand.
+    for (const s of z.k * 0.75 >= Math.max(3, z.voulu) ? [1, 0.75] : [1]) {
+      const w = Math.round(z.w * s), h = Math.round(z.h * s);
+      // Aucun recouvrement toléré : le cartouche ne doit rien cacher de la
+      // carte. Un échantillon de points laissait passer une bande de vingt
+      // pixels (le Nord en 1890) ; on teste donc les sommets — la trame est
+      // dense, une limite qui traverse le cadre y laisse des sommets — et le
+      // centre, pour un cadre tout entier posé sur une unité.
+      for (const [x, y] of [[W - w - m, m], [m, m], [W - w - m, H - h - m], [m, H - h - m]]) {
+        if (x < 0 || y < 0 || chevauche(x, y, w, h)) continue;
+        if (couvre(x - m, y - m, w + 2 * m, h + 2 * m)) continue;
+        place = { x, y, w, h, s };
+        break;
+      }
+      if (place) break;
+    }
+    if (place) {
+      Object.assign(z, { x: place.x, y: place.y, w: place.w, h: place.h, k: z.k * place.s });
+      pris.push([z.x, z.y, z.w, z.h]);
+    } else dehors.push(z);
+  }
+  if (dehors.length) {
+    if (W <= H * 1.25) {               // à droite, en colonne
+      let y = m, large = 0;
+      for (const z of dehors) { z.x = W + m; z.y = y; y += z.h + m; large = Math.max(large, z.w); }
+      W += large + 2 * m; H = Math.max(H, y);
+    } else {                           // en bas, en ligne
+      let x = m, haut = 0;
+      for (const z of dehors) { z.x = x; z.y = H + m; x += z.w + m; haut = Math.max(haut, z.h); }
+      H += haut + 2 * m; W = Math.max(W, x);
+    }
+  }
+  return { W, H };
+}
+
+// Les couches d'une vue : aplats, limites communales, autre couche, limites,
+// numéros ou noms. `pref` préfixe les identifiants (un cartouche ne doit pas
+// redire ceux de la carte) ; `sansNom` : les unités dont le numéro est laissé
+// au cartouche ; `nomMin` : en deçà de ce rayon libre, pas d'étiquette (un
+// liseré de circonscription au bord du cartouche).
+function couchesSVG(o, vue, c, pref = "", sansNom = new Set(), nomMin = 0) {
+  const { canton, kx, kc, kp, unites, teintes, cible } = c;
+  const L = [];
   // 1. aplats
-  const teintes = canton ? teintesVoisines(unites) : teintesCircos(unites);
-  L.push(`<g id="${canton ? "cantons-aplats" : "circonscriptions"}" stroke="none" fill-rule="evenodd">`);
+  L.push(`<g id="${pref}${canton ? "cantons-aplats" : "circonscriptions"}" stroke="none" fill-rule="evenodd">`);
   unites.forEach((u, i) => {
+    const d = vue.chemin(u.g);
+    if (!d) return;
     const f = cible ? (u === cible ? COMMONS.rouge : "#f1ede4") : teintes[i];
-    L.push(`<path id="${xmlEsc(canton ? "k-" + u.id : "c-" + u.code)}" fill="${f}" d="${cheminPx(u.g, P)}"/>`);
+    L.push(`<path id="${xmlEsc(pref + (canton ? "k-" + u.id : "c-" + u.code))}" fill="${f}" d="${d}"/>`);
   });
   L.push(`</g>`);
 
@@ -2602,32 +2980,35 @@ function fabriqueSVG(o) {
       const vg = versionA(S.communes[aid], S.annee);
       if (!vg || vus.has(vg.g)) continue;
       vus.add(vg.g);
-      d.push(cheminPx(vg.g, P));
+      d.push(vue.chemin(vg.g));
     }
-    L.push(`<path id="communes" fill="none" stroke="#ffffff" stroke-opacity="${cible ? .55 : .85}" ` +
+    L.push(`<path id="${pref}communes" fill="none" stroke="#ffffff" stroke-opacity="${cible ? .55 : .85}" ` +
            `stroke-width="0.5" stroke-linejoin="round" d="${d.join("")}"/>`);
   }
   // 3. sous les circonscriptions, les limites cantonales quand la base en
   //    tient à cette date
   if (!canton && o.autre && kc) {
-    const d = kc.unites.filter(u => u.g).map(u => cheminPx(u.g, P));
-    L.push(`<path id="cantons" fill="none" stroke="#5d574f" stroke-opacity=".75" ` +
+    const d = kc.unites.filter(u => u.g).map(u => vue.chemin(u.g));
+    L.push(`<path id="${pref}cantons" fill="none" stroke="#5d574f" stroke-opacity=".75" ` +
            `stroke-width="0.9" stroke-linejoin="round" d="${d.join("")}"/>`);
   }
   // 4. limites de la couche principale, puis la cible par-dessus
-  L.push(`<g id="limites" fill="none" stroke-linejoin="round" stroke-linecap="round">`);
+  L.push(`<g id="${pref}limites" fill="none" stroke-linejoin="round" stroke-linecap="round">`);
   unites.forEach(u => {
     if (u === cible) return;
-    L.push(`<path stroke="${cible ? "#8f897f" : "#2b2722"}" ` +
-           `stroke-width="${cible || canton ? 1.1 : 1.8}" d="${cheminPx(u.g, P)}"/>`);
+    const d = vue.chemin(u.g);
+    if (d) L.push(`<path stroke="${cible ? "#8f897f" : "#2b2722"}" ` +
+                  `stroke-width="${cible || canton ? 1.1 : 1.8}" d="${d}"/>`);
   });
-  if (cible)
-    L.push(`<path stroke="${COMMONS.rougeTrait}" stroke-width="1.8" d="${cheminPx(cible.g, P)}"/>`);
+  if (cible) {
+    const d = vue.chemin(cible.g);
+    if (d) L.push(`<path stroke="${COMMONS.rougeTrait}" stroke-width="1.8" d="${d}"/>`);
+  }
   L.push(`</g>`);
   // 5. sur les cantons, les circonscriptions en trait épais
   if (canton && o.autre && kx) {
-    const d = kx.unites.filter(u => u.g).map(u => cheminPx(u.g, P));
-    L.push(`<path id="circonscriptions" fill="none" stroke="#1d1c1a" ` +
+    const d = kx.unites.filter(u => u.g).map(u => vue.chemin(u.g));
+    L.push(`<path id="${pref}circonscriptions" fill="none" stroke="#1d1c1a" ` +
            `stroke-opacity="${cible ? .55 : .9}" stroke-width="${cible ? 1.6 : 3.4}" ` +
            `stroke-linejoin="round" stroke-linecap="round" d="${d.join("")}"/>`);
   }
@@ -2638,10 +3019,11 @@ function fabriqueSVG(o) {
   if (o.numeros) {
     const lis = [], txt = [];
     for (const u of unites) {
+      if (sansNom.has(u)) continue;
       const t = canton ? etiquetteCanton(u) : etiquetteCarte(u);
       if (!t) continue;
-      const p = poleInterieur(u.g, P);
-      if (!p) continue;
+      const p = vue.pole(u.g);
+      if (!p || p.d < nomMin) continue;
       const sur = u === cible;
       const { taille, lignes } = canton ? miseEnLignes(t, p.d)
         : miseEnLignes(t, p.d, { min: 9, coupe: 5,
@@ -2662,11 +3044,74 @@ function fabriqueSVG(o) {
       lis.push(`<text ${pos} stroke="${sur ? COMMONS.rougeTrait : "#ffffff"}"${ep}>${corps}</text>`);
       txt.push(`<text ${pos} fill="${sur ? "#ffffff" : "#1d1c1a"}">${corps}</text>`);
     }
-    L.push(`<g id="${canton ? "noms" : "numeros"}" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" ` +
+    L.push(`<g id="${pref}${canton ? "noms" : "numeros"}" font-family="${POLICE}" ` +
            `font-weight="bold" text-anchor="middle">`);
     L.push(`<g fill="none" stroke-width="${canton ? 3 : 5}" stroke-linejoin="round">${lis.join("")}</g>`);
     L.push(txt.join(""));
     L.push(`</g>`);
+  }
+  return L;
+}
+
+// Calculé avant la description, qui le mentionne, puis repris par
+// `fabriqueSVG` : les cartouches de la carte demandée par `o`.
+function preparationSVG(o) {
+  const canton = o.niveau === "canton";
+  const unites = unitesDe(o.niveau);
+  const P = fabriqueProjection(unites.map(u => u.g));
+  const vue = vuePleine(P);
+  const zooms = o.zoom ? cartouches(o, unites, P, vue) : [];
+  return { canton, unites, P, vue, zooms };
+}
+
+function fabriqueSVG(o, prep = preparationSVG(o)) {
+  const { canton, unites, P, vue, zooms } = prep;
+  const kx = S.cfgCirco, kc = S.cfgCanton, kp = canton ? kc : kx;
+  const cible = o.type === "situation" ? unites.find(u => u.id === o.unite) : null;
+  const teintes = canton ? teintesVoisines(unites) : teintesCircos(unites);
+  const c = { canton, kx, kc, kp, unites, teintes, cible };
+  const { W, H } = placeCartouches(zooms, unites, P);
+  const L = [];
+  enteteSVG(L, W, H, o);
+
+  // La carte, sans les numéros des unités reprises en cartouche : à cette
+  // échelle ils se chevauchent et ne disent rien.
+  const sansNom = new Set(zooms.flatMap(z => z.unites));
+  L.push(...couchesSVG(o, vue, c, "", sansNom));
+
+  if (zooms.length) {
+    // Cadres sur la carte, et un trait du cadre au cartouche, du coin le plus
+    // proche au coin le plus proche.
+    const coins = (x, y, w, h) => [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+    L.push(`<g id="cadres-zoom" fill="none" stroke="#1d1c1a" stroke-linejoin="round">`);
+    for (const z of zooms) {
+      const [x, y, w, h] = z.r;
+      let best = null;
+      for (const a of coins(x, y, w, h)) for (const b of coins(z.x, z.y, z.w, z.h)) {
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (!best || d < best.d) best = { a, b, d };
+      }
+      L.push(`<path stroke-width="0.8" stroke-opacity=".6" d="M${best.a[0].toFixed(1)} ${best.a[1].toFixed(1)}` +
+             `L${best.b[0].toFixed(1)} ${best.b[1].toFixed(1)}"/>`);
+      L.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" ` +
+             `height="${h.toFixed(1)}" stroke-width="1.2"/>`);
+    }
+    L.push(`</g>`);
+    zooms.forEach((z, i) => {
+      const pref = `zoom${i + 1}-`;
+      L.push(`<g id="zoom${i + 1}" transform="translate(${z.x.toFixed(1)} ${z.y.toFixed(1)})">`);
+      L.push(`<clipPath id="${pref}cadre"><rect x="0" y="0" width="${z.w}" height="${z.h}"/></clipPath>`);
+      L.push(`<rect x="0" y="0" width="${z.w}" height="${z.h}" fill="#ffffff"/>`);
+      L.push(`<g clip-path="url(#${pref}cadre)">`);
+      L.push(...couchesSVG(o, vueCartouche(z, P), c, pref, new Set(), 5));
+      L.push(`</g>`);
+      L.push(`<rect x="0.5" y="0.5" width="${z.w - 1}" height="${z.h - 1}" fill="none" ` +
+             `stroke="#1d1c1a" stroke-width="1.2"/>`);
+      if (z.noms.length)
+        L.push(etiquettesSVG(`${pref}titre`, [{ x: 8, y: 14, t: z.noms.join(", "), taille: 14, ancre: "start" }],
+          { texte: `fill="#1d1c1a" font-weight="bold" font-style="italic"`, halo: 4 }));
+      L.push(`</g>`);
+    });
   }
   L.push(`</svg>`);
   return L.join("\n");
@@ -2897,6 +3342,15 @@ function fondCommunal(k) {
 
 function assemble(X, a) {
   let { fr, en } = a;
+  const zooms = CX.zooms || [];
+  if (zooms.length) {
+    const noms = zooms.map(z => z.noms.join(", ")).filter(Boolean);
+    fr += noms.length
+      ? `\nAgrandissement${zooms.length > 1 ? "s" : ""} en cartouche : ${noms.join(" ; ")}.`
+      : `\nEn cartouche, agrandies, les unités trop petites à l'échelle du département.`;
+    en += noms.length ? ` Inset${zooms.length > 1 ? "s" : ""}: enlarged map of ${noms.join("; ")}.`
+                      : ` Inset: enlarged map of the units too small at the department scale.`;
+  }
   if (X.moderne !== X.nomEpoque) {
     fr += `\nLe département s'appelle aujourd'hui ${X.moderne}.`;
     en += ` The department is now called ${X.moderne}.`;
@@ -3996,6 +4450,7 @@ function optionsCommons() {
     communes: $c("c-communes").checked,
     autre: $c("c-cantons").checked,
     numeros: $c("c-numeros").checked,
+    zoom: $c("c-zoom").checked,
     // liste de communes
     typeListe: document.querySelector("input[name=c-type-liste]:checked").value,
     communesListe: $c("c-l-communes").checked,
@@ -4122,9 +4577,12 @@ function regenere(force = false) {
   } else {
     CX.plage = CX.plages[o.niveau];
     if (!CX.plage) return;            // la plage arrive : on sera rappelé
+    const prep = preparationSVG(o);
+    CX.zooms = prep.zooms;
     p = proposition(o, CX.plage);
+    CX.zooms = null;
     o.titre = p.titre; o.desc = p.desc;
-    CX.svg = fabriqueSVG(o);
+    CX.svg = fabriqueSVG(o, prep);
     note = `découpage ${o.niveau === "canton" ? "cantonal " : ""}en vigueur ${CX.plage.a0 === CX.plage.a1 ? "en " + CX.plage.a0
       : "de " + CX.plage.a0 + " à " + CX.plage.a1}` +
       (CX.plage.ouvertDebut || CX.plage.ouvertFin
@@ -4344,6 +4802,9 @@ $c("c-circo").addEventListener("change", () => {
 });
 ["c-communes", "c-cantons", "c-numeros"].forEach(id =>
   $c(id).addEventListener("change", () => regenere()));
+// Le zoom change aussi la description (« En cartouche : … ») : elle suit,
+// sauf retouche à la main.
+$c("c-zoom").addEventListener("change", () => regenere());
 CHAMPS.forEach(id => $c(id).addEventListener("input", () => {
   $c(id).dataset.touche = "1";
   if (id === "c-nom" || id === "c-cats") verifieBientot();

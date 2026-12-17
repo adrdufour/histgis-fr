@@ -70,6 +70,41 @@ au besoin ; un canton de la Seine nommé `Paris-05` est affiché « 5e ». La
 identifiants d'unités cantonales ne portent pas d'année ; une plage qui bute
 sur une année sans couche cantonale est dite ouverte.
 
+**Zoom sur les villes** (16 décembre 2026, case cochée par défaut). Les
+circonscriptions ou cantons taillés dans une grande ville — Lille, Roubaix et
+Tourcoing, Lyon, Villeurbanne, Paris dans la Seine, Marseille — tiennent en
+quelques pixels à l'échelle du département. La carte les reprend en
+**cartouche**, agrandis, avec un cadre sur la carte et un trait de rappel ; leurs
+numéros, illisibles, sont retirés de la carte et posés dans le cartouche. La
+description le dit (« Agrandissement en cartouche : Lyon »).
+
+* **Ce qui déclenche un cartouche** : une grappe de petits morceaux voisins
+  (rayon libre inférieur à `COMMONS.zoom.seuil`, 14 px) — fractions d'une
+  commune réellement coupée entre plusieurs unités (ses atomes, de formes
+  *distinctes* ; les arrondissements de Paris, Lyon et Marseille comptent pour
+  leur ville), ou petites unités entières (« Lille (1-2-3) » en 1890, où les
+  trois circonscriptions de Lille ne sont pas séparées en base). Il faut **au
+  moins deux unités elles-mêmes petites** : Valenciennes en 1890, partagée
+  entre trois grandes circonscriptions rurales, n'en reçoit pas. Une ville dont
+  la coupe n'est pas tracée (Lyon en cantons en 1898) non plus.
+* **L'agrandissement** se règle sur le morceau médian de la grappe, qui doit y
+  avoir un rayon libre de `COMMONS.zoom.cible` (18 px) ; le cadre part du plus
+  petit et prend les autres tant qu'il reste assez serré. Régler sur le plus
+  petit gardait le seul centre de Lille (×10) et laissait Roubaix et Tourcoing
+  entassés sur la carte.
+* **Placement** : dans un coin seulement s'il n'y recouvre **rien** de la carte
+  (test sur les sommets des limites, pas sur un échantillon de points, qui
+  laissait passer une bande de vingt pixels dans le Nord) ; sinon l'image
+  s'élargit à droite, ou en bas pour une carte en largeur. Trois cartouches au
+  plus.
+* Le titre du cartouche : la ville coupée, à défaut la commune la plus
+  découpée en atomes parmi les petites unités.
+* Le cartouche est la même projection vue par une fenêtre ; les formes y sont
+  coupées au cadre avant agrandissement, pour ne pas écrire chaque
+  circonscription entière à dix fois l'échelle.
+
+Réglages dans `COMMONS.zoom` (seuil, écart de regroupement, côté, facteurs).
+
 L'image est un **SVG** autonome (styles en attributs, police DejaVu Sans, que
 le moteur de rendu de Commons possède), licence **CC BY-SA 4.0**
 (`{{self|cc-by-sa-4.0}}`). Rien n'est recalculé : tout vient des fichiers que

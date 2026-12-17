@@ -5490,7 +5490,17 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ## Laval (53130)
 
-### 184. Laval : régimes de 1973, 1982 et 1985 absents de la base ; limite de 1872 non lue
+### 184. Laval : régimes de 1973, 1982 et 1985 absents de la base ; limite de 1872 lue et tracée (16 décembre 2026)
+
+- **Écrit le 16 décembre 2026 (rien à inscrire)** : ligne `53130-1801-mayenne` (arrêté du 13 brumaire an X, la Mayenne,
+  Est rive gauche) de 1801-11-04 à 1863-01-01, ancres datées 5317 `POINT(420555.19 6781564.2)`, 5318
+  `POINT(418716.73 6781514.39)`. L'ANR passe de 1 056 à 3 416 ha en 1863 : de 1863 au 31 mai 1872 la ville n'est
+  pas découpée (la Mayenne seule ne dit pas où vont les terres réunies). La loi de 1872 reste à lire.
+  **Complété le même jour** : loi du 31 mai 1872 lue (Adrien, Gallica) = la Mayenne, Est rive gauche ; lignes
+  `53130-1863-anciennes` (1863-01-01 → 1872-06-06 : Avesnières à l'Est, Grenoux à l'Ouest, d'après l'arrêté de l'an X
+  et les contours ANR-COMMUNES 1863_1 / 1863_1B) et `53130-1872-mayenne` (1872-06-06 → 1973-09-23), ancres datées aux
+  mêmes points. Rien à inscrire ; Avesnières et Grenoux n'ont pas d'atome avant 1863 (la base ne connaît Laval qu'à
+  1 056 ha) : à voir si l'on veut ces deux communes rurales dans les cantons de Laval de 1801 à 1863.
 
 - **Inscrit par `sql/179` (9 décembre 2026)** : Sud-Est = 5328 (règle du 13 octobre) ; Entrammes et L'Huisserie à 5328 de 1973 à 1985 ; Courbeveille, Montigné, Nuillé remises à leur canton de 73-666 ; ancres 1973-1985 et 1985 (5329, 5330) posées. Reste la limite de 1872.
 
@@ -6795,3 +6805,60 @@ extrait par quartier `75PQnn_*.geojson`.
   sept appartenances retirées (Toul : canton 5427 en deux périodes, circo 54-05 ; Le Quesnoy :
   canton 5950 et circo 59-23, deux périodes chacun), 52 en tout dans `p173_trace` ; recette vide.
   Départements 54 et 59 réexportés. Entrée close.
+
+## Lyon (69123)
+
+### 279. Lyon 1801-1986 : les régimes que Gaudillère décrit et que la base n'a pas
+
+- **Source** : Gaudillère, *Atlas des circonscriptions électorales* (1995), p. 520-527, photographiées par Adrien
+  le 16 décembre 2026 ; transcription dans `cartes/sorties/decoupe_lyon/gaudillere/TRANSCRIPTION.md`.
+- **Base (16 décembre 2026)** :
+  - huit fractions `20464#6911` à `#6918` (Lyon-1 à Lyon-8) de 1815 à 1914, sur toute la ville ;
+  - Vaise, La Croix-Rousse et La Guillotière n'ont **aucun atome avant 1852** : l'ANR de Lyon passe de 1 251 ha
+    (1790-1852) à 4 436 ha (1852), et aucun atome ne couvre les 3 185 ha annexés avant cette date ;
+  - pas d'unité « canton de La Guillotière » (1843-1854) ; la fraction de Lyon au canton de Villeurbanne,
+    `20464#6933`, existe de 1852-01-01 à 1914-01-01 (Gaudillère : du 22 juin 1854 au 10 avril 1914) ;
+  - 1914-1941 : douze fractions `#6911` à `#6922` ; 1941-1973 : neuf seulement (manquent Lyon-1, 5 et 10) ;
+    rien entre 1973-09-23 et 1999 ; Lyon-13 (1964) absent ;
+  - circonscriptions 1831-1870 : les huit fractions toutes à la 1re circonscription (déjà noté dans
+    `circo/verif_1815_1870.md`, l. 189) ; 1986-2012 : seuls les arrondissements 1, 4, 5, 6, 7 rattachés.
+- **Ce que dit Gaudillère** :
+  - 1801-1843 : six cantons. Vaise au 5e, La Guillotière au 1er, La Croix-Rousse partagée entre 3e et 4e.
+  - 1843 (ordonnance du 24 juillet) : La Guillotière forme un canton à elle seule.
+  - 1852 (décret du 24 mars) : annexion des trois communes, limites cantonales inchangées.
+  - 1854 (décret du 22 juin) : le canton de La Guillotière est divisé ; l'ouest devient le 7e canton de Lyon,
+    l'est (« les fortifications ») est rattaché au canton de Villeurbanne jusqu'en 1914.
+  - 1862 (décret du 6 juillet) : 8e canton, par scission du 7e.
+  - 1867 (décret du 17 juillet) : trois limites rectifiées (2/3, 3/4, 7/8).
+  - 1914 (loi du 10 avril) : la part « Villeurbanne » revient à Lyon ; rive gauche redécoupée en 7e à 12e.
+  - 1963 : annexion de Saint-Rambert-l'Île-Barbe ; 1964 (28 janvier) : 13e canton ; 1964 (12 août) : limite 5/6
+    alignée sur la limite des Ve et IXe arrondissements.
+  - Circonscriptions : 1831-1848 (1 = 1er, 2e, Guillotière ; 2 = 3e, 4e, Croix-Rousse ; 3 = 5e, 6e, Vaise) ;
+    1852-1857 et 1857-1863 (le 2e canton coupé par les rues Chenavard, de Brest, Zola) ; 1863-1869, 1869-1870
+    (cartes) ; 1876-1919 par arrondissements (le IIIe coupé par Gambetta et A.-Thomas de 1889 à 1919) ;
+    1928-1940 par arrondissements et cantons ; 1958-1986 par cantons ; 1986 (quatre cantons coupés).
+- **À inscrire** (décision d'Adrien) :
+  1. des atomes (ou un rattachement) pour Vaise, La Croix-Rousse et La Guillotière de 1790 à 1852, ou à défaut
+     des fractions de Lyon sur l'ANR de 1852 rattachées aux cantons de 1801-1852 ;
+  2. Lyon-7 et Lyon-8 à partir de 1854 et 1862 seulement (aujourd'hui dès 1815) ;
+  3. l'unité « La Guillotière » 1843-1854 (une fraction de Lyon en 1852-1854) ; `20464#6933` (canton de Villeurbanne)
+     ramenée au 22 juin 1854 - 10 avril 1914 ;
+  4. Lyon-1, 5, 10 de 1941 à 1973, Lyon-13 depuis 1964 ;
+  5. les circonscriptions 1831-1848 par canton (1er-2e / 3e-4e / 5e-6e), et les fractions de circonscription
+     des régimes où un canton est coupé (1852-1863 : 2e canton ; 1986 : 1er, 5e, 12e, 13e), sur le modèle de
+     Marseille (`sql/189`).
+- **Lignes qui en dépendent** (toutes écrites, ancres datées sur le régime) :
+  - `69123-1801-*` (1801-11-06 / 1852-03-24, cinq lignes sur Lyon 1790 : Saône, K-L, A-B, C-D, E-F) : six ancres
+    `#6911` à `#6916`. Lyon-7 et Lyon-8 ont un canton en base à ces dates et pas d'ancre (point 2) ; Vaise,
+    La Croix-Rousse et La Guillotière hors de la cible (point 1).
+  - `69123-1852-*` (1852-03-24 / 1854-06-22, six lignes, + Rhône) : six ancres ; la rive gauche (2 554 ha, canton de
+    La Guillotière) reste sans ancre, à poser sur l'unité du point 3 (POINT(844500 6519000)).
+  - `69123-1854-*` (1854-06-22 / 1862-07-06, + fortifications) : `#6911` à `#6917` et `#6933` (POINT(847000 6518500)).
+  - `69123-1862-*` (1862-07-06 / 1867-07-17, + C-D de 1862) : `#6911` à `#6918` et `#6933`.
+  - `69123-1867-*` (1867-07-17 / 1914-04-10, 2/3 et 3/4 par les limites d'arrondissement, cours Lafayette) : idem.
+  - `69123-1914-*` (1914-04-10 / 1964-01-28, dix lignes) : `#6911` à `#6922`. De 1941 à 1964, Lyon-1, 5 et 10 n'ont
+    pas de canton en base : leurs morceaux (282, 631 et 252 ha) ne sont pas tirés tant que le point 4 n'est pas inscrit.
+  - `69123-1964a-*` (1964-01-28 / 1964-08-12) et `69123-1964b-*` (1964-08-12 / 1999-01-01, limite 5/6 alignée sur
+    V/IX) : onze lignes, + 12/13 (Berliet, Santy, Beauvisage) ; douze ancres `#6911` à `#6922` (12e déplacé à
+    POINT(846500 6517000)) ; le 13e (959 ha, Gerland) sans ancre, à poser à POINT(843500 6515800) quand Lyon-13
+    existera. 1973-1999 : aucune appartenance en base, les ancres datées jouent seules.

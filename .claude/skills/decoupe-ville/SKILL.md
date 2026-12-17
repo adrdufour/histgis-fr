@@ -2000,3 +2000,53 @@ seul côté, c'est la rue.
 - **Une ligne de l'ancien régime coupée par un repère du nouveau** (Belfort 1967 : la voie ferrée de 1982 n'est
   pas limite entre la rue Michelet et la rue Marchal en 1967) : la couper en deux lignes au sommet exact où l'autre
   ligne la rejoint, sinon un morceau sans ancre reste isolé (premier essai à cinq morceaux).
+- **L'an X de Rondonneau redonne souvent le texte de Gaudillère** (Vienne, 16 décembre 2026 : l'arrêté du
+  9 brumaire an X récite la limite de la ligne `38544-1`, posée seulement depuis 1815). Avant de tracer une ville
+  partielle dont le trou commence en 1801, `grep -n "<Ville>" cartes/sorties/decoupe_grenoble/rondonneau_t8_djvu.txt`
+  et comparer au texte déjà posé : si c'est le même, étendre la ligne à la date de l'arrêté plutôt que d'en tracer une
+  autre. Le partage de Laval (la Mayenne) et le cœur de Poitiers se sont trouvés de la même façon.
+- **Les noms des parties de l'an X peuvent contredire les points cardinaux** (Montauban, arrêté du 13 brumaire an X :
+  la section « Est » est le côté droit de la grande route de Paris, c'est-à-dire l'OUEST de la ville, avec
+  Lamothe-Capdeville et Villemade). Attribuer par les communes rurales que l'arrêté nomme, jamais par le nom.
+- **Un repère de l'an X disparu** (Montauban : « le coin de la maison Fraineau », la « rue des Cordeliers ») bloque
+  le tracé : chercher la topographie historique de la ville sur archive.org (Prarond pour Abbeville a donné « rue des
+  Wets = rue des Saintes-Maries » et « Marché au blé = place Saint-Georges »), sinon le laisser en question.
+- **Un texte de l'an X qui ne décrit que la ville** (Abbeville : de la chaussée Saint-Gilles à la Somme) : prolonger
+  aux points triples comme à Laon, mais l'écrire HYPOTHÈSE dans la note et poser la question. Contrôle décisif : les
+  contacts de chaque morceau avec les communes rurales de son canton.
+- **Le routeur de Poitiers ne connaît pas `geom(("tron", …))`** : prendre la voie (`("voie", "Faubourg du Pont
+  Neuf")`) ou un point.
+- **Les communes réunies avant 1870 ont leur contour dans ANR-COMMUNES, même sans atome en base** (Laval,
+  16 décembre 2026 : Notre-Dame-d'Avesnières et Grenoux, réunies en 1863). `ogrinfo -sql "select … from
+  geometries_only_processed where Poly_ID like '%<suffixe du Poly_ID de la ville>'"` sur
+  `sources/ANR_COMMUNES_22042026/COMMUNES_22042026.gpkg` donne les anciennes communes avec `StartDt`/`EndDt`.
+  Une loi qui « redéfinit » la limite après une réunion (Laval 1872) laisse supposer qu'entre les deux, les
+  communes réunies gardaient le canton que l'arrêté de l'an X leur donnait : tracer cette période sur leurs anciens
+  contours, en DÉDUCTION dans la note. `ST_Split` d'un polygone ANR par une ligne qui s'arrête à quelques mètres du
+  bord ne coupe rien : prendre plutôt le morceau rendu par `carte_coupe_ville` à une date de l'ancien régime.
+- **Lyon : les limites d'arrondissement IRIS valent limites de cantons** (16 décembre 2026, régime 1914-1964).
+  Gaudillère le dit (p. 524 : « à partir de 1867, la même limite entre Ier et IIe arrondissements qu'entre 2e et
+  3e cantons ») et la mesure le confirme voie par voie : la limite IIIe / VIIIe est le cours Albert-Thomas et
+  l'avenue Rockefeller (1 772 et 2 046 m à moins de 15 m), la limite Ve / IXe suit la Chana, Montauban, la Sarra,
+  le Bas-de-Loyasse. Construire les paires (`ST_Intersection(ST_Boundary(a), ST_Buffer(b, 0.5))` sur l'union des
+  IRIS par `code_insee`), fusionner les rivières par `ST_LineMerge(ST_Union(ST_SnapToGrid(…, 1)))` après avoir jeté
+  les bouts de moins de 5 m (des pointes d'1 m aux nœuds empêchent la fusion), et ne tracer que le reste. Dix lignes,
+  conformes au premier essai. Tables `public.ly_*`, outils dans `cartes/sorties/decoupe_lyon/`.
+- **Le plan fixe le bout d'une « voie ferrée » sans repère** (Lyon 1914, E-F) : le plus court chemin depuis le
+  cours Lafayette partait vers Villeurbanne, puis vers Saint-Fons ; le plan de Gaudillère met F sur le Rhône, en face
+  du 1er canton : c'est la ligne de Perrache. Regarder le plan avant de choisir l'arrivée.
+- **`pkill -f "<motif>"` tue aussi le shell qui le lance** quand le motif est dans sa propre ligne de commande
+  (code 144) : arrêter un processus par son PID (`pgrep -f`, puis `kill`), et annuler sa requête restée dans
+  `pg_stat_activity` (`pg_cancel_backend`).
+- **Un « bord » en dernière étape du routeur de Marseille peut faire un aller-retour** (Lyon, rue Joliot-Curie :
+  260 m dans une rue parallèle, puis retour à l'angle du contour). Couper la ligne au premier sommet à moins de 20 m
+  de son bout, et relier au bout.
+- **Lire la liste des fractions que `pose_coupe.py` imprime avant de déclarer une lacune** (Lyon 1854-1914, 17 décembre
+  2026) : la part lyonnaise du canton de Villeurbanne existait en base (`20464#6933`, code de l'unité voisine), et
+  avait été consignée comme absente ; trois passes ont dû être réécrites avec son ancre. Une fraction de la ville peut
+  porter le code d'un canton dont le chef-lieu est une autre commune.
+- **Un même WKT, un `coupe_id` par régime** (Lyon, huit régimes) : un script de passes avec une fonction
+  `passe <régime> <de> <a> <date-test> <morceaux> <vides> "<fichier:id …>" <ancres…>`, et deux variables (`SEUL`,
+  une passe ; `DTX`, une autre date d'essai) permet d'éprouver tout à blanc d'un trait, puis d'écrire tout, puis de
+  réécrire un régime seul. Éprouver aussi une date après un changement de contour (Lyon 1973 : 4 551 → 4 790 ha).
+  Des notes générées (un corps par ligne, une tête et une DATE par régime) restent cohérentes d'une passe à l'autre.
