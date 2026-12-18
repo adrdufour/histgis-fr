@@ -1415,3 +1415,54 @@ une règle « fraction réduite à des restes = union avec les arrondissements �
 
 Sauvegardes : `build/sauvegarde_avant_206_2026-12-17.dump`. Journaux : `build/p205.log`,
 `build/p206.log`, `build/98_2026-12-17_p206.log`.
+
+## 18 décembre 2026 — Caen, Est / Ouest de 1815 à 1967 (`14118-0`)
+
+Six plans de Caen envoyés par Adrien (`~/Téléchargements/5 Fi *.jpg`, `5FI*.jpg`). Le 5 Fi 948 (début du
+XIXe s.) écrit « Caen Ouest » et « Caen Est » sans trait. Les 5FI872 et 5FI873 sont des croquis des 4
+cantons de 1967 et des 6 cantons de 1973, avec les populations. Le 5 Fi 854 est le plan imprimé des 6
+cantons du décret du 2 août 1973, et le 5 Fi 863 le « nouveau découpage en 10 cantons » de 1982. Ces
+trois régimes étaient déjà tracés sur les décrets : ces plans ne servent que de contrôle (section suivante).
+
+Le 5 Fi 294, un cadastre au 1/10 000 d'entre 1934 et 1952 (Venoix y est encore commune), porte la
+« limite de Canton » en tirets : c'est la limite Est / Ouest qui manquait. Le château, la Prairie et le
+faubourg Saint-Julien sont à l'Ouest ; le Vaugueux, Saint-Gilles et Vaucelles à l'Est. Le plan a été
+recalé par une affine sur six points (résidus de 17 à 67 m), le trait numérisé, puis suivi dans les
+tronçons BD TOPO (méthode de Roubaix). L'ancien CD 22 correspond à l'avenue Maréchal-Montgomery et à la
+rue des Roquemonts, le cours Sadi-Carnot au cours Général-de-Gaulle. Deux passages sont repris du trait
+faute de voie : 470 m sous l'échangeur de la N814, et le fossé est du château (à 30 m). La découpe est
+CONFORME avant et après l'annexion de Venoix. Accord IRIS : 68,7 %. Dossier :
+`cartes/sorties/decoupes/14118_caen/1815/`.
+
+## 18 décembre 2026 — Caen, lignes de 1967 à 1982 contrôlées sur les plans 5 Fi 854 et 5 Fi 863
+
+J'ai recalé les deux plans imprimés à 10 m près. Le premier calage de 5 Fi 854, une similitude sur
+le château et le stade Tocquer, était faux de 100 à 160 m au nord-ouest. `local.py` cale désormais
+la voirie BD TOPO sur les routes du plan, fenêtre par fenêtre, puis une affine est ajustée sur
+43 fenêtres. Le contrôle s'est fait sur les églises Saint-Julien, Saint-André, Saint-Paul et
+Saint-Germain, la prison et les stades. Les croquis 5FI872 (1967) et 5FI873 (1973) ne séparent pas
+les cantons des quartiers dans la ville ; ils ne donnent que les populations.
+
+Sur 5 Fi 854, les lignes de 1973 suivent les tirets du plan (distance médiane de 2,5 à 8 m). Le
+« nouveau boulevard de Venoix » est bien le boulevard Pompidou. Deux anciens chemins ont été repris :
+
+- le chemin du Val (`14118-6`, 1,8 ha) ;
+- le chemin aux Bœufs, au sud du boulevard Raymond-Poincaré (`14118-9`, et `14118-4`, qui est la
+  même ligne en 1967, 3,1 ha).
+
+Sur 5 Fi 863, le boulevard du Général-Weygand, introuvable dans la BAN, est le boulevard
+Jean-Moulin : 5 Fi 854 écrit « Weygand » sur la voie en projet. `14118-13` passe désormais par
+l'ancienne avenue de Courseulles, qui est le chemin du Val, puis par Jean-Moulin jusqu'au
+Maréchal-Juin : 40,8 ha changent de canton. `14118-14` s'arrête au carrefour. Les trois passes
+étaient CONFORMES à blanc (4, 5 et 9 morceaux) et ont été écrites
+(`cartes/sorties/decoupes/14118_caen/reprise/passes.sh`).
+
+Restent sans changement :
+
+- `14118-11` : le plan reste environ 400 m de plus sur le boulevard du Petit-Vallerent avant de
+  passer sous le cartouche (9,3 ha), et la suite est cachée ;
+- `14118-15`, `-17` et `-19` : 5 Fi 863 y contredit le décret, qui est clair (Saint-Gilles avec le
+  canton 4, pas de limite sur la voie ferrée à Vaucelles ni sur le boulevard Lyautey). C'est
+  peut-être un projet de découpage.
+
+Relevé complet : `cartes/sorties/decoupes/14118_caen/controle_plans/note.txt`.

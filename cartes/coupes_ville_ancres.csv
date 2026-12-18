@@ -404,22 +404,6 @@ PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),
 38334#1030,canton Troyes  5e  Canton (point explicite),POINT(780528 6798937),1973-09-23,2013-01-01
 38334#1031,canton Troyes  6e  Canton (point explicite),POINT(779733 6798179),1973-09-23,2013-01-01
 38334#1032,canton Troyes  7e  Canton (point explicite),POINT(780119 6797503),1973-09-23,2013-01-01
-6530#1409,canton Caen-Ouest (point explicite),POINT(452500 6902300),1967-09-24,1973-09-23
-6530#1408,canton Caen-Est (point explicite),POINT(455800 6903000),1967-09-24,1973-09-23
-6530#1440,canton Caen  4e  Canton (point explicite),POINT(455000 6901300),1967-09-24,1973-09-23
-6530#1408,canton Caen-Est (point explicite),POINT(452500 6902300),1973-09-23,1982-03-14
-6530#1409,canton Caen-Ouest (point explicite),POINT(453000 6904500),1973-09-23,1982-03-14
-6530#1439,canton Caen  3e  Canton (point explicite),POINT(455300 6905500),1973-09-23,1982-03-14
-6530#1442,canton Caen-Hérouville (Caen 6e Canton) (point explicite),POINT(455000 6901300),1973-09-23,1982-03-14
-6530#1408,canton Caen-Est (point explicite),POINT(452500 6902300),1982-03-14,2013-01-01
-6530#1409,canton Caen-Ouest (point explicite),POINT(453500 6905500),1982-03-14,2013-01-01
-6530#1439,canton Caen  3e  Canton (point explicite),POINT(453500 6904000),1982-03-14,2013-01-01
-6530#1440,canton Caen  4e  Canton (point explicite),POINT(455300 6905500),1982-03-14,2013-01-01
-6530#1442,canton Caen-Hérouville (Caen 6e Canton) (point explicite),POINT(455800 6904000),1982-03-14,2013-01-01
-6530#1443,canton Caen  7e  Canton (point explicite),POINT(456600 6902100),1982-03-14,2013-01-01
-6530#1444,canton Caen  8e  Canton (point explicite),POINT(454600 6903100),1982-03-14,2013-01-01
-6530#1445,canton Caen  9e  Canton (point explicite),POINT(455900 6901700),1982-03-14,2013-01-01
-6530#1446,canton Caen 10e  Canton (point explicite),POINT(455000 6901300),1982-03-14,2013-01-01
 24984#0617,canton Nice-4 (point explicite),POINT(1043500 6298200),1973-09-23,1982-03-14
 24984#0632,canton Nice  5e  Canton (point explicite),POINT(1043000 6300000),1973-09-23,1982-03-14
 24984#0633,canton Nice  6e  Canton (point explicite),POINT(1044300 6299800),1973-09-23,1982-03-14
@@ -538,9 +522,7 @@ PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),
 20929#0413,"canton Manosque-Nord, Saint-Martin-les-Eaux réunie (point explicite)",POINT(920377 6311822),1974-01-01,1980-01-01
 35344#9523,canton Sarcelles-Est de 1976 (point explicite),POINT(655165 6876410),1976-01-22,1985-03-10
 35344#9533,canton Sarcelles-Saint-Brice de 1976 (point explicite),POINT(654109 6877489),1976-01-22,1985-03-10
-6530#1439,canton Caen-Nord de 1967 (point explicite),POINT(453800 6905000),1967-09-24,1973-09-23
 7760#7309,"canton Chambéry-Nord, terres annexées en 1961 (arbitrage du 13 octobre 2026)",POINT(925840 6503285),1961-01-01,1973-09-23
-6530#1441,canton Caen-V de 1973 (point explicite),POINT(456000 6902400),1973-09-23,1982-03-14
 39847#1829,canton Vierzon (point explicite),POINT(630000 6685000),,
 39847#1830,canton Vierzon  2e  Canton (point explicite),POINT(629500 6678500),,
 11851#2211,canton Dinan-Est (point explicite),POINT(327350 6828300),,
@@ -1942,3 +1924,23 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(843800 6520200),1986-11-24,2012-06-10
 20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(845500 6519000),1986-11-24,2012-06-10
 20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(846500 6517000),1986-11-24,2012-06-10
+6530#1408,canton Caen-Est (est),POINT(455976.13 6903523.7),1815-01-01,1967-09-24
+6530#1409,canton Caen-Ouest (ouest),POINT(453507.08 6903582.600000001),1815-01-01,1967-09-24
+6530#1409,canton Caen-Ouest (point explicite),POINT(452500 6902300),1967-09-24,1973-09-23
+6530#1408,canton Caen-Est (point explicite),POINT(455800 6903000),1967-09-24,1973-09-23
+6530#1440,canton Caen  4e  Canton (point explicite),POINT(455000 6901300),1967-09-24,1973-09-23
+6530#1439,canton Caen  3e  Canton (point explicite),POINT(453800 6905000),1967-09-24,1973-09-23
+6530#1408,canton Caen-Est (point explicite),POINT(452500 6902300),1973-09-23,1982-03-14
+6530#1409,canton Caen-Ouest (point explicite),POINT(453000 6904500),1973-09-23,1982-03-14
+6530#1439,canton Caen  3e  Canton (point explicite),POINT(455300 6905500),1973-09-23,1982-03-14
+6530#1442,canton Caen-Hérouville (Caen 6e Canton) (point explicite),POINT(455000 6901300),1973-09-23,1982-03-14
+6530#1441,canton Caen-V (point explicite),POINT(456000 6902400),1973-09-23,1982-03-14
+6530#1408,canton Caen-Est (point explicite),POINT(452500 6902300),1982-03-14,2013-01-01
+6530#1409,canton Caen-Ouest (point explicite),POINT(453500 6905500),1982-03-14,2013-01-01
+6530#1439,canton Caen  3e  Canton (point explicite),POINT(453500 6904000),1982-03-14,2013-01-01
+6530#1440,canton Caen  4e  Canton (point explicite),POINT(455300 6905500),1982-03-14,2013-01-01
+6530#1442,canton Caen-Hérouville (Caen-VI) (point explicite),POINT(455800 6904000),1982-03-14,2013-01-01
+6530#1443,canton Caen  7e  Canton (point explicite),POINT(456600 6902100),1982-03-14,2013-01-01
+6530#1444,canton Caen  8e  Canton (point explicite),POINT(454600 6903100),1982-03-14,2013-01-01
+6530#1445,canton Caen  9e  Canton (point explicite),POINT(455900 6901700),1982-03-14,2013-01-01
+6530#1446,canton Caen 10e  Canton (point explicite),POINT(455000 6901300),1982-03-14,2013-01-01

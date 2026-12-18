@@ -2355,7 +2355,17 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
     POINT(455300 6905500), `6530#1442` = POINT(455000 6901300) ; Caen-V sans ancre :
     POINT(456000 6902400) ;
   - `14118-10` à `-19` (1982-03-14 → 2013-01-01), conforme au 1998-03-15, neuf ancres datées.
-- **Reste à tracer** : Caen-Est / Caen-Ouest de 1815 à 1967 (base : 1815 → 1941, puis rien
+- **Tracé le 18 décembre 2026** : ligne `14118-0` (1815-01-01 → 1967-09-24, source `main`, ancres
+  datées `6530#1408` = est, `6530#1409` = ouest), d'après le cadastre au 1/10 000 cote 5 Fi 294,
+  qui porte la « limite de Canton » (copie et scripts : `cartes/sorties/decoupes/14118_caen/1815/`).
+  Est 1 394 ha, Ouest 866 ha (1 181 ha avec Venoix après 1952). Ce que la base ne sait pas :
+  - la ligne est posée dès 1815 sur la foi du plan 5 Fi 948 (début du XIXe s., « Caen Ouest » /
+    « Caen Est » sans trait) ; le cadastre lui-même date d'entre 1934 et 1952 ;
+  - la cible ANR d'avant 1952 descend au sud jusqu'au point Ifs / Cormelles (456187 6899974), bien
+    au-delà de la limite sud du cadastre (boulevard Poincaré) : une bande cédée à Caen par Ifs ou
+    Cormelles après le plan ? À vérifier dans `insee_mvt` et l'ANR ; sans effet sur la ligne (la
+    bande est à l'Est).
+- **Ancien « Reste à tracer »** (pour mémoire) : Caen-Est / Caen-Ouest de 1815 à 1967 (base : 1815 → 1941, puis rien
   jusqu'en 1968). Ordonnance n° 492 du 30 décembre 1815, Bulletin des lois 1816, 1er semestre,
   p. 295 (Gallica, ark:/12148/bpt6k4861182/f331 ; page donnée par Adrien le 9 octobre 2026) : le
   Bulletin n'imprime que l'intitulé — elle « supprime la division de la ville de Caen […] en

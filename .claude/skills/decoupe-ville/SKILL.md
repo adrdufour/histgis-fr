@@ -342,6 +342,37 @@ quels en changeant les chemins) :
 
 Source `main`, `--ancres-datees` (les mêmes fractions ont une autre limite avant).
 
+**Un cadastre où la limite de canton double les limites de section** (Caen 1815-1967, 18 décembre
+2026, cote 5 Fi 294) : le trait ne s'extrait pas à l'automatique, les tirets du canton se confondent
+avec les tiret-point des sections. Lire la légende, suivre le trait à l'œil sur des recadrages en
+pleine résolution, le numériser point par point (`trait_plan.py`), recaler par une affine sur les
+points triples communaux (`atom_geom` des voisines, pas `cible_ville` : l'atome successeur de la
+ville a la géométrie moderne) et deux carrefours sûrs, puis `suivi.py` (scipy : `/usr/bin/python3`).
+Là où le suivi libre s'écarte de plus de 100 m (échangeur routier), reprendre le trait en segments
+droits et le dire. Un nom ancien se retrouve par la voie qui longe le trait (cours Sadi-Carnot =
+cours Général-de-Gaulle, absent de la BAN : le chercher dans `nom_collaboratif_gauche`).
+
+**Contrôler des lignes tracées sur texte avec un plan imprimé de la ville** (Caen, plans Blay 5 Fi 854
+de 1973 et 5 Fi 863 de 1982, 18 décembre 2026 ; `cartes/sorties/decoupes/14118_caen/controle_plans/`) :
+- **ne pas recaler sur deux points** : une similitude sur le château et un stade donnait de bonnes
+  superpositions au centre et 100 à 160 m d'erreur au nord-ouest, d'où de faux écarts de 38 ha.
+  `local.py` cale la voirie BD TOPO (rues nommées, importance ≤ 5) sur les routes du plan, fenêtre
+  de 600 px par fenêtre, par une translation : il prend le maximum du flou large moins le flou serré
+  de l'obscurité, qui fait ressortir l'intérieur clair entre les deux bords d'une rue. On garde les
+  fenêtres au pic net, on ajuste une affine (`affine_local.py`), puis on recommence avec ±60 px.
+  Le résultat est à 10 m, et il se contrôle sur des églises et des stades (`vignettes.py`).
+- **`ecarts.py`** mesure la distance de la ligne au trait épais du plan, ouverture morphologique de
+  9 px pour les tirets, 15 px pour les gros points. Dans un centre dense, les bâtiments noirs
+  flattent la mesure : regarder les extraits en pleine résolution (`zoomhd.py`).
+- Le plan Blay dessine les **voies en projet** en double tireté, avec leur nom : « Weygand »
+  désignait le boulevard Jean-Moulin d'aujourd'hui. C'était le boulevard du Général-Weygand du décret
+  de 1982, introuvable dans la BAN : 41 ha y étaient en jeu.
+- Les **anciens chemins** que le texte nomme (chemin du Val, chemin aux Bœufs) survivent en sentiers
+  sans nom dans la BD TOPO, à côté d'un boulevard récent qui les a remplacés : le plan les montre.
+- **Un plan du « nouveau découpage » peut être un projet** : 5 Fi 863 contredit le décret de 1982
+  là où le texte est clair (Saint-Gilles, Vaucelles, boulevard Lyautey). On le suit seulement là
+  où le texte seul ne suffit pas.
+
 **Un plan à lavis, sans trait** (Roubaix 1886, AM 6Fi21/2 ; `icp86.py`, `bleu86.py`) : la
 limite est le bord d'une couleur. Lisser une « bleuité » ((V+B)/2 − R, filtre 9 px sur
 l'image réduite au quart), seuiller dans le cadre de la carte, garder la plus grande
