@@ -2056,6 +2056,16 @@ seul côté, c'est la rue.
   2026) : la part lyonnaise du canton de Villeurbanne existait en base (`20464#6933`, code de l'unité voisine), et
   avait été consignée comme absente ; trois passes ont dû être réécrites avec son ancre. Une fraction de la ville peut
   porter le code d'un canton dont le chef-lieu est une autre commune.
+- **Des circonscriptions définies par les cantons d'une date valent à travers les redécoupages
+  cantonaux suivants** (Lyon 1986-2012, 17 décembre 2026 ; `sql/206`) : la loi de 1986 nomme les cantons
+  de 1964, que Lyon a gardés jusqu'en 1999-2000 ; les codes du COG de 1999 (6936, 6954, 6955) et la clé
+  du ministère sont ceux du découpage de 2000 et ne disent rien de 1986. Reprendre TOUTES les lignes
+  cantonales du régime sous des `coupe_id` de circo (une ancre par morceau, même fraction pour les
+  cantons d'une même circonscription) et n'ajouter que les partages. Un partage qui touche une ligne
+  cantonale en un point (rue Maryse-Bastié sur l'avenue Santy, à 8 m du coin de la limite 12e / 13e) se
+  coupe en deux lignes qui partent du MÊME sommet de la ligne cantonale ; sinon un tronçon double.
+  Une photo de page tournée de 90° se redresse par `convert <photo> -crop … -rotate -90 -resize 250%`
+  avant de lire la note : la première lecture avait « M.-Basilé ».
 - **Un même WKT, un `coupe_id` par régime** (Lyon, huit régimes) : un script de passes avec une fonction
   `passe <régime> <de> <a> <date-test> <morceaux> <vides> "<fichier:id …>" <ancres…>`, et deux variables (`SEUL`,
   une passe ; `DTX`, une autre date d'essai) permet d'éprouver tout à blanc d'un trait, puis d'écrire tout, puis de

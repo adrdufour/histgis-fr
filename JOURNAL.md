@@ -1378,3 +1378,40 @@ et dans `diag_passages.sql`. Sauvegarde des tables touchées avant le passage :
 
 Reste pour Lyon : rien en base de 1973 à 1999 ; les circonscriptions 1863-1870 (cartes seules de Gaudillère, à
 relire sur la photo) et 1986 (cantons de 1986 à établir, n° 279 point 5) ; les cartes du 69 à réexporter.
+
+## 17 décembre 2026 (nuit) — Lyon 1973-1999 (`205`) et circonscriptions 1986-2012 (`206`)
+
+Demande d'Adrien : « réexporte les cartes du Rhône et fait la suite des taches ». L'export lancé
+d'abord a été arrêté deux fois, la base changeant sous lui ; il est rejoué après `98`.
+
+**Le trou de 1973-1999.** Les treize fractions cantonales de Lyon s'arrêtaient au 1973-09-23 et
+rien ne prenait la suite avant les atomes d'arrondissement de 1999 : Lyon était blanche sur la carte
+des cantons pendant vingt-cinq ans, et ses cinq circonscriptions de 1973 vides. Aucun texte ne touche
+Lyon entre 1964 et 1999 : les trois décrets du Rhône du disque (73-671, 82-66, 85-75) ne nomment que
+la banlieue, Gaudillère p. 527 titre « Découpage cantonal depuis 1964 » et sa carte de 1986 a treize
+cantons, Wikipédia ne note rien avant la décision du Conseil d'État du 6 janvier 1999. Les codes du
+COG de 1999 (6936, 6954, 6955) sont ceux du découpage de 2000, ce qui avait bloqué le n° 279. `205` :
+les treize fractions prolongées au 1999-01-01, leurs circos de 1973 au 1986-11-24, un nom pour Lyon-13.
+Recette : treize cantons en 1980 et 1990, cinq circos en 1980.
+
+**1986.** La p. 527 redressée (`convert -rotate -90`) se lit : quatre cantons divisés, le 1er par la
+voie ferrée, le 5e par Marietton - Observance, le 12e par Feuillat, Maryse-Bastié, Santy, Comtois,
+Général-Frère, le 13e par Berthelot, Cazeneuve, Pressensé. La note dit le 13e « entre 1ère et 2ème » :
+la carte et Wikipédia disent 1re et 3e. Les côtés viennent des pages Wikipédia des circonscriptions,
+qui recopient la loi 86-1197 mais décalent d'un rang plusieurs numéros de cantons ; Légifrance a
+refusé la lecture automatique (403) : collation à faire sur le JO. `206` reprend le modèle de Marseille
+(`190`) : quatre fractions `20464#86-k`, les cinq arrondissements entiers retirés sur la période (ils
+recouvraient les fractions). Lignes : les onze limites cantonales de 1964 reprises telles quelles, et
+cinq lignes de partage tracées par le routeur de Lyon (`t1986.py`). Celle du 12e est en deux morceaux,
+de part et d'autre du sommet de la limite 12e / 13e où l'avenue Santy la quitte (à 8 m du carrefour de
+la rue Maryse-Bastié) ; celle du 13e part du sommet de la même limite à la place du 11-Novembre-1918.
+Dix-huit morceaux, conforme en 1990 et en 2005 ; 1re 1 904 ha, 2e 1 148, 3e 748, 4e 991.
+
+**Une règle de `99` essayée puis retirée.** Avant `206`, de 1986 à 1999 les arrondissements I, IV,
+V, VI, VII prenaient leurs faces au niveau circo et les fractions cantonales sortaient avec le reste :
+une règle « fraction réduite à des restes = union avec les arrondissements » a été écrite et éprouvée
+(aucun écart à Marseille, Paris, Lyon 1980). `206` retirant ces rattachements, elle ne servait plus :
+`99` est rendu à son état commité.
+
+Sauvegardes : `build/sauvegarde_avant_206_2026-12-17.dump`. Journaux : `build/p205.log`,
+`build/p206.log`, `build/98_2026-12-17_p206.log`.

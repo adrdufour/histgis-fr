@@ -859,6 +859,24 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/204_lyon_cantons_1815_1973.sql" > "$RACINE/build/p204.log" 2>&1 \
         || { echo "  204 refusé — voir build/p204.log" >&2; exit 1; }
 
+    # Ajouté le 17 décembre 2026. `205` : les treize fractions cantonales de Lyon
+    # prolongées du 1973-09-23 au 1999-01-01 (la carte de 1964 vaut jusqu'à la
+    # décision du Conseil d'État du 6 janvier 1999), leurs circos de 1973
+    # jusqu'au 1986-11-24. APRÈS `204` (Lyon-1, 5, 10 et Lyon-13).
+    etape "205 — Lyon 1973-1999 : treize cantons, circos 1973-1986"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/205_lyon_cantons_1973_1999.sql" > "$RACINE/build/p205.log" 2>&1 \
+        || { echo "  205 refusé — voir build/p205.log" >&2; exit 1; }
+
+    # Ajouté le 17 décembre 2026. `206` : Lyon, circonscriptions 1986-2012 par
+    # quatre fractions de la commune (`20464#86-1` à `#86-4`, modèle de `190`),
+    # les rattachements des arrondissements entiers retirés sur la période.
+    # APRÈS `205`, AVANT `98` (les ancres des fractions sont dans le CSV).
+    etape "206 — Lyon : circonscriptions 1986-2012 (fractions 20464#86-k)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/206_lyon_circo_1986_2012.sql" > "$RACINE/build/p206.log" 2>&1 \
+        || { echo "  206 refusé — voir build/p206.log" >&2; exit 1; }
+
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
     # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
     # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et

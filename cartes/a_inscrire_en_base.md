@@ -6865,7 +6865,7 @@ extrait par quartier `75PQnn_*.geojson`.
        (1964-01-28 – 1973-09-23, 1re circonscription, prise au 12e), ancres datées 1964-1999.
     5. 1831-1848 : `69-02@1831` et `69-03@1831` créées ; 1re = 1er, 2e, La Guillotière ; 2e = 3e, 4e,
        La Croix-Rousse ; 3e = 5e, 6e, Vaise.
-    Reste : les circonscriptions 1863-1870 (cartes seules, lecture à reprendre sur la photo), et 1986 (ci-dessous).
+    Reste : les circonscriptions 1863-1870 (cartes seules, lecture à reprendre sur la photo).
      - **1852-1863 : FAIT le 17 décembre 2026** (inscrit à la demande d'Adrien : `203` sous appliquer, lignes
        `69123-c52-*` écrites, `98` rejoué), `sql/203_lyon_circo_1852_1863.sql` (à blanc par défaut ;
        déclaré dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`). Deux fractions `20464#52-1` (1re) et
@@ -6874,16 +6874,27 @@ extrait par quartier `75PQnn_*.geojson`.
        Lignes de niveau circo prêtes, éprouvées à blanc (sept morceaux, 1re 1 723 ha, 2e 2 713 ha) :
        `cartes/sorties/decoupes/69123_lyon/passe_c52.sh --ecrire` (joué après `203`).
        Nouvelle ligne : Chenavard – Brest – Zola (`l1852/chen.wkt`, 724 m).
-     - **1986-2012 : non préparé.** La base rattache des atomes d'arrondissement (`A69385` à la 1re ; `A69381`,
-       `A69384` à la 2e ; `A69387` à la 3e ; `A69386` à la 4e) et rien pour les IIe, IIIe, VIIIe, IXe. La clé
-       du ministère (`circo/circo_1986.csv`, `circo_1986_indetermine.csv`) donne Lyon par cantons, mais avec des
-       codes que la base n'a pas (6936 au VIIe partagé 1re/3e, 6954 au IIIe à la 4e, 6955 au VIIIe partagé 1re/3e,
-       pas de 6912), et un 13e canton partagé entre 1re et 3e là où la transcription de Gaudillère lit « 1ère et
-       2ème ». Il faut d'abord : la liste des cantons de Lyon en 1986 (13 ou 14 ? les codes 6936/6954/6955), le
-       tableau de la loi 86-1197 pour le Rhône (Lyon, 1re à 4e), et une lecture de la p. 527 à meilleure
-       définition. Les quatre lignes de partage de Gaudillère (1er : voie ferrée ; 5e : Marietton, Grande-Rue de
-       Vaise, Saint-Pierre-de-Vaise, Saint-Exupéry, Observance ; 12e : Feuillat, M.-Basilé ?, Santy, passage
-       Comtois, Général-Frère ; 13e : Berthelot, Cazeneuve, Pressensé) ne suffisent pas sans elles.
+     - **1973-1999 (cantons) : FAIT le 17 décembre 2026 au soir**, `sql/205_lyon_cantons_1973_1999.sql` (à blanc
+       par défaut, `defaire` ; `rejouer_apres_rebuild.sh` après `204`, `diag_passages.sql`). La carte de 1964
+       vaut jusqu'à la décision du Conseil d'État du 6 janvier 1999 : aucun des trois décrets du Rhône de la
+       période (73-671, 82-66, 85-75, lus dans `jorf_txt`) ne touche Lyon, Gaudillère p. 527 (« Découpage
+       cantonal depuis 1964 », treize cantons en 1986), Wikipédia (rien entre 1964 et 1999). Les treize fractions
+       cantonales (`#6911` à `#6922`, `#64-13`) prolongées du 1973-09-23 au 1999-01-01, leurs circos de 1973
+       jusqu'au 1986-11-24 ; nom « Lyon-13 » pour `C69-Lyon-13`. Les codes 6936, 6954, 6955 et la clé du
+       ministère sont ceux du découpage de 2000 : ils ne disent rien de 1986.
+     - **1986-2012 (circonscriptions) : FAIT le 17 décembre 2026 au soir**, `sql/206_lyon_circo_1986_2012.sql`
+       (modèle de Marseille `190` ; à blanc par défaut, `defaire` ; `rejouer_apres_rebuild.sh` après `205`,
+       `diag_passages.sql`), lignes `69123-c86-*` écrites (`cartes/sorties/decoupes/69123_lyon/passe_c86.sh`),
+       `98` rejoué. Quatre fractions `20464#86-1` à `#86-4` rattachées à 69-0k@1986 du 1986-11-24 au 2012-06-10 ;
+       les cinq rattachements d'arrondissement entier retirés sur la période (gardés dans `p206_retire`).
+       Lecture de la p. 527 redressée (`photo_8.jpg`) : la note dit bien « Feuillat, M. Bastié » ; elle dit le 13e
+       « entre 1ère et 2ème », mais la carte le met entre 1re et 3e, comme Wikipédia. Côtés pris dans les pages
+       Wikipédia des circonscriptions (loi 86-1197) : 1re = 6e, 5e sud-ouest, 1er au sud de la voie ferrée, 13e
+       ouest ; 2e = 2e, 3e, 4e, 1er nord, 5e nord-est ; 3e = 9e, 10e, 12e ouest, 13e est ; 4e = 7e, 8e, 11e,
+       12e est. Seize lignes (onze cantonales de 1964 reprises, cinq de partage tracées par `t1986.py`), dix-huit
+       morceaux, conforme au 1990-06-01 et au 2005-06-01 : 1re 1 904 ha, 2e 1 148, 3e 748, 4e 991.
+       **Reste** : collationner le tableau du Rhône sur le JO du 25 novembre 1986 (Légifrance refuse la lecture
+       automatique ; Wikipédia décale d'un rang plusieurs numéros de cantons).
 - **Lignes qui en dépendent** (toutes écrites, ancres datées sur le régime) :
   - `69123-1801-*` (1801-11-06 / 1852-03-24, cinq lignes sur Lyon 1790 : Saône, K-L, A-B, C-D, E-F) : six ancres
     `#6911` à `#6916`. Lyon-7 et Lyon-8 n'ont plus de canton à ces dates depuis `204` ; Vaise,
