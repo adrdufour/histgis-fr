@@ -1583,3 +1583,71 @@ polygone ANR à aucune date, au polygone GEOFLA identique à celui de Morbier (2
 canton (3919) et la même liste (L3901) que lui en 1870. Venaco n'y figure plus. Aucun absent sans
 preneur ; l'emprise de la partition hors fractions (548 576 km²) dépasse celle d'ANR de 51 km², ce que
 le comblement ajoute. Rien à corriger.
+
+## 19 décembre 2026 (suite) — les blancs de la carte ; `209`, `210` ; les notes du volume de 1954 (`211`)
+
+**Les blancs de la carte, mesurés sur l'export.** Pour chaque département et chaque année, le contour
+moins l'union des unités, en projection équirectangulaire locale (pas de `pyproj` dans l'environnement) :
+`cartes/blancs_carte.py` → `build/diag/blancs_carte_2026-12-19.csv` (34 967 lignes, 8 min). Le contour est l'union des cantons :
+sur la couche des cantons le blanc est donc nul par construction, et la mesure ne vaut que pour les
+circonscriptions. Moyenne nationale par décennie (km²) : 52 de 1815 à 1869, 12 à 16 de 1870 à 1939,
+**675 et 676 dans les années 1940 et 1950**, 67 dans les années 1960, 282 et 224 dans les années 1970
+et 1980, 13 et 15 ensuite, 71 dans les années 2010. Les plages : Indre 1946-1957 (522 km²), Laval et
+Mayenne 1815-1869 (fractions, 52 km²), Rhône 1968-1972 (341 km²), les fractions de Strasbourg
+(1973-1985), Limoges (1946-1957, 1973-1985), Ajaccio (1978-1985), Nice (1982-1985), Vesly et
+Jullouville (1973-1981), Roubaix `#5975`, Cappelle-la-Grande et 59540 (1986-2011), la Corse de
+1973 à 1977 (aucun fichier de circonscriptions), Paris (89 km²) et Lyon (62 km²) en 2012.
+
+**`209` — la liste de 1945 en fin de chaîne.** Le blanc des années 1945-1957 venait des cantons
+posés après `142` (qui posait la liste départementale) : 59 atomes avaient un canton sans
+circonscription. `209` reprend la règle de `142` (canton du département D dans [1945, 1958) →
+`L<D>01@1945`, seulement dans les trous) : 73 rattachements, 59 atomes, 29 départements, dont
+l'Indre (19, cantons 3612 et 3613). Requête des orphelins 1945-1957 : 0 ligne après. Dernière
+étape métropolitaine de `rejouer_apres_rebuild.sh`.
+
+**`210` — Saint-Lucien (76601).** L'un des deux « sans relais » du § 8 : canton d'Argueil (7601)
+jusqu'au 1955-01-01, puis rien jusqu'à son absorption en 1973. Le recensement de 1954 la lit dans
+le canton 01 ; l'absorbante, Sigy-en-Bray, est dans 7601 de 1941 à 1992 ; les deux bouts portent
+le même canton. Posés : 7601 sur [1955, 1973-06-01), `L7601@1945` jusqu'en 1958, `76-10@1958`
+ensuite (celle des quatorze communes du canton en 1965). L'autre « sans relais », **Thouars**, n'a
+pas de trou : les fractions `16608#7931` et `#7932` couvrent la ville depuis 1973 ; 0,93 km² du
+polygone ANR de 1885 tombe hors d'elles, en liserés tenus par des voisines, presque toutes des
+mêmes cantons.
+
+**Paris et Lyon en 2012.** Seules sont posées les circonscriptions de l'ordonnance 2009-935 qui
+prennent des arrondissements entiers : treize arrondissements de Paris, les 2ᵉ, 3ᵉ, 7ᵉ, 8ᵉ et 9ᵉ
+de Lyon et Saint-Priest (partagée entre 69-13 et 69-14) sont blancs en 2012. Il faut le texte de
+l'ordonnance (tableau par voies) et le tracé : inscrit au RESTE.
+
+**Les notes de bas de page du volume de 1954 (`211`).** Les 176 renvois « par décret / arrêté du … »
+de `cog1954/ocr_brut` relus : la plupart sont des sections passées d'une commune à l'autre ou des
+noms changés. 64 sont des transferts de canton, relevés à la main dans
+`cog1954/notes_transferts_1954.csv` (page, date, commune, canton de départ et d'arrivée) ; sept
+créations ou réorganisations de cantons s'y ajoutent (Tende 1951, Brive Nord / Sud 1951, chefs-lieux
+Utelle → Lantosque, Gorze → Ars-sur-Moselle, Landser → Sierentz, Lens-Ouest → Liévin ; Tuchan,
+La Haye-Pesnel, Crèvecœur-le-Grand changent d'arrondissement). Confrontés à la frise de la base
+(`build/diag/notes_1954_confrontees.csv`) :
+- **32 déjà en base**, presque toujours quelques jours après le décret (parution au JO estimée par
+  `cantons/transferts_tables_jo.csv`). Écarts à regarder : Samoussy (base 1948-04-30, décret du
+  6 décembre 1948), Luxé (1949-01-17 ; 7 février 1949) et Saint-Aubin-Épinay (1951-04-13 ;
+  20 avril 1951), où la base bascule **avant** le décret ; Cheylard-l'Évêque (1952-01-02 ; l'OCR lit
+  « 12 mai 1952 », la table du JO le met page 12, donc en janvier) ; Équilly (1949-10-08 ; 14 mai
+  1949) et Missy-aux-Bois (1950-10-09 ; 4 août 1950), en retard de mois ; Senneville-sur-Fécamp, que
+  `164` fait basculer au jalon du 1955-01-01 pour un décret du 24 août 1953.
+- **28 tombent dans les trous de `137`** : le canton de départ s'arrête au 1941-01-01, celui
+  d'arrivée reprend en 1954, 1968, 1972 ou 1985. Le décret est l'acte, le canton d'arrivée est celui
+  du bord droit : **`211`** pose le canton de départ sur [1941, décret), le canton d'arrivée de là au
+  bord droit (REFUS s'il n'est pas le même), la liste de 1945, et sur la part postérieure à 1958 la
+  circonscription que portent tous les autres atomes du canton au début et à la fin. 51 cantons et
+  60 circonscriptions sur 27 atomes ; Carpiquet (le « Caen 2e canton » de la table du JO) entre dans
+  Caen-Ouest au bord gauche de la base, le 1947-11-21. Atomes qui avaient un canton en 1940 et pas
+  en 1950 : 156 avant, 129 après.
+- Hors de `211` : Arthenas (39), Dossenheim-sur-Zinsel et Neuwiller-lès-Saverne (67), date du
+  décret illisible ; le bord gauche de Blonville-sur-Mer et Tourgéville (14), que le décret dit à
+  Dozulé quand la base les met à Pont-l'Évêque jusqu'en 1941 (seul le côté Trouville est posé) ;
+  Sainte-Suzanne-en-Bauptois et Zollingen, introuvables dans `noms_geofla`.
+
+`209`, `210`, `211` sont dans `rejouer_apres_rebuild.sh` (210, 211, puis 209) et dans
+`diag_passages.sql` ; diagnostic avant et après chacun identique hormis sa ligne. Réexport détaché :
+les 30 départements de `209` (`build/export_209_2026-12-19.sh`), puis, à sa suite, les 16 de `211`
+(`build/export_211_2026-12-19.sh`).

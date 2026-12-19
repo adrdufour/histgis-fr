@@ -1643,6 +1643,33 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -f "$ICI/198_saint_pierre_marennes_1928.sql" > "$RACINE/build/p198.log" 2>&1 \
     || { echo "  198 refusé — voir build/p198.log" >&2; exit 1; }
 
+# Ajouté le 19 décembre 2026. `210` : Saint-Lucien (76601) dans le canton
+# d'Argueil de 1955 à son absorption par Sigy-en-Bray en 1973, et ses
+# circonscriptions (L7601@1945, 76-10@1958). AVANT `209`.
+etape "210 — Saint-Lucien dans Argueil, 1955-1973"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/210_saint_lucien_1955_1973.sql" > "$RACINE/build/p210.log" 2>&1 \
+    || { echo "  210 refusé — voir build/p210.log" >&2; exit 1; }
+
+# Ajouté le 19 décembre 2026. `211` : 27 trous de canton 1941-1968 comblés
+# par les transferts que datent les notes du recensement de 1954
+# (`cog1954/notes_transferts_1954.csv`) : canton de départ jusqu'au décret,
+# canton d'arrivée ensuite, liste de 1945 et circonscription de 1958 du canton.
+etape "211 — transferts datés par les notes de 1954"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/211_notes_1954_transferts.sql" > "$RACINE/build/p211.log" 2>&1 \
+    || { echo "  211 refusé — voir build/p211.log" >&2; exit 1; }
+
+# Ajouté le 19 décembre 2026. `209` : la liste départementale de 1945-1958
+# (`L<dep>01@1945`) sur les périodes de canton que les passes postérieures à
+# `142` ont ouvertes (Indre, Pas-de-Calais, Haute-Vienne, Orne… 59 atomes).
+# Ne pose que dans des trous. DERNIÈRE ÉTAPE MÉTROPOLITAINE : toute passe qui
+# pose des cantons de 1945-1958 s'insère AVANT elle.
+etape "209 — liste de 1945 sur les cantons posés après 142"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -f "$ICI/209_liste_1945_fin_de_chaine.sql" > "$RACINE/build/p209.log" 2>&1 \
+    || { echo "  209 refusé — voir build/p209.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

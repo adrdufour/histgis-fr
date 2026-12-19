@@ -1,0 +1,65 @@
+page,date,dep,commune,canton_avant,canton_apres,lecture
+p0102,1950-08-04,02,Missy-aux-Bois,Vic-sur-Aisne,Soissons,sure
+p0106,1948-12-06,02,Samoussy,Sissonne,Laon,sure
+p0118,1947-08-13,04,Lambruisse,Barrême,Saint-André-les-Alpes,sure
+p0118,1950-08-07,04,Mirabeau,Les Mées,Digne,sure
+p0123,1949-10-02,05,Freissinières,Guillestre,L'Argentière-la-Bessée,sure
+p0128,1951-09-11,06,Saint-Antonin,Roquestéron,Puget-Théniers,sure
+p0167,1953-02-18,11,Mas-des-Cours,Capendu,Carcassonne-Est,sure
+p0169,1951-11-11,11,Saint-Couat-du-Razès,Chalabre,Limoux,sure
+p0176,1953-08-17,12,Saint-Christophe-Vallon,Rignac,Marcillac-Vallon,sure
+p0185,1949-04-22,14,Blonville-sur-Mer,Dozulé,Trouville-sur-Mer,sure
+p0185,1949-04-22,14,Tourgéville,Dozulé,Trouville-sur-Mer,sure
+p0187,1947-11-12,14,Carpiquet,Tilly-sur-Seulles,Caen-Ouest,sure
+p0209,1949-02-07,16,Luxé,Aigre,Mansle,sure
+p0212,1948-10-26,16,Taponnat-Fleurignac,Montembœuf,La Rochefoucauld,sure
+p0213,1953-10-09,16,Vouzan,Villebois-Lavalette,Angoulême 2e canton,sure
+p0248,1950-08-07,21,Chanceaux,Venarey,Saint-Seine-l'Abbaye,sure
+p0284,1950-10-18,24,Sceau-Saint-Angel,Champagnac-de-Belair,Nontron,sure
+p0300,1949-09-29,26,Chaudebonne,La Motte-Chalancon,Nyons,sure
+p0304,1948-06-21,26,Roynac,Crest-Sud,Marsanne,sure
+p0304,1947-01-16,26,Saint-Bonnet-de-Valclérieux,Le Grand-Serre,Romans-sur-Isère,sure
+p0304,1947-01-16,26,Sainte-Jalle,Buis-les-Baronnies,Nyons,sure
+p0309,1947-06-23,27,Chauvincourt-Provemont,Gisors,Étrépagny,sure
+p0352,1947-05-05,31,Ondes,Fronton,Grenade,sure
+p0361,1951-11-26,32,Montiron,Samatan,Gimont,sure
+p0364,1950-10-18,32,Saint-Soulan,Lombez,Samatan,sure
+p0397,1950-09-11,36,Sougé,Écueillé,Buzançais,sure
+p0401,1951-10-31,37,La Ferrière,Neuvy-le-Roi,Château-Renault,sure
+p0416,,39,Arthenas,Beaufort,Orgelet,date illisible (« der n ai 397 »)
+p0429,1948-03-24,40,Benquet,Grenade-sur-l'Adour,Mont-de-Marsan,sure
+p0431,1948-12-06,40,Larrivière-Saint-Savin,Saint-Sever,Grenade-sur-l'Adour,sure
+p0431,1948-06-16,40,Laurède,Montfort-en-Chalosse,Mugron,sure
+p0433,1948-12-06,40,Saint-Maurice-sur-Adour,Saint-Sever,Grenade-sur-l'Adour,sure
+p0442,1948-05-10,42,Cleppé,Boën,Feurs,sure
+p0442,1948-05-10,42,Mizérieux,Boën,Feurs,sure
+p0442,1948-05-10,42,Nervieux,Boën,Feurs,sure
+p0442,1948-05-10,42,Poncins,Boën,Feurs,sure
+p0469,1954-05-10,46,Cassagnes,Cazals,Puy-l'Évêque,sure
+p0484,1952-05-12,48,Cheylard-l'Évêque,Châteauneuf-de-Randon,Langogne,sure
+p0491,1954-03-29,49,La Ménitré,Les Ponts-de-Cé,Beaufort-en-Vallée,sure
+p0498,1949-05-14,50,Équilly,Bréhal,La Haye-Pesnel,sure
+p0505,1951-07-06,50,Sainte-Suzanne-en-Bauptois,Périers,La Haye-du-Puits,sure
+p0506,1950-12-09,50,Le Valdécie,Barneville,Bricquebec,sure
+p0562,1949-09-08,55,Willeroncourt,Commercy,Ligny-en-Barrois,sure
+p0634,1947-08-09,62,Diéval,Heuchin,Saint-Pol-sur-Ternoise,sure
+p0668,1951-11-14,64,Salles-Mongiscard,Salies-de-Béarn,Orthez,sure
+p0680,1947-05-13,66,L'Albère,Argelès-sur-Mer,Céret,sure
+p0687,1950-08-22,67,Diedendorf,Drulingen,Sarre-Union,sure
+p0687,1950-08-22,67,Zollingen,Drulingen,Sarre-Union,sure
+p0687,,67,Dossenheim-sur-Zinsel,La Petite-Pierre,Bouxwiller,date illisible (« 1G il 194 »)
+p0687,,67,Neuwiller-lès-Saverne,La Petite-Pierre,Bouxwiller,date illisible (« 1G il 194 »)
+p0752,1948-06-28,74,Bernex,Abondance,Évian-les-Bains,sure
+p0762,1949-05-27,76,Baons-le-Comte,Yerville,Yvetot,sure
+p0764,1952-07-12,76,Le Caule-Sainte-Beuve,Blangy,Aumale,sure
+p0764,1952-07-12,76,Richemont,Blangy,Aumale,sure
+p0764,1952-07-12,76,Landes-Vieilles-et-Neuves,Blangy,Aumale,sure
+p0772,1951-04-20,76,Saint-Aubin-Épinay,Boos,Darnétal,sure
+p0774,1953-08-24,76,Senneville-sur-Fécamp,Valmont,Fécamp,sure
+p0777,1951-07-13,77,Carnetin,Claye-Souilly,Lagny,sure
+p0779,1951-04-10,77,Faremoutiers,Rozay-en-Brie,Coulommiers,sure
+p0796,1950-10-21,78,Orphin,Dourdan-Sud,Rambouillet,sure
+p0823,1949-04-11,80,Talmas,Domart-en-Ponthieu,Villers-Bocage,sure
+p0824,1953-02-23,80,Villers-Tournelle,Ailly-sur-Noye,Montdidier,sure
+p0870,1953-05-29,88,Madecourt,Vittel,Mirecourt,sure
+p0879,1947-06-23,89,Fontaines,Saint-Fargeau,Toucy,sure

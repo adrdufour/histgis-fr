@@ -188,6 +188,9 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (206, '206_lyon_circo_1986_2012.sql', 'p206_trace', 'Lyon circos 1986-2012 : 4 fractions 20464#86-1 a #86-4, 4 rattachements ; 5 rattachements d''arrondissement retires (p206_retire)'),
   (207, '207_lyon_circo_1863_1870.sql', 'p207_trace', 'Lyon circos 1863-1870 : 8 rattachements de fractions cantonales changent d''unite (p207_modif), unite 69-02@1869 creee'),
   (208, '208_seine_circo_1945_1958_noms.sql', 'p208_trace', 'Seine 1945-1958 : V1945_1958#1 a #3 renommees de Paris en Seine (3 unit, 3 unit_version), ancien nom dans la trace'),
+  (209, '209_liste_1945_fin_de_chaine.sql', 'p209_trace', 'liste departementale 1945-1958 sur les cantons poses apres 142 : 73 rattachements, 59 atomes, 29 departements (Indre 19)'),
+  (210, '210_saint_lucien_1955_1973.sql', 'p210_trace', 'Saint-Lucien (76601, atome 33057) : canton 7601 1955-1973, circos L7601@1945 et 76-10@1958 ; 3 rattachements'),
+  (211, '211_notes_1954_transferts.sql', 'p211_trace', 'trous de canton 1941-1968 combles par les decrets des notes du recensement de 1954 : 27 atomes, 51 cantons, 60 circos'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),
