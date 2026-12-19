@@ -60,14 +60,14 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.anr_commune') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : la couche anr_commune (voir l''en-tête de sql/82_anr_geom.sql).';
+        RAISE EXCEPTION 'PRÉREQUIS : la couche anr_commune (voir l''en-tête de sql/anr.sql § 82).';
     END IF;
     IF to_regclass('histgis.atom_geom_anr') IS NULL
        OR to_regclass('histgis.anr_variante') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/82_anr_geom.sql avant celui-ci.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/anr.sql § 82 avant celui-ci.';
     END IF;
     IF to_regclass('histgis.c15_composition') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/64_composition_1815_stage.sql avant celui-ci.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/avant_1945.sql § 64 avant celui-ci.';
     END IF;
 END $$;
 

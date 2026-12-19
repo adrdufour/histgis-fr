@@ -1,4 +1,4 @@
-# Jouer `82_anr_geom.sql` sur la base
+# Jouer `anr.sql § 82` sur la base
 
 Trois commandes, depuis la racine du dépôt. Rien n'écrit dans `membership` ni
 dans `atom_geom` : `82` crée ses propres tables et se défait par un `DROP`.
@@ -69,7 +69,7 @@ python3 extraction/anr/anr_variantes_verdict.py     # écrit build/anr_variantes
 ## 3. Jouer le fichier, en une transaction
 
 ```bash
-psql -d histgis -1 -v variantes=build/anr_variantes.csv -f sql/82_anr_geom.sql
+psql -d histgis -1 -v variantes=build/anr_variantes.csv -v etape=82 -f sql/anr.sql
 ```
 
 Le `-1` compte : en cas d'échec, rien n'est écrit. **Le chargement est rapide** —
@@ -136,7 +136,7 @@ sans conséquence.
 |---|---|
 | `histgis.anr_commune` | l'étape 1 |
 | extension `btree_gist` | la contrainte `EXCLUDE` du § 4 |
-| `sql/07_reliquat.sql` joué | `atom_geom_source`, où le § 5 déclare sa source |
+| `sql/socle.sql § 07` joué | `atom_geom_source`, où le § 5 déclare sa source |
 | table `atom` chargée | le pont `atom.cassini = anr.id_com` |
 
 ## Le banc, si vous préférez voir avant

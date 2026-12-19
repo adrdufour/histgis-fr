@@ -7,7 +7,7 @@
 # La réserve était honnête, mais elle ne devait pas devenir une habitude.
 #
 # Ce banc ne remplace pas la base d'Adrien : il ne contient ni géométrie, ni
-# TRF-GIS, ni COG. Il monte le SCHÉMA RÉEL (01_schema.sql, sans postgis), y
+# TRF-GIS, ni COG. Il monte le SCHÉMA RÉEL (socle.sql § 01, sans postgis), y
 # pose des données SYNTHÉTIQUES calibrées pour exercer chaque chemin de `75`
 # — résolution, désaccord, collision, place occupée, Corse recodée — puis joue
 # `72` et `75` sur les VRAIS CSV du dépôt.
@@ -59,8 +59,8 @@ sed -e 's/^CREATE EXTENSION IF NOT EXISTS postgis;/-- (banc) postgis hors sujet/
     -e 's/^CREATE EXTENSION IF NOT EXISTS btree_gist;.*$/-- (banc) btree_gist remplacée par des déclencheurs/' \
     -e 's/EXCLUDE USING gist (unit_id WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
     -e 's/EXCLUDE USING gist (atom_id WITH =, niveau WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
-    sql/01_schema.sql > "$BANC/01_banc.sql"
-psql -q -f "$BANC/01_banc.sql"
+    sql/socle.sql > "$BANC/01_banc.sql"
+psql -q -v etape=01 -f "$BANC/01_banc.sql"
 
 psql -q -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO histgis, public;
@@ -98,7 +98,7 @@ CREATE TRIGGER banc_unit_version_excl BEFORE INSERT OR UPDATE ON unit_version
 FOR EACH ROW EXECUTE FUNCTION banc_unit_version_non_chevauchant();
 SQL
 
-psql -q -f sql/03_functions.sql
+psql -q -v etape=03 -f sql/socle.sql
 echo "== schéma monté (EXCLUDE simulées par déclencheurs)"
 
 # --- cm_atome et la couche 1999 synthétiques -------------------------------
@@ -109,7 +109,7 @@ psql -q -v ON_ERROR_STOP=1 -f sql/bancs/banc_75_donnees.sql
 echo "== données synthétiques posées"
 
 # --- les vrais fichiers ----------------------------------------------------
-psql -v ON_ERROR_STOP=1 -f sql/72_registre_actes.sql > "$BANC/72.out" 2>&1 \
+psql -v ON_ERROR_STOP=1 -v etape=72 -f sql/cantons.sql > "$BANC/72.out" 2>&1 \
     || { echo "ÉCHEC 72"; tail -30 "$BANC/72.out"; exit 1; }
 echo "== 72 joué"
 
@@ -117,18 +117,18 @@ echo "== 72 joué"
 # salve de 1967 ne couvre pas mais que le voisinage frôle. Le faire jouer ici
 # est le seul moyen de vérifier que les trois fichiers cohabitent.
 STATUT=0
-psql -v ON_ERROR_STOP=1 -f sql/74_yvelines_1967.sql > "$BANC/74.out" 2>&1 || STATUT=$?
+psql -v ON_ERROR_STOP=1 -v etape=74 -f sql/seine_idf.sql > "$BANC/74.out" 2>&1 || STATUT=$?
 echo "== 74 joué (statut $STATUT)"
 [ "$STATUT" = 0 ] || tail -20 "$BANC/74.out"
 
-psql -v ON_ERROR_STOP=1 -f sql/75_composition_1973_1982.sql > "$BANC/75.out" 2>&1 || STATUT=$?
+psql -v ON_ERROR_STOP=1 -v etape=75 -f sql/cantons.sql > "$BANC/75.out" 2>&1 || STATUT=$?
 echo "== 75 joué (statut $STATUT)"
 
 # `76` — la longue traîne, sur la convention de `75`. Il est joué DANS LE
 # MÊME banc, et pas dans un autre : ce qu'on veut éprouver, c'est que les deux
 # fichiers cohabitent sans se marcher dessus dans le `membership`.
 if [ "$STATUT" = 0 ]; then
-    psql -v ON_ERROR_STOP=1 -f sql/76_composition_salves_restantes.sql \
+    psql -v ON_ERROR_STOP=1 -v etape=76 -f sql/cantons.sql \
         > "$BANC/76.out" 2>&1 || STATUT=$?
     echo "== 76 joué (statut $STATUT)"
     [ "$STATUT" = 0 ] || tail -30 "$BANC/76.out"
@@ -139,7 +139,7 @@ fi
 # doit éprouver.
 if [ "$STATUT" = 0 ]; then
     python3 cantons/transferts_insee.py > "$BANC/transferts.out" 2>&1 || true
-    psql -v ON_ERROR_STOP=1 -f sql/77_transferts_dates.sql \
+    psql -v ON_ERROR_STOP=1 -v etape=77 -f sql/cantons.sql \
         > "$BANC/77.out" 2>&1 || STATUT=$?
     echo "== 77 joué (statut $STATUT)"
     [ "$STATUT" = 0 ] || tail -30 "$BANC/77.out"
@@ -152,9 +152,9 @@ if [ "$STATUT" = 0 ]; then
     AVANT=$(psql -tAc "SELECT (SELECT count(*) FROM histgis.p75_trace WHERE quoi='membership')
                             + (SELECT count(*) FROM histgis.p76_trace WHERE quoi='membership')
                             + (SELECT count(*) FROM histgis.p77_trace WHERE quoi='membership');")
-    psql -q -v ON_ERROR_STOP=1 -f sql/75_composition_1973_1982.sql > "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
-    psql -q -v ON_ERROR_STOP=1 -f sql/76_composition_salves_restantes.sql >> "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
-    psql -q -v ON_ERROR_STOP=1 -f sql/77_transferts_dates.sql >> "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
+    psql -q -v ON_ERROR_STOP=1 -v etape=75 -f sql/cantons.sql > "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
+    psql -q -v ON_ERROR_STOP=1 -v etape=76 -f sql/cantons.sql >> "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
+    psql -q -v ON_ERROR_STOP=1 -v etape=77 -f sql/cantons.sql >> "$BANC/75.rejeu.out" 2>&1 || STATUT=$?
     APRES=$(psql -tAc "SELECT (SELECT count(*) FROM histgis.p75_trace WHERE quoi='membership')
                             + (SELECT count(*) FROM histgis.p76_trace WHERE quoi='membership')
                             + (SELECT count(*) FROM histgis.p77_trace WHERE quoi='membership');")

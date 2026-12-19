@@ -12,7 +12,7 @@
 -- sans doute vrai ; c'est la géométrie qui ment, et par construction.
 --
 -- Une commune A de 1870 absorbée depuis par B n'a plus de polygone propre en
--- 2011. `06_insee_mvt.sql` lui donne celui de B — c'est-à-dire A ∪ B. Mais B
+-- 2011. `socle.sql § 06` lui donne celui de B — c'est-à-dire A ∪ B. Mais B
 -- existe aussi comme atome en 1870, et reçoit le même polygone par jointure
 -- directe. Deux atomes, un seul polygone, chacun trop grand de la part de
 -- l'autre.
@@ -49,7 +49,7 @@ BEGIN
         RAISE EXCEPTION 'ctrl_atome absente : lancer controle_gay.sh avant.';
     END IF;
     IF to_regclass('histgis.commune_successeur') IS NULL THEN
-        RAISE EXCEPTION 'commune_successeur absente : lancer 06_insee_mvt.sql avant.';
+        RAISE EXCEPTION 'commune_successeur absente : lancer socle.sql § 06 avant.';
     END IF;
 END $$;
 

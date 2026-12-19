@@ -134,7 +134,7 @@ entre Villieu-Loyes-Mollon et Meximieux). À 1940 la couture est presque éteint
 
 *Une recette qui mesure la source ne mesure pas le composite qu'on en tire.*
 
-**`sql/84_carte_partition.sql` la lève** — voir § 2.1 bis. `82` n'est pas en
+**`sql/anr.sql § 84` la lève** — voir § 2.1 bis. `82` n'est pas en
 cause et n'a pas bougé.
 
 **Ce qui lit `atom_geom` directement voit toujours l'ancienne valeur.** C'est
@@ -144,13 +144,13 @@ passe par `snapshot_geom_anr()` ou par l'export web bénéficie de la correction
 Le pont est une jointure d'entiers : `id_com` d'ANR **est** l'identifiant
 Cassini de `atom.cassini`. 99,91 % des atomes non-fraction retrouvés, 99,66 %
 d'accord sur les noms. Cinq règles de sélection, aucune n'arbitrant une
-frontière, dans `extraction/anr/anr_regles.py` et `sql/82_anr_geom.sql`.
+frontière, dans `extraction/anr/anr_regles.py` et `sql/anr.sql § 82`.
 
 ### 2.1 bis Trame nettoyée — jouée : c'est la trame de la carte web depuis septembre
 
 *Titre corrigé le 16 novembre 2026 ; le texte ci-dessous est celui de la rédaction d'avant le premier passage.*
 
-`sql/84_carte_partition.sql` rend une trame **sans trou et sans superposition**
+`sql/anr.sql § 84` rend une trame **sans trou et sans superposition**
 hors fractions. Couche dérivée, lue à la demande : `atom_geom`, `atom_geom_anr`
 et `membership` sont intacts, et `snapshot_geom_anr()` répond comme avant.
 
@@ -242,7 +242,7 @@ les deux mouvements de 1871 ne sont pas symétriques : la Meurthe perd sa partie
 est — **242 de ses 708 communes portent aujourd'hui un INSEE 57** — et gagne
 l'arrondissement de Briey, venu de la Moselle. Meurthe-et-Moselle n'est donc pas
 la Meurthe amputée, c'est la Meurthe amputée **plus** Briey. (Voir § 6 : cela
-suppose que `39_meurthe_1870.sql` soit appliqué.)
+suppose que `avant_1945.sql § 39` soit appliqué.)
 
 ### 2.3 Cantons 1943-1999 — comblés en jalons, plus en trou
 
@@ -427,16 +427,16 @@ territoires, et ne sont écartés que par une barrière de date.
 
 ### 2.7 Outre-mer
 
-Rouvert le 16 août 2026, dans un espace séparé (`om_*`, `40_outremer.sql`), sans
+Rouvert le 16 août 2026, dans un espace séparé (`om_*`, `outremer.sql § 40`), sans
 mélange avec la métropole. Circonscriptions DOM déjà sur disque, GEOFLA
 2015-03-04 pour les trames, CONTOURS-IRIS couvrant 61 coupes sur 61. L'Algérie
 reste bloquée par la licence. **Le Pacifique ne l'est plus depuis le
-25 octobre 2026** (`135_pacifique.sql`) : Polynésie française sur la trame de
+25 octobre 2026** (`outremer.sql § 135`) : Polynésie française sur la trame de
 l'ISPF (ODbL, cartes rendues en « œuvre produite »), Nouvelle-Calédonie sur
 celle de data.gouv.nc (Licence Ouverte 2.0), circonscriptions 1945-2012 tirées
 des lois de 1977, 1986 et de l'ordonnance de 2009. Récit dans `JOURNAL.md`.
 
-**`40_outremer.sql` n'est toujours pas joué** — son prérequis `om_commune_src`
+**`outremer.sql § 40` n'est toujours pas joué** — son prérequis `om_commune_src`
 vient de `charger_outremer.sh`, que rien n'appelait jusqu'au 2 septembre (§ 6).
 Tout ce qui suit décrit donc ce que la chaîne fera, pas ce que la base porte.
 
@@ -601,7 +601,7 @@ un trou du registre.
 
 `83_anr_ecart_couverture.sql`, lecture seule. Ce qui devait n'être qu'une
 explication d'écart de recette est devenu **la validation la plus nette
-qu'ait reçue `11_scission.sql`**.
+qu'ait reçue `socle.sql § 11`**.
 
 486 atomes vivants en 1870 sans polygone ANR. Décomposition :
 
@@ -718,7 +718,7 @@ Restent ouverts :
   les créations d'avant 1943 hors de portée du fichier INSEE. **Les deux étaient
   faux** : `insee_mvt` documente Chisa (`mod 20`, 12 avril 1947, détachée de
   Ventiseri) et Butry (1ᵉʳ août 1948, d'Auvers-sur-Oise). Le traitement a été
-  fait par `42_rattachement_arriere.sql` ; c'est la **rédaction** qui restait
+  fait par `communes.sql § 42` ; c'est la **rédaction** qui restait
   fausse — corrigée ici et dans `METHODE.md` le 2 septembre.
 * **Deux rattachements dans le trou 1941-1998** que la recette de `24` comptait
   sans les attendre. L'un est la ligne de `38` (décret de 1982, donnée réelle,
@@ -736,10 +736,10 @@ Restent ouverts :
   d'époque permettait d'en identifier le millésime, tout l'atlas deviendrait
   exploitable d'un coup. Question à poser à Victor Gay.
 * **Numérotation `sql/`** : deux fichiers portent le numéro `40`
-  (`40_outremer.sql`, `40_scission_circo.sql`), et le « `82`, le chaînage acte
+  (`outremer.sql § 40`, `circo_1986_2012.sql § 40`), et le « `82`, le chaînage acte
   par acte » évoqué dans les notes d'août entre en collision avec
-  `82_anr_geom.sql`. Le chaînage devra prendre un numéro libre.
-  **Le piège a resservi le 6 septembre 2026** : `92_meurthe_circo.sql` avait
+  `anr.sql § 82`. Le chaînage devra prendre un numéro libre.
+  **Le piège a resservi le 6 septembre 2026** : `avant_1945.sql § 92` avait
   d'abord été écrit en `86`, où `86_reprise_mosaique.sql` l'attendait. Attrapé
   avant le premier appel, en comptant les préfixes plutôt qu'en regardant la fin
   de `ls`, qui trie `diag_*` après les chiffres et ne montre donc jamais le
@@ -787,7 +787,7 @@ cd ~/Téléchargements/projet_carte/sql
 
 `rebuild.sh` est **destructif** — `load.sh` fait `DROP SCHEMA histgis CASCADE` —
 et c'est voulu : `geom_correspondance.csv` et les CSV de `build/` sont lus par
-`02_load.sql`, rejouer `05` seul ne servirait à rien.
+`socle.sql § 02`, rejouer `05` seul ne servirait à rien.
 
 **Lire « Qui dépend de qui » dans `sql/README.md` avant de rejouer un fichier
 isolé**, et `sql/CHAINE.md` pour l'inventaire complet. Deux mécanismes cassent la

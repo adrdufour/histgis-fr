@@ -44,7 +44,7 @@
 -- **Un canton posé sur un appariement automatique nom/code serait un canton
 -- inventé.** Le fichier prépare le travail, il ne le fait pas.
 --
--- Prérequis : sql/58_cog1968_stage.sql.
+-- Prérequis : sql/recensements.sql § 58.
 -- ============================================================================
 
 \set ON_ERROR_STOP on
@@ -53,7 +53,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.c68_lien') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/58_cog1968_stage.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/recensements.sql § 58.';
     END IF;
 END $$;
 

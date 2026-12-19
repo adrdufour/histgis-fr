@@ -138,7 +138,7 @@ Le trou 1941-1987 reste vide, comme pour les cantons — et pour la même raison
 
 ## 4 bis. Le découpage de 2012, posé — et ce que Paris coûte
 
-`27_circo_2012.sql` pose **539 unités** et **37 253 rattachements**, sans
+`circo_1986_2012.sql § 27` pose **539 unités** et **37 253 rattachements**, sans
 chevauchement, sans toucher à 1870-1940. Quatre lignes source ne trouvent pas
 d'atome — Bleury, Bihorel, Fort-Mardyck et Saint-Pol-sur-Mer, fusions de
 2010-2012 que notre chronologie place ailleurs. Effet de millésime attendu.
@@ -172,7 +172,7 @@ sont écartés — 45 atomes sans circonscription au total.
 
 ## 4 ter. Le découpage de 1986, posé — et plus propre que celui de 2012
 
-`28_circo_1986.sql` pose **534 unités** et **37 129 rattachements**, période du
+`circo_1986_2012.sql § 28` pose **534 unités** et **37 129 rattachements**, période du
 24 novembre 1986 au 22 février 2010. Trois communes ne se raccordent pas
 (Bleury, Bihorel, Fort-Mardyck), même effet de millésime qu'en 2012.
 

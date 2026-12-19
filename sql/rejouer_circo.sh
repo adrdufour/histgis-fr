@@ -66,10 +66,10 @@ END $$;
 SQL
 
 etape "28 — circonscriptions de 1986"
-$PSQL -v circo="$RACINE/circo/circo_1986.csv" -f "$ICI/28_circo_1986.sql"
+$PSQL -v circo="$RACINE/circo/circo_1986.csv" -v etape=28 -f "$ICI/circo_1986_2012.sql"
 
 etape "27 — circonscriptions de 2009"
-$PSQL -v circo="$RACINE/circo/circo_2012.csv" -f "$ICI/27_circo_2012.sql"
+$PSQL -v circo="$RACINE/circo/circo_2012.csv" -v etape=27 -f "$ICI/circo_1986_2012.sql"
 
 # L'outre-mer vit dans ses propres tables `om_*` et exige un chargement
 # ogr2ogr préalable (`om_commune_src`). Son absence ne doit pas arrêter la
@@ -78,7 +78,7 @@ if $PSQL -tAc "SELECT to_regclass('histgis.om_commune_src') IS NOT NULL" \
         | grep -q '^t$'; then
     etape "40 — outre-mer"
     $PSQL -v circo_om="$RACINE/circo/circo_outremer_1986_2012.csv" \
-          -f "$ICI/40_outremer.sql"
+          -v etape=40 -f "$ICI/outremer.sql"
 else
     echo "  om_commune_src absente — outre-mer sauté (chargement ogr2ogr requis)." >&2
     echo "  Sans conséquence ici : les tables om_* sont indépendantes." >&2
@@ -87,7 +87,7 @@ fi
 if [ -f "$RACINE/circo/circo_1986_partage.csv" ]; then
     etape "49 — cantons partagés de 1986 (atlas Gaudillère)"
     $PSQL -v partage="$RACINE/circo/circo_1986_partage.csv" \
-          -f "$ICI/49_circo_1986_partage.sql"
+          -v etape=49 -f "$ICI/circo_1986_2012.sql"
 else
     echo "  circo_1986_partage.csv absent — 49 sauté." >&2
     echo "  Pour l'engendrer : python3 circo/resoudre_1986_partage.py" >&2
@@ -96,14 +96,14 @@ fi
 if [ -f "$RACINE/circo/circo_1986_correctifs.csv" ]; then
     etape "51 — correctif du découpage de 1986 (Ain)"
     $PSQL -v appliquer=1 -v correctif="$RACINE/circo/circo_1986_correctifs.csv" \
-          -f "$ICI/51_circo_1986_correctif.sql"
+          -v etape=51 -f "$ICI/circo_1986_2012.sql"
 fi
 
 etape "47 — circo de la mère, quand les voisins se taisent"
-$PSQL -f "$ICI/47_circo_mere.sql"
+$PSQL -v etape=47 -f "$ICI/circo_1986_2012.sql"
 
 etape "40 — trous de la couche circo, par les voisins de canton"
-$PSQL -f "$ICI/40_scission_circo.sql"
+$PSQL -v etape=40 -f "$ICI/circo_1986_2012.sql"
 
 cat <<'FIN'
 

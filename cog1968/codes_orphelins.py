@@ -232,7 +232,7 @@ def main():
     print(f"{len(parasites)} lignes marquées `doublon_probable` — signalées, "
           "pas supprimées.")
     print("\nRAPPEL : le CSV gagne la colonne `doublon_probable`.")
-    print("`58_cog1968_stage.sql` la déclare déjà — mais il lit ses colonnes")
+    print("`recensements.sql § 58` la déclare déjà — mais il lit ses colonnes")
     print("dans l'ORDRE, sans consulter l'en-tête : toute colonne ajoutée en")
     print("amont doit y être reportée AVANT de recharger.")
     return 0

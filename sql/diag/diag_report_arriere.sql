@@ -12,7 +12,7 @@
 -- qu'Alfortville — créée en 1885 — est dessinée dès 1870. Formulé comme ça,
 -- cela ressemble à un relâchement à corriger.
 --
--- Ce n'en est pas un. `11_scission.sql` prolonge délibérément vers l'arrière le
+-- Ce n'en est pas un. `socle.sql § 11` prolonge délibérément vers l'arrière le
 -- rattachement des communes nées ENTRE 1870 et 1940, que TRF-GIS suit et dont
 -- l'atome existe. C'est un **pari écrit**, avec sa raison : *le territoire
 -- d'une commune née après la série appartenait au canton de sa mère.* Et il a

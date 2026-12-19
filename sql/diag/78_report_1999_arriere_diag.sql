@@ -74,20 +74,20 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.acte_cantonal') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/72_registre_actes.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 72.';
     END IF;
     IF to_regclass('histgis.acte_departement') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : rejouer sql/72_registre_actes.sql (acte_departement, § 3 bis).';
+        RAISE EXCEPTION 'PRÉREQUIS : rejouer sql/cantons.sql § 72 (acte_departement, § 3 bis).';
     END IF;
     IF to_regclass('histgis.acte_effet') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/75_composition_1973_1982.sql (acte_effet).';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 75 (acte_effet).';
     END IF;
     -- psql n'interpole PAS ses variables dans une chaîne dollar-quotée :
     -- la date est écrite en clair ici, et nulle part ailleurs.
     IF NOT EXISTS (SELECT 1 FROM membership
                     WHERE niveau = 'canton'
                       AND periode @> '1999-06-01'::date) THEN
-        RAISE EXCEPTION 'PRÉREQUIS : la couche 1999 est absente — jouer sql/24_canton_moderne.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : la couche 1999 est absente — jouer sql/cantons.sql § 24.';
     END IF;
     IF to_regclass('histgis.p75_trace') IS NULL
        OR to_regclass('histgis.p76_trace') IS NULL

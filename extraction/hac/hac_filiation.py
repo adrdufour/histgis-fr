@@ -8,7 +8,7 @@ hac_filiation.py — extraire de HAC la filiation des communes créées 1870-194
 
 À quoi ça sert
 --------------
-`11_scission.sql` prolonge vers 1870 les communes nées PENDANT la série, sur
+`socle.sql § 11` prolonge vers 1870 les communes nées PENDANT la série, sur
 un pari : « une commune nouvelle reste dans le canton de sa mère ». Il fait ce
 pari **sans jamais savoir qui est la mère** — il n'a que la géométrie et les
 cantons. 414 atomes ont été prolongés ainsi, dont 4 à tort selon le contrôle

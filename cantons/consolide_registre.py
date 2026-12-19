@@ -157,8 +157,8 @@ CADRE_CHANGE = {
     "92": "Seine démembrée en 1964",
     "93": "Seine démembrée en 1964",
     "94": "Seine démembrée en 1964",
-    "13": "Marseille repliée en pseudo-cantons par 25_pseudo_canton.sql",
-    "69": "Lyon replié en pseudo-cantons par 25_pseudo_canton.sql",
+    "13": "Marseille repliée en pseudo-cantons par cantons.sql § 25",
+    "69": "Lyon replié en pseudo-cantons par cantons.sql § 25",
 }
 
 

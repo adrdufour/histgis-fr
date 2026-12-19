@@ -278,7 +278,7 @@ identifiant et URL Légifrance, identifiant du JO numérisé.
 > * **Le corpus n'est plus de 136 mais de 343 actes.** Le moissonnage par titre
 >   du 28 août en a ajouté 207 d'un coup, couvrant 1958-1999. Le registre vit
 >   désormais dans `cantons/decrets_cantonaux.csv` et en base par
->   `72_registre_actes.sql` ; ce fichier-ci reste l'index détaillé des trois
+>   `cantons.sql § 72` ; ce fichier-ci reste l'index détaillé des trois
 >   salves de 1973, 1982 et 1984.
 > * **`82-82` n'est pas « divers départements ».** Lu au JO le 29 août : c'est
 >   la **Meurthe-et-Moselle seule**, imprimée sous le numéro du décret. Le titre
@@ -781,7 +781,7 @@ Deux corrections ont été essayées et mesurées avant de retenir la troisième
 
 ### Ce qu'il faut rejouer
 
-`sql/72_registre_actes.sql` recharge `acte_composition` depuis ce fichier —
+`sql/cantons.sql § 72` recharge `acte_composition` depuis ce fichier —
 l'ordre des colonnes est inchangé, le `\copy` passe tel quel. Puis `73`, `74`,
 `75`, qui en dépendent.
 
@@ -1018,14 +1018,14 @@ dont on connaît la date de parution : écart médian 1 jour, 229 à 7 jours au 
 
 ### Pose
 
-`sql/110_pose_lecture_jo.sql` lit aussi `transferts_tables_jo.csv`, sous la
+`sql/trous_reports.sql § 110` lit aussi `transferts_tables_jo.csv`, sous la
 nature `transfert_table`. Même règle que les transferts lus au JO, une
 différence : la table ne nomme pas le canton de départ ; la moitié gauche du
 trou est posée au canton du bord gauche (fondement écrit dans `p110_qualite`).
 Posé le 11 octobre 2026 : **142 périodes sur 73 communes** ; 20 tombent sur une
 période déjà posée, et 110 s'en abstient.
 
-`sql/111_corrige_transferts.sql` instruit ces 20 (et les 2 des transferts lus
+`sql/trous_reports.sql § 111` instruit ces 20 (et les 2 des transferts lus
 au JO) : 13 communes gardées par la base dans leur canton de départ après
 l'acte, 5 mises dans leur canton d'arrivée avant lui, 2 laissées (Orgerus,
 Ferreux). Posé puis défait le 11 octobre pour éprouver le retour arrière ; à
@@ -1165,7 +1165,7 @@ supposition. Le décret est la borne inférieure, et il est daté. **Fichier `74
 | 1982 | 1 035 | | 1993-1997 | 64 |
 
 > **TRANCHÉ LE 28 AOÛT 2026 — Adrien retient le scrutin suivant la signature.**
-> La convention est implémentée par `sql/75_composition_1973_1982.sql` pour les
+> La convention est implémentée par `sql/cantons.sql § 75` pour les
 > deux grosses salves, avec l'incertitude de série inscrite ligne à ligne dans
 > `p75_qualite`. Deux tables de référence en sortent, faites pour être
 > réutilisées par `76` : `scrutin_cantonal` (les renouvellements de 1961 à

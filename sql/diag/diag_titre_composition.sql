@@ -45,7 +45,7 @@
 -- autour des traits d'union. Rien de plus — on ne rapproche pas deux noms
 -- voisins, on reconnaît le même nom écrit deux fois.
 --
--- Prérequis : `72_registre_actes.sql`.
+-- Prérequis : `cantons.sql § 72`.
 -- ============================================================================
 
 \set ON_ERROR_STOP on
@@ -59,7 +59,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.acte_composition') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/72_registre_actes.sql d''abord.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 72 d''abord.';
     END IF;
 END $$;
 

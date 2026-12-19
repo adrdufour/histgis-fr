@@ -50,7 +50,7 @@ d'un atome ne change jamais ; ce qui change d'une année à l'autre, c'est le
 rattachement ». C'était vrai de `atom_geom`, qui est la trame GEOFLA 2011 —
 un instantané sans épaisseur, projeté sur deux siècles.
 
-`atom_geom_anr` (voir `sql/82_anr_geom.sql`) l'a rendue fausse. ANR-COMMUNES
+`atom_geom_anr` (voir `sql/anr.sql § 82`) l'a rendue fausse. ANR-COMMUNES
 reconstruit le polygone de chaque commune année par année : une commune qui
 perd un hameau en 1875 a deux polygones successifs, et c'est l'essentiel de ce
 que la source apporte. Le script tire donc désormais, à chaque date,
@@ -88,7 +88,7 @@ ANR ne pourvoit pas tout. Trois familles d'atomes retombent sur `atom_geom` :
   * les **333 fractions** — ANR livre le polygone de la commune mère entière et
     ne sait pas le découper entre deux cantons. `82` les exclut à l'écriture ;
   * les **486 atomes vivants à 1870 sans polygone ANR**, pour l'essentiel le
-    report arrière de `11_scission.sql` (voir `83_anr_ecart_couverture.sql`) ;
+    report arrière de `socle.sql § 11` (voir `83_anr_ecart_couverture.sql`) ;
   * les **trous de chronologie d'ANR** — 532 `id_com`, 11 113 années-communes,
     un polygone avant, un après, rien entre. Vingt communes des Ardennes
     partagent la signature `1790-1828 | 1871-2020`. Ces trous-là ne se voient
@@ -100,7 +100,7 @@ Une carte hybride qui ne dit pas où elle est hybride est une carte qui ment par
 omission. Chaque version porte donc `r: 1` quand elle vient du repli, chaque
 unité porte `n_anr` et `n_repli`, et la page les affiche.
 
-`--partition` : LA TRAME NETTOYÉE (`sql/84_carte_partition.sql`)
+`--partition` : LA TRAME NETTOYÉE (`sql/anr.sql § 84`)
 ----------------------------------------------------------------
 Le repli a un coût que le paragraphe précédent nommait sans le chiffrer : là où
 un atome retombe sur GEOFLA pendant que ses voisins viennent d'ANR, les bords ne
@@ -294,7 +294,7 @@ NOMS_DEP = {
     # parce que c'est un fait de calendrier et non un fait de nom.
     #
     # Pas de `975` : Saint-Pierre-et-Miquelon n'est pas dans les cinq lots que
-    # `40_outremer.sql` charge. L'Algérie est bloquée par la licence de ses
+    # `outremer.sql § 40` charge. L'Algérie est bloquée par la licence de ses
     # sources (`ETAT.md`, § 2.7) ; le Pacifique ne l'est plus depuis `135`.
     "971": "Guadeloupe", "972": "Martinique", "973": "Guyane",
     "974": "La Réunion", "976": "Mayotte",
@@ -585,7 +585,7 @@ ORDER  BY m.atom_id, m.valid_from
 """
 
 # Bornes des VILLES DÉCOUPÉES, pour `--partition` — 3 octobre 2026, avec
-# `sql/99_partition_coupes.sql`. Une fraction découpée change de forme quand
+# `sql/anr.sql § 99`. Une fraction découpée change de forme quand
 # une ligne ou une ancre commence ou finit, ou quand une fraction de la ville
 # gagne ou perd son canton (les ancres ne jouent que pour les fractions qui en
 # ont un). Aucune de ces bornes n'est une borne de VIE ou d'ANR : sans elles,
@@ -1302,7 +1302,7 @@ def sql_par_date(anr, partition=False):
 # ===========================================================================
 # OUTRE-MER — un second espace, et pourquoi il ne se branche pas sur le premier
 #
-# `sql/40_outremer.sql` range la Guadeloupe, la Martinique, la Guyane, La
+# `sql/outremer.sql § 40` range la Guadeloupe, la Martinique, la Guyane, La
 # Réunion et Mayotte dans des tables `om_*` séparées. Ce n'est pas une commodité
 # de rangement, et il faut l'avoir en tête avant de lire ce qui suit — trois
 # différences de MODÈLE interdisent de réutiliser les requêtes ci-dessus :
@@ -2273,7 +2273,7 @@ def main():
                          "moteur la garantie que --partition retire au mode "
                          "lecture seule : voir la docstring de connecte()")
     ap.add_argument("--partition", action="store_true",
-                    help="trame nettoyée de sql/84_carte_partition.sql : sans "
+                    help="trame nettoyée de sql/anr.sql § 84 : sans "
                          "trou ni superposition hors fractions. Quatre fois "
                          "plus lent ; à comparer à l'export ordinaire avant "
                          "de le remplacer (voir --sortie)")
@@ -2289,7 +2289,7 @@ def main():
 
     # --- outre-mer : un espace, des tables, et un refus franc s'il manque ---
     #
-    # `40_outremer.sql` n'a longtemps été appelé par rien (son prérequis
+    # `outremer.sql § 40` n'a longtemps été appelé par rien (son prérequis
     # `om_commune_src` venait de `charger_outremer.sh`, que la chaîne
     # n'invoquait pas — voir `RESTE_A_FAIRE.md`). Une base parfaitement à jour
     # côté métropole peut donc ne pas avoir une seule table `om_*`. On le dit
@@ -2306,7 +2306,7 @@ def main():
                 "  L'outre-mer vit dans un espace séparé, à charger en deux "
                 "temps :\n"
                 "    bash sql/charger_outremer.sh\n"
-                "    psql -d histgis -f sql/40_outremer.sql\n"
+                "    psql -d histgis -v etape=40 -f sql/outremer.sql\n"
                 "  (le second lit `circo/circo_outremer_1986_2012.csv` depuis "
                 "la racine du dépôt).")
         if args.partition:
@@ -2340,7 +2340,7 @@ def main():
         if not cur.fetchone()[0]:
             sys.exit("--partition demandé, mais `carte_partition_atome` est "
                      "absente : jouer d'abord `psql -d histgis -f "
-                     "sql/84_carte_partition.sql`.")
+                     "sql/anr.sql § 84`.")
         if not anr:
             sys.exit("--partition suppose la trame ANR : incompatible avec "
                      "--sans-anr, et inutile sans `82`.")
@@ -2405,7 +2405,7 @@ def main():
         # 6 septembre 2026. *Un avertissement qui se déclenche quand tout va
         # bien apprend à ne plus lire les avertissements.*
         print("Attention : `atom_geom_anr` absente — trame GEOFLA 2011 seule, "
-              "sans épaisseur temporelle. Jouer `sql/82_anr_geom.sql` pour "
+              "sans épaisseur temporelle. Jouer `sql/anr.sql § 82` pour "
               "l'obtenir.")
     cur.close()
     cx.close()

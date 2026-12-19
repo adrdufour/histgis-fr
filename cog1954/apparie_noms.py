@@ -77,7 +77,7 @@ def charge_referentiel():
 
     if not N1954.exists():
         print("cog1954/noms_1954.csv absent — le référentiel ignorera les")
-        print("communes disparues depuis 1954. Jouer sql/65_noms_1954.sql.\n")
+        print("communes disparues depuis 1954. Jouer sql/recensements.sql § 65.\n")
         return ref, n_2011, 0
 
     for r in csv.DictReader(N1954.open(encoding="utf-8")):

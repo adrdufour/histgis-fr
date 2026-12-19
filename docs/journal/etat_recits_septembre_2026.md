@@ -356,12 +356,12 @@ crie à chaque passage cesse d'être lu.*
   rattachements. Elle suffisait à faire vivre un 99ᵉ département dans tout ce
   qui énumère `SELECT DISTINCT dep FROM unit`, l'export web en tête — et,
   surtout, **elle coupait la Meurthe de 1870 en deux** : ses cantons dans le 54,
-  sa circonscription dans un 99 sans cantons. `sql/92_meurthe_circo.sql` le
+  sa circonscription dans un 99 sans cantons. `sql/avant_1945.sql § 92` le
   corrige, avec sa trace ; **écrit et parsé, pas encore joué**
   (`RESTE_A_FAIRE.md` § 0 bis). *Un correctif qui vise un niveau laisse l'autre
   derrière lui, et la recette qui l'accompagne ne peut pas le dire : elle compte
   ce qu'on lui a demandé de compter.*
-* ~~**`39_meurthe_1870.sql` est-il appliqué ?**~~ — **CLOS le 2 septembre 2026,
+* ~~**`avant_1945.sql § 39` est-il appliqué ?**~~ — **CLOS le 2 septembre 2026,
   trace comprise.** Rejoué ce soir-là avec `p39_trace` : **29 unités tracées**,
   0 canton en `99`, 73 en `54`, 52 en `57`, 31 en `55`, et zéro atome rattaché à
   deux cantons du 54 à la même date. La Meurthe rend bien ses 29 cantons au
@@ -370,14 +370,14 @@ crie à chaque passage cesse d'être lu.*
   *Le cas B du banc était le bon* : la trace visant l'`unit_id` `99xx` et non le
   département, elle s'est peuplée sur une base où le travail était déjà fait —
   `cantons_en_99_avant = 0`, et 29 lignes tout de même.
-* **`81_report_1968_avant.sql` n'est PAS joué** — établi le 2 septembre par deux
+* **`trous_reports.sql § 81` n'est PAS joué** — établi le 2 septembre par deux
   chemins : `p81_trace` et `p81_qualite` sont absentes de la base, et
   `snapshot(1969-06-01)` rend **0 rattachement**. Attendu au passage :
   ~32 842 lignes, ~191 000 atome-années, `1969-06-01` passant de 0 à des dizaines
   de milliers, et **1974 et au-delà ne devant pas bouger** — le repère est
   5 198 rattachements sur 474 cantons au 1ᵉʳ juin 1974.
-* ~~**`38_decret_1982_ain.sql` est bloqué**~~ — **CLOS le 5 septembre 2026 :
-  `38` EST APPLIQUÉ.** `sql/85_conflit_38_79.sql` a libéré les trois fractions
+* ~~**`cantons.sql § 38` est bloqué**~~ — **CLOS le 5 septembre 2026 :
+  `38` EST APPLIQUÉ.** `sql/trous_reports.sql § 85` a libéré les trois fractions
   et `38` est passé derrière, rendant **3 remontées, 3 `unit_version`, 0
   rattachement de commune entière** avec le WARNING de son § 7 — l'attendu
   exact. Son § 7 c rend enfin les trois cantons au 1ᵉʳ juin 1986 sous leurs
@@ -447,7 +447,7 @@ crie à chaque passage cesse d'être lu.*
   publication au JO), l'occupant d'un plancher.
 
   **Présomption à vérifier, non encore prouvée** : `1998-03-15` a la forme d'un
-  plancher de `79_report_1999_arriere.sql`, qui pose `[plancher, 1999-01-01)` par
+  plancher de `trous_reports.sql § 79`, qui pose `[plancher, 1999-01-01)` par
   département, le plancher étant la date du dernier acte connu du registre. Une
   requête le dit :
 

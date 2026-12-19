@@ -18,7 +18,7 @@ aucune étape de la chaîne ne lisait la liste des suspects. Le 21 octobre 2026,
 l'Ain en a montré trois en base : la ligne « Beynost » sous le code de Birieux
 (Birieux mise à Montluel), « Cressin-Rochefort » sous celui de Culoz (Culoz à
 Belley), « Saint-Maurice-de-Rémens » sous celui de Viriat (Viriat coupée en
-deux fractions). Voir `sql/121_ain_cessions_trous.sql`.
+deux fractions). Voir `sql/trous_reports.sql § 121`.
 
 Deux changements par rapport au premier contrôle :
   * la source est `c68_lien` (une ligne par ligne de `c68_src`, avec le canton

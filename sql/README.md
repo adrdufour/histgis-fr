@@ -1,5 +1,41 @@
 # Chargement PostGIS — histgis
 
+## Organisation des fichiers — depuis le 19 décembre 2026
+
+Les 189 fichiers numérotés `NNN_*.sql` ont été réunis en **15 fichiers par
+chantier**. Chaque ancien fichier est devenu une **section** (`§ NNN`) de son
+chantier, au texte inchangé, qui se joue seule en la nommant :
+
+```bash
+psql -d histgis -1 -v appliquer=1 -v etape=195 -f sql/marseille.sql
+```
+
+Sans `-v etape`, ou avec une étape inconnue, le fichier refuse de partir. Les
+numéros restent ceux d'avant : ceux des traces en base (`p195_trace`), de
+`JOURNAL.md` et des commentaires. L'ordre de jeu est celui de
+`rejouer_apres_rebuild.sh`, et la table ancien fichier → section est dans
+`CORRESPONDANCE.md`.
+
+| fichier | contenu |
+|---|---|
+| `socle.sql` | schéma, chargement, géométries, communes disparues et nées pendant la série (`rebuild.sh`, `load.sh`) |
+| `communes.sql` | couche communale moderne, noms, rattachements |
+| `recensements.sql` | COG 1999-2012, jalons de 1954 et 1968 |
+| `cantons.sql` | cantons 1999-2012, registre des actes, compositions 1973-1982, correctifs datés |
+| `trous_reports.sql` | reports entre deux bouts, trous comblés par les actes |
+| `circo_1986_2012.sql` | circonscriptions 1986 et 2012, comblement de la couche circo |
+| `circo_1945_1986.sql` | circonscriptions 1945-1986 |
+| `avant_1945.sql` | Meurthe, découpages 1815-1870, Yonne, Montluçon, Marennes |
+| `paris.sql` | Paris |
+| `seine_idf.sql` | la Seine 1815-1967, l'Île-de-France de 1968 |
+| `marseille.sql` | Marseille et Aix |
+| `lyon.sql` | Lyon |
+| `villes.sql` | villes multicantonales : découpe (§ 98) et lots |
+| `anr.sql` | trame ANR, partition de la carte |
+| `outremer.sql` | outre-mer (`om_*`) |
+
+Les fichiers en lecture seule sont dans `diag/`, les bancs d'essai dans `bancs/`.
+
 Charge les CSV de `build/` (sortie de `extraction/trfgis_extract.py`) dans un schéma
 PostgreSQL/PostGIS `histgis`. Cette passe couvre **les attributions**, pas
 encore les géométries.
@@ -17,7 +53,7 @@ cd sql && ./rebuild.sh           # tout : 01→04, GEOFLA, 05, 06, 07, 11
 charger que les attributions, sans géométrie : `./load.sh`.
 
 Toute modification de `geom_correspondance.csv` ou des CSV de `build/` impose
-`rebuild.sh` complet — ces fichiers sont lus par `02_load.sql`, pas par `05`.
+`rebuild.sh` complet — ces fichiers sont lus par `socle.sql § 02`, pas par `05`.
 
 Prérequis : PostgreSQL ≥ 13, extensions `postgis` et `btree_gist`
 (paquet `postgresql-contrib`). Le script est **destructif** : il fait
@@ -27,10 +63,10 @@ Les quatre fichiers s'enchaînent seuls, mais restent lançables un par un :
 
 | Fichier | Rôle |
 |---|---|
-| `01_schema.sql` | tables, contraintes, index |
-| `02_load.sql` | `\copy` des CSV, transformations, reconstruction des noms |
-| `03_functions.sql` | `snapshot()`, `unit_nom()`, contrôles |
-| `04_checks.sql` | rapport de recette (lecture seule) |
+| `socle.sql § 01` | tables, contraintes, index |
+| `socle.sql § 02` | `\copy` des CSV, transformations, reconstruction des noms |
+| `socle.sql § 03` | `snapshot()`, `unit_nom()`, contrôles |
+| `socle.sql § 04` | rapport de recette (lecture seule) |
 
 ## Inventaire complet : `CHAINE.md`
 
@@ -75,7 +111,7 @@ faux dans la chaîne**, pour deux raisons distinctes.
 
 ### 1. Un fichier qui crée des UNITÉS ne peut pas être rejoué tant qu'un autre les référence
 
-`24_canton_moderne.sql`, `27_circo_2012.sql` et `28_circo_1986.sql` suppriment
+`cantons.sql § 24`, `circo_1986_2012.sql § 27` et `circo_1986_2012.sql § 28` suppriment
 leurs unités avant de les recréer. La clé étrangère `membership_unit_fk` le
 refuse dès qu'un rattachement posé par un AUTRE fichier pointe dessus :
 
@@ -98,8 +134,8 @@ la couche des circonscriptions y est passée en entier — voir ci-dessous.
 
 **Marche à suivre** : mettre de côté les rattachements concernés, jouer le
 fichier, les remettre, puis rejouer ce qui en dépend. **Défaire par la trace :
-tous en ont une depuis le 2 septembre 2026.** `38_decret_1982_ain.sql` et
-`39_meurthe_1870.sql` étaient les deux exceptions — il fallait sauver leurs
+tous en ont une depuis le 2 septembre 2026.** `cantons.sql § 38` et
+`avant_1945.sql § 39` étaient les deux exceptions — il fallait sauver leurs
 lignes à la main, et surtout se souvenir de les rejouer, ce que rien dans la
 base ne rappelait (`39` a été retrouvé défait le 30 août 2026). Ils portent
 maintenant `p38_trace` et `p39_trace`, et se défont comme les autres. `74` à
@@ -167,7 +203,7 @@ Constaté le 20 août : 261 rattachements de circonscription sur fractions pour
 recette ne signalait rien ; seul un coup d'œil à la carte l'a vu — quatre
 communes des Basses-Pyrénées avaient disparu entre 1987 et 1999.
 
-**Après avoir rejoué `24`, il faut donc rejouer `43_circo_fraction.sql`**, qui
+**Après avoir rejoué `24`, il faut donc rejouer `circo_1986_2012.sql § 43`**, qui
 repose les circonscriptions manquantes sans toucher aux unités.
 
 ### Séquence sûre après un rejeu de `24`
@@ -185,14 +221,14 @@ psql -d histgis -c "DELETE FROM membership m WHERE m.niveau='canton'
        WHERE t.quoi='unit' AND t.cle=m.unit_id);"
 
 # 2. reconstruire
-psql -d histgis -f sql/24_canton_moderne.sql
+psql -d histgis -v etape=24 -f sql/cantons.sql
 
 # 3. remettre, puis rejouer ce qui dépend de la couche
 psql -d histgis -c "INSERT INTO membership (atom_id,unit_id,niveau,valid_from,valid_to)
    SELECT r.* FROM reprise_24 r WHERE EXISTS (SELECT 1 FROM unit u
      WHERE u.unit_id=r.unit_id AND u.niveau=r.niveau);"
-psql -d histgis -f sql/43_circo_fraction.sql
-psql -d histgis -f sql/41_retablissement.sql
+psql -d histgis -v etape=43 -f sql/circo_1986_2012.sql
+psql -d histgis -v etape=41 -f sql/communes.sql
 python3 cartes/export_web.py
 ```
 
@@ -203,17 +239,17 @@ Sans `-v`, le chemin est vide et psql échoue sur un message opaque qui ne nomme
 ni le fichier ni la variable :
 
 ```
-psql:sql/27_circo_2012.sql:76: error: :: Aucun fichier ou dossier de ce nom
+psql:sql/circo_1986_2012.sql § 27:76: error: :: Aucun fichier ou dossier de ce nom
 ```
 
 | fichier | variable | valeur |
 |---|---|---|
-| `02_load.sql` | `f` | dossier `build/` |
-| `06_insee_mvt.sql` | `mvt`, `butoir` | `sources/v_mvt_commune_2025.csv` |
+| `socle.sql § 02` | `f` | dossier `build/` |
+| `socle.sql § 06` | `mvt`, `butoir` | `sources/v_mvt_commune_2025.csv` |
 | `08_controle_gay.sql` | `mapping` | correspondance de Gay |
-| `27_circo_2012.sql` | `circo` | `circo/circo_2012.csv` |
-| `28_circo_1986.sql` | `circo` | `circo/circo_1986.csv` |
-| `40_outremer.sql` | `circo_om` | `circo/circo_outremer_1986_2012.csv` |
+| `circo_1986_2012.sql § 27` | `circo` | `circo/circo_2012.csv` |
+| `circo_1986_2012.sql § 28` | `circo` | `circo/circo_1986.csv` |
+| `outremer.sql § 40` | `circo_om` | `circo/circo_outremer_1986_2012.csv` |
 | `45`, `46` | `hac` | `extraction/hac/hac_filiation.csv` — **ont un défaut** |
 
 `\copy` résout les chemins relatifs depuis le répertoire de LANCEMENT, pas
@@ -231,14 +267,14 @@ ils ne marchent que lancés **depuis la racine du dépôt**, et
 | fichier | lit |
 |---|---|
 | `110`, `111` | `cantons/*.csv` |
-| `113_circo_1958.sql` | `circo/composition_1958_1986.csv`, `circo/composition_1958_etat.csv` |
-| `120_trous_par_dela_1968.sql` | `cantons/transferts_complement.csv`, `cantons/transferts_tables_jo.csv` |
-| `123_circo_villes_partagees.sql` | `circo/partition_ville.csv` |
+| `circo_1945_1986.sql § 113` | `circo/composition_1958_1986.csv`, `circo/composition_1958_etat.csv` |
+| `trous_reports.sql § 120` | `cantons/transferts_complement.csv`, `cantons/transferts_tables_jo.csv` |
+| `circo_1945_1986.sql § 123` | `circo/partition_ville.csv` |
 
 ### 3. Un fichier qui MODIFIE les périodes d'un autre : `111`
 
 Jusqu'au 11 octobre 2026, chaque fichier n'écrivait que dans des fenêtres
-libres, et sa trace suffisait à le défaire. `111_corrige_transferts.sql` est le
+libres, et sa trace suffisait à le défaire. `trous_reports.sql § 111` est le
 premier à **raccourcir des périodes qu'il n'a pas posées** : celles que les
 transferts lus au JO ou dans ses tables annuelles démentent (une commune gardée
 dans son canton de départ après l'acte, ou mise dans son canton d'arrivée
@@ -258,9 +294,9 @@ région de la chaîne :
    `111` buterait sur eux (la transaction tomberait, sans dommage, mais sans
    rien défaire).
    ```bash
-   psql -d histgis -v defaire=on -f sql/111_corrige_transferts.sql
-   psql -d histgis -v poser=on   -f sql/110_pose_lecture_jo.sql
-   psql -d histgis -v poser=on   -f sql/111_corrige_transferts.sql
+   psql -d histgis -v defaire=on -v etape=111 -f sql/trous_reports.sql
+   psql -d histgis -v poser=on   -v etape=110 -f sql/trous_reports.sql
+   psql -d histgis -v poser=on   -v etape=111 -f sql/trous_reports.sql
    ```
 3. **Ni l'un ni l'autre ne prend `-1`** : ils ouvrent et ferment leur propre
    transaction, et ne commettent qu'avec `-v poser=on` — sans, ils calculent,
@@ -467,7 +503,7 @@ ogr2ogr -f PostgreSQL PG:"dbname=histgis" \
     -nln histgis.geofla_commune -nlt MULTIPOLYGON \
     -lco GEOMETRY_NAME=geom -lco FID=gid -a_srs EPSG:2154 -overwrite
 
-psql -d histgis -f sql/05_geom.sql
+psql -d histgis -v etape=05 -f sql/socle.sql
 ```
 
 `-a_srs` plutôt que `-t_srs` : les données SONT déjà en Lambert-93, on déclare
@@ -480,8 +516,8 @@ d'époque a disparu avant 2011, presque toujours par fusion (loi Marcellin,
 
 ```bash
 curl -O https://www.insee.fr/fr/statistiques/fichier/8377162/v_mvt_commune_2025.csv
-psql -d histgis -v mvt="$PWD/v_mvt_commune_2025.csv" -f sql/06_insee_mvt.sql
-psql -d histgis -f sql/07_reliquat.sql
+psql -d histgis -v mvt="$PWD/v_mvt_commune_2025.csv" -v etape=06 -f sql/socle.sql
+psql -d histgis -v etape=07 -f sql/socle.sql
 ```
 
 `06` rejoue les mouvements de communes de l'INSEE jusqu'au 1ᵉʳ janvier 2011 et
@@ -657,13 +693,13 @@ les confronte aux créations INSEE `mod` 20 et 21 postérieures à la date. Le
 test qui tranche est en section 1 : la somme des surfaces doit retomber sur le
 `km2_gay_seul` de `09`. Rien n'est modifié — aucun atome n'est créé.
 
-### Combler les trous : `11_scission.sql`
+### Combler les trous : `socle.sql § 11`
 
 Correctif de la limite ci-dessus. **N'est pas lancé par `controle_gay.sh`** —
 il modifie les données, il se lance à part et se mesure ensuite :
 
 ```bash
-psql -d histgis -f sql/11_scission.sql
+psql -d histgis -v etape=11 -f sql/socle.sql
 cd sql && ./controle_gay.sh          # pour noter le résultat
 ```
 
@@ -743,7 +779,7 @@ Le GeoPackage porte cinq couches : `ecarts`, `ecarts_dep`, `non_couvert`,
 sans effet.
 
 
-## 39_meurthe_1870.sql — la Meurthe reprend son numéro
+## avant_1945.sql § 39 — la Meurthe reprend son numéro
 
 TRF-GIS range les 29 cantons de l'ancienne Meurthe sous un département « 99 »
 qui n'a jamais existé. Ce fichier leur rend le **54**, qu'ils portaient
@@ -759,7 +795,7 @@ une carte qui empile « le 54 » sur toute la série montre deux emprises.
 L'`unit_id` reste en `99xx` : un identifiant est opaque, et `54xx` est déjà
 pris par les cantons de Meurthe-et-Moselle.
 
-À rejouer après chaque `rebuild.sh`, comme `38_decret_1982_ain.sql`. Depuis le
+À rejouer après chaque `rebuild.sh`, comme `cantons.sql § 38`. Depuis le
 2 septembre 2026, `p39_trace` dit s'il l'a été — et elle vise l'`unit_id`
 `99xx`, non le département `99`, parce qu'un identifiant ne bouge pas alors que
 le département est justement ce que le fichier change. Une trace calée sur ce
@@ -771,10 +807,10 @@ PostgreSQL jetable, dont la base déjà conforme, les deux façons dont la fenê
 avant que `38` ne l'utilise.
 
 **Il ne fait que la moitié du travail, et cela s'est vu le 6 septembre 2026** :
-sa clause porte `u.niveau = 'canton'`. Voir `92_meurthe_circo.sql`, à jouer
+sa clause porte `u.niveau = 'canton'`. Voir `avant_1945.sql § 92`, à jouer
 juste derrière.
 
-## 92_meurthe_circo.sql — l'autre étage de la Meurthe
+## avant_1945.sql § 92 — l'autre étage de la Meurthe
 
 `39` rend le 54 aux 29 **cantons** de la Meurthe. Il reste alors une unité en
 `99` : `L9901@1870`, la circonscription au scrutin de liste, 714 rattachements

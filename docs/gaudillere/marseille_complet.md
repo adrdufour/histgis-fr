@@ -312,7 +312,7 @@ Les 4ème et 6ème restent écartés, étant divisés.
 L'atlas nomme les **sept arrondissements divisés en 1986** : Ier, VIème, Xème,
 XIème, XIIème, XIIIème, XVème.
 
-`28_circo_1986.sql` avait écarté huit atomes faute de pouvoir trancher, dont
+`circo_1986_2012.sql § 28` avait écarté huit atomes faute de pouvoir trancher, dont
 **sept marseillais** : `A13201`, `A13206`, `A13210`, `A13211`, `A13212`,
 `A13213`, `A13215` — soit les arrondissements **1, 6, 10, 11, 12, 13, 15**.
 
@@ -321,7 +321,7 @@ couche circonscriptions à une source extérieure — les cantons dissous de Gay
 portent que les cantons, le contrôle IGN ne couvre que les cantons modernes — et
 elle valide à la fois le traitement et le refus de trancher.
 
-**Posé le 12 décembre 2026** (`sql/190_marseille_circo_1986_2012.sql`, lignes
+**Posé le 12 décembre 2026** (`sql/marseille.sql § 190`, lignes
 `13055-c86-…` de `cartes/coupes_ville_circo.csv`). Le côté de chaque partie vient
 de la loi 86-1197 telle que Wikipédia la transcrit (pages des 1re, 5e, 6e et
 8e circonscriptions) — à collationner sur le JO du 25 novembre 1986, absent de
@@ -386,4 +386,4 @@ Gaudillère (1995) s'arrête avant. Le régime de 2012 vient de l'ordonnance n°
 hors dépôt ; à collationner sur le JO du 30 juillet 2009). Cinq arrondissements divisés : Vᵉ
 (ouest à la 4ᵉ), VIᵉ (est à la 4ᵉ), Xᵉ (nord à la 1ʳᵉ), XIIᵉ (sud à la 1ʳᵉ), XIVᵉ (est à la 3ᵉ) ;
 l'autre partie va chaque fois à « la partie non comprise ». Posé le 12 décembre 2026 par
-`sql/191_marseille_circo_2012.sql`, lignes `13055-c12-…`.
+`sql/marseille.sql § 191`, lignes `13055-c12-…`.

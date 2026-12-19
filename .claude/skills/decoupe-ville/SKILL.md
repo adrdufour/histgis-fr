@@ -5,7 +5,7 @@ description: >
   une suite de rues, places, cours d'eau, voies ferrées, le plus souvent tirée de Gaudillère
   (Atlas des circonscriptions électorales) ou d'un décret. Trace la ligne dans la voirie BD TOPO
   depuis QGIS, l'éprouve, pose les ancres de fraction, l'écrit dans cartes/coupes_ville.csv et joue
-  sql/98_coupe_ville.sql. À utiliser dès que l'utilisateur donne le nom d'une ville suivi d'une
+  sql/villes.sql § 98. À utiliser dès que l'utilisateur donne le nom d'une ville suivi d'une
   énumération de voies ou d'une rivière séparatrice (« Moulins : route de Decize, rues de
   Decize, des Potiers… », « Montluçon séparation le Cher »), colle un extrait de Gaudillère ou de
   décret décrivant une limite entre cantons d'une même commune, parle de couper, découper, trancher
@@ -62,7 +62,7 @@ que les IRIS.
 | `cartes/pose_coupe.py` | shell | découpe d'essai (une ou plusieurs lignes), ancres, écriture, recette |
 | `cartes/desboucle.py in.wkt out.wkt` | shell | retire les recoupements d'une ligne (`ST_IsSimple` faux) |
 | `cartes/pont_qgis.py` | shell | `villes` (les 315), `ping`, captures d'écran |
-| `sql/98_coupe_ville.sql` | psql | charge les CSV, dérive les polygones au tirage |
+| `sql/villes.sql § 98` | psql | charge les CSV, dérive les polygones au tirage |
 
 **Dossier de travail d'une ville : `cartes/sorties/decoupes/<insee>_<nom>/`** (hors dépôt), par
 exemple `13001_aix-en-provence/`. Code INSEE de la commune (2A/2B pour la Corse), nom COG en
@@ -251,8 +251,8 @@ imprime la ligne de recette de la ville : **lire la recette, pas le code de reto
 qui ne ferme pas rend zéro comme une ligne juste.
 
 **Plusieurs villes d'affilée** (7 décembre 2026) : `--ecrire --sans-rejouer` écrit les CSV
-sans jouer `98` ; jouer `98` une fois à la fin (`psql -d histgis -1 -v appliquer=1 -f
-sql/98_coupe_ville.sql`, en arrière-plan) et lire la recette de chaque ville. **Une fraction qui
+sans jouer `98` ; jouer `98` une fois à la fin (`psql -d histgis -1 -v appliquer=1 -v etape=98 -f
+sql/villes.sql`, en arrière-plan) et lire la recette de chaque ville. **Une fraction qui
 change de code** (Lunéville : 9914/9915 jusqu'en 1871, puis 5417/5418) : `pose_coupe.py` compte
 toutes les ancres données à la date d'essai ; passer deux fois, une par régime de codes, avec
 la même ligne et la même `--coupe-id`. **Un prolongement que le texte ne dit pas** se choisit
@@ -560,7 +560,7 @@ seul côté, c'est la rue.
 - **Le scratchpad peut être vidé d'un jour à l'autre** : garder les lignes en cours dans des tables
   `public.<ville>_*`, pas seulement dans des fichiers.
 - **Après une retouche à la main d'un CSV** (ancres redatées, ligne retirée), rejouer
-  `psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql` : sans `appliquer`, `98` tourne à
+  `psql -d histgis -1 -v appliquer=1 -v etape=98 -f sql/villes.sql` : sans `appliquer`, `98` tourne à
   blanc et la recette juge l'ancien contenu de la base (Nancy, 3 octobre 2026).
 - **Des fractions sous un autre code la première année** (Nancy 1870-1871 : `24537#9916` à `#9918`,
   département de la Meurthe, puis `#5419` à `#5421`) : une ancre datée par code, sinon la recette
@@ -1020,7 +1020,7 @@ seul côté, c'est la rue.
 - **Les GeoJSON de `get_feature` se déclarent en WGS84 avec des coordonnées en Lambert 93**
   (bâtiments, zones d'activité) : `ogr2ogr -a_srs EPSG:2154`, pas `-t_srs` (« Invalid latitude »).
 - **Numéroter un fichier SQL** : vérifier le numéro libre dans `sql/` *et* dans l'inventaire de
-  `sql/diag/diag_passages.sql`. `98_coupe_ville.sql` avait d'abord été écrit sous `97`, réservé : son
+  `sql/diag/diag_passages.sql`. `villes.sql § 98` avait d'abord été écrit sous `97`, réservé : son
   `DELETE` a vidé la trace d'un autre fichier.
 - **`histgis.iris_ville` disparaît au `rebuild.sh`** ; `rejouer_apres_rebuild.sh` la recharge
   depuis `cartes/sorties/iris_villes.geojson`. Si elle manque, la recharger avant tout.
@@ -1735,7 +1735,7 @@ seul côté, c'est la rue.
 - **Ne pas mettre de `timeout` sur une passe `--ecrire`** (Cholet : `timeout 1200` a tué la seconde
   passe pendant `98`) : les CSV sont écrits avant `98`, qui tourne en une transaction (`-1`) et revient
   en arrière. Lancer les passes en arrière-plan sans limite ; si une passe a été coupée, relire les
-  CSV puis rejouer `psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql` et lire la recette.
+  CSV puis rejouer `psql -d histgis -1 -v appliquer=1 -v etape=98 -f sql/villes.sql` et lire la recette.
 - **Une fusion-association de communes de deux cantons, défaite en partie** (Jullouville, 9 novembre 2026 :
   Bouillon et Saint-Pair à Granville, Saint-Michel-des-Loups et Carolles à Sartilly, 1973 ; Saint-Pair
   repart en 1978, Carolles en 2000). Une ligne par état ANR de la cible (ici 1977 et 1999, un an avant le

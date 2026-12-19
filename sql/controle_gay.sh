@@ -116,9 +116,9 @@ echo
 {
     psql -v ON_ERROR_STOP=1 -q \
          -v mapping="$TMP/ctrl_mapping.csv" \
-         -f "$ICI/08_controle_gay.sql"
-    psql -v ON_ERROR_STOP=1 -q -f "$ICI/09_ecart_detail.sql"
-    psql -v ON_ERROR_STOP=1 -q -f "$ICI/10_couverture.sql"
+         -f "$ICI/diag/08_controle_gay.sql"
+    psql -v ON_ERROR_STOP=1 -q -f "$ICI/diag/09_ecart_detail.sql"
+    psql -v ON_ERROR_STOP=1 -q -f "$ICI/diag/10_couverture.sql"
 } | tee "$RACINE/sorties/rapport_controle_gay.txt"
 
 # ---------------------------------------------------------------------------

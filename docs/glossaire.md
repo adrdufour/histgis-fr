@@ -126,7 +126,7 @@ réunissant les atomes de chaque unité.
 retombe sur la forme GEOFLA de 2011. Les fonctions comptent ces cas
 (`n_repli`) pour que la carte puisse le signaler.
 
-**Reprise.** La règle de `sql/84_carte_partition.sql` qui donne une forme
+**Reprise.** La règle de `sql/anr.sql § 84` qui donne une forme
 d'époque à un atome qu'ANR ne dessine pas encore à la date demandée : on
 découpe son territoire dans celui de son voisin, par différence entre deux
 polygones datés. C'est elle qui produit une carte sans trou ni superposition.
@@ -136,7 +136,7 @@ appartient à un seul atome (`carte_partition`).
 
 **Coupe**, **découper une ville.** Tracer la ligne (des rues, une rivière) qui
 sépare les fractions d'une ville multicantonale, puis l'inscrire dans
-`cartes/coupes_ville.csv` et la jouer par `sql/98_coupe_ville.sql`.
+`cartes/coupes_ville.csv` et la jouer par `sql/villes.sql § 98`.
 **Ancre** : un point qui dit de quel côté de la ligne se trouve chaque fraction.
 
 ---

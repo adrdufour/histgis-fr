@@ -204,8 +204,8 @@ def main():
         '78': "Yvelines : héritier partiel de la Seine-et-Oise démembrée",
         '2A': "Corse recodée 20 -> 2A/2B en 1976 ; l'annexe classe sous 20",
         '2B': "idem",
-        '13': "Marseille repliée en pseudo-canton par 25_pseudo_canton.sql",
-        '69': "Lyon repliée en pseudo-canton par 25_pseudo_canton.sql",
+        '13': "Marseille repliée en pseudo-canton par cantons.sql § 25",
+        '69': "Lyon repliée en pseudo-canton par cantons.sql § 25",
     }
 
     res.sort(reverse=True)

@@ -27,10 +27,10 @@ echo "Racine : $RACINE"
 
 PSQL="psql -v ON_ERROR_STOP=1 -q"
 
-$PSQL -f "$ICI/01_schema.sql"
-$PSQL -v racine="$RACINE" -f "$ICI/02_load.sql"
-$PSQL -f "$ICI/03_functions.sql"
-$PSQL -f "$ICI/04_checks.sql" | tee "$RACINE/sorties/rapport_chargement.txt"
+$PSQL -v etape=01 -f "$ICI/socle.sql"
+$PSQL -v racine="$RACINE" -v etape=02 -f "$ICI/socle.sql"
+$PSQL -v etape=03 -f "$ICI/socle.sql"
+$PSQL -v etape=04 -f "$ICI/socle.sql" | tee "$RACINE/sorties/rapport_chargement.txt"
 
 echo
 echo "Terminé. Rapport de recette : $RACINE/rapport_chargement.txt"

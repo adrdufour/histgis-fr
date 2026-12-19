@@ -42,7 +42,7 @@ Ce que fait `--ecrire`
 ----------------------
 Remplace dans `cartes/coupes_ville.csv` les lignes de mêmes `coupe_id`, dans
 `cartes/coupes_ville_ancres.csv` les ancres des mêmes atomes, puis joue
-`sql/98_coupe_ville.sql` sous `appliquer` et imprime la recette de la ville.
+`sql/villes.sql § 98` sous `appliquer` et imprime la recette de la ville.
 Lire la recette, jamais le code de retour.
 
 Le niveau
@@ -393,10 +393,10 @@ def main():
     print(f"\nécrit : {', '.join(cids)} dans {fichier_lignes.name}, {len(ancres)} ancre(s) dans {ANCRES.name}")
 
     if a.sans_rejouer:
-        print("98 non joué (--sans-rejouer) : psql -d histgis -1 -v appliquer=1 -f sql/98_coupe_ville.sql")
+        print("98 non joué (--sans-rejouer) : psql -d histgis -1 -v appliquer=1 -v etape=98 -f sql/villes.sql")
         return
     r = subprocess.run(["psql", "-d", "histgis", "-1", "-v", "appliquer=1",
-                        "-f", str(RACINE / "sql" / "98_coupe_ville.sql")],
+                        "-v", "etape=98", "-f", str(RACINE / "sql" / "villes.sql")],
                        cwd=RACINE, capture_output=True, text=True)
     sortie = r.stdout + r.stderr
     if "ERROR" in sortie:

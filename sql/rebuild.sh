@@ -13,7 +13,7 @@
 # DESTRUCTIF : load.sh fait DROP SCHEMA histgis CASCADE.
 #
 # À lancer après toute modification de `geom_correspondance.csv` ou des CSV de
-# `build/` — ces fichiers sont lus par 02_load.sql, donc rien ne sert de
+# `build/` — ces fichiers sont lus par socle.sql § 02, donc rien ne sert de
 # rejouer 05 seul.
 #
 # Le contrôle indépendant n'est PAS enchaîné ici : ./controle_gay.sh, à part.
@@ -64,17 +64,17 @@ echo "    fait"
 
 # --- 3 à 5. géométries et correctifs ---------------------------------------
 echo "=== 3/6 géométries (05) ==="
-$PSQL -f "$ICI/05_geom.sql"
+$PSQL -v etape=05 -f "$ICI/socle.sql"
 
 echo "=== 4/6 communes disparues (06, 07) ==="
-$PSQL -v mvt="$MVT" -f "$ICI/06_insee_mvt.sql"
-$PSQL -f "$ICI/07_reliquat.sql"
+$PSQL -v mvt="$MVT" -v etape=06 -f "$ICI/socle.sql"
+$PSQL -v etape=07 -f "$ICI/socle.sql"
 
 echo "=== 5/6 scissions 1870-1940 (11) ==="
-$PSQL -f "$ICI/11_scission.sql"
+$PSQL -v etape=11 -f "$ICI/socle.sql"
 
 echo "=== 6/6 communes nées après la série (15) ==="
-$PSQL -f "$ICI/15_creation_arriere.sql"
+$PSQL -v etape=15 -f "$ICI/socle.sql"
 
 echo
 echo "Terminé. Pour noter le résultat : ./controle_gay.sh"

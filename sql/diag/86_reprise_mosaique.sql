@@ -4,7 +4,7 @@
 --     psql -d histgis -f sql/diag/86_reprise_mosaique.sql
 --
 -- CE FICHIER NE POSE RIEN ET NE MODIFIE RIEN. Il compare les deux règles de
--- partage d'une fratrie, toutes deux définies dans `sql/84_carte_partition.sql`
+-- partage d'une fratrie, toutes deux définies dans `sql/anr.sql § 84`
 -- et toutes deux vivantes :
 --
 --     `partition_reprise`          la règle EN VIGUEUR depuis le 5 sept. 2026 ;
@@ -76,7 +76,7 @@ DO $$
 BEGIN
     IF to_regprocedure('histgis.partition_reprise_morceau(date, text)') IS NULL
        OR to_regprocedure('histgis.partition_reprise(date, text)') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/84_carte_partition.sql avant celui-ci.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/anr.sql § 84 avant celui-ci.';
     END IF;
 END $$;
 

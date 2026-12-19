@@ -33,7 +33,7 @@
 -- Il écarte les remaniements, pas les réorganisations neutres. C'est une
 -- présomption forte, à déclarer comme telle.
 --
--- Prérequis : base chargée, 28_circo_1986.sql (table circo86_src).
+-- Prérequis : base chargée, circo_1986_2012.sql § 28 (table circo86_src).
 -- Lecture seule.
 -- ============================================================================
 

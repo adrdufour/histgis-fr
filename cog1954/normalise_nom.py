@@ -152,7 +152,7 @@ def _mesure():
             if r["nom"].strip():
                 ref[r["code"][:2]].add(cle(r["nom"]))
     else:
-        print("noms_1954.csv absent — jouer sql/65_noms_1954.sql.\n")
+        print("noms_1954.csv absent — jouer sql/recensements.sql § 65.\n")
 
     DEPS = {"09": range(147, 154), "34": range(378, 385), "90": range(886, 937)}
     avant = exact = flou = 0

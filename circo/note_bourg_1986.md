@@ -24,7 +24,7 @@
 > cantons eux-mêmes.
 >
 > Correctif : `circo/circo_1986_correctifs.csv` et
-> `sql/51_circo_1986_correctif.sql`.
+> `sql/circo_1986_2012.sql § 51`.
 
 ## La réponse (obsolète — voir l'avertissement ci-dessus)
 

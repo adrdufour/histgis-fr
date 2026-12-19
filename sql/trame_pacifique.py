@@ -3,7 +3,7 @@
 
 Appelé par `charger_pacifique.sh`, après ogr2ogr. Écrit une seconde colonne
 géométrique ; la colonne `geom`, celle de la source, n'est pas touchée.
-`135_pacifique.sql` lit `geom_carte`.
+`outremer.sql § 135` lit `geom_carte`.
 
     python3 sql/trame_pacifique.py [--dsn "dbname=histgis"] [--tolerance 20]
 

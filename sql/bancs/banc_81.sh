@@ -63,8 +63,8 @@ sed -e 's/^CREATE EXTENSION IF NOT EXISTS postgis;/-- (banc) postgis hors sujet/
     -e 's/^CREATE EXTENSION IF NOT EXISTS btree_gist;.*$/-- (banc) btree_gist remplacée par des déclencheurs/' \
     -e 's/EXCLUDE USING gist (unit_id WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
     -e 's/EXCLUDE USING gist (atom_id WITH =, niveau WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
-    sql/01_schema.sql > "$BANC/01_banc.sql"
-psql -q -f "$BANC/01_banc.sql"
+    sql/socle.sql > "$BANC/01_banc.sql"
+psql -q -v etape=01 -f "$BANC/01_banc.sql"
 
 psql -q -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO histgis, public;
@@ -102,25 +102,25 @@ CREATE TRIGGER banc_unit_version_excl BEFORE INSERT OR UPDATE ON unit_version
 FOR EACH ROW EXECUTE FUNCTION banc_unit_version_non_chevauchant();
 SQL
 
-psql -q -f sql/03_functions.sql
+psql -q -v etape=03 -f sql/socle.sql
 psql -q -v ON_ERROR_STOP=1 -f sql/bancs/banc_75_donnees.sql
 echo "== schéma et données synthétiques posés"
 
-joue () {   # joue <fichier> <étiquette>
-    if ! psql -v ON_ERROR_STOP=1 -f "$1" > "$BANC/$2.out" 2>&1; then
+joue () {   # joue <fichier> <étape> — l'étape sert aussi d'étiquette
+    if ! psql -v ON_ERROR_STOP=1 -v etape="$2" -f "$1" > "$BANC/$2.out" 2>&1; then
         echo "== ÉCHEC $2"; tail -40 "$BANC/$2.out"; exit 1
     fi
     echo "== $2 joué"
 }
 
-joue sql/72_registre_actes.sql              72
-joue sql/74_yvelines_1967.sql               74
-joue sql/75_composition_1973_1982.sql       75
-joue sql/76_composition_salves_restantes.sql 76
+joue sql/cantons.sql 72
+joue sql/seine_idf.sql 74
+joue sql/cantons.sql 75
+joue sql/cantons.sql 76
 python3 cantons/transferts_insee.py > "$BANC/transferts.out" 2>&1 || true
-joue sql/77_transferts_dates.sql            77
-joue sql/79_report_1999_arriere.sql         79
-joue sql/81_report_1968_avant.sql           81
+joue sql/cantons.sql 77
+joue sql/trous_reports.sql 79
+joue sql/trous_reports.sql 81
 
 # --- ce que seul ce banc peut dire -----------------------------------------
 echo
@@ -156,7 +156,7 @@ psql -c "SELECT count(*) AS departements,
 
 echo "== 4. rejouabilité de 81 (le compte doit être identique)"
 AVANT=$(psql -tAc "SELECT count(*) FROM histgis.p81_trace WHERE quoi='membership';")
-psql -q -v ON_ERROR_STOP=1 -f sql/81_report_1968_avant.sql > "$BANC/81.rejeu.out" 2>&1 \
+psql -q -v ON_ERROR_STOP=1 -v etape=81 -f sql/trous_reports.sql > "$BANC/81.rejeu.out" 2>&1 \
     || { echo "== ÉCHEC AU REJEU"; tail -40 "$BANC/81.rejeu.out"; exit 1; }
 APRES=$(psql -tAc "SELECT count(*) FROM histgis.p81_trace WHERE quoi='membership';")
 if [ "$AVANT" = "$APRES" ]; then

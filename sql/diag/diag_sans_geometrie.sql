@@ -55,18 +55,18 @@
 -- dira alors laquelle des deux causes est en jeu.
 --
 -- Elles écartent aussi, définitivement, l'hypothèse qui figurait dans
--- `RESTE_A_FAIRE.md` : « `05_geom.sql` donne à chaque atome-fraction le
+-- `RESTE_A_FAIRE.md` : « `socle.sql § 05` donne à chaque atome-fraction le
 -- polygone de sa commune-mère, et ceux-là ne l'ont pas reçu ». Les deux
 -- moitiés sont fausses :
 --
---   1. `05_geom.sql` NE CONNAÎT PAS LES FRACTIONS. Il ne cherche aucune mère :
+--   1. `socle.sql § 05` NE CONNAÎT PAS LES FRACTIONS. Il ne cherche aucune mère :
 --      sa première insertion joint `atom.insee_geofla` à
 --      `geofla_commune.insee_com` pour tous les atomes indistinctement. Une
 --      fraction reçoit le polygone de sa commune parce qu'elle PORTE LE MÊME
 --      CODE INSEE. Le mot « mère » n'apparaît pas dans le fichier.
 --   2. LE CODE INSEE NE MANQUE À AUCUNE FRACTION. Relevé sur `build/atom.csv` :
 --      **333 lignes portent un `#`, les 333 portent un code INSEE** au format
---      attendu par le `CASE` du § 3 de `02_load.sql` — aucune vide, aucune
+--      attendu par le `CASE` du § 3 de `socle.sql § 02` — aucune vide, aucune
 --      valant 1, 2 ou 3, les valeurs de `com_act` qui partagent la colonne et
 --      auraient laissé `insee_geofla` à NULL.
 --
@@ -783,7 +783,7 @@ ORDER  BY a.mere, a.mid, a.rang;
 DO $$
 BEGIN
     IF to_regprocedure('histgis.partition_reprise(date, text)') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/84_carte_partition.sql avant ce paragraphe.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/anr.sql § 84 avant ce paragraphe.';
     END IF;
 END $$;
 
@@ -941,7 +941,7 @@ LIMIT  25;
 -- Non appliqué ici : `diag_*` ne modifie rien. Mais c'est le seul des trois
 -- défauts de ce paragraphe qui se corrige sans décider de rien.
 --
--- **APPLIQUÉ DANS `sql/84_carte_partition.sql` LE 5 SEPTEMBRE 2026**, aux deux
+-- **APPLIQUÉ DANS `sql/anr.sql § 84` LE 5 SEPTEMBRE 2026**, aux deux
 -- endroits dits. Conséquence pour la lecture de ce fichier : le § 7 j ci-après
 -- attendait 2 lignes ; contre un `84` corrigé et rejoué, **il doit en rendre 0**,
 -- et c'est la preuve que la trappe est fermée. Contre un `84` d'avant le

@@ -1651,3 +1651,109 @@ La Haye-Pesnel, Crèvecœur-le-Grand changent d'arrondissement). Confrontés à 
 `diag_passages.sql` ; diagnostic avant et après chacun identique hormis sa ligne. Réexport détaché :
 les 30 départements de `209` (`build/export_209_2026-12-19.sh`), puis, à sa suite, les 16 de `211`
 (`build/export_211_2026-12-19.sh`).
+
+## 19 décembre 2026 (fin) — `sql/` réuni en quinze fichiers de chantier
+
+189 fichiers `NNN_*.sql` à la racine de `sql/`, c'était trop. Ils sont réunis en
+15 fichiers par chantier (`socle`, `communes`, `recensements`, `cantons`,
+`trous_reports`, `circo_1986_2012`, `circo_1945_1986`, `avant_1945`, `paris`,
+`seine_idf`, `marseille`, `lyon`, `villes`, `anr`, `outremer`). Chaque ancien
+fichier est devenu une section `§ NNN`, au texte inchangé, que l'on joue seule
+par `-v etape=NNN` ; sans étape, ou avec une étape inconnue, le fichier refuse
+de partir. Les numéros, les traces `pNNN_trace` et ce journal restent donc
+valables. La table ancien fichier → section est dans `sql/CORRESPONDANCE.md`.
+Les six fichiers de lecture seule hors chaîne (`08`, `09`, `10`, `36`, `83`,
+`94`) sont passés dans `sql/diag/`.
+
+`rejouer_apres_rebuild.sh` garde son ordre, ses drapeaux et ses transactions :
+seul le nom du fichier change, et `-v etape=NNN` s'ajoute. Les bancs
+(`sql/bancs/`), `pose_coupe.py`, `tableau_villes.py` et le skill
+`decoupe-ville` suivent. Les valeurs écrites en base qui citaient un nom de
+fichier (colonnes de provenance : `'82_anr_geom.sql'`…) sont gardées telles
+quelles, pour que la base ne change pas.
+
+**Vérifié en jouant les deux chaînes**, l'ancienne et la fusionnée, dans deux
+bases d'essai : mêmes 152 étapes, même arrêt, 231 tables sur 235 identiques à
+l'octet ; les quatre autres ne diffèrent que par les `membership_id` générés et
+par la numérotation des grappes de `p96_grappe`, qui sont les mêmes ensembles.
+Les sections non atteintes ont été contrôlées sur le texte : chacune est
+identique à son ancien fichier, aux commentaires et messages près.
+
+**L'ancienne chaîne ne va plus au bout**, et c'est antérieur à la fusion :
+`112_villes_date_du_decret` refuse de poser 22 rattachements (« POSE : 22
+appartenance(s) occupent déjà une période à poser »). La base de travail a
+donc été construite en partie à la main au-delà de `112`. Reste à trouver quel
+fichier, joué après coup, occupe ces périodes avant `112` dans l'ordre du
+script.
+
+Deux visées de `histgis` en dur empêchaient de reconstruire ailleurs que dans
+la base de travail : le `ogr2ogr` de `170` dans `rejouer_apres_rebuild.sh`, et
+`cartes/recupere_iris.py`, qui suit désormais `PGDATABASE`.
+
+## 19 décembre 2026 (nuit) — la chaîne va de nouveau au bout
+
+`rebuild.sh` puis `rejouer_apres_rebuild.sh`, de zéro, dans une base d'essai :
+**`FIN rc=0`**, 262 étapes, 79 minutes (dont 45 pour `98`, presque toutes dans
+sa recette 5 a). Seuls `32` et `135` sont sautés, faute de leurs fichiers
+externes, comme le script le prévoit.
+
+**La cause commune.** Le 29 novembre, `cantons/acte_sans_effet.csv` a reçu trois
+actes (Aube 1987, Aveyron 1987, Mayenne 1989). `79`, qui reporte en arrière
+les cantons de 1999, ne s'arrête plus à eux : il remonte jusqu'au dernier acte
+qui compte, souvent le 1985-03-10 ou le 1982-03-14, au lieu de 1988 ou 1992.
+Les étapes écrites après coup sur la base de travail, où `79` s'arrêtait
+encore en 1988, trouvaient donc déjà posé, au même canton, ce qu'elles
+voulaient poser, ou ne trouvaient plus la ligne exacte qu'elles visaient.
+S'y ajoutent des étapes jouées hors ordre sur la base de travail.
+
+**Les corrections**, chacune expliquée en commentaire à son endroit :
+
+- `socle.sql § 03` : nouvelle fonction `rogne_poses(pose, trace)`. Une pose
+  que la base porte déjà en partie, au même canton et d'un seul tenant, est
+  raccourcie ; si elle est entièrement portée, elle est retirée. Tout autre
+  chevauchement reste refusé. Appelée par `112`, `114`, `115`, `116`, `124`
+  et `144` (affichage « 0 bis »). Les comptes attendus de `124` (79) et de
+  `144` (479) comptent les poses retirées.
+- `144` : un reclassement trouve sa ligne même si elle finit plus tôt, pourvu
+  que la base porte déjà la suite dans le canton d'arrivée (4 lignes de
+  Lot-et-Garonne). Une borne déjà en place compte comme faite (12 lignes de
+  Moselle).
+- `175` : Vincennes-Ouest ne doit être dans aucun autre canton en 1976-1985.
+  L'ancien prérequis exigeait sa ligne de 1976-1994, que `137` ne pose
+  qu'après.
+- `204` : **deux passages**, comme `189`. Avant `98`, il remet à plus tard
+  les 11 rattachements dont l'unité n'existe pas encore (`L6901@1945` de
+  `209`, `69-0x@1958` de `113`, `69-0x@1973` de `161`). En fin de chaîne,
+  `-v complet=1` pose ce qui manque, sans rien rendre ni refaire.
+- `205` est déplacé en fin de chaîne, après `161` et le second passage de
+  `204` : c'est l'ordre de la base de travail. `206` ne lit rien de `205`.
+- `106` : la boucle des départements oubliait le **12** (Aveyron). Il est
+  dans `c15_composition` et dans la base de travail.
+- `146`, `155`, `156`, `168`, `179`, `183`, `184`, `186`, `192` : ce que la
+  base porte déjà dans la même unité, posé par `113`, `137` ou `106` (qui lit
+  désormais les CSV corrigés), compte comme fait. Le garde-fou vérifie le
+  résultat attendu plutôt qu'un nombre de trous mesuré un jour donné.
+  `156` reclasse en 4e la ligne de Mulhouse-Sud que `137` avait mise en 5e
+  contre le JO. `168` rend Sébazac et Concourès symétriques.
+
+**Comparaison avec la base de travail** (couverture en jours par atome, niveau
+et unité) : mêmes 39 716 atomes, mêmes 9 703 unités ; 128 clés sur 558 847
+diffèrent, moins de 0,01 % des atome-années à chaque niveau. La reconstruction
+comble des trous que la base de travail garde (Bas-Rhin 1973-1986, Mayenne
+1815-1870…). Ce qu'elle porte en moins tient surtout aux coutures avancées par
+`79` (1988 ou 1992 → 1985 ou 1982 : Moselle, Bas-Rhin, Lot-et-Garonne). Restent
+**six écarts antérieurs, venus de retouches manuelles de la base de travail**,
+à trancher :
+
+- Allauch (447) et Plan-de-Cuques (27027) : 1335 dès 1973 en base de travail,
+  1324 jusqu'en 1992 dans la chaîne (`194`) ; Allauch en 13-02@1831 contre
+  13-03@1831 ;
+- Var, 24478, 28253, 29606 : 8313 jusqu'en 1998 contre 8337 dès 1973 ;
+- PQ61 : `Q1928_1940#1/16` de 1928 à 1941, absent de la chaîne ;
+- Lyon (20464) : canton 6999 et `L6901@1945` en 1954, absents de la chaîne ;
+- 40231#9448 et 40749#9439 : circonscription de 1976 à 1985, absente de la
+  chaîne ;
+- Manche, 22265 : canton 5013 de 1984 à 1999, absent de la chaîne.
+
+**Pour la base de travail** : rejouer `socle.sql § 03` (`-v etape=03`, crée
+`rogne_poses`) avant tout rejeu de `112`, `114`, `115`, `116`, `124` ou `144`.

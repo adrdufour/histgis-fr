@@ -160,7 +160,7 @@ cd sql && ./rebuild.sh           # 01→04, GEOFLA, 05, 06, 07, 11, 15
 démarrer sans eux. Il est **destructif** : `load.sh` fait
 `DROP SCHEMA histgis CASCADE`. Toute modification de `geom_correspondance.csv` ou
 des CSV de `build/` impose de tout rejouer — ces fichiers sont lus par
-`02_load.sql`, pas par `05`.
+`socle.sql § 02`, pas par `05`.
 
 ### Trois façons de casser la chaîne sans le voir
 
@@ -186,9 +186,9 @@ leur code d'époque a disparu avant 2011, presque toujours par fusion (loi
 Marcellin, 1971). Dispersés — un quart des cantons est amputé à une date donnée —
 et concentrés dans les départements les plus touchés.
 
-`06_insee_mvt.sql` rejoue les mouvements INSEE jusqu'au 1ᵉʳ janvier 2011 et
+`socle.sql § 06` rejoue les mouvements INSEE jusqu'au 1ᵉʳ janvier 2011 et
 remonte les chaînes d'absorption (deux sauts au maximum) : **1 487 atomes
-récupérés**. `07_reliquat.sql` traite les **17 derniers**, disparus avant 1943
+récupérés**. `socle.sql § 07` traite les **17 derniers**, disparus avant 1943
 donc hors du fichier INSEE, par les fusions documentées dans HAC.
 
 Répartition dans `atom_geom` :
@@ -328,7 +328,7 @@ unique** — `km2_nous_seul` vaut 0,0 dans les 89 départements de 1870 comme da
 les 90 de 1940. Nous ne revendiquons jamais un territoire de trop ; une commune
 mal rattachée se retrouverait en trop quelque part.
 
-#### 6.2 bis Le correctif `11_scission.sql`, et ce qu'il coûte
+#### 6.2 bis Le correctif `socle.sql § 11`, et ce qu'il coûte
 
 Il repose sur un fait établi par le contrôle : l'essentiel de ces communes est né
 **entre 1870 et 1940**, donc TRF-GIS les suit déjà et leur atome existe, avec un
@@ -375,7 +375,7 @@ du contrôle. Révocable : retirer la clause `WHERE retenu` de `scission_periode
 #### 6.2 quater Les communes nées après la série
 
 `11` ne pouvait rien pour les communes nées **après** 1940 : TRF-GIS ne les a
-jamais vues. `15_creation_arriere.sql` les traite à partir des mouvements INSEE
+jamais vues. `socle.sql § 15` les traite à partir des mouvements INSEE
 (modalités 20 et 21), qui documentent leur création et nomment la mère.
 
 Conception : plutôt qu'élargir la géométrie de l'atome mère — ce qui mêlerait
@@ -407,7 +407,7 @@ source dit qu'il n'y a pas de mère.
 > d'Auvers-sur-Oise). Ce qui les avait fait échapper à `15` est le **recodage** :
 > leur mouvement nomme `20366` et `78039`, codes d'avant le recodage de la Corse
 > (1976) et de la Seine-et-Oise (1968), que `15` comparait au code GEOFLA
-> moderne. `42_rattachement_arriere.sql` les traite depuis le 17 août 2026.
+> moderne. `communes.sql § 42` les traite depuis le 17 août 2026.
 > L'erreur était dans la rédaction, pas dans la base.
 
 #### 6.2 quinquies Marseille et Lyon n'ont qu'un canton, 1999-2012
@@ -431,7 +431,7 @@ trame ne pouvant rien porter d'elle.
 ### 6.3 Six atomes au rattachement arbitraire
 
 `source = 'hac_partage'` : commune répartie entre plusieurs successeurs, le
-premier nommé a été retenu. Liste dans `07_reliquat.sql`, révocable.
+premier nommé a été retenu. Liste dans `socle.sql § 07`, révocable.
 
 **Nuance apportée par `14`, et vérifiée atome par atome.** Les cinq atomes
 `hac`/`hac_partage` en désaccord avec Gay sont exactement les cinq que `14` § 5
@@ -635,7 +635,7 @@ deux chaînes n'ont pas une ligne de code commune.
 ### 7.6 Le bogue qui a fondé le dispositif
 
 `geom_correspondance.csv` donnait `1320` comme préfixe pour Marseille. Le
-`LIKE '1320%'` de `05_geom.sql` ne prenait que les arrondissements 13201 à 13209
+`LIKE '1320%'` de `socle.sql § 05` ne prenait que les arrondissements 13201 à 13209
 et perdait les 10ᵉ à 16ᵉ. GEOFLA ne contient **aucun code 13055** : Marseille n'y
 existe que sous ses seize arrondissements.
 
@@ -653,7 +653,7 @@ commune créée après 1870 relevant du § 6.2. Lyon était sain.
 contrôle indépendant.** Un préfixe trop long n'échoue pas, il **ampute en
 silence** : l'atome avait bien une géométrie, `check_geom()` ne signalait rien,
 toutes les recettes internes passaient. Il a fallu une source extérieure pour le
-voir. `05_geom.sql` affiche désormais à chaque chargement ce que chaque préfixe
+voir. `socle.sql § 05` affiche désormais à chaque chargement ce que chaque préfixe
 capte, avec le compte attendu — Paris 20, Marseille 16, Lyon 9.
 
 ---
@@ -678,7 +678,7 @@ canton/circonscription complète, zéro géométrie invalide. Rapport dans
 `sorties/rapport_chargement.txt`.
 
 Pour la période moderne, la contradiction est plus forte encore :
-`20_commune_moderne.sql` reconstitue la chronologie communale sans rien écrire,
+`communes.sql § 20` reconstitue la chronologie communale sans rien écrire,
 puis se soumet à l'ensemble des communes vivantes au 1ᵉʳ janvier 2011 selon
 GEOFLA. Elle y retombe **au code près** : 39 291 intervalles pour 39 040 codes,
 251 vies multiples, 38 068 communes en 1943, 36 630 en 2011 dont 36 610
@@ -1180,7 +1180,7 @@ en base, et rendait un écart : « Bourgoin-Jallieu - Sud » contre « Bourgoin 
 canton était le bon — le code, confirmé par le COG. C'est le **champ lu** qui ne
 l'était pas.
 
-`unit.nom` est documenté depuis `01_schema.sql` comme « dernier nom connu
+`unit.nom` est documenté depuis `socle.sql § 01` comme « dernier nom connu
 (dénormalisé, confort) » ; le nom d'époque vit dans `unit_version` et se lit par
 `unit_nom(unit_id, date)`. Le dépôt avait la fonction et le contrôle ne s'en
 servait pas.
@@ -1283,10 +1283,10 @@ Deux U+FFFD pour une lettre est en outre une **signature lisible** : un seul
 aurait désigné du Latin-1, deux désignent de l'UTF-8 mal relu.
 
 **Et : ne pas mêler deux régimes de preuve dans le même fichier.**
-`37_reparer_encodage.sql` répare du Windows-1252 lu en Latin-1 par une table
+`communes.sql § 37` répare du Windows-1252 lu en Latin-1 par une table
 **bijective**, et son en-tête le revendique : « aucune ambiguïté, aucun choix ».
 Y ajouter quatre noms reconstitués aurait ruiné cette garantie.
-`50_noms_perdus_trfgis.sql` les porte donc à part, avec sa propre justification —
+`communes.sql § 50` les porte donc à part, avec sa propre justification —
 la lettre perdue est contrainte par ce qui reste (« Orl__ans » n'admet qu'une
 lecture), le département et le millésime concordent. C'est de l'orthographe, pas
 une attribution.
@@ -1467,7 +1467,7 @@ qui rend **zéro**, lu comme une absence.
 * `45` § 5 filtre sur `insee_geofla` pour retrouver Houat et Hœdic ; les valeurs
   citées, `17501` et `17191`, sont des `atom_id`. Les deux paris n'y
   apparaissent donc jamais.
-* Une note du dépôt désignait la ligne de `38_decret_1982_ain.sql` par « `31125`
+* Une note du dépôt désignait la ligne de `cantons.sql § 38` par « `31125`
   dans le canton `0138` ». `31125` est un `atom_id` ; Saint-Denis-les-Bourg
   porte l'INSEE `01344`, et `31125` lu comme un code INSEE tombe en
   Haute-Garonne. Un diagnostic écrit sur cette note a conclu « ligne absente »
@@ -1682,7 +1682,7 @@ importe est le comportement, pas le mécanisme. Ce que le banc ne prouve pas doi
 rien du **coût** des requêtes (§ 11.6).
 
 **Tout fichier qui écrit a une table de trace**, et il retire son passage avant
-de recommencer. `38_decret_1982_ain.sql` et `39_meurthe_1870.sql` ont été les
+de recommencer. `cantons.sql § 38` et `avant_1945.sql § 39` ont été les
 deux dernières exceptions, et elles ont coûté cher : rien dans la base ne disait
 s'ils étaient passés, et `39` a été défait par un `rebuild.sh` sans que rien ne
 le signale pendant quinze jours. **Dette soldée le 2 septembre 2026** —

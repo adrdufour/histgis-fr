@@ -9,7 +9,7 @@
 -- POURQUOI CE FICHIER EXISTE
 --
 -- Le 30 août 2026, `80` a découvert que le département `99` était encore en
--- base : `39_meurthe_1870.sql`, joué et déclaré clos le 15 août, avait été
+-- base : `avant_1945.sql § 39`, joué et déclaré clos le 15 août, avait été
 -- défait par un `rebuild.sh` quinze jours plus tôt. Rien ne l'avait signalé,
 -- parce que `39` n'a pas de table de trace — RIEN DANS LA BASE NE DIT S'IL EST
 -- PASSÉ.
@@ -66,141 +66,141 @@ CREATE TEMP TABLE attendu (rang int, fichier text, temoin text, role text,
                            hors_chaine boolean DEFAULT false);
 
 INSERT INTO attendu (rang, fichier, temoin, role) VALUES
-  ( 11, '11_scission.sql',              'scission_trace',           'report arrière des communes nées 1871-1940'),
-  ( 15, '15_creation_arriere.sql',      'creation_trace',           'communes nées après 1940'),
-  ( 21, '21_atomes_modernes.sql',       'atome_moderne_trace',      'atomes 1943-2012'),
-  ( 24, '24_canton_moderne.sql',        'canton_moderne_trace',     'cantons 1999-2012'),
-  ( 25, '25_pseudo_canton.sql',         'pseudo_canton_trace',      'Marseille et Lyon'),
-  ( 27, '27_circo_2012.sql',            'circo_moderne_trace',      'circonscriptions 2009'),
-  ( 28, '28_circo_1986.sql',            'circo1986_trace',          'circonscriptions 1986'),
-  ( 32, '32_marseille_geom.sql',        'marseille_trace',          'coupes internes de Marseille'),
-  ( 37, '37_reparer_encodage.sql',      'encodage_trace',           'CP1252 lu en Latin-1'),
-  ( 38, '38_decret_1982_ain.sql',       'p38_trace',                'décret 82-77, cantons de Bourg'),
-  ( 39, '39_meurthe_1870.sql',          'p39_trace',                'la Meurthe reprend le numéro 54'),
-  ( 40, '40_outremer.sql',              'om_trace',                 'outre-mer, espace séparé'),
-  ( 40, '40_scission_circo.sql',        'scission_circo_trace',     'comblement de la couche circo'),
-  ( 41, '41_retablissement.sql',        'retablissement_trace',     'communes rétablies après Marcellin'),
-  ( 42, '42_rattachement_arriere.sql',  'rattachement_arriere_trace','Chisa et Butry-sur-Oise'),
-  ( 43, '43_circo_fraction.sql',        'circo_fraction_trace',     'circos des atomes-fractions'),
-  ( 44, '44_absorption_ancienne.sql',   'absorption_trace',         'Cherré'),
-  ( 46, '46_creation_serie.sql',        'creation_serie_trace',     'communes nées pendant la série'),
-  ( 47, '47_circo_mere.sql',            'circo_mere_trace',         'circos par la mère'),
-  ( 49, '49_circo_1986_partage.sql',    'circo_partage_trace',      'cantons partagés de 1986'),
-  ( 50, '50_noms_perdus_trfgis.sql',    'noms_perdus_trace',        'noms reconstitués'),
-  ( 51, '51_circo_1986_correctif.sql',  'circo_correctif_trace',    'correctif 1986'),
-  ( 52, '52_paris_circo_1986.sql',      'paris_circo_trace',        'Paris 1986'),
-  ( 53, '53_paris_geom_iris.sql',       'paris_geom_trace',         'les 80 quartiers'),
-  ( 54, '54_paris_circo_1815.sql',      'paris_1815_trace',         'Paris 1815'),
-  ( 55, '55_paris_circo_serie.sql',     'paris_serie_trace',        'Paris, la série'),
-  ( 56, '56_paris_circo_1876.sql',      'paris_1876_trace',         'Paris 1876'),
-  ( 57, '57_paris_circo_1848.sql',      'paris_1848_trace',         'Paris 1848'),
-  ( 59, '59_cog1968_membership.sql',    'c68_trace',                'JALON 1968'),
-  ( 59, '59_cog1968_membership.sql',    'c68_qualite',              'qualité de lecture 1968'),
-  ( 60, '60_canton_forbach2.sql',       'c60_trace',                'Forbach-2'),
-  ( 67, '67_cantons_1949_1951.sql',     'c67_trace',                'créations 1949-1951'),
-  ( 68, '68_cog1954_membership.sql',    'c54_trace',                'JALON 1954'),
-  ( 68, '68_cog1954_membership.sql',    'c54_qualite',              'qualité de lecture 1954'),
-  ( 74, '74_yvelines_1967.sql',         'y67_trace',                'Yvelines 1968'),
-  ( 75, '75_composition_1973_1982.sql', 'p75_trace',                'salves 1973 et 1982'),
-  ( 75, '75_composition_1973_1982.sql', 'p75_qualite',              'convention de date d''effet'),
-  ( 76, '76_composition_salves_restantes.sql','p76_trace',          'salves restantes'),
-  ( 76, '76_composition_salves_restantes.sql','p76_qualite',        'incertitude de série'),
-  ( 77, '77_transferts_dates.sql',      'p77_trace',                'transferts datés INSEE'),
-  ( 77, '77_transferts_dates.sql',      'p77_qualite',              ''),
-  ( 79, '79_report_1999_arriere.sql',   'p79_trace',                'REPORT ARRIÈRE depuis 1999'),
-  ( 79, '79_report_1999_arriere.sql',   'p79_qualite',              'profondeur et plafond'),
-  ( 81, '81_report_1968_avant.sql',     'p81_trace',                'REPORT AVANT depuis 1968'),
-  ( 81, '81_report_1968_avant.sql',     'p81_qualite',              'pct_jamais_nommes + dénominateur'),
-  ( 82, '82_anr_geom.sql',              'a82_trace',                'trame ANR datée'),
+  ( 11, 'socle.sql § 11',              'scission_trace',           'report arrière des communes nées 1871-1940'),
+  ( 15, 'socle.sql § 15',      'creation_trace',           'communes nées après 1940'),
+  ( 21, 'communes.sql § 21',       'atome_moderne_trace',      'atomes 1943-2012'),
+  ( 24, 'cantons.sql § 24',        'canton_moderne_trace',     'cantons 1999-2012'),
+  ( 25, 'cantons.sql § 25',         'pseudo_canton_trace',      'Marseille et Lyon'),
+  ( 27, 'circo_1986_2012.sql § 27',            'circo_moderne_trace',      'circonscriptions 2009'),
+  ( 28, 'circo_1986_2012.sql § 28',            'circo1986_trace',          'circonscriptions 1986'),
+  ( 32, 'marseille.sql § 32',        'marseille_trace',          'coupes internes de Marseille'),
+  ( 37, 'communes.sql § 37',      'encodage_trace',           'CP1252 lu en Latin-1'),
+  ( 38, 'cantons.sql § 38',       'p38_trace',                'décret 82-77, cantons de Bourg'),
+  ( 39, 'avant_1945.sql § 39',          'p39_trace',                'la Meurthe reprend le numéro 54'),
+  ( 40, 'outremer.sql § 40',              'om_trace',                 'outre-mer, espace séparé'),
+  ( 40, 'circo_1986_2012.sql § 40',        'scission_circo_trace',     'comblement de la couche circo'),
+  ( 41, 'communes.sql § 41',        'retablissement_trace',     'communes rétablies après Marcellin'),
+  ( 42, 'communes.sql § 42',  'rattachement_arriere_trace','Chisa et Butry-sur-Oise'),
+  ( 43, 'circo_1986_2012.sql § 43',        'circo_fraction_trace',     'circos des atomes-fractions'),
+  ( 44, 'communes.sql § 44',   'absorption_trace',         'Cherré'),
+  ( 46, 'communes.sql § 46',        'creation_serie_trace',     'communes nées pendant la série'),
+  ( 47, 'circo_1986_2012.sql § 47',            'circo_mere_trace',         'circos par la mère'),
+  ( 49, 'circo_1986_2012.sql § 49',    'circo_partage_trace',      'cantons partagés de 1986'),
+  ( 50, 'communes.sql § 50',    'noms_perdus_trace',        'noms reconstitués'),
+  ( 51, 'circo_1986_2012.sql § 51',  'circo_correctif_trace',    'correctif 1986'),
+  ( 52, 'paris.sql § 52',      'paris_circo_trace',        'Paris 1986'),
+  ( 53, 'paris.sql § 53',       'paris_geom_trace',         'les 80 quartiers'),
+  ( 54, 'paris.sql § 54',      'paris_1815_trace',         'Paris 1815'),
+  ( 55, 'paris.sql § 55',     'paris_serie_trace',        'Paris, la série'),
+  ( 56, 'paris.sql § 56',      'paris_1876_trace',         'Paris 1876'),
+  ( 57, 'paris.sql § 57',      'paris_1848_trace',         'Paris 1848'),
+  ( 59, 'recensements.sql § 59',    'c68_trace',                'JALON 1968'),
+  ( 59, 'recensements.sql § 59',    'c68_qualite',              'qualité de lecture 1968'),
+  ( 60, 'recensements.sql § 60',       'c60_trace',                'Forbach-2'),
+  ( 67, 'recensements.sql § 67',     'c67_trace',                'créations 1949-1951'),
+  ( 68, 'recensements.sql § 68',    'c54_trace',                'JALON 1954'),
+  ( 68, 'recensements.sql § 68',    'c54_qualite',              'qualité de lecture 1954'),
+  ( 74, 'seine_idf.sql § 74',         'y67_trace',                'Yvelines 1968'),
+  ( 75, 'cantons.sql § 75', 'p75_trace',                'salves 1973 et 1982'),
+  ( 75, 'cantons.sql § 75', 'p75_qualite',              'convention de date d''effet'),
+  ( 76, 'cantons.sql § 76','p76_trace',          'salves restantes'),
+  ( 76, 'cantons.sql § 76','p76_qualite',        'incertitude de série'),
+  ( 77, 'cantons.sql § 77',      'p77_trace',                'transferts datés INSEE'),
+  ( 77, 'cantons.sql § 77',      'p77_qualite',              ''),
+  ( 79, 'trous_reports.sql § 79',   'p79_trace',                'REPORT ARRIÈRE depuis 1999'),
+  ( 79, 'trous_reports.sql § 79',   'p79_qualite',              'profondeur et plafond'),
+  ( 81, 'trous_reports.sql § 81',     'p81_trace',                'REPORT AVANT depuis 1968'),
+  ( 81, 'trous_reports.sql § 81',     'p81_qualite',              'pct_jamais_nommes + dénominateur'),
+  ( 82, 'anr.sql § 82',              'a82_trace',                'trame ANR datée'),
   -- `92` complète `39` à l'étage circo : sans lui, une unité reste en `99` et
   -- la Meurthe de 1870 est coupée en deux, cantons dans le 54 et
   -- circonscription dans un 99 sans cantons. Déclaré ici le 6 septembre 2026,
   -- le jour où le fichier a été écrit — une trace qu'on ajoute à l'inventaire
   -- « plus tard » est une trace dont l'absence ne sera jamais remarquée.
-  ( 92, '92_meurthe_circo.sql',         'p92_trace',                'la circo de la Meurthe rejoint le 54'),
+  ( 92, 'avant_1945.sql § 92',         'p92_trace',                'la circo de la Meurthe rejoint le 54'),
   -- Les sept témoins que le § 1 ter dénonçait comme orphelins le 6 septembre
   -- 2026. Ils existaient en base et pas dans cet inventaire : le § 1 ne
   -- pouvait donc pas dire qu'ils MANQUAIENT, seulement le § 1 ter qu'ils
   -- étaient là. *Un inventaire qui ignore un fichier ne remarquera jamais son
   -- absence — c'est le § 1 ter qui rattrape le § 1, et il faut le lire.*
-  ( 84, '84_carte_partition.sql',       'p84_trace',                'trame sans trou ni superposition'),
-  ( 85, '85_conflit_38_79.sql',         'p85_trace',                'rend à 38 la fenêtre que 79 occupe'),
-  ( 87, '87_seine_canton_1954.sql',     'seine_canton_trace',       'quatre communes rendues au jalon 1954'),
-  ( 88, '88_seine_circo_1945_1967.sql', 'seine_circo_trace',        'la banlieue de la Seine 1945-1967'),
-  ( 89, '89_seine_annexees_1860.sql',   'seine_annexees_trace',     'les onze annexées de 1860'),
-  ( 90, '90_seine_1848_banlieue.sql',   'seine_1848_trace',         'la banlieue en 1848'),
-  ( 91, '91_seine_1815_1870.sql',       'seine_1870_trace',         'la Seine de 1815 à 1870'),
+  ( 84, 'anr.sql § 84',       'p84_trace',                'trame sans trou ni superposition'),
+  ( 85, 'trous_reports.sql § 85',         'p85_trace',                'rend à 38 la fenêtre que 79 occupe'),
+  ( 87, 'seine_idf.sql § 87',     'seine_canton_trace',       'quatre communes rendues au jalon 1954'),
+  ( 88, 'seine_idf.sql § 88', 'seine_circo_trace',        'la banlieue de la Seine 1945-1967'),
+  ( 89, 'seine_idf.sql § 89',   'seine_annexees_trace',     'les onze annexées de 1860'),
+  ( 90, 'seine_idf.sql § 90',   'seine_1848_trace',         'la banlieue en 1848'),
+  ( 91, 'seine_idf.sql § 91',       'seine_1870_trace',         'la Seine de 1815 à 1870'),
   -- `93` est déclaré le jour où il est écrit, avant d'avoir jamais tourné :
   -- c'est la seule façon que son absence soit un jour remarquée.
-  ( 93, '93_report_1940_1954.sql',      'p93_trace',                '1941-1953, entre deux bouts attestés'),
-  ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_trace',       '1969-1998, entre deux bouts attestés'),
-  ( 96, '96_jalons_lecture_absurde.sql', 'p96_trace',        'jalons 1954 et 1968 : lectures absurdes corrigées ou retirées'),
-  ( 97, '97_report_deux_bouts_1941_1967.sql', 'p97_trace',  '1941-1967, entre deux bouts attestés'),
-  ( 98, '98_coupe_ville.sql',           'p98_trace',    'villes multicantonales : lignes de coupe et ancres'),
-  ( 99, '99_partition_coupes.sql',      'p99_trace',    'villes découpées dans la partition de 84 (à rejouer après 84)'),
-  (101, '101_paris_fractions_quartier.sql', 'p101_trace', 'Paris : fractions de quartier coupé entre deux circonscriptions (avant 98)'),
-  (108, '108_villes_aurillac_falaise_saintflour.sql', 'p108_trace', 'Aurillac 1973-1985, Falaise-Nord/Sud rétablis avant 1941, Saint-Flour en continu (avant 98)'),
-  (109, '109_ville_angouleme.sql',     'p109_trace',   'Angoulême : deux fractions de 1941 à 1982, noms de 1973 et de 1982 (avant 98)'),
-  (139, '139_toulon_yzeure_moulins_est.sql', 'p139_trace', 'Toulon-sur-Allier et Yzeure : Moulins-Est 1941-1973, Toulon à Moulins-Sud 1973-1985'),
-  (140, '140_blois_1973_1992.sql', 'p140_trace', 'Blois 1973-1992 : fractions III, IV, V, noms Blois-I à V, Saint-Claude et Vineuil à Blois-II'),
-  (144, '144_villes_lot_4.sql', 'p144_trace', 'villes, cinquième lot de a_inscrire_en_base.md : 122 entrées (après 143)'),
-  (145, '145_correctifs_reste_a_faire.sql', 'p145_trace', 'correctifs sourcés de RESTE_A_FAIRE.md : Bourg 1985, Han-devant-Pierrepont, 29 trous de 137, Seine-et-Oise 1964-1968, banlieue de Caen 1973-1998 (après 144)'),
-  (146, '146_toulon_1958_doublons.sql', 'p146_trace', 'Toulon-Est et Toulon-Ouest dans les circonscriptions de 1958 ; doublons 13413 et 20324 de 82 retirés (après 145)'),
-  (147, '147_circo_1958_jura_haute_saone.sql', 'p147_trace', 'Jura et Haute-Saône : circonscriptions 1958-1986, 4 unités, 1 176 appartenances (après 146)'),
-  (148, '148_nord_1982_1994.sql', 'p148_trace', 'Nord, décret 82-128 du 1982-03-14 au 1994-03-20 : six cantons, 1 unité neuve, 18 rattachements coupés (après 147)'),
-  (149, '149_ordonnance_58_945.sql', 'p149_trace', 'circonscriptions de 1958 confrontées à l''ordonnance 58-945 : 17 cantons reclassés, 46 comblés (après 148)'),
-  (150, '150_meyzieu_1968.sql', 'p150_trace', 'Décines-Charpieu, Genas, Jons au canton rhodanien de Meyzieu, 1968-1982 (après 149)'),
-  (151, '151_circo_1958_unites_absentes.sql', 'p151_trace', 'treize circonscriptions de 1958 créées (Bordeaux, Tours, Lille 2e, Strasbourg, Lyon, Vendée 4e) ; 31 poses, 74 reclassements (après 150)'),
-  (152, '152_lens_lievin_houdain_1941_1968.sql', 'p152_trace', 'Liévin et sept communes du bassin de Lens sans canton 1941/1955-1968 ; 20 poses (après 151)'),
-  (153, '153_pas_de_calais_circo_1958.sql', 'p153_trace', 'Pas-de-Calais 1958 : 62-10, 12, 13@1958 créées ; 167 poses (après 152)'),
-  (154, '154_seine_maritime_circo_1958.sql', 'p154_trace', 'Seine-Maritime 1958 : 76-03, 06, 07@1958 créées ; 55 poses (après 153)'),
-  (155, '155_moselle_circo_1958.sql', 'p155_trace', 'Moselle 1958 : Metz-III en 2e (2 reclassements), Metz-Campagne par rive, Forbach 1955-1985 ; 60 poses (après 154)'),
-  (156, '156_circo_1958_nantes_mulhouse_belfort_marseille.sql', 'p156_trace', '44, 68, 90, 13 en 1958 : 44-01, 44-02, 68-04, 90-01@1958 créées ; 63 poses, 32 reclassements (après 155)'),
-  (157, '157_trous_c54_1955_1968.sql', 'p157_trace', 'trous de la passe c54 1955-1968 : 4 cantons sûrs, circonscription du canton de 1954 ; 71 poses (après 156)'),
-  (158, '158_circo_1958_restes.sql', 'p158_trace', 'derniers restes lisibles de 58-945 (71, 81, 20, 69, 38, Brest, Aix-les-Bains, Annecy) ; 2 reclassements (après 157)'),
-  (159, '159_circo_comble_par_commune.sql', 'p159_trace', 'comblement national par la circonscription unique de la commune ; 281 poses (après 158)'),
-  (160, '160_circo_comble_par_canton_1958.sql', 'p160_trace', 'fractions de ville d avant 1973 par leur canton de 1958 ; 18 poses (après 159)'),
-  (161, '161_circo_isere_rhone_1973_corse_1978.sql', 'p161_trace', 'Isère/Rhône 1973 (loi 72-522), Corse 1978 (loi de 1975) ; 8 unités créées, 448 poses, 3 reports (après 160)'),
-  (162, '162_paris_quartiers_1958.sql', 'p162_trace', 'Paris : 5 cantons de quartier entier retirés (doublons des fractions), Épinettes en #24 (après 161)'),
-  (163, '163_circo_fractions_par_recoupement.sql', 'p163_trace', 'fractions de ville post-1958 par recoupement avec la coupe de 1958, seuil 90 % (après 162)'),
-  (164, '164_grenoble_1973_senneville.sql', 'p164_trace', 'Grenoble IV-VI hors de la 5e (voisinage, à confirmer), #3815 nettoyé ; Senneville-sur-Fécamp Valmont puis Fécamp (après 163)'),
-  (168, '168_aveyron_sebrazac_sebazac_avant_1870.sql', 'p168_trace', 'Sébrazac 1815-1870 et Sébazac 1815-1820, muets avant 1870 ; 9 poses'),
-  (169, '169_successeurs_avant_naissance.sql', 'p169_trace', 'Druelle et Combrimont avant leur naissance ANR, successeurs de communes sans atome ; 10 poses (après 168)'),
-  (175, '175_val_de_marne_1976_1985.sql', 'p175_trace', 'Villejuif, Fontenay, Vincennes 1976-1985 (décret 76-77) ; C94-Vincennes-Fontenay-Sud et 5 fractions créées, 9 poses, 2 noms de 9430 (avant 98)'),
-  (185, '185_coudoux_berre_1973_1992.sql', 'p185_trace', 'Coudoux dans Berre-l''Etang 1973-1992 et la 10e de 1958 jusqu''en 1986 ; 2 poses dans des trous'),
-  (186, '186_marseille_circo_1831_1870.sql', 'p186_trace', 'circo des six cantons de Marseille 1831-1870 sur les plans de la ville ; 10 rattachements de 106 reclasses'),
-  (189, '189_marseille_circo_1958_1986.sql', 'p189_trace', 'Marseille 1958-1986 : 8 fractions de circo 21387#58-*, 6 unites, 8 rattachements ; lignes de niveau circo dans coupes_ville_circo.csv'),
-  (190, '190_marseille_circo_1986_2012.sql', 'p190_trace', 'Marseille 1986-2012 : 8 fractions de circo 21387#86-*, 8 rattachements ; 9 rattachements d''arrondissement de 28 retires (p190_retire)'),
-  (191, '191_marseille_circo_2012.sql', 'p191_trace', 'Marseille 2012 : 7 fractions de circo 21387#12-*, 7 rattachements ; 11 rattachements d''arrondissement de 27 retires (p191_retire)'),
-  (193, '193_aix_circo_2012.sql', 'p193_trace', 'Aix-en-Provence 2012 : 2 fractions de circo 320#12-11 et 320#12-14, 2 rattachements ; 2 rattachements de 320#1302 et 320#1347 de 27 retires (p193_retire)'),
-  (194, '194_marseille_cantons_1973.sql', 'p194_trace', 'Marseille 1973-1982 (decret 73-812) : 20 unites C13-Marseille-I a XX, 20 fractions 21387#73-*, 20 rattachements ; Allauch et Plan-de-Cuques de 1324 a 1335 (1973-1992), nom de 1335 des 1973'),
-  (195, '195_marseille_cantons_1982.sql', 'p195_trace', 'Marseille 1982-2004 (decret 82-119) : 18 unites de 194 reprises, 4 unites XIV-A, XIV-B, XX-A, XX-B et 4 fractions 21387#82-*, 22 rattachements ; 1399 et ses 16 arrondissements commencent en 2004'),
-  (196, '196_marseille_cantons_2004.sql', 'p196_trace', 'Marseille 2004-2013 (decret 2003-156) : 25 unites C13-Marseille-<nom>, 25 fractions 21387#04-<code INSEE>, 25 rattachements ; 1399 retire (16 rattachements et son nom, gardes dans la trace)'),
-  (197, '197_etang_de_berre.sql', 'p197_trace', 'etang de Berre dans plan_eau : la partition (84 § e) ne le comble plus a Berre-l''Etang de 1992 a 2012 ; 1 plan d''eau, aucune donnee de rattachement'),
-  (198, '198_saint_pierre_marennes_1928.sql', 'p198_trace', 'canton de Saint-Pierre (d''Oleron) dans U1703@1928 (Marennes) et non U1702@1928 (La Rochelle), comme en 1815 ; 4 rattachements reclasses'),
-  (199, '199_marseille_circo_1876_1885.sql', 'p199_trace', 'Marseille 1876-1885 : 4 fractions de circo 21387#76-*, unites U1304@1876 et U1306@1876, 4 rattachements ; rattachement de 21387 a U1380@1876 retire (p199_retire)'),
-  (200, '200_marseille_circo_1889_1902.sql', 'p200_trace', 'Marseille 1889-1902 : 5 fractions de circo 21387#89-*, unites U1304@1889 a U1306@1889, 5 rattachements ; rattachement de 21387 a U1380@1889 retire (p200_retire)'),
-  (201, '201_marseille_circo_1902_1919.sql', 'p201_trace', 'Marseille 1902-1919 : 6 fractions de circo 21387#02-*, unites U1304, U1305, U1306 et U1308@1902, 6 rattachements ; rattachement de 21387 a U1380@1902 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1307@1902 (p201_retire)'),
-  (202, '202_marseille_circo_1928_1940.sql', 'p202_trace', 'Marseille 1928-1940 : 8 fractions de circo 21387#28-*, unites U1304 a U1307 et U1310@1928, 8 rattachements ; rattachement de 21387 a U1380@1928 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1308@1928 (p202_retire)'),
-  (203, '203_lyon_circo_1852_1863.sql', 'p203_trace', 'Lyon 1852-1863 : 2 fractions de circo 20464#52-1 et 20464#52-2, 4 rattachements ; 18 rattachements de circo des fractions cantonales 20464#69.. retires (p203_retire)'),
-  (204, '204_lyon_cantons_1815_1973.sql', 'p204_trace', 'Lyon 1815-1973 : Vaise (38585), La Guillotiere (16440), La Croix-Rousse (11174#6913, #6914) avant 1852 ; 4 unites (C69-La-Guillotiere, C69-Lyon-13, 69-02 et 69-03@1831), 6 atomes, 37 rattachements ; 28 modifies (p204_modif), 9 retires (p204_retire)'),
-  (205, '205_lyon_cantons_1973_1999.sql', 'p205_trace', 'Lyon 1973-1999 : 13 fractions cantonales prolongees au 1999-01-01, circos 69-01 a 69-05@1973 au 1986-11-24 ; 26 rattachements, 1 nom (C69-Lyon-13)'),
-  (206, '206_lyon_circo_1986_2012.sql', 'p206_trace', 'Lyon circos 1986-2012 : 4 fractions 20464#86-1 a #86-4, 4 rattachements ; 5 rattachements d''arrondissement retires (p206_retire)'),
-  (207, '207_lyon_circo_1863_1870.sql', 'p207_trace', 'Lyon circos 1863-1870 : 8 rattachements de fractions cantonales changent d''unite (p207_modif), unite 69-02@1869 creee'),
-  (208, '208_seine_circo_1945_1958_noms.sql', 'p208_trace', 'Seine 1945-1958 : V1945_1958#1 a #3 renommees de Paris en Seine (3 unit, 3 unit_version), ancien nom dans la trace'),
-  (209, '209_liste_1945_fin_de_chaine.sql', 'p209_trace', 'liste departementale 1945-1958 sur les cantons poses apres 142 : 73 rattachements, 59 atomes, 29 departements (Indre 19)'),
-  (210, '210_saint_lucien_1955_1973.sql', 'p210_trace', 'Saint-Lucien (76601, atome 33057) : canton 7601 1955-1973, circos L7601@1945 et 76-10@1958 ; 3 rattachements'),
-  (211, '211_notes_1954_transferts.sql', 'p211_trace', 'trous de canton 1941-1968 combles par les decrets des notes du recensement de 1954 : 27 atomes, 51 cantons, 60 circos'),
+  ( 93, 'trous_reports.sql § 93',      'p93_trace',                '1941-1953, entre deux bouts attestés'),
+  ( 95, 'trous_reports.sql § 95', 'p95_trace',       '1969-1998, entre deux bouts attestés'),
+  ( 96, 'recensements.sql § 96', 'p96_trace',        'jalons 1954 et 1968 : lectures absurdes corrigées ou retirées'),
+  ( 97, 'trous_reports.sql § 97', 'p97_trace',  '1941-1967, entre deux bouts attestés'),
+  ( 98, 'villes.sql § 98',           'p98_trace',    'villes multicantonales : lignes de coupe et ancres'),
+  ( 99, 'anr.sql § 99',      'p99_trace',    'villes découpées dans la partition de 84 (à rejouer après 84)'),
+  (101, 'paris.sql § 101', 'p101_trace', 'Paris : fractions de quartier coupé entre deux circonscriptions (avant 98)'),
+  (108, 'villes.sql § 108', 'p108_trace', 'Aurillac 1973-1985, Falaise-Nord/Sud rétablis avant 1941, Saint-Flour en continu (avant 98)'),
+  (109, 'villes.sql § 109',     'p109_trace',   'Angoulême : deux fractions de 1941 à 1982, noms de 1973 et de 1982 (avant 98)'),
+  (139, 'villes.sql § 139', 'p139_trace', 'Toulon-sur-Allier et Yzeure : Moulins-Est 1941-1973, Toulon à Moulins-Sud 1973-1985'),
+  (140, 'villes.sql § 140', 'p140_trace', 'Blois 1973-1992 : fractions III, IV, V, noms Blois-I à V, Saint-Claude et Vineuil à Blois-II'),
+  (144, 'villes.sql § 144', 'p144_trace', 'villes, cinquième lot de a_inscrire_en_base.md : 122 entrées (après 143)'),
+  (145, 'cantons.sql § 145', 'p145_trace', 'correctifs sourcés de RESTE_A_FAIRE.md : Bourg 1985, Han-devant-Pierrepont, 29 trous de 137, Seine-et-Oise 1964-1968, banlieue de Caen 1973-1998 (après 144)'),
+  (146, 'circo_1945_1986.sql § 146', 'p146_trace', 'Toulon-Est et Toulon-Ouest dans les circonscriptions de 1958 ; doublons 13413 et 20324 de 82 retirés (après 145)'),
+  (147, 'circo_1945_1986.sql § 147', 'p147_trace', 'Jura et Haute-Saône : circonscriptions 1958-1986, 4 unités, 1 176 appartenances (après 146)'),
+  (148, 'cantons.sql § 148', 'p148_trace', 'Nord, décret 82-128 du 1982-03-14 au 1994-03-20 : six cantons, 1 unité neuve, 18 rattachements coupés (après 147)'),
+  (149, 'circo_1945_1986.sql § 149', 'p149_trace', 'circonscriptions de 1958 confrontées à l''ordonnance 58-945 : 17 cantons reclassés, 46 comblés (après 148)'),
+  (150, 'cantons.sql § 150', 'p150_trace', 'Décines-Charpieu, Genas, Jons au canton rhodanien de Meyzieu, 1968-1982 (après 149)'),
+  (151, 'circo_1945_1986.sql § 151', 'p151_trace', 'treize circonscriptions de 1958 créées (Bordeaux, Tours, Lille 2e, Strasbourg, Lyon, Vendée 4e) ; 31 poses, 74 reclassements (après 150)'),
+  (152, 'villes.sql § 152', 'p152_trace', 'Liévin et sept communes du bassin de Lens sans canton 1941/1955-1968 ; 20 poses (après 151)'),
+  (153, 'circo_1945_1986.sql § 153', 'p153_trace', 'Pas-de-Calais 1958 : 62-10, 12, 13@1958 créées ; 167 poses (après 152)'),
+  (154, 'circo_1945_1986.sql § 154', 'p154_trace', 'Seine-Maritime 1958 : 76-03, 06, 07@1958 créées ; 55 poses (après 153)'),
+  (155, 'circo_1945_1986.sql § 155', 'p155_trace', 'Moselle 1958 : Metz-III en 2e (2 reclassements), Metz-Campagne par rive, Forbach 1955-1985 ; 60 poses (après 154)'),
+  (156, 'circo_1945_1986.sql § 156', 'p156_trace', '44, 68, 90, 13 en 1958 : 44-01, 44-02, 68-04, 90-01@1958 créées ; 63 poses, 32 reclassements (après 155)'),
+  (157, 'trous_reports.sql § 157', 'p157_trace', 'trous de la passe c54 1955-1968 : 4 cantons sûrs, circonscription du canton de 1954 ; 71 poses (après 156)'),
+  (158, 'circo_1945_1986.sql § 158', 'p158_trace', 'derniers restes lisibles de 58-945 (71, 81, 20, 69, 38, Brest, Aix-les-Bains, Annecy) ; 2 reclassements (après 157)'),
+  (159, 'circo_1945_1986.sql § 159', 'p159_trace', 'comblement national par la circonscription unique de la commune ; 281 poses (après 158)'),
+  (160, 'circo_1945_1986.sql § 160', 'p160_trace', 'fractions de ville d avant 1973 par leur canton de 1958 ; 18 poses (après 159)'),
+  (161, 'circo_1945_1986.sql § 161', 'p161_trace', 'Isère/Rhône 1973 (loi 72-522), Corse 1978 (loi de 1975) ; 8 unités créées, 448 poses, 3 reports (après 160)'),
+  (162, 'paris.sql § 162', 'p162_trace', 'Paris : 5 cantons de quartier entier retirés (doublons des fractions), Épinettes en #24 (après 161)'),
+  (163, 'circo_1945_1986.sql § 163', 'p163_trace', 'fractions de ville post-1958 par recoupement avec la coupe de 1958, seuil 90 % (après 162)'),
+  (164, 'villes.sql § 164', 'p164_trace', 'Grenoble IV-VI hors de la 5e (voisinage, à confirmer), #3815 nettoyé ; Senneville-sur-Fécamp Valmont puis Fécamp (après 163)'),
+  (168, 'avant_1945.sql § 168', 'p168_trace', 'Sébrazac 1815-1870 et Sébazac 1815-1820, muets avant 1870 ; 9 poses'),
+  (169, 'anr.sql § 169', 'p169_trace', 'Druelle et Combrimont avant leur naissance ANR, successeurs de communes sans atome ; 10 poses (après 168)'),
+  (175, 'villes.sql § 175', 'p175_trace', 'Villejuif, Fontenay, Vincennes 1976-1985 (décret 76-77) ; C94-Vincennes-Fontenay-Sud et 5 fractions créées, 9 poses, 2 noms de 9430 (avant 98)'),
+  (185, 'cantons.sql § 185', 'p185_trace', 'Coudoux dans Berre-l''Etang 1973-1992 et la 10e de 1958 jusqu''en 1986 ; 2 poses dans des trous'),
+  (186, 'marseille.sql § 186', 'p186_trace', 'circo des six cantons de Marseille 1831-1870 sur les plans de la ville ; 10 rattachements de 106 reclasses'),
+  (189, 'marseille.sql § 189', 'p189_trace', 'Marseille 1958-1986 : 8 fractions de circo 21387#58-*, 6 unites, 8 rattachements ; lignes de niveau circo dans coupes_ville_circo.csv'),
+  (190, 'marseille.sql § 190', 'p190_trace', 'Marseille 1986-2012 : 8 fractions de circo 21387#86-*, 8 rattachements ; 9 rattachements d''arrondissement de 28 retires (p190_retire)'),
+  (191, 'marseille.sql § 191', 'p191_trace', 'Marseille 2012 : 7 fractions de circo 21387#12-*, 7 rattachements ; 11 rattachements d''arrondissement de 27 retires (p191_retire)'),
+  (193, 'marseille.sql § 193', 'p193_trace', 'Aix-en-Provence 2012 : 2 fractions de circo 320#12-11 et 320#12-14, 2 rattachements ; 2 rattachements de 320#1302 et 320#1347 de 27 retires (p193_retire)'),
+  (194, 'marseille.sql § 194', 'p194_trace', 'Marseille 1973-1982 (decret 73-812) : 20 unites C13-Marseille-I a XX, 20 fractions 21387#73-*, 20 rattachements ; Allauch et Plan-de-Cuques de 1324 a 1335 (1973-1992), nom de 1335 des 1973'),
+  (195, 'marseille.sql § 195', 'p195_trace', 'Marseille 1982-2004 (decret 82-119) : 18 unites de 194 reprises, 4 unites XIV-A, XIV-B, XX-A, XX-B et 4 fractions 21387#82-*, 22 rattachements ; 1399 et ses 16 arrondissements commencent en 2004'),
+  (196, 'marseille.sql § 196', 'p196_trace', 'Marseille 2004-2013 (decret 2003-156) : 25 unites C13-Marseille-<nom>, 25 fractions 21387#04-<code INSEE>, 25 rattachements ; 1399 retire (16 rattachements et son nom, gardes dans la trace)'),
+  (197, 'cantons.sql § 197', 'p197_trace', 'etang de Berre dans plan_eau : la partition (84 § e) ne le comble plus a Berre-l''Etang de 1992 a 2012 ; 1 plan d''eau, aucune donnee de rattachement'),
+  (198, 'avant_1945.sql § 198', 'p198_trace', 'canton de Saint-Pierre (d''Oleron) dans U1703@1928 (Marennes) et non U1702@1928 (La Rochelle), comme en 1815 ; 4 rattachements reclasses'),
+  (199, 'marseille.sql § 199', 'p199_trace', 'Marseille 1876-1885 : 4 fractions de circo 21387#76-*, unites U1304@1876 et U1306@1876, 4 rattachements ; rattachement de 21387 a U1380@1876 retire (p199_retire)'),
+  (200, 'marseille.sql § 200', 'p200_trace', 'Marseille 1889-1902 : 5 fractions de circo 21387#89-*, unites U1304@1889 a U1306@1889, 5 rattachements ; rattachement de 21387 a U1380@1889 retire (p200_retire)'),
+  (201, 'marseille.sql § 201', 'p201_trace', 'Marseille 1902-1919 : 6 fractions de circo 21387#02-*, unites U1304, U1305, U1306 et U1308@1902, 6 rattachements ; rattachement de 21387 a U1380@1902 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1307@1902 (p201_retire)'),
+  (202, 'marseille.sql § 202', 'p202_trace', 'Marseille 1928-1940 : 8 fractions de circo 21387#28-*, unites U1304 a U1307 et U1310@1928, 8 rattachements ; rattachement de 21387 a U1380@1928 retire ; Allauch et Plan-de-Cuques passes de U1381 a U1308@1928 (p202_retire)'),
+  (203, 'lyon.sql § 203', 'p203_trace', 'Lyon 1852-1863 : 2 fractions de circo 20464#52-1 et 20464#52-2, 4 rattachements ; 18 rattachements de circo des fractions cantonales 20464#69.. retires (p203_retire)'),
+  (204, 'lyon.sql § 204', 'p204_trace', 'Lyon 1815-1973 : Vaise (38585), La Guillotiere (16440), La Croix-Rousse (11174#6913, #6914) avant 1852 ; 4 unites (C69-La-Guillotiere, C69-Lyon-13, 69-02 et 69-03@1831), 6 atomes, 37 rattachements ; 28 modifies (p204_modif), 9 retires (p204_retire)'),
+  (205, 'lyon.sql § 205', 'p205_trace', 'Lyon 1973-1999 : 13 fractions cantonales prolongees au 1999-01-01, circos 69-01 a 69-05@1973 au 1986-11-24 ; 26 rattachements, 1 nom (C69-Lyon-13)'),
+  (206, 'lyon.sql § 206', 'p206_trace', 'Lyon circos 1986-2012 : 4 fractions 20464#86-1 a #86-4, 4 rattachements ; 5 rattachements d''arrondissement retires (p206_retire)'),
+  (207, 'lyon.sql § 207', 'p207_trace', 'Lyon circos 1863-1870 : 8 rattachements de fractions cantonales changent d''unite (p207_modif), unite 69-02@1869 creee'),
+  (208, 'seine_idf.sql § 208', 'p208_trace', 'Seine 1945-1958 : V1945_1958#1 a #3 renommees de Paris en Seine (3 unit, 3 unit_version), ancien nom dans la trace'),
+  (209, 'circo_1945_1986.sql § 209', 'p209_trace', 'liste departementale 1945-1958 sur les cantons poses apres 142 : 73 rattachements, 59 atomes, 29 departements (Indre 19)'),
+  (210, 'cantons.sql § 210', 'p210_trace', 'Saint-Lucien (76601, atome 33057) : canton 7601 1955-1973, circos L7601@1945 et 76-10@1958 ; 3 rattachements'),
+  (211, 'cantons.sql § 211', 'p211_trace', 'trous de canton 1941-1968 combles par les decrets des notes du recensement de 1954 : 27 atomes, 51 cantons, 60 circos'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
-  ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),
+  ( 95, 'trous_reports.sql § 95', 'p95_qualite', 'fondement et profondeur de 95'),
   -- `p97_qualite` porte le `membership_id` de chaque ligne posée par `97`.
   -- C'est elle qui a permis de reconstruire `p97_trace` le 23 septembre 2026,
   -- après qu'un fichier écrit sous le même numéro l'eut vidée. Une table de
   -- qualité qui porte la clé de pose vaut sauvegarde de la trace : la déclarer
   -- ici, c'est s'assurer qu'on remarquera sa disparition à elle aussi.
-  ( 97, '97_report_deux_bouts_1941_1967.sql', 'p97_qualite', 'fondement de 97, et filet de sa trace'),
-  ( 93, '93_report_1940_1954.sql',      'p93_qualite',              'fondement, appariement, chrono_trouee');
+  ( 97, 'trous_reports.sql § 97', 'p97_qualite', 'fondement de 97, et filet de sa trace'),
+  ( 93, 'trous_reports.sql § 93',      'p93_qualite',              'fondement, appariement, chrono_trouee');
 
 UPDATE attendu SET hors_chaine = true WHERE temoin IN (
     'p85_trace',              -- 85 : n'existe que parce que 79 a été joué hors ordre
@@ -283,7 +283,7 @@ ORDER  BY 1;
 \echo '==========================================================='
 
 \echo ''
-\echo '-- 2 a. 39_meurthe_1870.sql : le département 99 doit avoir disparu'
+\echo '-- 2 a. avant_1945.sql § 39 : le département 99 doit avoir disparu'
 
 SELECT count(*) FILTER (WHERE dep = '99')            AS cantons_en_99,
        count(*) FILTER (WHERE dep = '54')            AS cantons_en_54,
@@ -291,7 +291,7 @@ SELECT count(*) FILTER (WHERE dep = '99')            AS cantons_en_99,
               AND count(*) FILTER (WHERE dep = '54') >= 73
             THEN 'état conforme — 39 a probablement été joué'
             WHEN count(*) FILTER (WHERE dep = '99') > 0
-            THEN 'NON APPLIQUÉ — psql -d histgis -f sql/39_meurthe_1870.sql'
+            THEN 'NON APPLIQUÉ — psql -d histgis -v etape=39 -f sql/avant_1945.sql'
             ELSE 'état inattendu, à regarder à la main'
        END                                           AS verdict
 FROM   unit WHERE niveau = 'canton';
@@ -307,7 +307,7 @@ FROM  (SELECT m.atom_id, m.periode
        GROUP  BY 1, 2 HAVING count(DISTINCT m.unit_id) > 1) x;
 
 \echo ''
-\echo '-- 2 c. 38_decret_1982_ain.sql — décret n° 82-77, cantons de Bourg'
+\echo '-- 2 c. cantons.sql § 38 — décret n° 82-77, cantons de Bourg'
 \echo '--      Il fait TROIS choses ; les trois sont lues séparément, parce'
 \echo '--      qu''un rejeu partiel en laisse passer une et pas les autres.'
 \echo ''
@@ -417,7 +417,7 @@ END $$;
 \echo '==========================================================='
 
 \echo ''
-\echo '-- 4 a. 25_pseudo_canton.sql — Marseille et Lyon, 1999-2012'
+\echo '-- 4 a. cantons.sql § 25 — Marseille et Lyon, 1999-2012'
 \echo '--      attendu : 2 unités, 25 rattachements d''arrondissement'
 
 SELECT count(DISTINCT m.unit_id)  AS pseudo_cantons,
@@ -430,7 +430,7 @@ JOIN   atom_geom g ON g.atom_id = m.atom_id AND g.source = 'arrondissement'
 WHERE  m.niveau = 'canton' AND m.periode @> DATE '2012-06-01';
 
 \echo ''
-\echo '-- 4 b. 37_reparer_encodage.sql — CP1252 lu en Latin-1'
+\echo '-- 4 b. communes.sql § 37 — CP1252 lu en Latin-1'
 \echo '--      `37` n''écrit sa trace que sous `-v appliquer=1`. Le témoin'
 \echo '--      qui compte est la présence d''octets de contrôle C1 dans les'
 \echo '--      noms : c''est la signature du « œ » non converti.'
@@ -448,7 +448,7 @@ SELECT (SELECT count(*) FROM unit         u, c1 WHERE u.nom ~ c1.motif) AS unit_
 FROM   c1;
 
 \echo ''
-\echo '-- 4 c. 50_noms_perdus_trfgis.sql — les 4 noms détruits DANS la source'
+\echo '-- 4 c. communes.sql § 50 — les 4 noms détruits DANS la source'
 \echo '--      La trace n''existe que si `appliquer=1` a été passé ; vide, elle'
 \echo '--      signifie « rien à réparer ». Le témoin est le U+FFFD lui-même.'
 
@@ -460,7 +460,7 @@ SELECT (SELECT count(*) FROM unit         WHERE nom LIKE '%' || U&'\FFFD' || '%'
             ELSE 'Orl<?><?>ans est de retour — jouer 50 avec -v appliquer=1' END AS verdict;
 
 \echo ''
-\echo '-- 4 d. 40_outremer.sql — l''espace séparé om_*'
+\echo '-- 4 d. outremer.sql § 40 — l''espace séparé om_*'
 
 SELECT count(*) AS tables_om,
        CASE WHEN count(*) >= 8 THEN 'espace outre-mer présent'
@@ -470,7 +470,7 @@ FROM   pg_class c JOIN pg_namespace ns ON ns.oid = c.relnamespace
 WHERE  ns.nspname = 'histgis' AND c.relkind = 'r' AND c.relname LIKE 'om\_%';
 
 \echo ''
-\echo '-- 4 e. 42_rattachement_arriere.sql — Chisa et Butry-sur-Oise'
+\echo '-- 4 e. communes.sql § 42 — Chisa et Butry-sur-Oise'
 \echo '--      Trace vide = état sain SI les deux communes ont bien leur passé.'
 \echo '--      Chisa (2B366) doit être rattachée dès 1870, comme Ventiseri.'
 
@@ -486,7 +486,7 @@ WHERE  a.insee_geofla IN ('2B366', '95120')
 GROUP  BY 1 ORDER BY 1;
 
 \echo ''
-\echo '-- 4 f. 43_circo_fraction.sql — EXCLU de rejouer_apres_rebuild.sh exprès'
+\echo '-- 4 f. circo_1986_2012.sql § 43 — EXCLU de rejouer_apres_rebuild.sh exprès'
 \echo '--      Il ne répare qu''après un rejeu ISOLÉ de 24 ; dans une chaîne'
 \echo '--      complète, 27 et 28 passent après 24 et posent eux-mêmes.'
 \echo '--      Une trace absente est donc NORMALE. Ce qui compte est le'

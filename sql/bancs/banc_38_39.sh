@@ -4,7 +4,7 @@
 #                 jetable
 #
 # Même dispositif que `banc_75.sh` et `banc_81.sh` : le VRAI schéma
-# (`01_schema.sql`) sans postgis, les deux `EXCLUDE` remplacées par des
+# (`socle.sql § 01`) sans postgis, les deux `EXCLUDE` remplacées par des
 # déclencheurs équivalents, et des données synthétiques minimales — ici posées
 # dans ce fichier même, parce que `38` et `39` ne touchent qu'une poignée
 # d'unités nommément désignées.
@@ -71,14 +71,14 @@ sed -e 's/^CREATE EXTENSION IF NOT EXISTS postgis;/-- (banc) postgis hors sujet/
     -e 's/^CREATE EXTENSION IF NOT EXISTS btree_gist;.*$/-- (banc) btree_gist remplacée par des déclencheurs/' \
     -e 's/EXCLUDE USING gist (unit_id WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
     -e 's/EXCLUDE USING gist (atom_id WITH =, niveau WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
-    sql/01_schema.sql > "$BANC/01_banc.sql"
+    sql/socle.sql > "$BANC/01_banc.sql"
 
 # --- une base neuve par scénario --------------------------------------------
 # Chaque scénario part d'un état propre : un banc qui enchaîne cinq cas dans la
 # même base ne mesure plus le cinquième mais la somme des quatre premiers.
 prepare () {   # prepare <base>
     psql -d postgres -q -c "DROP DATABASE IF EXISTS $1;" -c "CREATE DATABASE $1;"
-    PGDATABASE=$1 psql -q -f "$BANC/01_banc.sql"
+    PGDATABASE=$1 psql -q -v etape=01 -f "$BANC/01_banc.sql"
     PGDATABASE=$1 psql -q -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO histgis, public;
 
@@ -114,7 +114,7 @@ END $$;
 CREATE TRIGGER banc_unit_version_excl BEFORE INSERT OR UPDATE ON unit_version
 FOR EACH ROW EXECUTE FUNCTION banc_unit_version_non_chevauchant();
 
--- `39` la lit en dernier ; elle est posée par `19_noms_geofla.sql` dans la
+-- `39` la lit en dernier ; elle est posée par `communes.sql § 19` dans la
 -- vraie chaîne.
 CREATE TABLE noms_geofla (insee char(5) PRIMARY KEY, nom text);
 
@@ -168,8 +168,8 @@ SELECT format('9%04s', i), format('99%s', lpad(i::text, 2, '0')),
 SQL
 }
 
-joue () {   # joue <base> <fichier> <étiquette>   — rend le code de retour
-    if PGDATABASE=$1 psql -v ON_ERROR_STOP=1 -f "$2" > "$BANC/$3.out" 2>&1; then
+joue () {   # joue <base> <fichier> <étape> <étiquette>   — rend le code de retour
+    if PGDATABASE=$1 psql -v ON_ERROR_STOP=1 -v etape="$3" -f "$2" > "$BANC/$4.out" 2>&1; then
         return 0
     else
         return 1
@@ -192,7 +192,7 @@ verifie () {   # verifie <libellé> <attendu> <obtenu>
 echo "== A. 39 sur une base fraîche (les 29 unités portent dep = 99)"
 # ===========================================================================
 prepare banc_a
-joue banc_a sql/39_meurthe_1870.sql 39a || { echo "ÉCHEC"; cat "$BANC/39a.out"; exit 1; }
+joue banc_a sql/avant_1945.sql 39 39a || { echo "ÉCHEC"; cat "$BANC/39a.out"; exit 1; }
 verifie "unités tracées"                29 "$(q banc_a "SELECT count(*) FROM histgis.p39_trace WHERE quoi='unit_dep';")"
 verifie "cantons restés en 99"           0 "$(q banc_a "SELECT count(*) FROM histgis.unit WHERE niveau='canton' AND dep='99';")"
 verifie "cantons en 54 (29 + 2 déjà là)" 31 "$(q banc_a "SELECT count(*) FROM histgis.unit WHERE niveau='canton' AND dep='54';")"
@@ -200,7 +200,7 @@ verifie "avant = 99 partout"            29 "$(q banc_a "SELECT count(*) FROM his
 verifie "les 5401/5402 ne sont pas tracés" 0 "$(q banc_a "SELECT count(*) FROM histgis.p39_trace WHERE cle IN ('5401','5402');")"
 
 echo "   -- rejeu"
-joue banc_a sql/39_meurthe_1870.sql 39a2 || { echo "ÉCHEC AU REJEU"; cat "$BANC/39a2.out"; exit 1; }
+joue banc_a sql/avant_1945.sql 39 39a2 || { echo "ÉCHEC AU REJEU"; cat "$BANC/39a2.out"; exit 1; }
 verifie "trace après rejeu (idempotent)" 29 "$(q banc_a "SELECT count(*) FROM histgis.p39_trace WHERE quoi='unit_dep';")"
 verifie "toujours 0 en 99"                0 "$(q banc_a "SELECT count(*) FROM histgis.unit WHERE niveau='canton' AND dep='99';")"
 
@@ -218,7 +218,7 @@ echo "      (c'est l'état de la vraie base au 2 septembre 2026)"
 prepare banc_b
 PGDATABASE=banc_b psql -q -c "UPDATE histgis.unit SET dep='54' WHERE niveau='canton' AND dep='99';"
 verifie "état de départ : 0 canton en 99" 0 "$(q banc_b "SELECT count(*) FROM histgis.unit WHERE niveau='canton' AND dep='99';")"
-joue banc_b sql/39_meurthe_1870.sql 39b || { echo "ÉCHEC"; cat "$BANC/39b.out"; exit 1; }
+joue banc_b sql/avant_1945.sql 39 39b || { echo "ÉCHEC"; cat "$BANC/39b.out"; exit 1; }
 verifie "unités tracées MALGRÉ TOUT"     29 "$(q banc_b "SELECT count(*) FROM histgis.p39_trace WHERE quoi='unit_dep';")"
 verifie "toujours 0 en 99"                0 "$(q banc_b "SELECT count(*) FROM histgis.unit WHERE niveau='canton' AND dep='99';")"
 echo "      (une trace visant \`dep = '99'\` aurait rendu 0 ici, donc le verdict"
@@ -229,7 +229,7 @@ echo
 echo "== C. 38 sur une base fraîche"
 # ===========================================================================
 prepare banc_c
-joue banc_c sql/38_decret_1982_ain.sql 38c || { echo "ÉCHEC"; cat "$BANC/38c.out"; exit 1; }
+joue banc_c sql/cantons.sql 38 38c || { echo "ÉCHEC"; cat "$BANC/38c.out"; exit 1; }
 verifie "fractions remontées, tracées"    3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership_remontee';")"
 verifie "noms de 1982, tracés"            3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='unit_version';")"
 verifie "communes entières, tracées"      3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership';")"
@@ -238,7 +238,7 @@ verifie "lignes au 1er juin 1986"         6 "$(q banc_c "SELECT count(*) FROM hi
 verifie "aucun WARNING"                   0 "$(grep -c 'ATTENTION\|WARNING' "$BANC/38c.out" || true)"
 
 echo "   -- rejeu : le § 2 doit défaire avant de refaire"
-joue banc_c sql/38_decret_1982_ain.sql 38c2 || { echo "ÉCHEC AU REJEU"; cat "$BANC/38c2.out"; exit 1; }
+joue banc_c sql/cantons.sql 38 38c2 || { echo "ÉCHEC AU REJEU"; cat "$BANC/38c2.out"; exit 1; }
 verifie "remontées après rejeu"           3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership_remontee';")"
 verifie "unit_version après rejeu"        3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='unit_version';")"
 verifie "communes après rejeu"            3 "$(q banc_c "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership';")"
@@ -272,7 +272,7 @@ SET search_path TO histgis, public;
 UPDATE membership SET valid_from = '1982-01-26'
  WHERE atom_id = '31254' AND unit_id = '0105';
 SQL
-joue banc_d sql/38_decret_1982_ain.sql 38d || { echo "ÉCHEC"; cat "$BANC/38d.out"; exit 1; }
+joue banc_d sql/cantons.sql 38 38d || { echo "ÉCHEC"; cat "$BANC/38d.out"; exit 1; }
 verifie "communes posées (2 sur 3)"       2 "$(q banc_d "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership';")"
 verifie "le WARNING est levé"             1 "$(grep -c 'ATTENTION\|WARNING' "$BANC/38d.out" || true)"
 verifie "l'occupant est nommé"            1 "$(grep -c 'OCCUPEE' "$BANC/38d.out" || true)"
@@ -289,7 +289,7 @@ SET search_path TO histgis, public;
 INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
 VALUES ('5260#0105', '0137', 'canton', '1985-01-01', '1990-01-01');
 SQL
-if joue banc_e sql/38_decret_1982_ain.sql 38e; then
+if joue banc_e sql/cantons.sql 38 38e; then
     echo "   NON  38 aurait dû refuser, il a réussi"
     ECHECS=$((ECHECS + 1))
 else
@@ -315,7 +315,7 @@ echo "== F. 38 quand \`24\` a déjà créé p38_trace vide (l'ordre réel de la 
 prepare banc_f
 PGDATABASE=banc_f psql -q -c "SET search_path TO histgis, public;
   CREATE TABLE IF NOT EXISTS p38_trace (quoi text NOT NULL, cle text NOT NULL, avant text, pose timestamptz NOT NULL DEFAULT now());"
-joue banc_f sql/38_decret_1982_ain.sql 38f || { echo "ÉCHEC"; cat "$BANC/38f.out"; exit 1; }
+joue banc_f sql/cantons.sql 38 38f || { echo "ÉCHEC"; cat "$BANC/38f.out"; exit 1; }
 verifie "remontées tracées malgré la table préexistante" 3 "$(q banc_f "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership_remontee';")"
 verifie "communes tracées"                3 "$(q banc_f "SELECT count(*) FROM histgis.p38_trace WHERE quoi='membership';")"
 verifie "la colonne avant est renseignée" 3 "$(q banc_f "SELECT count(*) FROM histgis.p38_trace WHERE avant IS NOT NULL;")"

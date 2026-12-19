@@ -30,7 +30,7 @@ echo "COG    : $COG"
 echo
 
 echo "=== 1/3 tables d'accueil ==="
-$PSQL -f "$ICI/22_cog_stage.sql"
+$PSQL -v etape=22 -f "$ICI/recensements.sql"
 
 echo "=== 2/3 chargement des millésimes ==="
 # ENCODING : WIN1252, et non LATIN1.
@@ -47,7 +47,7 @@ echo "=== 2/3 chargement des millésimes ==="
 # échouer tout appariement.
 #
 # Repéré par `36_recette_annexe_vi.sql` § 6, réparé rétroactivement par
-# `37_reparer_encodage.sql`. Ce correctif-ci tarit la source : sans lui, tout
+# `communes.sql § 37`. Ce correctif-ci tarit la source : sans lui, tout
 # rebuild réintroduit le défaut.
 COPYOPT="WITH (FORMAT csv, DELIMITER E'\t', HEADER true, ENCODING 'WIN1252', QUOTE E'\b', ESCAPE E'\b')"
 
@@ -80,4 +80,4 @@ $PSQL -c "CREATE INDEX cog_commune_idx ON histgis.cog_commune_src (annee, dep, c
 $PSQL -c "ANALYZE histgis.commune_moderne;"
 
 echo "=== 3/3 diagnostic ==="
-$PSQL -f "$ICI/23_cog_diag.sql"
+$PSQL -v etape=23 -f "$ICI/recensements.sql"

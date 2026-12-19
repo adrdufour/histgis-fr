@@ -47,7 +47,7 @@ Trois degrés de certitude, portés dans la colonne `voie` :
              entre deux découpages cantonaux différents. À relire.
 
 Sortie : `circo_1986_partage.csv`, colonnes canton, insee, nom, circo, voie.
-N'écrit rien en base — c'est `49_circo_1986_partage.sql` qui charge.
+N'écrit rien en base — c'est `circo_1986_2012.sql § 49` qui charge.
 """
 
 import csv

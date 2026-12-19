@@ -24,7 +24,7 @@ Deux entrées, d'origines étrangères l'une à l'autre :
 
 Aucune ligne de la transcription n'a servi à fabriquer le référentiel.
 
-    ATTENTION — une fois `88_seine_circo_1945_1967.sql` joué et l'export
+    ATTENTION — une fois `seine_idf.sql § 88` joué et l'export
     refait, ce banc lira ses propres rattachements dans les fichiers `x_*`.
     Il ne lit QUE `communes.json` et la planche cantonale de 1954 pour cette
     raison ; ne jamais l'élargir aux planches `x_*` du 75.

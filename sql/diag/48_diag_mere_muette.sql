@@ -5,7 +5,7 @@
 --
 -- La question
 -- -----------
--- `40_scission_circo.sql` comble les trous de la couche circo par l'unanimité
+-- `circo_1986_2012.sql § 40` comble les trous de la couche circo par l'unanimité
 -- des VOISINS DE CANTON. Il s'abstient quand les voisins se taisent — c'est-à-
 -- dire quand aucun autre membre du canton n'a lui-même de circonscription à
 -- cette date.
@@ -22,7 +22,7 @@
 -- confirmation gratuite de la filiation.
 --
 -- D'où la règle candidate : **quand les voisins se taisent, demander à la
--- mère.** C'est le principe de `46_creation_serie.sql`, appliqué à la couche
+-- mère.** C'est le principe de `communes.sql § 46`, appliqué à la couche
 -- circo au lieu de la couche cantonale.
 --
 -- Ce que ce fichier mesure, et pourquoi il ne pose rien
@@ -43,7 +43,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.hac_filiation') IS NULL THEN
-        RAISE EXCEPTION 'hac_filiation absente : jouer 46_creation_serie.sql '
+        RAISE EXCEPTION 'hac_filiation absente : jouer communes.sql § 46 '
                         'avant (c''est lui qui charge la filiation HAC).';
     END IF;
 END $$;

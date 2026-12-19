@@ -44,8 +44,8 @@ cantons de Rennes et d'Auch) : mis en page en tableau, illisible tel quel.
 
 ## Suite, 11 octobre 2026 — posé
 
-`sql/110_pose_lecture_jo.sql` a posé ces lectures dans les trous le 11 octobre
+`sql/trous_reports.sql § 110` a posé ces lectures dans les trous le 11 octobre
 (règle C ; 691 périodes avec les transferts des tables du JO, voir
 `cantons/note_decrets.md` (partie « Les tables analytiques du JO »)). Toussus-le-Noble et Châteaufort, que la base gardait
-à Bièvres jusqu'en 1976, sont corrigées par `sql/111_corrige_transferts.sql` :
+à Bièvres jusqu'en 1976, sont corrigées par `sql/trous_reports.sql § 111` :
 Versailles-Sud dès le 29 novembre 1969.

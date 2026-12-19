@@ -140,7 +140,7 @@ millésime GEOFLA 1999 de la Guadeloupe les contient encore, sous leurs codes
 
 ## 3. Le Pacifique — la trame existe, la licence bloque
 
-> **Levé le 25 octobre 2026** (`sql/135_pacifique.sql`, récit dans
+> **Levé le 25 octobre 2026** (`sql/outremer.sql § 135`, récit dans
 > `JOURNAL.md`). Nouvelle-Calédonie : le jeu simplifié de data.gouv.nc est en
 > Licence Ouverte 2.0 ; c'est lui qui est chargé, pas le `.gdb` du DITTT, dont
 > les CGU excluent l'exploitation commerciale. Polynésie : l'ODbL est

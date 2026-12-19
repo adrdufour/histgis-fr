@@ -87,22 +87,22 @@ BEGIN
     IF to_regclass('histgis.acte_cantonal') IS NULL
        OR to_regclass('histgis.acte_departement') IS NULL
        OR to_regclass('histgis.acte_sans_effet') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/72_registre_actes.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 72.';
     END IF;
     IF to_regclass('histgis.acte_effet') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/75_composition_1973_1982.sql (acte_effet).';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 75 (acte_effet).';
     END IF;
     -- psql n'interpole PAS ses variables dans une chaîne dollar-quotée :
     -- les dates sont écrites en clair ici, et nulle part ailleurs.
     IF NOT EXISTS (SELECT 1 FROM membership
                     WHERE niveau = 'canton'
                       AND periode @> '1968-06-01'::date) THEN
-        RAISE EXCEPTION 'PRÉREQUIS : le jalon 1968 est absent — jouer sql/59_cog1968_membership.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : le jalon 1968 est absent — jouer sql/recensements.sql § 59.';
     END IF;
     IF NOT EXISTS (SELECT 1 FROM membership
                     WHERE niveau = 'canton'
                       AND periode @> '1999-06-01'::date) THEN
-        RAISE EXCEPTION 'PRÉREQUIS : la couche 1999 est absente — jouer sql/24_canton_moderne.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : la couche 1999 est absente — jouer sql/cantons.sql § 24.';
     END IF;
 END $$;
 
@@ -221,7 +221,7 @@ ORDER  BY 1;
 
 \echo ''
 \echo '   `99` N''EST PAS UN DÉPARTEMENT. C''est le code que TRF-GIS donne aux'
-\echo '   29 cantons de la Meurthe (1870-1871), et `39_meurthe_1870.sql` est'
+\echo '   29 cantons de la Meurthe (1870-1871), et `avant_1945.sql § 39` est'
 \echo '   censé leur avoir rendu le 54 qu''ils portaient. S''il apparaît'
 \echo '   ci-dessus, c''est que `39` n''a pas été rejoué depuis le dernier'
 \echo '   `rebuild.sh` — sa recette 1 dit « 99 absent » et personne ne la lit.'

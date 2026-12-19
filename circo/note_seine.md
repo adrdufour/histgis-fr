@@ -9,7 +9,7 @@ Empire (`sql/91`), puis la IVe et le début de la Ve République (`sql/87`,
 
 Écrite le 6 septembre 2026 d'après les planches « SEINE » de l'atlas
 Gaudillère, **jouée le soir même, puis reprise après relecture des planches** —
-`sql/91_seine_1815_1870.sql` pose 9 unités neuves, 4 renommages d'unité, 4 de
+`sql/seine_idf.sql § 91` pose 9 unités neuves, 4 renommages d'unité, 4 de
 version et **519 rattachements**. Avec `89`, `90` et les fichiers parisiens,
 **la Seine est continue de 1815 à 2012**.
 
@@ -303,7 +303,7 @@ nomenclature confirme seulement que `08` est le canton d'Ivry.
 explique probablement l'échec de l'appariement.
 
 Le correctif est `cog1954/correctif_seine_1954.csv` — quatre lignes, chacune
-avec sa ligne OCR brute — et `sql/87_seine_canton_1954.sql` le pose. Son prix
+avec sa ligne OCR brute — et `sql/seine_idf.sql § 87` le pose. Son prix
 se mesure au lieu de se supposer : le banc tourne deux fois, sans puis avec,
 et passe de 76/80 à 80/80.
 

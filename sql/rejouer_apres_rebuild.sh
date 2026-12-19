@@ -22,7 +22,7 @@
 # 29 à 36, 43, 45. Ceux-là se lancent à la demande, ne modifient rien pour la
 # plupart, et allongeraient inutilement une reconstruction déjà longue.
 #
-# `43_circo_fraction.sql` en particulier est INUTILE ici : il répare les
+# `circo_1986_2012.sql § 43` en particulier est INUTILE ici : il répare les
 # circonscriptions des atomes-fractions après un rejeu isolé de `24`. Dans une
 # chaîne complète, `27` et `28` passent après `24` et les posent eux-mêmes.
 #
@@ -98,18 +98,18 @@ etape() {
 cd "$RACINE"
 
 # 20 puis 21 AVANT le COG : `21` crée `commune_moderne`, et `load_cog.sh` finit
-# par `23_cog_diag.sql`, qui l'exige. L'ordre inverse échoue sur
+# par `recensements.sql § 23`, qui l'exige. L'ordre inverse échoue sur
 # « commune_moderne absente ». Mesuré le 20 août 2026, en le faisant.
 # `noms_geofla` était créée par un script de CARTES, hors de la chaîne : six
 # fichiers SQL en dépendent et une reconstruction complète échouait dessus.
 etape "19 — noms de communes (noms_geofla)"
-$PSQL -f "$ICI/19_noms_geofla.sql"
+$PSQL -v etape=19 -f "$ICI/communes.sql"
 
 etape "20 — chronologie communale 1943-2012"
-$PSQL -f "$ICI/20_commune_moderne.sql"
+$PSQL -v etape=20 -f "$ICI/communes.sql"
 
 etape "21 — atomes modernes (crée commune_moderne)"
-$PSQL -f "$ICI/21_atomes_modernes.sql"
+$PSQL -v etape=21 -f "$ICI/communes.sql"
 
 # 22 charge les millésimes du COG, 23 diagnostique. C'est tout ce que
 # `load_cog.sh` fait.
@@ -127,7 +127,7 @@ etape "COG 1999-2012 (22 puis 23)"
 "$ICI/load_cog.sh" "$RACINE"
 
 etape "24 — cantons 1999-2012"
-$PSQL -f "$ICI/24_canton_moderne.sql"
+$PSQL -v etape=24 -f "$ICI/cantons.sql"
 
 # La couche CANTON de GEOFLA (édition 2014), exigée par `25` et par `26`.
 #
@@ -158,7 +158,7 @@ SHAPE_ENCODING=ISO-8859-1 ogr2ogr -f PostgreSQL "PG:$PG_DSN" "$CANTON_SHP" \
 echo "  chargé : histgis.geofla_canton (3 708 entités attendues)"
 
 etape "25 — pseudo-cantons de Marseille et Lyon"
-$PSQL -f "$ICI/25_pseudo_canton.sql"
+$PSQL -v etape=25 -f "$ICI/cantons.sql"
 
 # 27 et 28 APRÈS 24 : ils rattachent les circonscriptions aux atomes-fractions
 # que 24 vient de créer. Inverser l'ordre les priverait de ces atomes.
@@ -167,10 +167,10 @@ $PSQL -f "$ICI/25_pseudo_canton.sql"
 # ou dossier de ce nom » — message opaque qui ne nomme ni le fichier ni la
 # variable. C'est ce qui a arrêté la chaîne le 20 août 2026.
 etape "27 — circonscriptions de 2012"
-$PSQL -v circo="$RACINE/circo/circo_2012.csv" -f "$ICI/27_circo_2012.sql"
+$PSQL -v circo="$RACINE/circo/circo_2012.csv" -v etape=27 -f "$ICI/circo_1986_2012.sql"
 
 etape "28 — circonscriptions de 1986"
-$PSQL -v circo="$RACINE/circo/circo_1986.csv" -f "$ICI/28_circo_1986.sql"
+$PSQL -v circo="$RACINE/circo/circo_1986.csv" -v etape=28 -f "$ICI/circo_1986_2012.sql"
 
 # 49 juste après 28 : il comble les indéterminations que `28` a laissées, avec
 # une source indépendante (atlas Gaudillère, § 5). Le CSV est engendré par
@@ -178,7 +178,7 @@ $PSQL -v circo="$RACINE/circo/circo_1986.csv" -f "$ICI/28_circo_1986.sql"
 if [ -f "$RACINE/circo/circo_1986_partage.csv" ]; then
     etape "49 — cantons partagés de 1986 (atlas Gaudillère)"
     $PSQL -v partage="$RACINE/circo/circo_1986_partage.csv" \
-          -f "$ICI/49_circo_1986_partage.sql"
+          -v etape=49 -f "$ICI/circo_1986_2012.sql"
 else
     echo "  circo_1986_partage.csv absent — 49 sauté." >&2
     echo "  Pour l'engendrer : python3 circo/resoudre_1986_partage.py" >&2
@@ -189,14 +189,14 @@ fi
 if [ -f "$RACINE/circo/circo_1986_correctifs.csv" ]; then
     etape "51 — correctif du découpage de 1986"
     $PSQL -v appliquer=1 -v correctif="$RACINE/circo/circo_1986_correctifs.csv" \
-          -f "$ICI/51_circo_1986_correctif.sql"
+          -v etape=51 -f "$ICI/circo_1986_2012.sql"
 fi
 
 # --- Paris ------------------------------------------------------------------
 # Quatre tables du schéma `histgis` sont produites par des scripts Python de
 # `circo/` : `paris_quartier`, `paris_circo`, `paris_quartier_1815` et
 # `iris_paris`. Elles vivaient HORS de la chaîne, et `rebuild.sh` les emportait
-# à chaque reconstruction sans un mot — la leçon de `19_noms_geofla.sql`,
+# à chaque reconstruction sans un mot — la leçon de `communes.sql § 19`,
 # répétée trois fois. Elles sont appelées ici.
 #
 # Ordre : la trame d'abord, le rattachement ensuite, le SQL en dernier.
@@ -236,15 +236,15 @@ else
 fi
 
 etape "52 — Paris dans le découpage de 1986"
-$PSQL -v appliquer=1 -f "$ICI/52_paris_circo_1986.sql"
+$PSQL -v appliquer=1 -v etape=52 -f "$ICI/paris.sql"
 
 etape "53 — géométrie parisienne alignée sur la trame IRIS"
-$PSQL -v appliquer=1 -f "$ICI/53_paris_geom_iris.sql"
+$PSQL -v appliquer=1 -v etape=53 -f "$ICI/paris.sql"
 
 if [ -f "$RACINE/circo/paris_circo_1815.csv" ]; then
     etape "54 — Paris de 1815 à 1863 (ALPAGE-Vasserot)"
     $PSQL -v appliquer=1 -v src="$RACINE/circo/paris_circo_1815.csv" \
-          -f "$ICI/54_paris_circo_1815.sql"
+          -v etape=54 -f "$ICI/paris.sql"
 fi
 
 # 56 AVANT 55 : `56` retire les rattachements d'arrondissement de 1876-1941 et
@@ -253,10 +253,10 @@ fi
 # pas celles de `56`, donc l'ordre est indifférent entre eux. Il est fixé ici
 # pour que la sortie se lise dans l'ordre chronologique du travail.
 etape "56 — Paris au quartier, 1876-1941 (remplace TRF-GIS)"
-$PSQL -v appliquer=1 -f "$ICI/56_paris_circo_1876.sql"
+$PSQL -v appliquer=1 -v etape=56 -f "$ICI/paris.sql"
 
 etape "55 — Paris : 1863-1870 et 1941-1986"
-$PSQL -v appliquer=1 -f "$ICI/55_paris_circo_serie.sql"
+$PSQL -v appliquer=1 -v etape=55 -f "$ICI/paris.sql"
 
 # --- Marseille, SOUS CONDITION -----------------------------------------------
 # `32` était appelé sans condition, et il ne pouvait PAS passer : son entrée est
@@ -284,7 +284,7 @@ if [ -f "$MARS_GPKG" ]; then
     echo "  chargé : gaud_lignes, gaud_etiquettes (12 étiquettes attendues)"
 
     etape "32 — géométrie des cantons de Marseille"
-    $PSQL -1 -f "$ICI/32_marseille_geom.sql"
+    $PSQL -1 -v etape=32 -f "$ICI/marseille.sql"
 else
     # Message revu le 16 novembre 2026 : le chantier de saisie n'a plus
     # d'objet. Les cantons de Marseille sont découpés au tirage par `98`,
@@ -296,7 +296,7 @@ else
 fi
 
 # --- outre-mer --------------------------------------------------------------
-# `40_outremer.sql` était bien appelé ici, avec son `-v circo_om` et son CSV
+# `outremer.sql § 40` était bien appelé ici, avec son `-v circo_om` et son CSV
 # présent sur le disque — et il s'arrêtait pourtant sur son garde-fou
 # « om_commune_src absente ». La cause n'était pas dans le SQL : les tables
 # `om_*_src` viennent de `charger_outremer.sh`, que RIEN n'appelait. Origine de
@@ -313,7 +313,7 @@ if find "$RACINE/sources/outremer" -path "*2015-03-04*" -ipath "*/COMMUNE/*" \
 
     etape "40 — outre-mer"
     $PSQL -v circo_om="$RACINE/circo/circo_outremer_1986_2012.csv" \
-          -f "$ICI/40_outremer.sql"
+          -v etape=40 -f "$ICI/outremer.sql"
 else
     echo "  lots GEOFLA d'outre-mer absents — 40_outremer sauté." >&2
     echo "  Pour les récupérer : bash sources/outremer/telecharger_outremer.sh" >&2
@@ -325,13 +325,13 @@ fi
 # unités créées par 24, 27 ou 28 : c'est ce qui interdit de rejouer ceux-là
 # seuls sans défaire ceux-ci d'abord.
 etape "38 — décret de 1982, cantons de Bourg-en-Bresse"
-$PSQL -f "$ICI/38_decret_1982_ain.sql"
+$PSQL -v etape=38 -f "$ICI/cantons.sql"
 
 # 50 : quatre noms de cantons détruits DANS la source TRF-GIS (U+FFFD). Sans
 # lui, une reconstruction ramène « Orl<?><?>ans-Est » sur la carte. Il exige
 # `appliquer=1` — comme `37`, il tourne à blanc par défaut.
 etape "50 — noms détruits dans la source TRF-GIS"
-$PSQL -v appliquer=1 -f "$ICI/50_noms_perdus_trfgis.sql"
+$PSQL -v appliquer=1 -v etape=50 -f "$ICI/communes.sql"
 
 # 37 : l'autre réparation de noms, et le pendant de `50`. Il remplace les
 # caractères de contrôle C1 de `unit.nom` et `unit_version.nom` par ce que
@@ -353,10 +353,10 @@ $PSQL -v appliquer=1 -f "$ICI/50_noms_perdus_trfgis.sql"
 # Comme `50`, il exige `appliquer=1` : sans lui il mesure, et n'écrit pas sa
 # trace.
 etape "37 — noms lus en Latin-1 alors qu'ils étaient en Windows-1252"
-$PSQL -v appliquer=1 -f "$ICI/37_reparer_encodage.sql"
+$PSQL -v appliquer=1 -v etape=37 -f "$ICI/communes.sql"
 
 etape "39 — la Meurthe reprend son numéro"
-$PSQL -f "$ICI/39_meurthe_1870.sql"
+$PSQL -v etape=39 -f "$ICI/avant_1945.sql"
 
 # Juste derrière `39`, et pas ailleurs : les deux font le même geste sur les
 # deux étages d'une même unité administrative. `39` seul laisse une unité circo
@@ -365,22 +365,22 @@ $PSQL -f "$ICI/39_meurthe_1870.sql"
 # à part. Les séparer dans la chaîne, c'est se préparer à rejouer l'un sans
 # l'autre.
 etape "92 — la circonscription de la Meurthe rejoint le 54"
-$PSQL -f "$ICI/92_meurthe_circo.sql"
+$PSQL -v etape=92 -f "$ICI/avant_1945.sql"
 
 etape "41 — communes rétablies après 1999"
-$PSQL -f "$ICI/41_retablissement.sql"
+$PSQL -v etape=41 -f "$ICI/communes.sql"
 
 etape "42 — rattacher le passé d'un atome existant"
-$PSQL -f "$ICI/42_rattachement_arriere.sql"
+$PSQL -v etape=42 -f "$ICI/communes.sql"
 
 etape "44 — absorptions anciennes"
-$PSQL -f "$ICI/44_absorption_ancienne.sql"
+$PSQL -v etape=44 -f "$ICI/communes.sql"
 
 # 46 a besoin de extraction/hac/hac_filiation.csv, et `\copy` résout depuis le répertoire
 # de lancement : le chemin est passé explicitement, comme pour 11.
 if [ -f "$RACINE/extraction/hac/hac_filiation.csv" ]; then
     etape "46 — communes nées pendant la série, filiation HAC"
-    $PSQL -v hac="$RACINE/extraction/hac/hac_filiation.csv" -f "$ICI/46_creation_serie.sql"
+    $PSQL -v hac="$RACINE/extraction/hac/hac_filiation.csv" -v etape=46 -f "$ICI/communes.sql"
 else
     echo "  hac_filiation.csv absent — 46 sauté." >&2
     echo "  Pour l'engendrer : python3 extraction/hac/hac_filiation.py" >&2
@@ -398,7 +398,7 @@ fi
 # condition est vraie.*
 if [ -f "$RACINE/extraction/hac/hac_filiation.csv" ]; then
     etape "47 — circo de la mère, quand les voisins se taisent"
-    $PSQL -f "$ICI/47_circo_mere.sql"
+    $PSQL -v etape=47 -f "$ICI/circo_1986_2012.sql"
 else
     echo "  46 sauté, donc 47 aussi : il lit la table hac_filiation." >&2
 fi
@@ -414,7 +414,7 @@ fi
 # période déjà occupée ») empêchait ensuite la meilleure source de s'exprimer.
 # Il manquait en outre tout ce que `46` venait d'ouvrir.
 etape "40 — trous de la couche circo (après 46 : voir le commentaire)"
-$PSQL -f "$ICI/40_scission_circo.sql"
+$PSQL -v etape=40 -f "$ICI/circo_1986_2012.sql"
 
 # ============================================================================
 # LES ÉTAPES TARDIVES — ajoutées le 6 septembre 2026
@@ -437,7 +437,7 @@ $PSQL -f "$ICI/40_scission_circo.sql"
 #   91 exige les circos parisiennes de 1863 (55), les annexées (89) et 1954 (68)
 #   105 exige c15_composition (64) et atom_geom_anr (82) ; 64 n'exige rien
 #   106 exige 64, 82, creation_trace (15) et la Meurthe rendue au 54 (39)
-#   84 exige 82 — « PRÉREQUIS : jouer sql/82_anr_geom.sql avant celui-ci »
+#   84 exige 82 — « PRÉREQUIS : jouer sql/anr.sql § 82 avant celui-ci »
 #
 # `-1` là où le fichier le demande, et nulle part ailleurs : `38`, `39`, `92`
 # et `84` ouvrent leur propre transaction et échouent sous `-1`.
@@ -446,7 +446,7 @@ $PSQL -f "$ICI/40_scission_circo.sql"
 #   `73`, `78`, `80`, `83`, `86` et les `diag_*` — lecture seule (§ 2 de
 #   CHAINE.md) ; ils s'appellent à la demande et allongeraient la chaîne sans
 #   rien y écrire.
-#   `85_conflit_38_79.sql` — il rend à `38` la fenêtre 1982-1999 que `79`
+#   `trous_reports.sql § 85` — il rend à `38` la fenêtre 1982-1999 que `79`
 #   occupe, et ce conflit n'existe QUE parce que `79` a été joué après `38`
 #   hors de toute chaîne. Ici `38` passe en ligne 259 et `79` bien plus bas :
 #   le § 5 de `79` n'écrit que sur une fenêtre entièrement libre, donc il
@@ -458,49 +458,49 @@ $PSQL -f "$ICI/40_scission_circo.sql"
 # Avant les jalons : `90` viendra plus bas lever la limite que celui-ci déclare
 # (« nous ne posons que sa part parisienne »), et il exige l'unité L7501@1848.
 etape "57 — Paris 1848-1852 : le département EST la circonscription"
-$PSQL -1 -v appliquer=1 -f "$ICI/57_paris_circo_1848.sql"
+$PSQL -1 -v appliquer=1 -v etape=57 -f "$ICI/paris.sql"
 
 # --- le jalon de 1968 -------------------------------------------------------
 # `58` dépose et résout sans écrire dans `membership` ; `59` pose. La méthode
 # de `20` : mesurer, noter, écrire ensuite.
 etape "58 — recensement de 1968 : dépôt et résolution"
-$PSQL -f "$ICI/58_cog1968_stage.sql"
+$PSQL -v etape=58 -f "$ICI/recensements.sql"
 
 etape "59 — JALON 1968 : 32 659 rattachements, 2 899 cantons"
-$PSQL -1 -f "$ICI/59_cog1968_membership.sql"
+$PSQL -1 -v etape=59 -f "$ICI/recensements.sql"
 
 # Forbach-II n'est ni dans TRF-GIS ni dans le COG — les deux seules sources de
 # `unit`. Il est invisible par construction, et `59` le délègue explicitement.
 etape "60 — Forbach-II, le canton que 59 délègue"
-$PSQL -1 -f "$ICI/60_canton_forbach2.sql"
+$PSQL -1 -v etape=60 -f "$ICI/recensements.sql"
 
 # --- le jalon de 1954 -------------------------------------------------------
 # `65` et `69` sont en lecture seule mais ne sont PAS des diagnostics : ils
 # écrivent deux CSV dont `66` et `68` se servent. Les sauter ne casse rien
 # tout de suite — c'est bien le problème.
 etape "65 — noms des communes vivantes en 1954 (produit noms_1954.csv)"
-$PSQL -f "$ICI/65_noms_1954.sql"
+$PSQL -v etape=65 -f "$ICI/recensements.sql"
 
 etape "66 — recensement de 1954 : dépôt et résolution"
-$PSQL -f "$ICI/66_cog1954_stage.sql"
+$PSQL -v etape=66 -f "$ICI/recensements.sql"
 
 etape "69 — le pont Seine / Seine-et-Oise (produit le CSV de correspondance)"
-$PSQL -f "$ICI/69_pont_seine_et_oise.sql"
+$PSQL -v etape=69 -f "$ICI/recensements.sql"
 
 etape "67 — les trois cantons créés entre 1940 et 1954"
-$PSQL -1 -f "$ICI/67_cantons_1949_1951.sql"
+$PSQL -1 -v etape=67 -f "$ICI/recensements.sql"
 
 etape "68 — JALON 1954 : 30 035 atomes, 2 946 cantons"
-$PSQL -1 -f "$ICI/68_cog1954_membership.sql"
+$PSQL -1 -v etape=68 -f "$ICI/recensements.sql"
 
 # 87 juste après 68, et 88 juste après 87 : quatre noms que l'extraction du
 # fascicule n'a pas su apparier (`Choisy-ic-Roi`, `Nolsy-ie-Sec`, `SCEAUX` en
 # capitales, `Vitejuit`). `88` lève une EXCEPTION si le jalon ne les porte pas.
 etape "87 — quatre communes de la Seine rendues au jalon cantonal de 1954"
-$PSQL -1 -v appliquer=1 -f "$ICI/87_seine_canton_1954.sql"
+$PSQL -1 -v appliquer=1 -v etape=87 -f "$ICI/seine_idf.sql"
 
 etape "88 — la banlieue de la Seine entre dans la couche circo, 1945-1967"
-$PSQL -1 -v appliquer=1 -f "$ICI/88_seine_circo_1945_1967.sql"
+$PSQL -1 -v appliquer=1 -v etape=88 -f "$ICI/seine_idf.sql"
 
 # `96` APRÈS les deux jalons et la Seine, AVANT le registre et les reports :
 # `79`, `81`, `93` et `95` lisent les jalons dans `membership`, et c'est la
@@ -508,55 +508,55 @@ $PSQL -1 -v appliquer=1 -f "$ICI/88_seine_circo_1945_1967.sql"
 # Lamastre (lue « 3 19 » en 1954) et les 804 lectures de 1968 que 1954 et
 # 1999 contredisent ensemble.
 etape "96 — les jalons de 1954 et 1968 jugés par la géométrie"
-$PSQL -1 -v appliquer=1 -f "$ICI/96_jalons_lecture_absurde.sql"
+$PSQL -1 -v appliquer=1 -v etape=96 -f "$ICI/recensements.sql"
 
 # --- le registre des actes, puis les salves ---------------------------------
 # `72` charge huit CSV par \copy relatifs à la RACINE — le `cd` du haut de ce
 # script y pourvoit. `74` à `77` lisent le registre qu'il pose.
 etape "72 — registre des 343 décrets cantonaux"
-$PSQL -f "$ICI/72_registre_actes.sql"
+$PSQL -v etape=72 -f "$ICI/cantons.sql"
 
 etape "74 — Yvelines 1968 : le fascicule manque, la date d'effet est un FAIT"
-$PSQL -f "$ICI/74_yvelines_1967.sql"
+$PSQL -v etape=74 -f "$ICI/seine_idf.sql"
 
 etape "75 — compositions de 1973 et 1982 (première date conventionnelle)"
-$PSQL -1 -f "$ICI/75_composition_1973_1982.sql"
+$PSQL -1 -v etape=75 -f "$ICI/cantons.sql"
 
 etape "76 — la longue traîne des salves, même convention"
-$PSQL -1 -f "$ICI/76_composition_salves_restantes.sql"
+$PSQL -1 -v etape=76 -f "$ICI/cantons.sql"
 
 etape "77 — 66 transferts de commune, dates INSEE : des faits, pas une règle"
-$PSQL -1 -f "$ICI/77_transferts_dates.sql"
+$PSQL -1 -v etape=77 -f "$ICI/cantons.sql"
 
 # --- les deux reports -------------------------------------------------------
 # `79` APRÈS `77`, jamais avant : il ne pose que sur une fenêtre libre, et les
 # faits doivent avoir pris leur place d'abord. `81` après `79`, qu'il prend
 # pour témoin.
 etape "79 — REPORT ARRIÈRE depuis 1999"
-$PSQL -1 -f "$ICI/79_report_1999_arriere.sql"
+$PSQL -1 -v etape=79 -f "$ICI/trous_reports.sql"
 
 etape "81 — REPORT AVANT depuis 1968 (79 pour témoin)"
-$PSQL -1 -f "$ICI/81_report_1968_avant.sql"
+$PSQL -1 -v etape=81 -f "$ICI/trous_reports.sql"
 
 # `93` ne dépend ni de `79` ni de `81` — il vit sous 1954, où aucun des deux ne
 # descend. Il est placé ici parce que c'est le troisième report et qu'on les lit
 # ensemble, pas parce qu'un ordre l'impose. Ses vrais prérequis sont `67` et
 # `68`, joués plus haut.
 etape "93 — 1941-1953, entre deux bouts attestés"
-$PSQL -1 -f "$ICI/93_report_1940_1954.sql"
+$PSQL -1 -v etape=93 -f "$ICI/trous_reports.sql"
 
 # `95` APRÈS `79` ET `81`, et c'est un ordre imposé, pas une commodité : il
 # comble les trous ENTRE leurs deux reports, par l'accord du canton qui ferme
 # le trou à gauche et de celui qui l'ouvre à droite. Joué avant eux, il ne
 # trouverait aucun bout. Écrit le 23 septembre 2026.
 etape "95 — 1969-1998, entre deux bouts attestés"
-$PSQL -1 -f "$ICI/95_report_deux_bouts_1969_1999.sql"
+$PSQL -1 -v etape=95 -f "$ICI/trous_reports.sql"
 
 # `97` APRÈS `93` — c'est `93` qui borne par la gauche le trou 1955-1967 ;
 # sans lui, les deux fenêtres se confondent. Il lit `cantons/annexe_vii.csv`
 # par un \copy relatif à la RACINE. Écrit le 23 septembre 2026.
 etape "97 — 1941-1967, entre deux bouts attestés"
-$PSQL -1 -f "$ICI/97_report_deux_bouts_1941_1967.sql"
+$PSQL -1 -v etape=97 -f "$ICI/trous_reports.sql"
 
 # --- la trame communale historique ANR --------------------------------------
 # Quatrième prérequis qui ne vivait qu'en commentaire, après `noms_geofla`, les
@@ -580,7 +580,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     echo "  chargé : histgis.anr_commune"
 
     etape "82 — trame ANR datée, à CÔTÉ de atom_geom et non à sa place"
-    $PSQL -1 -v variantes="$RACINE/build/anr_variantes.csv" -f "$ICI/82_anr_geom.sql"
+    $PSQL -1 -v variantes="$RACINE/build/anr_variantes.csv" -v etape=82 -f "$ICI/anr.sql"
 
     # --- la Seine avant 1870 ------------------------------------------------
     # Les trois exigent `atom_geom_anr` : les onze communes annexées à Paris en
@@ -589,7 +589,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # les dessinerait quand même par le repli GEOFLA — avec leur forme de 2011.
     # Une commune de 1929 dessinée en 1848 n'est pas une approximation.
     etape "89 — les onze communes que Paris a mangées en 1860"
-    $PSQL -1 -v appliquer=1 -f "$ICI/89_seine_annexees_1860.sql"
+    $PSQL -1 -v appliquer=1 -v etape=89 -f "$ICI/seine_idf.sql"
 
     # Ajoutés le 3 octobre 2026. `100` comble le sol du Perreux, sans
     # propriétaire dans ANR avant 1860, en le rendant à Nogent ; `101` prolonge
@@ -597,10 +597,10 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # écrivent dans `atom_geom_anr`, donc après `82`/`89` ; `101` AVANT `91`,
     # qui borne les rattachements par la vie ANR de l'atome.
     etape "100 — le sol du Perreux rendu à Nogent avant 1860"
-    $PSQL -1 -v appliquer=1 -f "$ICI/100_nogent_perreux_avant_1860.sql"
+    $PSQL -1 -v appliquer=1 -v etape=100 -f "$ICI/seine_idf.sql"
 
     etape "101 — les annexées jusqu'à la fin de la division 1857-1863"
-    $PSQL -1 -v appliquer=1 -f "$ICI/101_seine_annexees_1859_1862.sql"
+    $PSQL -1 -v appliquer=1 -v etape=101 -f "$ICI/seine_idf.sql"
 
     # `90` et `91` ICI, et non après `104` : `102` calcule le lambeau contre
     # les atomes de la Seine VIVANTS sur [1860,1863), et ce sont les
@@ -609,16 +609,16 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `102` avait été joué à la main le 3 octobre, `91` déjà en place.
     # Ni `90` ni `91` ne lisent ce que posent `102`, `118`, `103`, `119`, `104`.
     etape "90 — la Seine de 1848 : la limite déclarée par 57 est levée"
-    $PSQL -1 -v appliquer=1 -f "$ICI/90_seine_1848_banlieue.sql"
+    $PSQL -1 -v appliquer=1 -v etape=90 -f "$ICI/seine_idf.sql"
 
     etape "91 — la banlieue de la Seine, 1815-1870 (planches Gaudillère)"
-    $PSQL -1 -v appliquer=1 -f "$ICI/91_seine_1815_1870.sql"
+    $PSQL -1 -v appliquer=1 -v etape=91 -f "$ICI/seine_idf.sql"
 
     etape "102 — les lambeaux pris par Paris en 1860 (bois de Boulogne, Ternes)"
-    $PSQL -1 -v appliquer=1 -f "$ICI/102_seine_lambeaux_1860_1862.sql"
+    $PSQL -1 -v appliquer=1 -v etape=102 -f "$ICI/seine_idf.sql"
 
     etape "104 — les cantons de banlieue de la Seine prolongés de 1955 à 1967 (hypothèse)"
-    $PSQL -1 -v appliquer=1 -f "$ICI/104_seine_cantons_1955_1967.sql"
+    $PSQL -1 -v appliquer=1 -v etape=104 -f "$ICI/seine_idf.sql"
 
     # --- l'Yonne avant 1870 -------------------------------------------------
     # Ajoutés le 4 octobre 2026. `64` dépose la composition cantonale des
@@ -629,10 +629,10 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # atome — d'où sa place après `82`. Son § 8 lit `84`, qui passe plus bas :
     # sur une base reconstruite il s'abstient, et le dit.
     etape "64 — les découpages 1815-1870 de Gaudillère (c15_composition)"
-    $PSQL -f "$ICI/64_composition_1815_stage.sql"
+    $PSQL -v etape=64 -f "$ICI/avant_1945.sql"
 
     etape "105 — l'Yonne, 1815-1870 : cantons et circonscriptions"
-    $PSQL -1 -v appliquer=1 -f "$ICI/105_yonne_1815_1870.sql"
+    $PSQL -1 -v appliquer=1 -v etape=105 -f "$ICI/avant_1945.sql"
 
     # Ajouté le 4 octobre 2026. `106` est `105` généralisé : les
     # circonscriptions 1815-1870 de `c15_composition`, un département par
@@ -643,14 +643,17 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # absorbe l'Enclave des Papes (+127 km² à Vinsobres, par comblement).
     # Journal par département dans build/p106_NN.log.
     # Seconde série de photos (4 octobre 2026) : 01-11, 13-20, 64-73, 83.
-    for d in 01 02 03 04 05 06 07 08 09 10 11 13 14 15 16 17 18 19 20 \
+    # Le 12 (Aveyron), dans `c15_composition` et en base de travail, manquait
+    # à la liste : `168` (Sébrazac) ne trouvait pas ses circonscriptions et la
+    # chaîne s'arrêtait là. Ajouté le 19 décembre 2026.
+    for d in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 \
              21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 \
              41 42 43 44 45 46 47 48 49 50 51 52 53 55 56 58 59 60 61 62 63 \
              64 65 66 67 68 69 70 71 72 73 83 \
              99 74 76 77 78 79 80 81 82 84 85 86 87 88; do
         etape "106 — circonscriptions 1815-1870, département $d"
         $PSQL -P pager=off -1 -v appliquer=1 -v dep="$d" \
-              -f "$ICI/106_circo_1815_1870.sql" > "$RACINE/build/p106_$d.log" 2>&1 \
+              -v etape=106 -f "$ICI/avant_1945.sql" > "$RACINE/build/p106_$d.log" 2>&1 \
             || { echo "  106 refusé sur $d — voir build/p106_$d.log" >&2; exit 1; }
     done
 
@@ -660,7 +663,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # entière en un appel ; mêmes prérequis que `106`. Exclut 75, 89, 57.
     etape "107 — cantons 1815-1870, France entière"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/107_cantons_1815_1870.sql" > "$RACINE/build/p107.log" 2>&1 \
+          -v etape=107 -f "$ICI/avant_1945.sql" > "$RACINE/build/p107.log" 2>&1 \
         || { echo "  107 refusé — voir build/p107.log" >&2; exit 1; }
 
     # Ajouté le 10 octobre 2026. `108` inscrit ce que la découpe d'Aurillac, de
@@ -671,7 +674,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # villes sur les appartenances de leurs fractions).
     etape "108 — Aurillac, Falaise, Saint-Flour : cantons corrigés par la découpe"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/108_villes_aurillac_falaise_saintflour.sql" > "$RACINE/build/p108.log" 2>&1 \
+          -v etape=108 -f "$ICI/villes.sql" > "$RACINE/build/p108.log" 2>&1 \
         || { echo "  108 refusé — voir build/p108.log" >&2; exit 1; }
 
     # Ajouté le 10 octobre 2026. `109` inscrit l'entrée n° 77 de
@@ -680,7 +683,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # de 1982. Même place que `108` : après `107`, avant `98`.
     etape "109 — Angoulême : deux fractions de 1941 à 1982"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/109_ville_angouleme.sql" > "$RACINE/build/p109.log" 2>&1 \
+          -v etape=109 -f "$ICI/villes.sql" > "$RACINE/build/p109.log" 2>&1 \
         || { echo "  109 refusé — voir build/p109.log" >&2; exit 1; }
 
     # Ajouté le 11 octobre 2026. `112` inscrit un premier lot de 25 entrées de
@@ -689,7 +692,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # décret. Ne crée ni unité ni atome. Même place que `108` et `109`.
     etape "112 — villes : la date du décret à la place de celle du COG"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/112_villes_date_du_decret.sql" > "$RACINE/build/p112.log" 2>&1 \
+          -v etape=112 -f "$ICI/villes.sql" > "$RACINE/build/p112.log" 2>&1 \
         || { echo "  112 refusé — voir build/p112.log" >&2; exit 1; }
 
     # Ajouté le 13 octobre 2026. `114` inscrit le deuxième lot (38 entrées) :
@@ -698,7 +701,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # Après `112` (Lamécourt, Sedan-Est), avant `98`.
     etape "114 — villes : deuxième lot de a_inscrire_en_base.md"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/114_villes_lot_2.sql" > "$RACINE/build/p114.log" 2>&1 \
+          -v etape=114 -f "$ICI/villes.sql" > "$RACINE/build/p114.log" 2>&1 \
         || { echo "  114 refusé — voir build/p114.log" >&2; exit 1; }
 
     # Ajouté le 13 octobre 2026. `115` inscrit les régimes de 1973 que l'on
@@ -706,7 +709,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # Sarcelles, Montluçon-Nord, Caen-Nord) sous l'unité du régime suivant.
     etape "115 — villes : les régimes portés par l'unité suivante"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/115_villes_nomenclature.sql" > "$RACINE/build/p115.log" 2>&1 \
+          -v etape=115 -f "$ICI/villes.sql" > "$RACINE/build/p115.log" 2>&1 \
         || { echo "  115 refusé — voir build/p115.log" >&2; exit 1; }
 
     # Ajouté le 13 octobre 2026. `116` couvre le trou de 1941 pour les
@@ -714,7 +717,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # régime connue), et Moulins de 1941 à 1985.
     etape "116 — villes : les fractions de 1941 à la reprise de leur régime"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/116_villes_couverture_1941.sql" > "$RACINE/build/p116.log" 2>&1 \
+          -v etape=116 -f "$ICI/villes.sql" > "$RACINE/build/p116.log" 2>&1 \
         || { echo "  116 refusé — voir build/p116.log" >&2; exit 1; }
 
     # Ajouté le 13 octobre 2026. `117` crée ce que 114 à 116 ne pouvaient pas :
@@ -723,7 +726,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # l'atome de Laleu à celui de La Rochelle.
     etape "117 — créations : Caen-V, Rochefort, Bourg-Couronne ; La Rochelle"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/117_creations_caen_rochefort_bourg_larochelle.sql" > "$RACINE/build/p117.log" 2>&1 \
+          -v etape=117 -f "$ICI/villes.sql" > "$RACINE/build/p117.log" 2>&1 \
         || { echo "  117 refusé — voir build/p117.log" >&2; exit 1; }
 
     # Ajouté le 23 octobre 2026. `124` inscrit le quatrième lot (entrées 111 à
@@ -733,7 +736,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `117`, avant `98`.
     etape "124 — villes : quatrième lot de a_inscrire_en_base.md"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/124_villes_lot_3.sql" > "$RACINE/build/p124.log" 2>&1 \
+          -v etape=124 -f "$ICI/villes.sql" > "$RACINE/build/p124.log" 2>&1 \
         || { echo "  124 refusé — voir build/p124.log" >&2; exit 1; }
 
     # Ajouté le 8 décembre 2026. `175` : Villejuif, Fontenay-sous-Bois et
@@ -743,7 +746,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # Ne dépend pas de `144` (1985-1994).
     etape "175 — Val-de-Marne 1976-1985 : Villejuif, Fontenay, Vincennes"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/175_val_de_marne_1976_1985.sql" > "$RACINE/build/p175.log" 2>&1 \
+          -v etape=175 -f "$ICI/villes.sql" > "$RACINE/build/p175.log" 2>&1 \
         || { echo "  175 refusé — voir build/p175.log" >&2; exit 1; }
 
     # Ajouté le 9 décembre 2026. `181` : les unités et fractions dont `179` et
@@ -752,7 +755,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # référencent. `179` et `180` eux-mêmes passent en fin de chaîne.
     etape "181 — unités et fractions de 179-180"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/181_creations_avant_98.sql" > "$RACINE/build/p181.log" 2>&1 \
+          -v etape=181 -f "$ICI/villes.sql" > "$RACINE/build/p181.log" 2>&1 \
         || { echo "  181 refusé — voir build/p181.log" >&2; exit 1; }
 
     # Ajouté le 12 décembre 2026. `189`, premier passage : les huit fractions
@@ -761,7 +764,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # Les rattachements attendent `113` (second passage, en fin de chaîne).
     etape "189 — Marseille 1958-1986 : fractions et unités (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/189_marseille_circo_1958_1986.sql" > "$RACINE/build/p189a.log" 2>&1 \
+          -v etape=189 -f "$ICI/marseille.sql" > "$RACINE/build/p189a.log" 2>&1 \
         || { echo "  189 refusé — voir build/p189a.log" >&2; exit 1; }
 
     # Ajouté le 12 décembre 2026. `190` : les huit fractions de circonscription
@@ -771,7 +774,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `13-0k@1986` viennent de `28`.
     etape "190 — Marseille 1986-2012 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/190_marseille_circo_1986_2012.sql" > "$RACINE/build/p190.log" 2>&1 \
+          -v etape=190 -f "$ICI/marseille.sql" > "$RACINE/build/p190.log" 2>&1 \
         || { echo "  190 refusé — voir build/p190.log" >&2; exit 1; }
 
     # Ajouté le 12 décembre 2026. `191` : les sept fractions de circonscription
@@ -781,7 +784,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `13-0k@2009` viennent de `27`.
     etape "191 — Marseille 2012 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/191_marseille_circo_2012.sql" > "$RACINE/build/p191.log" 2>&1 \
+          -v etape=191 -f "$ICI/marseille.sql" > "$RACINE/build/p191.log" 2>&1 \
         || { echo "  191 refusé — voir build/p191.log" >&2; exit 1; }
 
     # Ajouté le 13 décembre 2026. `193` : les deux fractions de circonscription
@@ -792,7 +795,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # référencent. Un seul passage : les unités `13-1k@2009` viennent de `27`.
     etape "193 — Aix-en-Provence 2012 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/193_aix_circo_2012.sql" > "$RACINE/build/p193.log" 2>&1 \
+          -v etape=193 -f "$ICI/marseille.sql" > "$RACINE/build/p193.log" 2>&1 \
         || { echo "  193 refusé — voir build/p193.log" >&2; exit 1; }
 
     # Ajouté le 15 décembre 2026. `199` : les quatre circonscriptions de
@@ -803,7 +806,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # viennent de la construction de base.
     etape "199 — Marseille 1876-1885 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/199_marseille_circo_1876_1885.sql" > "$RACINE/build/p199.log" 2>&1 \
+          -v etape=199 -f "$ICI/marseille.sql" > "$RACINE/build/p199.log" 2>&1 \
         || { echo "  199 refusé — voir build/p199.log" >&2; exit 1; }
 
     # Ajouté le 15 décembre 2026. `200` : les cinq circonscriptions de
@@ -812,7 +815,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # retrait du rattachement de Marseille entière à U1380@1889. AVANT `98`.
     etape "200 — Marseille 1889-1902 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/200_marseille_circo_1889_1902.sql" > "$RACINE/build/p200.log" 2>&1 \
+          -v etape=200 -f "$ICI/marseille.sql" > "$RACINE/build/p200.log" 2>&1 \
         || { echo "  200 refusé — voir build/p200.log" >&2; exit 1; }
 
     # Ajouté le 15 décembre 2026. `201` : les six circonscriptions de
@@ -821,7 +824,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # rattachement de Marseille entière à U1380@1902. AVANT `98`.
     etape "201 — Marseille 1902-1919 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/201_marseille_circo_1902_1919.sql" > "$RACINE/build/p201.log" 2>&1 \
+          -v etape=201 -f "$ICI/marseille.sql" > "$RACINE/build/p201.log" 2>&1 \
         || { echo "  201 refusé — voir build/p201.log" >&2; exit 1; }
 
     # Ajouté le 16 décembre 2026. `202` : les huit circonscriptions de
@@ -830,7 +833,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # rattachement de Marseille entière à U1380@1928. AVANT `98`.
     etape "202 — Marseille 1928-1940 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/202_marseille_circo_1928_1940.sql" > "$RACINE/build/p202.log" 2>&1 \
+          -v etape=202 -f "$ICI/marseille.sql" > "$RACINE/build/p202.log" 2>&1 \
         || { echo "  202 refusé — voir build/p202.log" >&2; exit 1; }
 
     # Ajouté le 17 décembre 2026. `203` : les deux circonscriptions de Lyon de
@@ -841,7 +844,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # référencent.
     etape "203 — Lyon 1852-1863 : fractions et rattachements (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/203_lyon_circo_1852_1863.sql" > "$RACINE/build/p203.log" 2>&1 \
+          -v etape=203 -f "$ICI/lyon.sql" > "$RACINE/build/p203.log" 2>&1 \
         || { echo "  203 refusé — voir build/p203.log" >&2; exit 1; }
 
     # Ajouté le 17 décembre 2026. `204` : Lyon de 1815 à 1973 (a_inscrire
@@ -856,25 +859,19 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `circo/` (lyon_annexees_1790_1852.csv, lyon_croix_rousse_1801.csv).
     etape "204 — Lyon 1815-1973 : annexées, cantons, circos 1831 (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/204_lyon_cantons_1815_1973.sql" > "$RACINE/build/p204.log" 2>&1 \
+          -v etape=204 -f "$ICI/lyon.sql" > "$RACINE/build/p204.log" 2>&1 \
         || { echo "  204 refusé — voir build/p204.log" >&2; exit 1; }
 
-    # Ajouté le 17 décembre 2026. `205` : les treize fractions cantonales de Lyon
-    # prolongées du 1973-09-23 au 1999-01-01 (la carte de 1964 vaut jusqu'à la
-    # décision du Conseil d'État du 6 janvier 1999), leurs circos de 1973
-    # jusqu'au 1986-11-24. APRÈS `204` (Lyon-1, 5, 10 et Lyon-13).
-    etape "205 — Lyon 1973-1999 : treize cantons, circos 1973-1986"
-    $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/205_lyon_cantons_1973_1999.sql" > "$RACINE/build/p205.log" 2>&1 \
-        || { echo "  205 refusé — voir build/p205.log" >&2; exit 1; }
+    # `205` (Lyon 1973-1999) : déplacé en fin de chaîne le 19 décembre 2026,
+    # après `161` et le second passage de `204`. Voir plus bas.
 
     # Ajouté le 17 décembre 2026. `206` : Lyon, circonscriptions 1986-2012 par
     # quatre fractions de la commune (`20464#86-1` à `#86-4`, modèle de `190`),
     # les rattachements des arrondissements entiers retirés sur la période.
-    # APRÈS `205`, AVANT `98` (les ancres des fractions sont dans le CSV).
+    # AVANT `98` (les ancres des fractions sont dans le CSV).
     etape "206 — Lyon : circonscriptions 1986-2012 (fractions 20464#86-k)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/206_lyon_circo_1986_2012.sql" > "$RACINE/build/p206.log" 2>&1 \
+          -v etape=206 -f "$ICI/lyon.sql" > "$RACINE/build/p206.log" 2>&1 \
         || { echo "  206 refusé — voir build/p206.log" >&2; exit 1; }
 
     # Ajouté le 18 décembre 2026. `207` : Lyon, circonscriptions 1863-1869 et
@@ -882,7 +879,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # changent d'unité, `69-02@1869` est créée. APRÈS `204`.
     etape "207 — Lyon : circonscriptions 1863-1870"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/207_lyon_circo_1863_1870.sql" > "$RACINE/build/p207.log" 2>&1 \
+          -v etape=207 -f "$ICI/lyon.sql" > "$RACINE/build/p207.log" 2>&1 \
         || { echo "  207 refusé — voir build/p207.log" >&2; exit 1; }
 
     # Ajouté le 19 décembre 2026. `208` : « Paris 1e à 3e circonscription
@@ -890,7 +887,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # série départementale. Noms seulement. APRÈS `55` et `88`.
     etape "208 — Seine 1945-1958 : circonscriptions 1 à 3 renommées"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/208_seine_circo_1945_1958_noms.sql" > "$RACINE/build/p208.log" 2>&1 \
+          -v etape=208 -f "$ICI/seine_idf.sql" > "$RACINE/build/p208.log" 2>&1 \
         || { echo "  208 refusé — voir build/p208.log" >&2; exit 1; }
 
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
@@ -900,7 +897,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # ancres référencent les fractions.
     etape "194 — Marseille 1973-1982 : vingt cantons et Allauch (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/194_marseille_cantons_1973.sql" > "$RACINE/build/p194.log" 2>&1 \
+          -v etape=194 -f "$ICI/marseille.sql" > "$RACINE/build/p194.log" 2>&1 \
         || { echo "  194 refusé — voir build/p194.log" >&2; exit 1; }
 
     # Ajouté le 13 décembre 2026. `195` : les vingt-deux cantons de Marseille
@@ -910,7 +907,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # qu'en 2004. APRÈS `194`, AVANT `98`.
     etape "195 — Marseille 1982-2004 : vingt-deux cantons (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/195_marseille_cantons_1982.sql" > "$RACINE/build/p195.log" 2>&1 \
+          -v etape=195 -f "$ICI/marseille.sql" > "$RACINE/build/p195.log" 2>&1 \
         || { echo "  195 refusé — voir build/p195.log" >&2; exit 1; }
 
     # Ajouté le 13 décembre 2026. `196` : les vingt-cinq cantons de Marseille
@@ -919,7 +916,7 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
     # `1399` retiré de la période (gardé dans la trace). APRÈS `195`, AVANT `98`.
     etape "196 — Marseille 2004-2013 : vingt-cinq cantons (avant 98)"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/196_marseille_cantons_2004.sql" > "$RACINE/build/p196.log" 2>&1 \
+          -v etape=196 -f "$ICI/marseille.sql" > "$RACINE/build/p196.log" 2>&1 \
         || { echo "  196 refusé — voir build/p196.log" >&2; exit 1; }
 
     # --- les villes multicantonales -----------------------------------------
@@ -942,13 +939,13 @@ PY
 
         # `101` AVANT `98` : il pose les fractions de quartier de Paris, que
         # les ancres de `98` référencent (3 octobre 2026).
-        if [ -f "$ICI/101_paris_fractions_quartier.sql" ]; then
+        if [ -f "$ICI/paris.sql" ]; then
             etape "101 — Paris : les fractions de quartier (prérequis de 98)"
-            $PSQL -1 -v appliquer=1 -f "$ICI/101_paris_fractions_quartier.sql"
+            $PSQL -1 -v appliquer=1 -v etape=101 -f "$ICI/paris.sql"
         fi
 
         etape "98 — les villes multicantonales, découpées par leurs lignes"
-        $PSQL -1 -v appliquer=1 -f "$ICI/98_coupe_ville.sql"
+        $PSQL -1 -v appliquer=1 -v etape=98 -f "$ICI/villes.sql"
     else
         echo "  iris_ville NON rechargée : $IRIS_JSON absent."
         echo "  python3 cartes/recupere_iris.py --charger  (retélécharge)"
@@ -959,14 +956,14 @@ PY
     # Il est ici parce que `cartes/export_web.py --partition` les appelle, et
     # qu'un DROP SCHEMA les emporte comme le reste.
     etape "84 — la trame de partition (fonctions ; ne modifie aucune donnée)"
-    $PSQL -f "$ICI/84_carte_partition.sql"
+    $PSQL -v etape=84 -f "$ICI/anr.sql"
 
     # `99` REMPLACE `carte_partition_atome` et `carte_partition` de `84` par des
     # versions qui découpent les villes à lignes (98). Il doit suivre `84` :
     # `84` rejoué seul remet ses fonctions et la carte redevient hachurée.
-    if [ -f "$ICI/99_partition_coupes.sql" ]; then
+    if [ -f "$ICI/anr.sql" ]; then
         etape "99 — les villes découpées entrent dans la partition (fonctions)"
-        $PSQL -1 -f "$ICI/99_partition_coupes.sql"
+        $PSQL -1 -v etape=99 -f "$ICI/anr.sql"
     fi
 
     # Ajouté le 6 décembre 2026. `170` : les polygones des variantes ANR que
@@ -975,11 +972,11 @@ PY
     etape "170 — variantes ANR écartées (témoins de la succession de 84)"
     L=$($PSQL -Atc "SELECT string_agg(quote_literal(poly_id), ',')
                       FROM histgis.anr_variante WHERE verdict LIKE 'ecarte%'")
-    ogr2ogr -f PostgreSQL PG:"dbname=histgis" "$ANR_GPKG" geometries_only_processed \
+    ogr2ogr -f PostgreSQL "PG:$PG_DSN" "$ANR_GPKG" geometries_only_processed \
         -nln histgis.anr_variante_brut -nlt MULTIPOLYGON \
         -lco GEOMETRY_NAME=geom -lco FID=gid -a_srs EPSG:2154 -overwrite \
         -where "Poly_ID IN ($L)"
-    $PSQL -1 -f "$ICI/170_anr_variantes_ecartees.sql" > "$RACINE/build/p170.log" 2>&1 \
+    $PSQL -1 -v etape=170 -f "$ICI/anr.sql" > "$RACINE/build/p170.log" 2>&1 \
         || { echo "  170 refusé — voir build/p170.log" >&2; exit 1; }
 
     # `118` et `119` ICI, après `84` et `99`, et non dans le bloc de la Seine :
@@ -993,7 +990,7 @@ PY
     # crée. Joué plus haut, il en posait 305 au lieu de 329 (rebuild du
     # 19 octobre 2026) ; le 3 octobre il avait été joué à la main après lui.
     etape "103 — les cantons de Paris 1941-1998, par les deux bouts"
-    $PSQL -1 -v appliquer=1 -f "$ICI/103_paris_cantons_1941_1998.sql"
+    $PSQL -1 -v appliquer=1 -v etape=103 -f "$ICI/paris.sql"
 
     # Ajouté le 18 octobre 2026. `118` prolonge `102` jusqu'aux décrets
     # d'annexion des bois : Boulogne le 3 avril 1925, Neuilly et les sept
@@ -1002,7 +999,7 @@ PY
     # (`-v defaire=1`) avant tout rejeu isolé de `102`.
     etape "118 — les bois de Boulogne et de Vincennes hors de Paris jusqu'en 1925-1929"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/118_paris_bois_1925_1929.sql" > "$RACINE/build/p118.log" 2>&1 \
+          -v etape=118 -f "$ICI/paris.sql" > "$RACINE/build/p118.log" 2>&1 \
         || { echo "  118 refusé — voir build/p118.log" >&2; exit 1; }
 
     # Ajouté le 18 octobre 2026. `119` étend la règle de `103` à 1876-1940 :
@@ -1015,7 +1012,7 @@ PY
     # tout rejeu isolé de `103`.
     etape "119 — les cantons de Paris 1876-1940 portés par les quartiers"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/119_paris_cantons_1870_1940.sql" > "$RACINE/build/p119.log" 2>&1 \
+          -v etape=119 -f "$ICI/paris.sql" > "$RACINE/build/p119.log" 2>&1 \
         || { echo "  119 refusé — voir build/p119.log" >&2; exit 1; }
 
 else
@@ -1059,12 +1056,12 @@ fi
 # dépend de qui », § 3.
 etape "110 — les JO lus et leurs tables, posés dans les trous (règle C)"
 $PSQL -P pager=off -v poser=on \
-      -f "$ICI/110_pose_lecture_jo.sql" > "$RACINE/build/p110.log" 2>&1 \
+      -v etape=110 -f "$ICI/trous_reports.sql" > "$RACINE/build/p110.log" 2>&1 \
     || { echo "  110 refusé — voir build/p110.log" >&2; exit 1; }
 
 etape "111 — les périodes que ces transferts démentent, corrigées"
 $PSQL -P pager=off -v poser=on \
-      -f "$ICI/111_corrige_transferts.sql" > "$RACINE/build/p111.log" 2>&1 \
+      -v etape=111 -f "$ICI/trous_reports.sql" > "$RACINE/build/p111.log" 2>&1 \
     || { echo "  111 refusé — voir build/p111.log" >&2; exit 1; }
 
 # Ajouté le 19 octobre 2026. `120` comble les trous que `93`, `95` et `97` ne
@@ -1076,7 +1073,7 @@ $PSQL -P pager=off -v poser=on \
 # cantons de 1958. Depuis la racine : ses \copy lisent `cantons/`.
 etape "120 — trous par-delà 1968, et chaînage par l'acte"
 ( cd "$RACINE" && $PSQL -P pager=off -v poser=on -v chainage_large=on \
-      -f "$ICI/120_trous_par_dela_1968.sql" > "$RACINE/build/p120.log" 2>&1 ) \
+      -v etape=120 -f "$ICI/trous_reports.sql" > "$RACINE/build/p120.log" 2>&1 ) \
     || { echo "  120 refusé — voir build/p120.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `127` rend à la Seine-et-Oise ses cantons de 1955
@@ -1088,7 +1085,7 @@ etape "120 — trous par-delà 1968, et chaînage par l'acte"
 # par leurs cantons du département. Depuis la racine : son \copy lit `cantons/`.
 etape "127 — Seine-et-Oise : cantons 1955-1967"
 ( cd "$RACINE" && $PSQL -P pager=off -v poser=on \
-      -f "$ICI/127_seine_et_oise_1955_1967.sql" > "$RACINE/build/p127.log" 2>&1 ) \
+      -v etape=127 -f "$ICI/seine_idf.sql" > "$RACINE/build/p127.log" 2>&1 ) \
     || { echo "  127 refusé — voir build/p127.log" >&2; exit 1; }
 
 # Ajouté le 13 octobre 2026. `113` pose les circonscriptions de 1958-1986 des
@@ -1100,7 +1097,7 @@ etape "127 — Seine-et-Oise : cantons 1955-1967"
 # refuse, recette 1 bis, si l'un d'eux a disparu ou changé de nom).
 etape "113 — circonscriptions 1958-1986 (cartes de Gaudillère)"
 ( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/113_circo_1958.sql" > "$RACINE/build/p113.log" 2>&1 ) \
+      -v etape=113 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p113.log" 2>&1 ) \
     || { echo "  113 refusé — voir build/p113.log" >&2; exit 1; }
 
 # Ajouté le 21 octobre 2026. `121` corrige à la main l'Ain : la cession au
@@ -1108,7 +1105,7 @@ etape "113 — circonscriptions 1958-1986 (cartes de Gaudillère)"
 # 1973-1998. Il retire des périodes de `59` et de `113` : il passe après tout.
 etape "121 — Ain : cessions au Rhône et trous 1955-1998"
 ( cd "$RACINE" && $PSQL -P pager=off -v poser=on \
-      -f "$ICI/121_ain_cessions_trous.sql" > "$RACINE/build/p121.log" 2>&1 ) \
+      -v etape=121 -f "$ICI/trous_reports.sql" > "$RACINE/build/p121.log" 2>&1 ) \
     || { echo "  121 refusé — voir build/p121.log" >&2; exit 1; }
 
 # Ajouté le 21 octobre 2026. `122` pose le scrutin de liste départemental de
@@ -1118,7 +1115,7 @@ etape "121 — Ain : cessions au Rhône et trous 1955-1998"
 # lui. Rejouer `121` seul (défaire, poser) demande de rejouer `122` ensuite.
 etape "122 — circonscriptions 1945-1958 : scrutin de liste départemental"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/122_circo_1945_1958.sql" > "$RACINE/build/p122.log" 2>&1 \
+      -v etape=122 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p122.log" 2>&1 \
     || { echo "  122 refusé — voir build/p122.log" >&2; exit 1; }
 
 # Ajouté le 21 octobre 2026. `123` lit `circo/partition_ville.csv` : la
@@ -1128,7 +1125,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # passe APRÈS `113`, dont il lit les unités de 1958. Depuis la racine : \copy.
 etape "123 — villes partagées entre plusieurs circonscriptions"
 ( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/123_circo_villes_partagees.sql" > "$RACINE/build/p123.log" 2>&1 ) \
+      -v etape=123 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p123.log" 2>&1 ) \
     || { echo "  123 refusé — voir build/p123.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026 (nuit). `130` pose les cantons des communes ENTIÈRES
@@ -1137,7 +1134,7 @@ etape "123 — villes partagées entre plusieurs circonscriptions"
 # CANTONS : avant `125` et `128`, qui en lisent.
 etape "130 — cantons des communes entières des 92, 93, 94 (1968-1998)"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/130_cantons_petite_couronne_1968_1998.sql" > "$RACINE/build/p130.log" 2>&1 \
+      -v etape=130 -f "$ICI/seine_idf.sql" > "$RACINE/build/p130.log" 2>&1 \
     || { echo "  130 refusé — voir build/p130.log" >&2; exit 1; }
 
 # Ajouté le 25 octobre 2026. `131` (91, 95), `132` (noms des codes 7801-7839,
@@ -1146,15 +1143,15 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # cantons : avant `125` et `128`.
 etape "131 — cantons des communes entières de l'Essonne et du Val-d'Oise (1968-1998)"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/131_cantons_essonne_val_oise_1968_1998.sql" > "$RACINE/build/p131.log" 2>&1 \
+      -v etape=131 -f "$ICI/seine_idf.sql" > "$RACINE/build/p131.log" 2>&1 \
     || { echo "  131 refusé — voir build/p131.log" >&2; exit 1; }
 etape "132 — noms des cantons des Yvelines (codes repris de la Seine-et-Oise)"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/132_noms_cantons_yvelines.sql" > "$RACINE/build/p132.log" 2>&1 \
+      -v etape=132 -f "$ICI/seine_idf.sql" > "$RACINE/build/p132.log" 2>&1 \
     || { echo "  132 refusé — voir build/p132.log" >&2; exit 1; }
 etape "133 — cantons des communes entières des Yvelines (1968-1994)"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/133_cantons_yvelines_1968_1994.sql" > "$RACINE/build/p133.log" 2>&1 \
+      -v etape=133 -f "$ICI/seine_idf.sql" > "$RACINE/build/p133.log" 2>&1 \
     || { echo "  133 refusé — voir build/p133.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `125` pose les circonscriptions de la loi du
@@ -1164,7 +1161,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # après tout ce qui en pose, `49` compris.
 etape "125 — circonscriptions 1967-1986 des Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/125_circo_1967_petite_couronne.sql" > "$RACINE/build/p125.log" 2>&1 \
+      -v etape=125 -f "$ICI/seine_idf.sql" > "$RACINE/build/p125.log" 2>&1 \
     || { echo "  125 refusé — voir build/p125.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026 (nuit). `128` : la loi du 12 juillet 1966 dans les
@@ -1172,7 +1169,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # `127` pose. Après `127` et `125`.
 etape "128 — circonscriptions 1967-1986 des Yvelines, Essonne, Val-d'Oise"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/128_circo_1967_grande_couronne.sql" > "$RACINE/build/p128.log" 2>&1 \
+      -v etape=128 -f "$ICI/seine_idf.sql" > "$RACINE/build/p128.log" 2>&1 \
     || { echo "  128 refusé — voir build/p128.log" >&2; exit 1; }
 
 # Ajouté le 25 octobre 2026. `134` : les cantons d'Allos, Saint-Paul et Senez
@@ -1182,7 +1179,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # du 31 décembre 1967 tels que `110` les avait laissés.
 etape "134 — correctifs 04 (1973-1988), Vesseaux, bascule de 1967"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/134_correctifs_04_07_1967.sql" > "$RACINE/build/p134.log" 2>&1 \
+      -v etape=134 -f "$ICI/cantons.sql" > "$RACINE/build/p134.log" 2>&1 \
     || { echo "  134 refusé — voir build/p134.log" >&2; exit 1; }
 
 # Ajouté le 26 octobre 2026. `136` : Harly (02), Lettret (05), Torvilliers,
@@ -1191,7 +1188,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # jalon de 1968 et coupe deux lignes de `113` : après `134`, même nature.
 etape "136 — trous 02, 05, 10, 11 relus dans les JO"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/136_trous_aisne_alpes_aube_aude.sql" > "$RACINE/build/p136.log" 2>&1 \
+      -v etape=136 -f "$ICI/trous_reports.sql" > "$RACINE/build/p136.log" 2>&1 \
     || { echo "  136 refusé — voir build/p136.log" >&2; exit 1; }
 
 # Ajouté le 26 octobre 2026. `137` : les trous cantonaux que `120` laissait,
@@ -1201,7 +1198,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # départements, défaire `137` d'abord (son § 1 retire tout ce qu'il a posé).
 etape "137 — trous suivis acte par acte, circonscriptions 1945-1986"
 $PSQL -P pager=off -v poser=on \
-      -f "$ICI/137_trous_par_l_acte.sql" > "$RACINE/build/p137.log" 2>&1 \
+      -v etape=137 -f "$ICI/trous_reports.sql" > "$RACINE/build/p137.log" 2>&1 \
     || { echo "  137 refusé — voir build/p137.log" >&2; exit 1; }
 
 # Ajouté le 28 octobre 2026. `138` : les rattachements posés sur une commune
@@ -1209,7 +1206,7 @@ $PSQL -P pager=off -v poser=on \
 # (même numéro IGN dans `poly_id`) ; le reste dans build/fantomes_divergents.csv.
 etape "138 — rattachements après fusion ramenés sur le successeur ANR"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/138_fantomes_apres_fusion.sql" > "$RACINE/build/p138.log" 2>&1 \
+      -v etape=138 -f "$ICI/anr.sql" > "$RACINE/build/p138.log" 2>&1 \
     || { echo "  138 refusé — voir build/p138.log" >&2; exit 1; }
 
 # Ajouté le 31 octobre 2026. `139` : Toulon-sur-Allier et Yzeure à Moulins-Est
@@ -1218,7 +1215,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # de 1968 : après `136`-`138`, même nature.
 etape "139 — Toulon-sur-Allier et Yzeure, Moulins-Est 1941-1973"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/139_toulon_yzeure_moulins_est.sql" > "$RACINE/build/p139.log" 2>&1 \
+      -v etape=139 -f "$ICI/villes.sql" > "$RACINE/build/p139.log" 2>&1 \
     || { echo "  139 refusé — voir build/p139.log" >&2; exit 1; }
 
 # Ajouté le 1er novembre 2026. `140` : Blois de 1973 à 1992, quatre puis cinq
@@ -1228,7 +1225,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # (`carte_coupe_ville`) : qu'il passe après `98` ne change rien.
 etape "140 — Blois 1973-1992, cantons I à V"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/140_blois_1973_1992.sql" > "$RACINE/build/p140.log" 2>&1 \
+      -v etape=140 -f "$ICI/villes.sql" > "$RACINE/build/p140.log" 2>&1 \
     || { echo "  140 refusé — voir build/p140.log" >&2; exit 1; }
 
 # Ajouté le 1er novembre 2026. `141` : les circonscriptions que `137` § 8
@@ -1240,7 +1237,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # `141` d'abord.
 etape "141 — circonscriptions hors du département du canton"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/141_circo_hors_departement.sql" > "$RACINE/build/p141.log" 2>&1 \
+      -v etape=141 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p141.log" 2>&1 \
     || { echo "  141 refusé — voir build/p141.log" >&2; exit 1; }
 
 # Ajouté le 1er novembre 2026. `142` : la liste départementale de 1945-1958
@@ -1251,7 +1248,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # `137` seul : défaire `142` d'abord.
 etape "142 — liste de 1945 sur les cantons comblés après 122"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/142_liste_1945_apres_trous.sql" > "$RACINE/build/p142.log" 2>&1 \
+      -v etape=142 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p142.log" 2>&1 \
     || { echo "  142 refusé — voir build/p142.log" >&2; exit 1; }
 
 # Ajouté le 1er novembre 2026. `143` : la mère qui tient une couche quand ses
@@ -1262,7 +1259,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # ne touche pas les lignes.
 etape "143 — Menton, Tende : une commune sans l'une de ses deux couches"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/143_menton_tende.sql" > "$RACINE/build/p143.log" 2>&1 \
+      -v etape=143 -f "$ICI/communes.sql" > "$RACINE/build/p143.log" 2>&1 \
     || { echo "  143 refusé — voir build/p143.log" >&2; exit 1; }
 
 # Ajouté le 15 novembre 2026. `144` inscrit le cinquième lot de
@@ -1275,7 +1272,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # BASE » pour les lignes qui attendent `144` (Strasbourg 1973-1992…).
 etape "144 — villes : cinquième lot de a_inscrire_en_base.md"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/144_villes_lot_4.sql" > "$RACINE/build/p144.log" 2>&1 \
+      -v etape=144 -f "$ICI/villes.sql" > "$RACINE/build/p144.log" 2>&1 \
     || { echo "  144 refusé — voir build/p144.log" >&2; exit 1; }
 
 # Ajouté le 16 novembre 2026. `145` porte les petits correctifs sourcés tirés
@@ -1290,7 +1287,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # après eux.
 etape "145 — correctifs sourcés de RESTE_A_FAIRE.md"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/145_correctifs_reste_a_faire.sql" > "$RACINE/build/p145.log" 2>&1 \
+      -v etape=145 -f "$ICI/cantons.sql" > "$RACINE/build/p145.log" 2>&1 \
     || { echo "  145 refusé — voir build/p145.log" >&2; exit 1; }
 
 # Ajouté le 16 novembre 2026. `146` pose Toulon-Est et Toulon-Ouest dans leur
@@ -1300,7 +1297,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # `82` (13413, 20324). Après `137` et `145`.
 etape "146 — Toulon 1958 et doublons de 82"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/146_toulon_1958_doublons.sql" > "$RACINE/build/p146.log" 2>&1 \
+      -v etape=146 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p146.log" 2>&1 \
     || { echo "  146 refusé — voir build/p146.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `147` crée 39-01, 39-02, 70-01 et 70-02@1958 et
@@ -1309,7 +1306,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # et 530 ; accord d'Adrien du 29 novembre). Après `146`.
 etape "147 — Jura et Haute-Saône, circonscriptions 1958-1986"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/147_circo_1958_jura_haute_saone.sql" > "$RACINE/build/p147.log" 2>&1 \
+      -v etape=147 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p147.log" 2>&1 \
     || { echo "  147 refusé — voir build/p147.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `148` fait jouer le décret n° 82-128 (Nord) du
@@ -1318,7 +1315,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # C59-Villeneuve-d-Ascq, accord d'Adrien du 29 novembre). Après `147`.
 etape "148 — Nord, décret 82-128, 1982-1994"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/148_nord_1982_1994.sql" > "$RACINE/build/p148.log" 2>&1 \
+      -v etape=148 -f "$ICI/cantons.sql" > "$RACINE/build/p148.log" 2>&1 \
     || { echo "  148 refusé — voir build/p148.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `149` confronte la couche 1958-1986 au tableau de
@@ -1326,14 +1323,14 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 46 cantons comblés, d'après circo/ordonnance_58_945_poses.csv. Après `148`.
 etape "149 — ordonnance 58-945, circonscriptions de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/149_ordonnance_58_945.sql" > "$RACINE/build/p149.log" 2>&1 \
+      -v etape=149 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p149.log" 2>&1 \
     || { echo "  149 refusé — voir build/p149.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `150` : Décines-Charpieu, Genas et Jons au canton
 # rhodanien de Meyzieu de 1968 à 1982 (loi 67-1205, décret 68-168). Après `149`.
 etape "150 — Meyzieu 1968-1982"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/150_meyzieu_1968.sql" > "$RACINE/build/p150.log" 2>&1 \
+      -v etape=150 -f "$ICI/cantons.sql" > "$RACINE/build/p150.log" 2>&1 \
     || { echo "  150 refusé — voir build/p150.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `151` crée les treize circonscriptions de
@@ -1341,7 +1338,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 02, 69-01 à 05, 85-04 ; accord d'Adrien du 29 novembre) et les peuple. Après `150`.
 etape "151 — circonscriptions de 1958 absentes"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/151_circo_1958_unites_absentes.sql" > "$RACINE/build/p151.log" 2>&1 \
+      -v etape=151 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p151.log" 2>&1 \
     || { echo "  151 refusé — voir build/p151.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `152` : Liévin, Aix-Noulette, Bully, Bouvigny,
@@ -1350,7 +1347,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # décret 62-5). Après `151`.
 etape "152 — Lens, Liévin, Houdain 1941-1968"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/152_lens_lievin_houdain_1941_1968.sql" > "$RACINE/build/p152.log" 2>&1 \
+      -v etape=152 -f "$ICI/villes.sql" > "$RACINE/build/p152.log" 2>&1 \
     || { echo "  152 refusé — voir build/p152.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `153` : les circonscriptions de 1958 du
@@ -1359,7 +1356,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 29 novembre). Après `152`.
 etape "153 — Pas-de-Calais, circonscriptions de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/153_pas_de_calais_circo_1958.sql" > "$RACINE/build/p153.log" 2>&1 \
+      -v etape=153 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p153.log" 2>&1 \
     || { echo "  153 refusé — voir build/p153.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `154` : les circonscriptions de 1958 de la
@@ -1368,7 +1365,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 29 novembre). Après `153`.
 etape "154 — Seine-Maritime, circonscriptions de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/154_seine_maritime_circo_1958.sql" > "$RACINE/build/p154.log" 2>&1 \
+      -v etape=154 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p154.log" 2>&1 \
     || { echo "  154 refusé — voir build/p154.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `155` : les circonscriptions de 1958 de la
@@ -1377,7 +1374,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # Après `154`.
 etape "155 — Moselle, circonscriptions de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/155_moselle_circo_1958.sql" > "$RACINE/build/p155.log" 2>&1 \
+      -v etape=155 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p155.log" 2>&1 \
     || { echo "  155 refusé — voir build/p155.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `156` : Loire-Atlantique, Haut-Rhin, Territoire de Belfort, Bouches-du-Rhône
@@ -1385,35 +1382,35 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 29 novembre) ; Mulhouse-Sud rural reclassé en 4e. Après `155`.
 etape "156 — Nantes, Mulhouse, Belfort, Marseille 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/156_circo_1958_nantes_mulhouse_belfort_marseille.sql" > "$RACINE/build/p156.log" 2>&1 \
+      -v etape=156 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p156.log" 2>&1 \
     || { echo "  156 refusé — voir build/p156.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `157` : communes laissées sans canton par la passe c54 (1955-1968) : canton sûr
 # (Belfort, Dole, Feytiat...) et circonscription de 1958 du canton de 1954. Après `156`.
 etape "157 — trous c54 1955-1968"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/157_trous_c54_1955_1968.sql" > "$RACINE/build/p157.log" 2>&1 \
+      -v etape=157 -f "$ICI/trous_reports.sql" > "$RACINE/build/p157.log" 2>&1 \
     || { echo "  157 refusé — voir build/p157.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `158` : Le Creusot, Montceau, Albi, Bastia, Vaugneray/Tassin, Saint-Vérand,
 # Brest, Aix-les-Bains, Annecy, Champforgeuil. Après `157`.
 etape "158 — derniers restes de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/158_circo_1958_restes.sql" > "$RACINE/build/p158.log" 2>&1 \
+      -v etape=158 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p158.log" 2>&1 \
     || { echo "  158 refusé — voir build/p158.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `159` : atomes à canton sans circonscription 1958-1986 : la circonscription
 # unique de leur commune dans le régime. Après `158`.
 etape "159 — comblement par commune"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/159_circo_comble_par_commune.sql" > "$RACINE/build/p159.log" 2>&1 \
+      -v etape=159 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p159.log" 2>&1 \
     || { echo "  159 refusé — voir build/p159.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `160` : fractions de ville d'avant 1973 : la circonscription unique de leur
 # canton de 1958. Après `159`.
 etape "160 — comblement par canton de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/160_circo_comble_par_canton_1958.sql" > "$RACINE/build/p160.log" 2>&1 \
+      -v etape=160 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p160.log" 2>&1 \
     || { echo "  160 refusé — voir build/p160.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `161` : l'Isère et le Rhône 1973-1986 (loi n° 72-522) et la Corse
@@ -1421,14 +1418,14 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 69-01 à 06@1973 et 2A-02@1978 (accord d'Adrien du 29 novembre). Après `160`.
 etape "161 — Isère, Rhône 1973 et Corse 1978"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/161_circo_isere_rhone_1973_corse_1978.sql" > "$RACINE/build/p161.log" 2>&1 \
+      -v etape=161 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p161.log" 2>&1 \
     || { echo "  161 refusé — voir build/p161.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `162` : six quartiers de Paris : canton du quartier entier retiré là
 # où ses fractions de 1958 le portent, Épinettes en V1958_1986#24. Après `161`.
 etape "162 — Paris, quartiers coupés de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/162_paris_quartiers_1958.sql" > "$RACINE/build/p162.log" 2>&1 \
+      -v etape=162 -f "$ICI/paris.sql" > "$RACINE/build/p162.log" 2>&1 \
     || { echo "  162 refusé — voir build/p162.log" >&2; exit 1; }
 
 # Ajouté le 29 novembre 2026. `163` : fractions de ville postérieures à 1958
@@ -1436,7 +1433,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 90 %). Lent (~4 min). Après `162`.
 etape "163 — fractions par recoupement avec 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/163_circo_fractions_par_recoupement.sql" > "$RACINE/build/p163.log" 2>&1 \
+      -v etape=163 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p163.log" 2>&1 \
     || { echo "  163 refusé — voir build/p163.log" >&2; exit 1; }
 
 # Ajouté le 30 novembre 2026. `164` : Grenoble-IV, V, VI retirés de la 5e de
@@ -1445,7 +1442,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # (décret du 24 août 1953). Après `163`.
 etape "164 — Grenoble 1973, Senneville-sur-Fécamp"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/164_grenoble_1973_senneville.sql" > "$RACINE/build/p164.log" 2>&1 \
+      -v etape=164 -f "$ICI/villes.sql" > "$RACINE/build/p164.log" 2>&1 \
     || { echo "  164 refusé — voir build/p164.log" >&2; exit 1; }
 
 # Ajouté le 1er décembre 2026. `165` : Montluçon entière avant la loi du
@@ -1453,7 +1450,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # circonscriptions). Après `164`.
 etape "165 — Montluçon avant 1858"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/165_montlucon_avant_1858.sql" > "$RACINE/build/p165.log" 2>&1 \
+      -v etape=165 -f "$ICI/avant_1945.sql" > "$RACINE/build/p165.log" 2>&1 \
     || { echo "  165 refusé — voir build/p165.log" >&2; exit 1; }
 
 # Ajouté le 1er décembre 2026. `166` : Charleville (1941-1968), Saint-Aignan
@@ -1462,7 +1459,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # Après `165`.
 etape "166 — trous des Ardennes"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/166_ardennes_trous_1941.sql" > "$RACINE/build/p166.log" 2>&1 \
+      -v etape=166 -f "$ICI/trous_reports.sql" > "$RACINE/build/p166.log" 2>&1 \
     || { echo "  166 refusé — voir build/p166.log" >&2; exit 1; }
 
 # Ajouté le 1er décembre 2026. `167` : Dunkerque et Sens sans leur atome
@@ -1470,7 +1467,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # Auxerre-Sud-Ouest dès 1973 (a_inscrire 267, 268, 270). Après `166`.
 etape "167 — villes, lot 5"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/167_villes_lot_5.sql" > "$RACINE/build/p167.log" 2>&1 \
+      -v etape=167 -f "$ICI/villes.sql" > "$RACINE/build/p167.log" 2>&1 \
     || { echo "  167 refusé — voir build/p167.log" >&2; exit 1; }
 
 # Ajouté le 6 décembre 2026. `168` : Sébrazac (1815-1870) et Sébazac
@@ -1479,11 +1476,11 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # Après `167`.
 etape "168 — Sébrazac et Sébazac avant 1870"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/168_aveyron_sebrazac_sebazac_avant_1870.sql" > "$RACINE/build/p168.log" 2>&1 \
+      -v etape=168 -f "$ICI/avant_1945.sql" > "$RACINE/build/p168.log" 2>&1 \
     || { echo "  168 refusé — voir build/p168.log" >&2; exit 1; }
 etape "169 — successeurs avant leur naissance ANR"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/169_successeurs_avant_naissance.sql" > "$RACINE/build/p169.log" 2>&1 \
+      -v etape=169 -f "$ICI/anr.sql" > "$RACINE/build/p169.log" 2>&1 \
     || { echo "  169 refusé — voir build/p169.log" >&2; exit 1; }
 
 # Ajouté le 7 décembre 2026. `171` : Bordeaux-VIII dès 1973, Moissac-I et II
@@ -1492,7 +1489,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # au 12 avril 1969 seulement (a_inscrire 271, 273, 274, 275). Après `169`.
 etape "171 — villes, lot 6"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/171_villes_lot_6.sql" > "$RACINE/build/p171.log" 2>&1 \
+      -v etape=171 -f "$ICI/villes.sql" > "$RACINE/build/p171.log" 2>&1 \
     || { echo "  171 refusé — voir build/p171.log" >&2; exit 1; }
 
 # Ajouté le 7 décembre 2026. `172` : le canton de Montceau-les-Mines dans la
@@ -1500,7 +1497,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # recopié sur les fractions de 1973. Après `171`.
 etape "172 — Montceau-les-Mines dans la 4e de 1958"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/172_montceau_circo_1958.sql" > "$RACINE/build/p172.log" 2>&1 \
+      -v etape=172 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p172.log" 2>&1 \
     || { echo "  172 refusé — voir build/p172.log" >&2; exit 1; }
 
 # Ajouté le 7 décembre 2026. `173` : l'atome entier d'une ville découpée retiré
@@ -1509,7 +1506,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # qui pose des fractions ou des ancres : il mesure ce qui est en base.
 etape "173 — doublons atome entier / fractions"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/173_doublons_atome_entier.sql" > "$RACINE/build/p173.log" 2>&1 \
+      -v etape=173 -f "$ICI/communes.sql" > "$RACINE/build/p173.log" 2>&1 \
     || { echo "  173 refusé — voir build/p173.log" >&2; exit 1; }
 
 # Ajouté le 7 décembre 2026. `174` : les fractions de communes rurales que `c68`
@@ -1517,7 +1514,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # commune entière est déjà rattachée. Après `173`.
 etape "174 — fausses fractions de c68"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/174_fausses_fractions_c68.sql" > "$RACINE/build/p174.log" 2>&1 \
+      -v etape=174 -f "$ICI/recensements.sql" > "$RACINE/build/p174.log" 2>&1 \
     || { echo "  174 refusé — voir build/p174.log" >&2; exit 1; }
 
 # Ajouté le 9 décembre 2026. `176` : les communes sans circonscription de 1986 à
@@ -1525,21 +1522,21 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # de la clé du ministère). Il mesure ce qui est en base : en fin de chaîne.
 etape "176 — circonscriptions 1986-2012 des cantons non partagés"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/176_circo_1986_trous.sql" > "$RACINE/build/p176.log" 2>&1 \
+      -v etape=176 -f "$ICI/circo_1986_2012.sql" > "$RACINE/build/p176.log" 2>&1 \
     || { echo "  176 refusé — voir build/p176.log" >&2; exit 1; }
 
 # Ajouté le 9 décembre 2026. `177` : six communes de Mézidon-Canon (14) sur
 # 1973-1985 et 1992-1998 (décrets 85-144 et 91-210) ; 1985-1992 laissé ouvert.
 etape "177 — Mézidon-Canon 1973-1998"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/177_mezidon_1973_1998.sql" > "$RACINE/build/p177.log" 2>&1 \
+      -v etape=177 -f "$ICI/cantons.sql" > "$RACINE/build/p177.log" 2>&1 \
     || { echo "  177 refusé — voir build/p177.log" >&2; exit 1; }
 
 # Ajouté le 9 décembre 2026. `178` : 11333 (55) et 13094 (52), fractions de `c68`
 # sans commune entière en 1968-1973, reportées sur la commune. Après `174`.
 etape "178 — deux fractions c68 sans commune entière"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/178_fractions_c68_seules.sql" > "$RACINE/build/p178.log" 2>&1 \
+      -v etape=178 -f "$ICI/recensements.sql" > "$RACINE/build/p178.log" 2>&1 \
     || { echo "  178 refusé — voir build/p178.log" >&2; exit 1; }
 
 # Ajouté le 9 décembre 2026. `179` : régimes de 1973 (1976 à Cergy) de Dreux,
@@ -1549,21 +1546,21 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # Leurs créations sont dans `181`, avant `98`.
 etape "179 — régimes de 1973 de huit villes"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/179_regimes_1973_unites.sql" > "$RACINE/build/p179.log" 2>&1 \
+      -v etape=179 -f "$ICI/villes.sql" > "$RACINE/build/p179.log" 2>&1 \
     || { echo "  179 refusé — voir build/p179.log" >&2; exit 1; }
 etape "180 — Saint-Maur 1968-1985"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/180_saint_maur_1968_1985.sql" > "$RACINE/build/p180.log" 2>&1 \
+      -v etape=180 -f "$ICI/villes.sql" > "$RACINE/build/p180.log" 2>&1 \
     || { echo "  180 refusé — voir build/p180.log" >&2; exit 1; }
 etape "182 — Argenteuil 1968-1985"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/182_argenteuil_1968_1985.sql" > "$RACINE/build/p182.log" 2>&1 \
+      -v etape=182 -f "$ICI/villes.sql" > "$RACINE/build/p182.log" 2>&1 \
     || { echo "  182 refusé — voir build/p182.log" >&2; exit 1; }
 # `183` : la circonscription (1958, 1967, 1986) des fractions et communes que
 # `179`, `180` et `182` rangent dans un canton. Après `182`.
 etape "183 — circonscriptions des fractions de 179-182"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/183_circo_fractions_179_182.sql" > "$RACINE/build/p183.log" 2>&1 \
+      -v etape=183 -f "$ICI/villes.sql" > "$RACINE/build/p183.log" 2>&1 \
     || { echo "  183 refusé — voir build/p183.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `184` : décret 73-762 (Aveyron), art. 3 et 4, que
@@ -1573,7 +1570,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # par `120` et `137`.
 etape "184 — Aveyron, décret du 2 août 1973, art. 3 et 4"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/184_aveyron_1973_articles_3_4.sql" > "$RACINE/build/p184.log" 2>&1 \
+      -v etape=184 -f "$ICI/cantons.sql" > "$RACINE/build/p184.log" 2>&1 \
     || { echo "  184 refusé — voir build/p184.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `185` : Coudoux (13118) reste dans Berre-l'Étang
@@ -1581,7 +1578,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # jusqu'en 1986 ; pose dans les trous laissés par `120` et `137`.
 etape "185 — Coudoux dans Berre-l'Étang, 1973-1992"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/185_coudoux_berre_1973_1992.sql" > "$RACINE/build/p185.log" 2>&1 \
+      -v etape=185 -f "$ICI/cantons.sql" > "$RACINE/build/p185.log" 2>&1 \
     || { echo "  185 refusé — voir build/p185.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `186` : circonscription des six cantons de
@@ -1589,7 +1586,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # reclasse dix rattachements posés par `106`, que le 13 ne rejoue plus.
 etape "186 — Marseille, circonscriptions 1831-1870"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/186_marseille_circo_1831_1870.sql" > "$RACINE/build/p186.log" 2>&1 \
+      -v etape=186 -f "$ICI/marseille.sql" > "$RACINE/build/p186.log" 2>&1 \
     || { echo "  186 refusé — voir build/p186.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `187` : Romegoux (17302) à Saint-Porchaire de
@@ -1598,7 +1595,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # (décret 82-26) de 1973 à 1985. Pose dans les trous laissés par `137`.
 etape "187 — Romegoux, Dompierre-sur-Mer, Périgny"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/187_romegoux_dompierre_perigny.sql" > "$RACINE/build/p187.log" 2>&1 \
+      -v etape=187 -f "$ICI/cantons.sql" > "$RACINE/build/p187.log" 2>&1 \
     || { echo "  187 refusé — voir build/p187.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `188` : Lagord et Puilboreau dans La Rochelle-II
@@ -1606,7 +1603,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # 1973 à 1982 (décret 73-655), au lieu de 1723, reconduit d'avant 1973.
 etape "188 — La Rochelle 1973-1982, cinq communes replacées"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/188_la_rochelle_1973_communes.sql" > "$RACINE/build/p188.log" 2>&1 \
+      -v etape=188 -f "$ICI/villes.sql" > "$RACINE/build/p188.log" 2>&1 \
     || { echo "  188 refusé — voir build/p188.log" >&2; exit 1; }
 
 # Ajouté le 12 décembre 2026. `189`, second passage : les huit rattachements
@@ -1615,7 +1612,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # (`cartes/coupes_ville_circo.csv`, chargé par `98`).
 etape "189 — Marseille 1958-1986 : rattachements"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/189_marseille_circo_1958_1986.sql" > "$RACINE/build/p189.log" 2>&1 \
+      -v etape=189 -f "$ICI/marseille.sql" > "$RACINE/build/p189.log" 2>&1 \
     || { echo "  189 refusé — voir build/p189.log" >&2; exit 1; }
 
 # Ajouté le 13 décembre 2026. `192` : le canton de Saujon dans le collège de
@@ -1623,7 +1620,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # reclasse quatorze rattachements posés par `106`, sans rejouer le 17.
 etape "192 — Saujon dans le collège de Marennes, 1815-1820"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/192_saujon_marennes_1815.sql" > "$RACINE/build/p192.log" 2>&1 \
+      -v etape=192 -f "$ICI/avant_1945.sql" > "$RACINE/build/p192.log" 2>&1 \
     || { echo "  192 refusé — voir build/p192.log" >&2; exit 1; }
 
 # Ajouté le 14 décembre 2026. `197` : l'étang de Berre dans `plan_eau`, que
@@ -1632,7 +1629,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # était donné d'un bloc à Berre-l'Étang.
 etape "197 — l'étang de Berre n'est le sol de personne"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/197_etang_de_berre.sql" > "$RACINE/build/p197.log" 2>&1 \
+      -v etape=197 -f "$ICI/cantons.sql" > "$RACINE/build/p197.log" 2>&1 \
     || { echo "  197 refusé — voir build/p197.log" >&2; exit 1; }
 
 # Ajouté le 14 décembre 2026. `198` : le canton de Saint-Pierre (d'Oléron)
@@ -1640,7 +1637,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # dans celle de La Rochelle ; reclasse quatre rattachements sur place.
 etape "198 — Saint-Pierre-d'Oléron dans la circonscription de Marennes, 1928-1940"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/198_saint_pierre_marennes_1928.sql" > "$RACINE/build/p198.log" 2>&1 \
+      -v etape=198 -f "$ICI/avant_1945.sql" > "$RACINE/build/p198.log" 2>&1 \
     || { echo "  198 refusé — voir build/p198.log" >&2; exit 1; }
 
 # Ajouté le 19 décembre 2026. `210` : Saint-Lucien (76601) dans le canton
@@ -1648,7 +1645,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # circonscriptions (L7601@1945, 76-10@1958). AVANT `209`.
 etape "210 — Saint-Lucien dans Argueil, 1955-1973"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/210_saint_lucien_1955_1973.sql" > "$RACINE/build/p210.log" 2>&1 \
+      -v etape=210 -f "$ICI/cantons.sql" > "$RACINE/build/p210.log" 2>&1 \
     || { echo "  210 refusé — voir build/p210.log" >&2; exit 1; }
 
 # Ajouté le 19 décembre 2026. `211` : 27 trous de canton 1941-1968 comblés
@@ -1657,7 +1654,7 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # canton d'arrivée ensuite, liste de 1945 et circonscription de 1958 du canton.
 etape "211 — transferts datés par les notes de 1954"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/211_notes_1954_transferts.sql" > "$RACINE/build/p211.log" 2>&1 \
+      -v etape=211 -f "$ICI/cantons.sql" > "$RACINE/build/p211.log" 2>&1 \
     || { echo "  211 refusé — voir build/p211.log" >&2; exit 1; }
 
 # Ajouté le 19 décembre 2026. `209` : la liste départementale de 1945-1958
@@ -1667,8 +1664,31 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # pose des cantons de 1945-1958 s'insère AVANT elle.
 etape "209 — liste de 1945 sur les cantons posés après 142"
 $PSQL -P pager=off -1 -v appliquer=1 \
-      -f "$ICI/209_liste_1945_fin_de_chaine.sql" > "$RACINE/build/p209.log" 2>&1 \
+      -v etape=209 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p209.log" 2>&1 \
     || { echo "  209 refusé — voir build/p209.log" >&2; exit 1; }
+
+# Ajouté le 19 décembre 2026. `204`, second passage : les rattachements de
+# circonscription de Lyon que le premier (avant `98`) a remis à plus tard,
+# leurs unités n'existant pas encore (`L6901@1945` de `209`, `69-0x@1958` de
+# `113`, `69-0x@1973` de `161`). Ne rend ni ne refait rien d'autre.
+etape "204 — Lyon : rattachements de circonscription remis (second passage)"
+( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 -v complet=1 \
+      -v etape=204 -f "$ICI/lyon.sql" > "$RACINE/build/p204b.log" 2>&1 ) \
+    || { echo "  204 (second passage) refusé — voir build/p204b.log" >&2; exit 1; }
+
+# Ajouté le 17 décembre 2026, déplacé ici le 19 décembre 2026. `205` : les
+# treize fractions cantonales de Lyon prolongées du 1973-09-23 au 1999-01-01 (la
+# carte de 1964 vaut jusqu'à la décision du Conseil d'État du 6 janvier 1999),
+# leurs circos de 1973 jusqu'au 1986-11-24. Il prolonge les treize rattachements
+# de circo 69-0k@1973 qui finissent au 1973-09-23 : neuf posés par `161`, quatre
+# par `161` ou par le second passage de `204`. Il passe donc APRÈS eux, comme
+# sur la base de travail ; avant `161`, celui-ci aurait trouvé les cantons de
+# 1973-1999 et posé ses circos jusqu'en 1986 de lui-même. Ne crée aucun atome :
+# rien ne le retient avant `98`.
+etape "205 — Lyon 1973-1999 : treize cantons, circos 1973-1986"
+( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=205 -f "$ICI/lyon.sql" > "$RACINE/build/p205.log" 2>&1 ) \
+    || { echo "  205 refusé — voir build/p205.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
@@ -1677,13 +1697,13 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; then
     etape "126 — circonscriptions d'outre-mer 1946-1986"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/126_outremer_circo_1946_1986.sql" > "$RACINE/build/p126.log" 2>&1 \
+          -v etape=126 -f "$ICI/outremer.sql" > "$RACINE/build/p126.log" 2>&1 \
         || { echo "  126 refusé — voir build/p126.log" >&2; exit 1; }
     # `129` : les villes d'outre-mer partagées entre cantons ou circonscriptions,
     # en unités réunies (« Saint-Denis (ville à plusieurs cantons…) »).
     etape "129 — villes partagées d'outre-mer"
     $PSQL -P pager=off -1 -v appliquer=1 \
-          -f "$ICI/129_outremer_villes_partagees.sql" > "$RACINE/build/p129.log" 2>&1 \
+          -v etape=129 -f "$ICI/outremer.sql" > "$RACINE/build/p129.log" 2>&1 \
         || { echo "  129 refusé — voir build/p129.log" >&2; exit 1; }
     # Ajouté le 25 octobre 2026. `135` : la Polynésie française et la
     # Nouvelle-Calédonie, atomes et circonscriptions 1945-2012. Il lit deux
@@ -1692,7 +1712,7 @@ if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; t
                       AND to_regclass('histgis.om_nc_src') IS NOT NULL" | grep -q t; then
         etape "135 — Polynésie française et Nouvelle-Calédonie"
         $PSQL -P pager=off -1 -v appliquer=1 \
-              -f "$ICI/135_pacifique.sql" > "$RACINE/build/p135.log" 2>&1 \
+              -v etape=135 -f "$ICI/outremer.sql" > "$RACINE/build/p135.log" 2>&1 \
             || { echo "  135 refusé — voir build/p135.log" >&2; exit 1; }
     else
         echo "  trames du Pacifique absentes — 135 sauté" \
@@ -1758,7 +1778,7 @@ défaire plutôt qu'expliquer. La commande est en fin de `46`.
 La recette PROPRE à la complétion du 6 septembre 2026 :
 
     psql -f sql/diag/diag_passages.sql
-    psql -f sql/85_conflit_38_79.sql      # instruit, n'écrit pas
+    psql -v etape=85 -f sql/trous_reports.sql      # instruit, n'écrit pas
 
 `diag_passages` doit désormais trouver une trace pour TOUTES les étapes, y
 compris `25`, `37` et `40` — les trois qui n'en avaient jamais eu, faute d'un

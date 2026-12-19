@@ -233,9 +233,13 @@ def charger(feats):
         import psycopg2
     except ImportError:
         sys.exit("psycopg2 absent : le GeoJSON est écrit, le chargement non.")
+    # La base suit PGDATABASE, comme psql et outils/base.py : écrit en dur,
+    # `histgis` recevait iris_ville même quand la chaîne reconstruisait une
+    # base d'essai.
+    base = os.environ.get("PGDATABASE", "histgis")
     dsn = [os.environ["HISTGIS_DSN"]] if os.environ.get("HISTGIS_DSN") else [
-        "dbname=histgis host=/var/run/postgresql", "dbname=histgis",
-        "dbname=histgis host=localhost"]
+        f"dbname={base} host=/var/run/postgresql", f"dbname={base}",
+        f"dbname={base} host=localhost"]
     cx = None
     for d in dsn:
         try:

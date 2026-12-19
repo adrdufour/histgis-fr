@@ -51,7 +51,7 @@ Notes de chantier, auprès de leur dossier :
 projet_carte/                              28 Go au 16 décembre 2026
 ├─ METHODE.md  ETAT.md  RESTE_A_FAIRE.md  JOURNAL.md   les documents qui font foi
 ├─ README.md  LISEZMOI.md  environment.yml  LICENSE
-├─ geom_correspondance.csv     lu par sql/02_load.sql, doit rester ici
+├─ geom_correspondance.csv     lu par sql/socle.sql § 02, doit rester ici
 ├─ communes_sans_rattachement.csv
 │
 ├─ sources/                  12 Go   DONNÉES REÇUES — jamais modifiées, hors git

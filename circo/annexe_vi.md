@@ -60,7 +60,7 @@ l'original** : Mas-Cabardès (Aude, 1985), Istres et Salon-de-Provence
 Loriol-sur-Drôme (Drôme), Muret (Haute-Garonne), Houdain (Pas-de-Calais,
 1958-1986).
 
-Testé par `sql/36_recette_annexe_vi.sql`.
+Testé par `sql/diag/36_recette_annexe_vi.sql`.
 
 **La liste ci-dessus était incomplète — corrigé le 20 août 2026.** Elle ne
 mentionnait aucun canton du Nord, alors que l'atlas en décrit dix. La
@@ -78,7 +78,7 @@ prenant un résumé partiel pour la source. **Une absence dans une transcription
 n'est pas une absence dans l'original.**
 
 Cette section lève 115 des 125 communes indéterminées de 1986
-(`circo/resoudre_1986_partage.py`, puis `sql/49_circo_1986_partage.sql`), et se
+(`circo/resoudre_1986_partage.py`, puis `sql/circo_1986_2012.sql § 49`), et se
 contrôle : pour chacun des 13 cantons, le ministère annonçait une PAIRE de
 circonscriptions sans dire laquelle ; l'atlas nomme les communes. **Zéro des
 118 lignes posées ne sort de la paire annoncée.**

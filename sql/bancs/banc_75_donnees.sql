@@ -31,7 +31,7 @@ DELETE FROM src WHERE insee IS NULL OR insee = '';
 -- 2. Un atome par commune citée, et `cm_atome` qui les nomme
 --
 -- Dans la vraie base, `cm_atome` est une UNION ALL de deux voies (directe et
--- par succession) posée par `20_commune_moderne.sql`. Ici, une table suffit :
+-- par succession) posée par `communes.sql § 20`. Ici, une table suffit :
 -- `72` ne lui demande que `code` et `atom_id`.
 -- ---------------------------------------------------------------------------
 INSERT INTO atom (atom_id, cassini, com_act)
@@ -115,7 +115,7 @@ UPDATE membership m
 UPDATE unit SET dep = '75'
  WHERE unit_id = (SELECT min(unit_id) FROM ct WHERE dep_acte = '01');
 
--- 4d. « place non libre » : ce que fait `38_decret_1982_ain.sql`, qui pose
+-- 4d. « place non libre » : ce que fait `cantons.sql § 38`, qui pose
 --     une ligne du 26 janvier 1982 au 1er janvier 1999 et occuperait donc la
 --     période que `75` veut écrire. On reproduit le cas sur dix communes
 --     tirées de la salve de 1982 — le § 6 de `75` doit les écarter et les

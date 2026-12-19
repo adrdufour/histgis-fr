@@ -446,7 +446,7 @@ et Borgo existaient bien avant 1940 ; ils ne « remontent » que parce que la
 Corse a été scindée en 1976. Bourg-la-Reine de même, parce que la Seine a été
 démembrée en 1964. Le canton n'a pas bougé — **le département a changé sous
 lui.** Marseille et Lyon s'y ajoutent, repliées en pseudo-cantons par
-`25_pseudo_canton.sql`.
+`cantons.sql § 25`.
 
 Rangées d'abord en `post_1986`, ces lignes affirmaient 120 créations tardives
 imaginaires. Elles ont maintenant leur statut et sortent des taux.
@@ -524,7 +524,7 @@ Onze départements sont écartés d'emblée, le test ne pouvant s'y appliquer :
 | 91, 92, 93, 94, 95 | créés en 1964 ; leurs cantons de 1940 sont ceux de la Seine ou de la Seine-et-Oise, comptés sous leur code moderne |
 | 78 | héritier partiel de la Seine-et-Oise démembrée |
 | 2A, 2B | Corse recodée 20 → 2A/2B en 1976 ; l'annexe classe tout sous 20 |
-| 13, 69 | Marseille et Lyon repliées en pseudo-cantons par `25_pseudo_canton.sql` |
+| 13, 69 | Marseille et Lyon repliées en pseudo-cantons par `cantons.sql § 25` |
 
 ### Ce que les 29 désaccords restants disent
 

@@ -68,9 +68,9 @@ END $$;
 -- ---------------------------------------------------------------------------
 -- 1. La géométrie de chaque canton, aux deux dates
 --
--- La géométrie ne vit PAS dans `atom` : `01_schema.sql` la renvoie
+-- La géométrie ne vit PAS dans `atom` : `socle.sql § 01` la renvoie
 -- explicitement à `atom_geom (atom_id, geom, source, partagee)`, peuplée par
--- `05_geom.sql`. Géométrie et attribution sont découplées — c'est le choix
+-- `socle.sql § 05`. Géométrie et attribution sont découplées — c'est le choix
 -- fondateur du modèle, et il se rappelle à qui écrit `a.geom`.
 --
 -- L'union des atomes rattachés au canton à la date. On EXCLUT la commune en

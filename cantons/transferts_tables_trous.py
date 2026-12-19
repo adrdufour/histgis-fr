@@ -19,7 +19,7 @@ déjà dans `transferts_tables_jo.csv` ou `transferts_complement.csv` (même
 commune, même année) sont écartées.
 
 Sortie : `cantons/transferts_tables_trous.csv`, au format de
-`transferts_complement.csv` — lu par `sql/137_trous_par_l_acte.sql`.
+`transferts_complement.csv` — lu par `sql/trous_reports.sql § 137`.
 
     python3 cantons/transferts_tables_trous.py     (depuis la racine)
 """

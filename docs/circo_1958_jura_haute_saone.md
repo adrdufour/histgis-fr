@@ -1,6 +1,6 @@
 # Circonscriptions de 1958-1986 : Jura et Haute-Saône, d'après Wikipédia
 
-*Relevé du 17 novembre 2026. Sert `sql/147_circo_1958_jura_haute_saone.sql`,
+*Relevé du 17 novembre 2026. Sert `sql/circo_1945_1986.sql § 147`,
 appliqué le 29 novembre 2026 ; il crée quatre unités, avec l'accord
 d'Adrien.*
 
@@ -100,7 +100,7 @@ dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`.
 ## Pour l'appliquer
 
 ```bash
-psql -d histgis -1 -v appliquer=1 -f sql/147_circo_1958_jura_haute_saone.sql
+psql -d histgis -1 -v appliquer=1 -v etape=147 -f sql/circo_1945_1986.sql
 ```
 
 Puis déclarer `147` dans `sql/rejouer_apres_rebuild.sh` (après `146`) et dans

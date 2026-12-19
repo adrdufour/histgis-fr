@@ -62,7 +62,7 @@ SEUIL_CREATION = 3
 #   75   la Seine, démembrée en 1964 en 75, 92, 93, 94 ;
 #   78O  la Seine-et-Oise, démembrée la même année en 78, 91, 95 ;
 #   13   Marseille et 69 Lyon, repliées en pseudo-cantons par
-#        `25_pseudo_canton.sql`.
+#        `cantons.sql § 25`.
 #
 # Sans ce tri, 78 des 80 « créations » sont des artefacts de cadre. C'est le
 # même piège que les 120 fausses créations tardives du registre cantonal et

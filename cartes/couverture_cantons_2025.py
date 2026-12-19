@@ -79,10 +79,10 @@ WITH ville AS (
     -- rattachement GEOFLA 2011 sans avoir jamais été coupées entre cantons.
     -- Le critère est le fractionnement, pas la cohabitation.
     --
-    -- Sont exclus les atomes synthétiques de `15_creation_arriere.sql`, qui
+    -- Sont exclus les atomes synthétiques de `socle.sql § 15`, qui
     -- portent aussi fraction = true mais un cassini préfixé 'N' : ce ne sont
     -- pas des villes, ce sont des communes recréées en arrière.
-    -- Deux origines, deux chantiers. `24_canton_moderne.sql` pose lui aussi
+    -- Deux origines, deux chantiers. `cantons.sql § 24` pose lui aussi
     -- des atomes-fraction, marqués `atom_geom.source = 'fraction_cog'` : ce
     -- sont les communes partagées entre cantons APRÈS 1943, données par le
     -- COG. Les compter avec les autres gonflait le total de 119 à 312 et

@@ -42,7 +42,7 @@ j'ai pris la coïncidence des comptes pour une identité des clés.*
 
 LE PONT : L'ATOME
 =================
-`sql/69_pont_seine_et_oise.sql` produit
+`sql/recensements.sql § 69` produit
 `cog1954/pont_departements_disparus.csv` — `code_1954 → atom_id → code_moderne`.
 L'atome ne change pas quand l'INSEE renumérote ; c'est la raison d'être du
 modèle, et la traduction ne suppose rien.
@@ -125,7 +125,7 @@ def pont():
     """{dep_1954 -> {code_1954 -> {codes modernes}}}, depuis `69`."""
     if not PONT.exists():
         sys.exit(f"{PONT} absent — jouer d'abord :\n"
-                 f"   psql -d histgis -f sql/69_pont_seine_et_oise.sql")
+                 f"   psql -d histgis -v etape=69 -f sql/recensements.sql")
     d = collections.defaultdict(lambda: collections.defaultdict(set))
     for r in csv.DictReader(PONT.open(encoding="utf-8")):
         d[r["dep_1954"]][r["code_1954"]].add(r["code_moderne"] or None)
@@ -175,7 +175,7 @@ def noms_du_vivier(vivier_1954):
             if r["code"].strip() in vivier_1954:
                 pose(r["code"].strip(), r["nom"])
     else:
-        print("cog1954/noms_1954.csv absent — jouer sql/65_noms_1954.sql.\n")
+        print("cog1954/noms_1954.csv absent — jouer sql/recensements.sql § 65.\n")
 
     inverse = collections.defaultdict(set)
     for c54, modernes in vivier_1954.items():
@@ -405,9 +405,9 @@ def main():
     print(f"\nÉTAT FINAL : {total} lignes sur {len(lignes)} ont un code INSEE "
           f"— {total/len(lignes):.1%}")
     print("\nRejouer ensuite la chaîne SQL :")
-    print("   psql -d histgis -f  sql/66_cog1954_stage.sql")
-    print("   psql -d histgis -1 -f sql/67_cantons_1949_1951.sql")
-    print("   psql -d histgis -1 -f sql/68_cog1954_membership.sql")
+    print("   psql -d histgis -v etape=66 -f  sql/recensements.sql")
+    print("   psql -d histgis -1 -v etape=67 -f sql/recensements.sql")
+    print("   psql -d histgis -1 -v etape=68 -f sql/recensements.sql")
     return 0
 
 

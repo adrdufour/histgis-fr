@@ -52,8 +52,8 @@ sed -e 's/^CREATE EXTENSION IF NOT EXISTS postgis;/-- (banc) postgis hors sujet/
     -e 's/^CREATE EXTENSION IF NOT EXISTS btree_gist;.*$/-- (banc) btree_gist remplacée par des déclencheurs/' \
     -e 's/EXCLUDE USING gist (unit_id WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
     -e 's/EXCLUDE USING gist (atom_id WITH =, niveau WITH =, periode WITH \&\&)/CHECK (true) \/* banc : voir déclencheur *\//' \
-    sql/01_schema.sql > "$BANC/01_banc.sql"
-psql -q -f "$BANC/01_banc.sql"
+    sql/socle.sql > "$BANC/01_banc.sql"
+psql -q -v etape=01 -f "$BANC/01_banc.sql"
 
 psql -q -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO histgis, public;
@@ -84,7 +84,7 @@ SQL
 psql -q -v ON_ERROR_STOP=1 -f sql/bancs/banc_93_donnees.sql
 echo "== schéma et cible synthétique posés"
 
-if ! psql -v ON_ERROR_STOP=1 -f sql/93_report_1940_1954.sql > "$BANC/93.out" 2>&1; then
+if ! psql -v ON_ERROR_STOP=1 -v etape=93 -f sql/trous_reports.sql > "$BANC/93.out" 2>&1; then
     echo "== ÉCHEC 93"; tail -60 "$BANC/93.out"; exit 1
 fi
 echo "== 93 joué"
@@ -155,7 +155,7 @@ verifie "à 1953 (Brive est sorti aussi)"  8 "SELECT count(*) FROM histgis.membe
 echo
 echo "== 8. rejouabilité (le compte doit être identique)"
 AVANT=$(echoq "SELECT count(*) FROM histgis.p93_trace WHERE quoi='membership';")
-psql -q -v ON_ERROR_STOP=1 -f sql/93_report_1940_1954.sql > "$BANC/93.rejeu.out" 2>&1 \
+psql -q -v ON_ERROR_STOP=1 -v etape=93 -f sql/trous_reports.sql > "$BANC/93.rejeu.out" 2>&1 \
     || { echo "== ÉCHEC AU REJEU"; tail -60 "$BANC/93.rejeu.out"; exit 1; }
 APRES=$(echoq "SELECT count(*) FROM histgis.p93_trace WHERE quoi='membership';")
 if [ "$AVANT" = "$APRES" ]; then
@@ -168,7 +168,7 @@ verifie "aucun doublon après rejeu" 0 \
 
 echo
 echo '== 9. 94, le diagnostic des absents, tourne-t-il et classe-t-il ?'
-if ! psql -v ON_ERROR_STOP=1 -f sql/94_absents_1954_diag.sql > "$BANC/94.out" 2>&1; then
+if ! psql -v ON_ERROR_STOP=1 -f sql/diag/94_absents_1954_diag.sql > "$BANC/94.out" 2>&1; then
     echo "   FAUX 94 a échoué"; tail -30 "$BANC/94.out"; ECHECS=$((ECHECS + 1))
 else
     verifie "94 : morte dans la fenêtre (b14)" 1 \

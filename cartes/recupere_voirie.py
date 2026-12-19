@@ -38,7 +38,7 @@ zéro voie — et zéro n'a pas l'air d'une erreur. Même piège, même parade q
 
 Rien n'est chargé en base : ces fichiers sont une trame de lecture pour QGIS.
 La ligne de coupe qu'on en tire va dans `cartes/coupes_ville.csv`, et c'est
-elle seule que `sql/98_coupe_ville.sql` charge.
+elle seule que `sql/villes.sql § 98` charge.
 """
 
 from __future__ import annotations

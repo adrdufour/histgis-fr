@@ -15,7 +15,7 @@ sans commande qui le produise n'est pas une mesure : c'est un souvenir.
 
 L'étalon
 --------
-`cm_commune`, construite par `20_commune_moderne.sql` à partir des mouvements
+`cm_commune`, construite par `communes.sql § 20` à partir des mouvements
 communaux de l'INSEE (1943-2025). Elle donne, pour chaque code, ses intervalles
 d'existence. La liste des communes vivantes au **1er janvier 1968** en découle
 sans arbitrage.
@@ -57,7 +57,7 @@ def attendu(cur):
     cur.execute("SET search_path TO histgis, public")
     cur.execute("SELECT to_regclass('histgis.cm_commune') IS NOT NULL")
     if not cur.fetchone()[0]:
-        sys.exit("cm_commune absente : jouer sql/20_commune_moderne.sql.")
+        sys.exit("cm_commune absente : jouer sql/communes.sql § 20.")
     cur.execute(
         "SELECT DISTINCT code FROM cm_commune "
         " WHERE daterange(valid_from, valid_to, '[)') @> %s::date", (DATE,))

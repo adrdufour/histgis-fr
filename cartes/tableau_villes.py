@@ -407,7 +407,8 @@ SELECT json_build_object(
 
 def recette() -> dict[str, str]:
     """La recette §5a de `98`, jouée à blanc : insee -> verdict."""
-    r = subprocess.run(["psql", "-q", "-d", "histgis", "-f", "sql/98_coupe_ville.sql"],
+    r = subprocess.run(["psql", "-q", "-d", "histgis", "-v", "etape=98",
+                        "-f", "sql/villes.sql"],
                        capture_output=True, text=True, cwd=RACINE)
     out = {}
     for l in r.stdout.splitlines():

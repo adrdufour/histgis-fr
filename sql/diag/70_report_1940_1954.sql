@@ -70,7 +70,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.c54_qualite') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/68_cog1954_membership.sql.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/recensements.sql § 68.';
     END IF;
 END $$;
 

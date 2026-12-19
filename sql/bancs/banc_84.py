@@ -5,7 +5,7 @@
     python3 sql/bancs/banc_84.py 1870          # les 98 départements
     python3 sql/bancs/banc_84.py 1870 01       # un seul, en détail
 
-Ce n'est pas le livrable : c'est ce qui donne à `sql/84_carte_partition.sql`
+Ce n'est pas le livrable : c'est ce qui donne à `sql/anr.sql § 84`
 ses chiffres attendus, et ce qui permet de dire qu'un algorithme a été mesuré
 avant d'être écrit en SQL. Même rôle que `banc_82.sh` pour `82`, à ceci près
 qu'un algorithme TOPOLOGIQUE ne peut pas s'éprouver sur des empreintes MD5 :

@@ -28,7 +28,7 @@ notés en commentaire.
 
 Les périodes « pas de découpage » (collège de département, circonscription
 unique) ne reçoivent RIEN ici : elles sont déclarées dans `t106_college` de
-sql/106_circo_1815_1870.sql.
+sql/avant_1945.sql § 106.
 
 Lecture : Claude, 4 octobre 2026. À VÉRIFIER par Adrien sur les originaux —
 en particulier les points marqués « DOUTE ».

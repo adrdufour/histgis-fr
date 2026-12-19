@@ -180,7 +180,7 @@ sed -e "s/geometry(MultiPolygon, 2154)/text/g" \
     -e "s/CREATE INDEX atom_geom_anr_geom_idx ON atom_geom_anr USING gist (geom);/-- (banc) pas d'index gist sans postgis/" \
     -e "s/round((ST_Area(ST_UnaryUnion(ST_Collect(geom))) \/ 1e6)::numeric, 0)/round((sum(ST_Area(geom)) \/ 1e6)::numeric, 0)/" \
     -e "s/IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'btree_gist') THEN/IF false THEN/" \
-    sql/82_anr_geom.sql > "$BANC/82_banc.sql"
+    sql/anr.sql > "$BANC/82_banc.sql"
 
 psql -q -v ON_ERROR_STOP=1 <<'SQL'
 SET search_path TO histgis, public;
@@ -198,7 +198,7 @@ SQL
 echo "== schéma, atomes réels et couche ANR posés"
 
 if ! psql -v ON_ERROR_STOP=1 -v variantes=build/anr_variantes.csv \
-        -f "$BANC/82_banc.sql" > "$BANC/82.out" 2>&1; then
+        -v etape=82 -f "$BANC/82_banc.sql" > "$BANC/82.out" 2>&1; then
     echo "== ÉCHEC 82"; tail -40 "$BANC/82.out"; exit 1
 fi
 # le déclencheur ne peut être posé qu'après la création de la table par 82
@@ -234,7 +234,7 @@ psql -c "SELECT count(*) FROM histgis.atom_geom_anr g
 echo "== 6. rejouabilité (le compte doit être identique)"
 AVANT=$(psql -tAc "SELECT count(*) FROM histgis.atom_geom_anr;")
 psql -q -v ON_ERROR_STOP=1 -v variantes=build/anr_variantes.csv \
-     -f "$BANC/82_banc.sql" > "$BANC/82.rejeu.out" 2>&1 \
+     -v etape=82 -f "$BANC/82_banc.sql" > "$BANC/82.rejeu.out" 2>&1 \
     || { echo "== ÉCHEC AU REJEU"; tail -40 "$BANC/82.rejeu.out"; exit 1; }
 APRES=$(psql -tAc "SELECT count(*) FROM histgis.atom_geom_anr;")
 if [ "$AVANT" = "$APRES" ]; then echo "   $AVANT puis $APRES — idempotent"
@@ -252,7 +252,7 @@ cat "$BANC/82.out"
 # le banc n'a pas les atomes que `11`, `15`, `41` et `46` ajoutent à la base.
 echo
 echo "== 8. 83 (diagnostic) passe-t-il sans scission_trace ?"
-sed -e "s/geometry(MultiPolygon, 2154)/text/g" sql/83_anr_ecart_couverture.sql > "$BANC/83_banc.sql"
+sed -e "s/geometry(MultiPolygon, 2154)/text/g" sql/diag/83_anr_ecart_couverture.sql > "$BANC/83_banc.sql"
 if psql -v ON_ERROR_STOP=1 -v date=1870-01-01 -f "$BANC/83_banc.sql" > "$BANC/83.out" 2>&1; then
     echo "   oui"
     sed -n '/1. de quoi/,/^$/p' "$BANC/83.out" | head -12

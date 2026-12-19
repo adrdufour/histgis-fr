@@ -45,7 +45,7 @@
 -- facilement une commune et le recouvrement ne distingue plus rien. Seuil
 -- repris de `controle_composition.py`, posé avant de mesurer et non ajusté.
 --
--- Prérequis : `72_registre_actes.sql`, et le jalon de 1968 posé par
+-- Prérequis : `cantons.sql § 72`, et le jalon de 1968 posé par
 --             `58` + `59`.
 -- ============================================================================
 
@@ -66,7 +66,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.acte_composition') IS NULL THEN
-        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/72_registre_actes.sql d''abord.';
+        RAISE EXCEPTION 'PRÉREQUIS : jouer sql/cantons.sql § 72 d''abord.';
     END IF;
     IF NOT EXISTS (SELECT 1 FROM membership
                     WHERE niveau = 'canton'

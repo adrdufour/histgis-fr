@@ -12,7 +12,7 @@ Il rattache les cinq divisions que `paris_circo.py` écarte — **1815,
 1820-1831, 1831-1848, 1852-1857, 1857-1863** — aux 48 quartiers d'ALPAGE /
 Vasserot, via `paris_vocab_1815.csv`. Sortie : `circo/paris_circo_1815.csv`,
 une ligne par (division, circonscription, quartier), que
-`sql/54_paris_circo_1815.sql` charge en base.
+`sql/paris.sql § 54` charge en base.
 
 `paris_circo.py` a raison de les écarter : elles emploient l'AUTRE système de
 quartiers, et le mélanger avec celui des 80 mettrait des territoires les uns
@@ -34,7 +34,7 @@ Ce qui n'est pas posé
 Un quartier cité par deux circonscriptions ne peut pas devenir un atome unique :
 un atome n'appartient qu'à une unité par niveau à une date donnée, et la
 contrainte `EXCLUDE` de la base le refuse. On suit le précédent de
-`27_circo_2012.sql` et de `52_paris_circo_1986.sql` : poser ce qui est entier,
+`circo_1986_2012.sql § 27` et de `paris.sql § 52` : poser ce qui est entier,
 **nommer** ce qui est coupé.
 
 La date de levé
@@ -135,7 +135,7 @@ def main():
         return 1
 
     print("\nSuite : psql -d histgis -1 -v appliquer=1 "
-          "-f sql/54_paris_circo_1815.sql")
+          "-v etape=54 -f sql/paris.sql")
     return 0
 
 

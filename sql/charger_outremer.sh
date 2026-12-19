@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Charge les trames d'outre-mer dans PostGIS, en EPSG:4326.
 #
-# À lancer AVANT sql/40_outremer.sql, qui refuse de démarrer sans ces tables.
+# À lancer AVANT sql/outremer.sql § 40, qui refuse de démarrer sans ces tables.
 #
 #   bash sql/charger_outremer.sh            # dbname=histgis par défaut
 #   HISTGIS_DSN="dbname=histgis" bash sql/charger_outremer.sh
@@ -11,7 +11,7 @@
 # Les cinq lots GEOFLA sont chacun dans leur propre projection, et il faut les
 # empiler dans une seule table : le premier en -overwrite, les suivants en
 # -append. C'est une boucle, donc un fichier — la même consigne en commentaire
-# n'était pas exécutable, et le garde-fou de 40_outremer.sql s'est déclenché
+# n'était pas exécutable, et le garde-fou de outremer.sql § 40 s'est déclenché
 # pour cette raison.
 #
 # L'encodage des DBF
@@ -19,7 +19,7 @@
 # Les shapefiles GEOFLA sont en ISO-8859-1 et ne portent pas de fichier .cpg.
 # Sans `--config SHAPE_ENCODING`, ogr2ogr les lit comme de l'UTF-8 et refuse
 # d'écrire dès la première commune accentuée — « Préfecture de région » pour
-# Dzaoudzi. Le projet connaît déjà ce piège : `37_reparer_encodage.sql` répare
+# Dzaoudzi. Le projet connaît déjà ce piège : `communes.sql § 37` répare
 # les dégâts après coup. Ici on le prend en amont, ce qui vaut mieux.
 #
 # `-t_srs` et non `-a_srs`
@@ -27,7 +27,7 @@
 # Le premier reprojette, le second se contente de réétiqueter. Mettre -a_srs
 # EPSG:4326 sur des coordonnées UTM poserait la Guadeloupe à des milliers de
 # kilomètres de chez elle, avec des géométries parfaitement valides. C'est
-# exactement le genre d'erreur silencieuse que le projet traque ; 40_outremer.sql
+# exactement le genre d'erreur silencieuse que le projet traque ; outremer.sql § 40
 # vérifie d'ailleurs la position du centroïde guadeloupéen après coup.
 
 set -euo pipefail
@@ -94,4 +94,4 @@ echo
 echo "Ensuite, avec la base explicite — psql sans -d se connecterait à une base"
 echo "portant votre nom d'utilisateur, qui n'existe pas :"
 echo
-echo "    psql -d ${HISTGIS_DSN:-histgis} -v ON_ERROR_STOP=1 -f sql/40_outremer.sql"
+echo "    psql -d ${HISTGIS_DSN:-histgis} -v ON_ERROR_STOP=1 -v etape=40 -f sql/outremer.sql"

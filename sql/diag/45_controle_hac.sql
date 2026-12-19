@@ -11,7 +11,7 @@
 --
 -- Ce qu'on contrôle
 -- -----------------
--- `11_scission.sql` prolonge vers 1870 les communes nées PENDANT la série, sur
+-- `socle.sql § 11` prolonge vers 1870 les communes nées PENDANT la série, sur
 -- le pari : « une commune nouvelle reste dans le canton de sa mère ». Il fait ce
 -- pari **sans savoir qui est la mère** — il ne dispose que de la géométrie et
 -- des cantons. 414 atomes ont été prolongés, dont 4 à tort selon le contrôle
@@ -66,7 +66,7 @@ SET search_path TO histgis, public;
 DO $$
 BEGIN
     IF to_regclass('histgis.scission_trace') IS NULL THEN
-        RAISE EXCEPTION '11_scission.sql doit avoir été joué : sa trace est '
+        RAISE EXCEPTION 'socle.sql § 11 doit avoir été joué : sa trace est '
                         'l''objet même du contrôle.';
     END IF;
 END $$;

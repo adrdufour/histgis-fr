@@ -142,14 +142,14 @@ coupe, 16 à deux, 13 à trois ; Lyon en demande 12 et Marseille 11.
 > autorise à ne pas vérifier.
 >
 > Cas concret : **Bourg-en-Bresse (01053) n'est PAS dans les 119.** Ses trois
-> fractions sont posées par `24_canton_moderne.sql`, elle appartient au bloc
+> fractions sont posées par `cantons.sql § 24`, elle appartient au bloc
 > moderne. `cartes/couverture_cantons_2025.csv` la classe bien
 > `moderne (1943-2012)`.
 
 ### Pourquoi ces trois conditions et pas une
 
 * `a.fraction` **seul** ramasse aussi les communes recréées par
-  `15_creation_arriere.sql`, qui ne sont pas des villes.
+  `socle.sql § 15`, qui ne sont pas des villes.
 * `LIKE '%#%'` **seul** ne suffirait pas non plus.
 * **Grouper par `insee_geofla` en comptant les atomes sans ces filtres donne
   369 au lieu de 119** : on ramasse alors les communes anciennes *absorbées*,
@@ -158,7 +158,7 @@ coupe, 16 à deux, 13 à trois ; Lyon en demande 12 et Marseille 11.
 
 ### À ne pas confondre
 `atom_geom.source = 'fraction_cog'` marque les communes partagées **après
-1943**, posées par `24_canton_moderne.sql`. C'est un autre chantier, une autre
+1943**, posées par `cantons.sql § 24`. C'est un autre chantier, une autre
 période. Les mélanger fausse tout.
 
 ---

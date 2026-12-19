@@ -130,7 +130,7 @@ peuvent donc différer sans qu'aucune limite n'ait bougé.
 ### Étape 4 — livrer
 
 Un GeoPackage `docs/gaudillere/marseille_cantons.gpkg` en **EPSG:2154**, deux
-couches : `lignes` et `etiquettes`. `sql/32_marseille_geom.sql` fait le reste —
+couches : `lignes` et `etiquettes`. `sql/marseille.sql § 32` fait le reste —
 découpage, vérifications, ingestion.
 
 ---

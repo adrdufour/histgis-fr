@@ -19,7 +19,7 @@ ensuite avec `python3 cartes/export_web.py --outremer`, sans quoi le groupe
 `donnees/index.avant_outremer.json`).
 
 **Le Pacifique sort par le même `--outremer`** (987, 988), à condition que
-`bash sql/charger_pacifique.sh` puis `135_pacifique.sql` aient été joués ; le
+`bash sql/charger_pacifique.sh` puis `outremer.sql § 135` aient été joués ; le
 premier demande l'environnement `histgis` (shapely ≥ 2.1).
 
 Pour la carte d'une liste de communes (export Commons, ci-dessous), une fois

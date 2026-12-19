@@ -80,7 +80,7 @@ def convertit():
         sys.exit(f"Shapefile absent : {SHP}")
     if not shutil.which("ogr2ogr"):
         sys.exit("ogr2ogr absent (paquet gdal-bin). Il est déjà requis par "
-                 "40_outremer.sql ; l'installer, ou convertir à la main.")
+                 "outremer.sql § 40 ; l'installer, ou convertir à la main.")
     GEOJSON.parent.mkdir(parents=True, exist_ok=True)
     # -t_srs explicite : le .prj annonce du Lambert-93, on le confirme plutôt
     # que de le supposer. Le .cpg annonce de l'UTF-8, contrairement à la fiche
@@ -185,7 +185,7 @@ def main():
         for d, c in cur.fetchall():
             print(f"     {d or '(vide)':<12} {c:>2} quartier(s)")
 
-    print("\nSuite : sql/54_paris_circo_1815.sql")
+    print("\nSuite : sql/paris.sql § 54")
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@ comptant les atomes, ce qui rassemble les communes anciennes **absorbées**,
 qui partagent le rattachement GEOFLA sans avoir jamais été coupées. Seul le
 troisième compte ce qu'il annonce : les atomes-fraction `cassini#canton`.
 
-**Deux chantiers sous un seul nom.** `24_canton_moderne.sql` pose lui aussi des
+**Deux chantiers sous un seul nom.** `cantons.sql § 24` pose lui aussi des
 atomes-fraction, marqués `atom_geom.source = 'fraction_cog'` : communes
 partagées après 1943, données par le COG. Les compter avec les autres donnait
 un taux moyen de 56 % qui ne décidait de rien.

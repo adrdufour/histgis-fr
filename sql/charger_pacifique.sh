@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Charge les trames communales du Pacifique dans PostGIS, en EPSG:4326.
 #
-# À lancer AVANT sql/135_pacifique.sql, qui refuse de démarrer sans ces tables.
+# À lancer AVANT sql/outremer.sql § 135, qui refuse de démarrer sans ces tables.
 #
 #   bash sql/charger_pacifique.sh            # dbname=histgis par défaut
 #   HISTGIS_DSN="dbname=histgis" bash sql/charger_pacifique.sh
@@ -91,5 +91,5 @@ SQL
 echo
 echo "Attendu : om_pf_src 48 lignes, om_nc_src 33 lignes, SRID 4326."
 echo
-echo "    psql -d ${HISTGIS_DSN:-histgis} -f sql/135_pacifique.sql              # à blanc"
-echo "    psql -d ${HISTGIS_DSN:-histgis} -1 -v appliquer=1 -f sql/135_pacifique.sql"
+echo "    psql -d ${HISTGIS_DSN:-histgis} -v etape=135 -f sql/outremer.sql              # à blanc"
+echo "    psql -d ${HISTGIS_DSN:-histgis} -1 -v appliquer=1 -v etape=135 -f sql/outremer.sql"
