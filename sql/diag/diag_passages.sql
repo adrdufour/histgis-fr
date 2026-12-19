@@ -191,6 +191,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (209, 'circo_1945_1986.sql § 209', 'p209_trace', 'liste departementale 1945-1958 sur les cantons poses apres 142 : 73 rattachements, 59 atomes, 29 departements (Indre 19)'),
   (210, 'cantons.sql § 210', 'p210_trace', 'Saint-Lucien (76601, atome 33057) : canton 7601 1955-1973, circos L7601@1945 et 76-10@1958 ; 3 rattachements'),
   (211, 'cantons.sql § 211', 'p211_trace', 'trous de canton 1941-1968 combles par les decrets des notes du recensement de 1954 : 27 atomes, 51 cantons, 60 circos'),
+  (212, 'circo_1945_1986.sql § 212', 'p212_trace', 'departements divises 1945-1958, loi 46-2151 tableau 1 (circo/liste_1945_divisions.csv) : 13 et 62, 69, 76, 78 en 2, 59 en 3 ; 7 unites creees, 2310 rattachements changes d''unite'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, 'trous_reports.sql § 95', 'p95_qualite', 'fondement et profondeur de 95'),

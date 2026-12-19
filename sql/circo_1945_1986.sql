@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — circo_1945_1986.sql : les circonscriptions de 1945 à 1986 : liste départementale, ordonnance de 1958, cartes de Gaudillère
 --
--- 20 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 21 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=113 -f sql/circo_1945_1986.sql
@@ -51,11 +51,13 @@
 --          (ancien 172_montceau_circo_1958.sql)
 --   § 209  la liste départementale de
 --          (ancien 209_liste_1945_fin_de_chaine.sql)
+--   § 212  les départements divisés de 1945-1958
+--          (circo/liste_1945_divisions.csv)
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'circo_1945_1986.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (113, 122, 123, 141, 142, 146, 147, 149, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 172, 209).'
+\warn 'circo_1945_1986.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (113, 122, 123, 141, 142, 146, 147, 149, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 172, 209, 212).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '113' AS _e113,
@@ -78,7 +80,8 @@ SELECT :'etape' = '113' AS _e113,
        :'etape' = '163' AS _e163,
        :'etape' = '172' AS _e172,
        :'etape' = '209' AS _e209,
-       :'etape' IN ('113', '122', '123', '141', '142', '146', '147', '149', '151', '153', '154', '155', '156', '158', '159', '160', '161', '163', '172', '209') AS _etape_connue \gset
+       :'etape' = '212' AS _e212,
+       :'etape' IN ('113', '122', '123', '141', '142', '146', '147', '149', '151', '153', '154', '155', '156', '158', '159', '160', '161', '163', '172', '209', '212') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans circo_1945_1986.sql :' :etape
@@ -4745,3 +4748,275 @@ SELECT left(a.insee_geofla, 2) AS dep, count(*)
 \endif
 -- fin du § 209
 \endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 212 — les départements divisés de 1945-1958
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e212
+-- ============================================================================
+-- histgis — circo_1945_1986.sql § 212 : les départements divisés en plusieurs
+--           circonscriptions sous la Quatrième République
+--
+--   cd ~/Téléchargements/projet_carte          -- `\copy` relatif
+--   psql -d histgis -v etape=212 -f sql/circo_1945_1986.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=212 -f sql/circo_1945_1986.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=212 -f sql/circo_1945_1986.sql
+--   EN FIN DE CHAÎNE : après `209` et le second passage de `204`, qui posent
+--   encore la liste `L<dep>01@1945`.
+--
+-- POURQUOI. `122`, `142` et `209` posent UNE liste par département de 1945 à
+-- 1958 (`L<dep>01@1945`). Or les départements de plus de neuf sièges étaient
+-- divisés en circonscriptions de trois à neuf sièges (ordonnance du
+-- 17 août 1945, reprise par la loi n° 46-2151 du 5 octobre 1946 ; la Seine,
+-- en six, est déjà en base : `55`, `88`, `208`). Relevé par Adrien le
+-- 19 décembre 2026 sur les Bouches-du-Rhône.
+--
+-- LA TABLE `circo/liste_1945_divisions.csv` dit, pour chaque département
+-- divisé, à quelle circonscription va chacun de ses cantons de 1945-1958
+-- (`dep, num, canton, nom_canton, source`), d'après le TABLEAU ANNEXE N° 1 de
+-- la loi n° 46-2151 du 5 octobre 1946 (JORF du 8 octobre 1946, p. 8497,
+-- `sources/JORF/JORF_19461008_235.pdf`, texte `jorf_txt/JORF_19461008_235.txt`).
+-- L'article 3 nomme les SEPT départements divisés : Bouches-du-Rhône (2),
+-- Nord (3), Pas-de-Calais (2), Rhône (2), Seine (6, déjà en base),
+-- Seine-et-Oise (2), Seine-Inférieure (2). Le tableau compose par
+-- arrondissements ; le canton est rangé dans son arrondissement de 1954 (la
+-- majorité de ses communes dans `cog1954/communes_1954.csv`, nette pour chaque
+-- canton), par son nom pour les cantons d'une seule commune (Lyon, Rouen,
+-- Le Havre). L'« ancien arrondissement de Neufchâtel » (supprimé en 1926) :
+-- Argueil, Aumale, Blangy, Forges-les-Eaux, Gournay, Londinières,
+-- Neufchâtel, Saint-Saëns. Un département de plus s'ajoute au CSV : le fichier
+-- n'a rien à changer.
+--
+-- CE QUI EST FAIT.
+--   1. `L<dep>01@1945` devient « <département> 1re circonscription » (unité
+--      et versions) ; `L<dep>0k@1945` (k ≥ 2) est créée sur les versions de la
+--      première, même vie, même changement de nom (Seine-Inférieure 1955…).
+--   2. Chaque rattachement à `L<dep>01@1945` est découpé selon le canton de
+--      l'atome : la part passée dans un canton de la k-ième circonscription
+--      va à `L<dep>0k@1945`. Le rattachement est MODIFIÉ en place (premier
+--      morceau) et les autres morceaux insérés : les traces de `122`, `142`,
+--      `209` gardent leur `membership_id`. La part sans canton du CSV reste à
+--      la 1re et est comptée au § 3.
+--   Garde-fou : tout canton du département qui a un atome dans la fenêtre doit
+--   être au CSV, sans quoi REFUS.
+--
+-- Réversible, rejouable : `p212_trace` (ancien état des rattachements
+-- modifiés, ceux insérés, les unités créées, les anciens noms).
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p212_trace (
+    quoi        text NOT NULL,   -- membership_maj | membership | unit | unit_nom | version_nom
+    cle         text NOT NULL,
+    ancien_unit text, ancien_from date, ancien_to date, ancien_nom text,
+    pose_le     timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+
+\if :{?retirer}
+DELETE FROM membership m
+ USING p212_trace t WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+UPDATE membership m
+   SET unit_id = t.ancien_unit, valid_from = t.ancien_from, valid_to = t.ancien_to
+  FROM p212_trace t WHERE t.quoi = 'membership_maj' AND t.cle = m.membership_id::text;
+DELETE FROM unit u
+ USING p212_trace t WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+UPDATE unit u SET nom = t.ancien_nom
+  FROM p212_trace t WHERE t.quoi = 'unit_nom' AND t.cle = u.unit_id;
+UPDATE unit_version v SET nom = t.ancien_nom
+  FROM p212_trace t WHERE t.quoi = 'version_nom' AND t.cle = v.unit_version_id::text;
+DELETE FROM p212_trace;
+\endif
+
+\if :{?defaire}
+\echo ''
+\echo '=== Trace retirée. ==='
+\else
+
+DROP TABLE IF EXISTS t212_div;
+CREATE TEMP TABLE t212_div (dep text, num int, canton text, nom_canton text, source text);
+\copy t212_div FROM 'circo/liste_1945_divisions.csv' WITH (FORMAT csv, HEADER true)
+
+DROP TABLE IF EXISTS t212_unite;
+CREATE TEMP TABLE t212_unite AS
+SELECT DISTINCT dep, num,
+       'L' || dep || '01@1945' AS premiere,
+       'L' || dep || lpad(num::text, 2, '0') || '@1945' AS unit_id,
+       CASE num WHEN 1 THEN '1re' ELSE num || 'e' END AS rang
+  FROM t212_div;
+
+\echo ''
+\echo '=== 0. Les départements divisés du CSV ==='
+SELECT dep, count(DISTINCT num) AS circos, count(*) AS cantons FROM t212_div GROUP BY 1 ORDER BY 1;
+
+\echo ''
+\echo '=== 0 bis. Garde-fous (attendu : zéro ligne chacun) ==='
+-- canton du CSV absent de la base, ou d'un autre département
+SELECT 'canton inconnu ou hors département' AS defaut, d.dep, d.canton
+  FROM t212_div d LEFT JOIN unit u ON u.unit_id = d.canton AND u.niveau = 'canton'
+ WHERE u.unit_id IS NULL OR u.dep::text <> d.dep
+UNION ALL
+-- canton porté deux fois
+SELECT 'canton en double', dep, canton FROM t212_div GROUP BY dep, canton HAVING count(*) > 1
+UNION ALL
+-- canton du département, avec un atome dans la fenêtre, que le CSV ne range pas
+SELECT DISTINCT 'canton absent du CSV', u.dep::text, u.unit_id
+  FROM membership m JOIN unit u ON u.unit_id = m.unit_id
+ WHERE m.niveau = 'canton' AND m.periode && daterange('1945-01-01', '1958-01-01')
+   AND u.dep::text IN (SELECT dep FROM t212_div)
+   AND u.unit_id NOT IN (SELECT canton FROM t212_div)
+UNION ALL
+-- première liste absente
+SELECT DISTINCT 'liste L<dep>01@1945 absente', x.dep, x.premiere
+  FROM t212_unite x WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = x.premiere);
+
+DO $$
+DECLARE n int;
+BEGIN
+    SELECT count(*) INTO n FROM (
+        SELECT 1 FROM t212_div d LEFT JOIN unit u ON u.unit_id = d.canton AND u.niveau = 'canton'
+         WHERE u.unit_id IS NULL OR u.dep::text <> d.dep
+        UNION ALL SELECT 1 FROM t212_div GROUP BY dep, canton HAVING count(*) > 1
+        UNION ALL SELECT 1 FROM membership m JOIN unit u ON u.unit_id = m.unit_id
+         WHERE m.niveau = 'canton' AND m.periode && daterange('1945-01-01', '1958-01-01')
+           AND u.dep::text IN (SELECT dep FROM t212_div)
+           AND u.unit_id NOT IN (SELECT canton FROM t212_div)
+        UNION ALL SELECT 1 FROM t212_unite x WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = x.premiere)
+    ) z;
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % défaut(s) au § 0 bis.', n; END IF;
+END $$;
+
+-- 1. Les morceaux : chaque rattachement à la première liste, coupé par canton
+DROP TABLE IF EXISTS t212_m;
+CREATE TEMP TABLE t212_m AS
+SELECT m.membership_id, m.atom_id, m.unit_id, m.periode, x.dep
+  FROM membership m
+  JOIN (SELECT DISTINCT dep, premiere FROM t212_unite) x ON x.premiere = m.unit_id
+ WHERE m.niveau = 'circo';
+
+DROP TABLE IF EXISTS t212_morceau;
+CREATE TEMP TABLE t212_morceau AS
+WITH par_canton AS (
+    SELECT r.membership_id, u.unit_id AS cible, r.periode * c.periode AS p
+      FROM t212_m r
+      JOIN membership c ON c.atom_id = r.atom_id AND c.niveau = 'canton' AND c.periode && r.periode
+      JOIN t212_div d ON d.canton = c.unit_id AND d.dep = r.dep
+      JOIN t212_unite u ON u.dep = d.dep AND u.num = d.num
+), reste AS (
+    SELECT r.membership_id, r.unit_id AS cible,
+           datemultirange(r.periode) - coalesce(
+             (SELECT range_agg(pc.p) FROM par_canton pc WHERE pc.membership_id = r.membership_id),
+             '{}'::datemultirange) AS mr
+      FROM t212_m r
+), tout AS (
+    SELECT membership_id, cible, range_agg(p) AS mr FROM par_canton GROUP BY 1, 2
+    UNION ALL
+    SELECT membership_id, cible, mr FROM reste WHERE NOT isempty(mr)
+)
+SELECT membership_id, cible, unnest(mr) AS p, false AS reste FROM tout;
+-- marquer la part sans canton du CSV (restée à la première)
+UPDATE t212_morceau t SET reste = true
+  FROM t212_m r
+ WHERE r.membership_id = t.membership_id AND t.cible = r.unit_id
+   AND NOT EXISTS (SELECT 1 FROM membership c JOIN t212_div d ON d.canton = c.unit_id
+                    WHERE c.atom_id = r.atom_id AND c.niveau = 'canton' AND c.periode && t.p);
+
+-- ne garder que les rattachements qui changent
+DROP TABLE IF EXISTS t212_change;
+CREATE TEMP TABLE t212_change AS
+SELECT DISTINCT t.membership_id FROM t212_morceau t JOIN t212_m r USING (membership_id)
+ WHERE t.cible <> r.unit_id;
+
+\echo ''
+\echo '=== 1. Par circonscription : morceaux, atomes (fractions), période ==='
+SELECT t.cible, count(*) AS morceaux, count(DISTINCT r.atom_id) AS atomes,
+       count(DISTINCT r.atom_id) FILTER (WHERE a.fraction) AS fractions,
+       min(lower(t.p)) AS du, max(upper(t.p)) AS au
+  FROM t212_morceau t JOIN t212_m r USING (membership_id) JOIN atom a ON a.atom_id = r.atom_id
+ GROUP BY 1 ORDER BY 1;
+
+\echo ''
+\echo '=== 2. Rattachements coupés en plusieurs circonscriptions (atome qui change de canton) ==='
+SELECT r.atom_id, a.insee_geofla, string_agg(t.cible || ' ' || t.p::text, ' ; ' ORDER BY lower(t.p)) AS morceaux
+  FROM t212_morceau t JOIN t212_m r USING (membership_id) JOIN atom a ON a.atom_id = r.atom_id
+ WHERE t.membership_id IN (SELECT membership_id FROM t212_morceau GROUP BY 1 HAVING count(DISTINCT cible) > 1)
+ GROUP BY 1, 2 ORDER BY 2;
+
+\echo ''
+\echo '=== 3. Parts sans canton du CSV, restées à la 1re (attendu : zéro, sinon à regarder) ==='
+SELECT r.dep, r.atom_id, a.insee_geofla, t.p
+  FROM t212_morceau t JOIN t212_m r USING (membership_id) JOIN atom a ON a.atom_id = r.atom_id
+ WHERE t.reste ORDER BY 1, 3;
+
+\if :{?appliquer}
+-- unités k ≥ 2
+WITH ins AS (
+  INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+  SELECT x.unit_id, 'circo', p.dep, 'L' || x.dep || lpad(x.num::text, 2, '0'), p.regime, p.segment_depuis,
+         split_part(p.nom, ' — ', 1) || ' ' || x.rang || ' circonscription (1945-1958)', p.provisoire
+    FROM t212_unite x JOIN unit p ON p.unit_id = x.premiere
+   WHERE x.num > 1
+  RETURNING unit_id)
+INSERT INTO p212_trace (quoi, cle) SELECT 'unit', unit_id FROM ins;
+
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT x.unit_id, split_part(v.nom, ' — ', 1) || ' ' || x.rang || ' circonscription', v.valid_from, v.valid_to
+  FROM t212_unite x JOIN unit_version v ON v.unit_id = x.premiere
+ WHERE x.num > 1;
+
+-- la première renommée
+INSERT INTO p212_trace (quoi, cle, ancien_nom)
+SELECT 'unit_nom', u.unit_id, u.nom FROM unit u
+ WHERE u.unit_id IN (SELECT premiere FROM t212_unite);
+UPDATE unit u SET nom = split_part(u.nom, ' — ', 1) || ' 1re circonscription (1945-1958)'
+ WHERE u.unit_id IN (SELECT premiere FROM t212_unite);
+INSERT INTO p212_trace (quoi, cle, ancien_nom)
+SELECT 'version_nom', v.unit_version_id::text, v.nom FROM unit_version v
+ WHERE v.unit_id IN (SELECT premiere FROM t212_unite);
+UPDATE unit_version v SET nom = split_part(v.nom, ' — ', 1) || ' 1re circonscription'
+ WHERE v.unit_id IN (SELECT premiere FROM t212_unite);
+
+-- les rattachements : premier morceau en place, les autres insérés
+DROP TABLE IF EXISTS t212_rang;
+CREATE TEMP TABLE t212_rang AS
+SELECT t.*, row_number() OVER (PARTITION BY t.membership_id ORDER BY lower(t.p)) AS k
+  FROM t212_morceau t WHERE t.membership_id IN (SELECT membership_id FROM t212_change);
+
+INSERT INTO p212_trace (quoi, cle, ancien_unit, ancien_from, ancien_to)
+SELECT 'membership_maj', m.membership_id::text, m.unit_id, m.valid_from, m.valid_to
+  FROM membership m WHERE m.membership_id IN (SELECT membership_id FROM t212_change);
+UPDATE membership m SET unit_id = r.cible, valid_from = lower(r.p), valid_to = upper(r.p)
+  FROM t212_rang r WHERE r.membership_id = m.membership_id AND r.k = 1;
+WITH ins AS (
+  INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+  SELECT m.atom_id, r.cible, 'circo', lower(r.p), upper(r.p)
+    FROM t212_rang r JOIN t212_m m USING (membership_id) WHERE r.k > 1
+  RETURNING membership_id)
+INSERT INTO p212_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+
+\echo ''
+\echo '=== Posé ==='
+SELECT quoi, count(*) FROM p212_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\echo ''
+\echo '=== 4. Recette : en 1950, atomes par circonscription des départements divisés ==='
+SELECT u.unit_id, v.nom, count(DISTINCT m.atom_id) AS atomes
+  FROM unit u
+  JOIN unit_version v ON v.unit_id = u.unit_id AND v.periode @> DATE '1950-06-01'
+  LEFT JOIN membership m ON m.unit_id = u.unit_id AND m.periode @> DATE '1950-06-01'
+ WHERE u.unit_id ~ '^L.*@1945$' AND u.dep::text IN (SELECT dep FROM t212_div)
+ GROUP BY 1, 2 ORDER BY 1;
+
+\echo ''
+\endif
+\endif
+-- fin du § 212

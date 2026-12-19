@@ -1690,6 +1690,17 @@ etape "205 — Lyon 1973-1999 : treize cantons, circos 1973-1986"
       -v etape=205 -f "$ICI/lyon.sql" > "$RACINE/build/p205.log" 2>&1 ) \
     || { echo "  205 refusé — voir build/p205.log" >&2; exit 1; }
 
+# Ajouté le 19 décembre 2026. `212` : les départements divisés en plusieurs
+# circonscriptions de 1945 à 1958 (loi 46-2151, tableau n° 1 : Bouches-du-Rhône,
+# Pas-de-Calais, Rhône, Seine-et-Oise, Seine-Inférieure en deux, Nord en trois ;
+# table `circo/liste_1945_divisions.csv`). Il redistribue les rattachements de
+# `L<dep>01@1945` selon le canton : APRÈS tout ce qui pose cette liste
+# (`122`, `142`, `209`, second passage de `204`).
+etape "212 — départements divisés de 1945-1958"
+( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=212 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p212.log" 2>&1 ) \
+    || { echo "  212 refusé — voir build/p212.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

@@ -1757,3 +1757,78 @@ comble des trous que la base de travail garde (Bas-Rhin 1973-1986, Mayenne
 
 **Pour la base de travail** : rejouer `socle.sql § 03` (`-v etape=03`, crée
 `rogne_poses`) avant tout rejeu de `112`, `114`, `115`, `116`, `124` ou `144`.
+
+## 19 décembre 2026 (soir) — les départements divisés de 1945-1958 (`212`)
+
+Adrien : « il manque le découpage des circonscriptions de 1945 à 1958 pour les
+Bouches-du-Rhône », puis « et pour les autres départements aussi ». `122`, `142`
+et `209` posent une liste par département ; or ceux qui avaient plus de neuf
+sièges étaient divisés en circonscriptions de trois à neuf sièges. La carte
+n'avait pas de blanc : elle avait une seule liste là où il y en avait deux ou
+trois.
+
+**Sources lues.** Wikipédia seulement, faute de mieux : *Première* et
+*Deuxième circonscription des Bouches-du-Rhône (1945-1958)* (« l'arrondissement
+de Marseille moins le canton de Roquevaire », neuf sièges ; « l'arrondissement
+d'Arles, l'arrondissement d'Aix-en-Provence et le canton de Roquevaire »,
+quatre sièges ; les deux citent l'ordonnance du 17 août 1945) et la *Liste des
+circonscriptions législatives du Nord* (trois circonscriptions par cantons, qui
+sont exactement les arrondissements de Dunkerque, de Lille, et d'Avesnes,
+Cambrai, Douai, Valenciennes ; Marcq-en-Barœul et Roubaix-Centre, cantons
+postérieurs, sont sans objet en 1945). Aucune page lisible ne donne les autres
+départements ; Légifrance n'a de la loi 46-2151 que le scan du JO du
+8 octobre 1946 (22,9 Mo), non téléchargé.
+
+**`212`** lit `circo/liste_1945_divisions.csv` (département, numéro, canton) :
+`L<dep>01@1945` devient « 1re circonscription », `L<dep>0k@1945` est créée sur
+ses versions, et chaque rattachement à la première est redistribué selon le
+canton de l'atome (modifié en place, pour que les traces de `122`, `142`,
+`209` gardent leurs clés ; morceaux insérés si l'atome change de circonscription
+dans la fenêtre — aucun ici). Refus si un canton du département n'est pas dans
+la table. Résultat : 693 rattachements changés d'unité, 3 unités créées ; en
+1950, Bouches-du-Rhône 23 / 109 atomes, Nord 122 / 140 / 420. Aucune part
+d'atome sans canton de la table. Rejoué deux fois : identique.
+
+Inscrit dans `rejouer_apres_rebuild.sh` après `205` (donc après `209` et le
+second passage de `204`, qui posent encore `L<dep>01@1945`) et dans
+`diag_passages.sql`. Réexport : `build/export_212_2026-12-19.sh` (13, 59).
+
+**Le JO, le même soir.** Adrien a téléchargé le scan du JO du 8 octobre 1946
+(`sources/JORF/JORF_19461008_235.pdf`, couche texte, `jorf_txt/JORF_19461008_235.txt`).
+L'article 3 de la loi 46-2151 : « Chaque département forme une circonscription,
+à l'exception des départements des Bouches-du-Rhône, du Nord, du Pas-de-Calais,
+du Rhône, de la Seine, de Seine-et-Oise et de Seine-Inférieure », divisés
+suivant le tableau annexe n° 1 (p. 8497). Le tableau confirme les lignes du 13
+et du 59 et ajoute :
+- Pas-de-Calais : 1re Boulogne, Montreuil, Saint-Omer (231 000 inscrits) ;
+  2e Arras et Béthune (421 000) ;
+- Rhône : 1re la ville de Lyon et les cantons de Villeurbanne, Limonest,
+  Neuville (349 000) ; 2e le reste de l'arrondissement de Lyon et
+  l'arrondissement de Villefranche (168 000) ;
+- Seine-et-Oise : 1re Pontoise et Mantes, plus Argenteuil, Poissy,
+  Maisons-Laffitte, Montfort-l'Amaury (423 000) ; 2e Versailles, Rambouillet
+  et Corbeil moins ces quatre cantons (430 000) ;
+- Seine-Inférieure : 1re Rouen et l'ancien arrondissement de Neufchâtel
+  (257 000) ; 2e Le Havre et Dieppe moins l'ancien arrondissement de
+  Neufchâtel (228 000).
+
+Le canton est rangé dans son arrondissement de 1954 : la majorité de ses
+communes dans `cog1954/communes_1954.csv`, dont le numéro de canton est celui
+des unités `DDnn` (vérifié sur le Nord et les Bouches-du-Rhône, nette partout,
+le plus faible Argenteuil à 8 sur 12) ; les cantons d'une seule commune (Lyon,
+Rouen, Le Havre) par leur nom. Les arrondissements supprimés en 1926 sont
+absorbés : Saint-Pol dans Arras, Étampes dans Rambouillet et Corbeil, Yvetot
+dans Rouen et Dieppe ; l'ancien arrondissement de Neufchâtel (huit cantons,
+tous dans Dieppe en 1954) va à la 1re de Seine-Inférieure.
+
+`212` rejoué sur la table complète : 2 310 rattachements changés d'unité,
+7 unités créées, aucun morceau sans canton de la table, aucun atome à canton
+sans circonscription en 1945-1957 dans les six départements. En 1950 :
+Pas-de-Calais 364 / 546 atomes, Rhône 44 / 236, Seine-Inférieure 368 / 401
+(« Seine-Maritime » après le 18 janvier 1955), Seine-et-Oise 369 / 326.
+Réexport : `build/export_212b_2026-12-19.sh` (62, 69, 76, 78), à la suite de
+celui du 13 et du 59.
+
+**Reste** : l'ordonnance du 17 août 1945, pour les élections d'octobre 1945 et
+de juin 1946, n'est pas lue. La base applique le découpage de 1946 dès 1945,
+comme elle le fait pour la Seine.
