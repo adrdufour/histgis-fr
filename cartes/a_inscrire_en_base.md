@@ -6875,7 +6875,7 @@ extrait par quartier `75PQnn_*.geojson`.
        (1964-01-28 – 1973-09-23, 1re circonscription, prise au 12e), ancres datées 1964-1999.
     5. 1831-1848 : `69-02@1831` et `69-03@1831` créées ; 1re = 1er, 2e, La Guillotière ; 2e = 3e, 4e,
        La Croix-Rousse ; 3e = 5e, 6e, Vaise.
-    Reste : les circonscriptions 1863-1870 (cartes seules, lecture à reprendre sur la photo).
+    Circonscriptions 1863-1870 : faites le 18 décembre (`207`, ci-dessous).
      - **1852-1863 : FAIT le 17 décembre 2026** (inscrit à la demande d'Adrien : `203` sous appliquer, lignes
        `69123-c52-*` écrites, `98` rejoué), `sql/203_lyon_circo_1852_1863.sql` (à blanc par défaut ;
        déclaré dans `rejouer_apres_rebuild.sh` et `diag_passages.sql`). Deux fractions `20464#52-1` (1re) et
@@ -6905,6 +6905,16 @@ extrait par quartier `75PQnn_*.geojson`.
        morceaux, conforme au 1990-06-01 et au 2005-06-01 : 1re 1 904 ha, 2e 1 148, 3e 748, 4e 991.
        **Reste** : collationner le tableau du Rhône sur le JO du 25 novembre 1986 (Légifrance refuse la lecture
        automatique ; Wikipédia décale d'un rang plusieurs numéros de cantons).
+     - **1863-1870 (circonscriptions) : FAIT le 18 décembre 2026**, `sql/207_lyon_circo_1863_1870.sql` (à blanc
+       par défaut, `defaire` ; `rejouer_apres_rebuild.sh` après `206`, `diag_passages.sql`). Cartes p. 522 et
+       523 relues redressées (`photo_3.jpg`, `photo_4.jpg`) : aucun canton n'est coupé, les traits épais
+       suivent des limites cantonales, donc aucune ligne. 1863-1869 : 1re = 1er, 3e, 4e, 7e (deux morceaux,
+       comme les deux « 1 » de la carte) ; 2e = 2e, 5e, 6e (avec Limonest et Vaugneray, déjà en base) ; 3e = 8e
+       et la part de Villeurbanne. 1869-1870 : 1re = 1er, 2e, 6e, 8e et la part de Villeurbanne (avec
+       Vaugneray) ; 2e = 3e, 4e, 5e, 7e. La base mettait tout Lyon à la 1re (sauf `#6933`) : huit
+       rattachements changent d'unité (`p207_modif`), `69-02@1869` créée (provisoire). La transcription
+       disait le 2e canton « coupé entre 1 et 2 » en 1863 : la carte agrandie le met tout entier à la 2e.
+       Partition au 1865-06-01 : 1re 984 ha en deux morceaux ; au 1869-06-01 : 2e 1 315 ha d'un tenant.
 - **Lignes qui en dépendent** (toutes écrites, ancres datées sur le régime) :
   - `69123-1801-*` (1801-11-06 / 1852-03-24, cinq lignes sur Lyon 1790 : Saône, K-L, A-B, C-D, E-F) : six ancres
     `#6911` à `#6916`. Lyon-7 et Lyon-8 n'ont plus de canton à ces dates depuis `204` ; Vaise,

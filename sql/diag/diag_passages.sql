@@ -186,6 +186,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (204, '204_lyon_cantons_1815_1973.sql', 'p204_trace', 'Lyon 1815-1973 : Vaise (38585), La Guillotiere (16440), La Croix-Rousse (11174#6913, #6914) avant 1852 ; 4 unites (C69-La-Guillotiere, C69-Lyon-13, 69-02 et 69-03@1831), 6 atomes, 37 rattachements ; 28 modifies (p204_modif), 9 retires (p204_retire)'),
   (205, '205_lyon_cantons_1973_1999.sql', 'p205_trace', 'Lyon 1973-1999 : 13 fractions cantonales prolongees au 1999-01-01, circos 69-01 a 69-05@1973 au 1986-11-24 ; 26 rattachements, 1 nom (C69-Lyon-13)'),
   (206, '206_lyon_circo_1986_2012.sql', 'p206_trace', 'Lyon circos 1986-2012 : 4 fractions 20464#86-1 a #86-4, 4 rattachements ; 5 rattachements d''arrondissement retires (p206_retire)'),
+  (207, '207_lyon_circo_1863_1870.sql', 'p207_trace', 'Lyon circos 1863-1870 : 8 rattachements de fractions cantonales changent d''unite (p207_modif), unite 69-02@1869 creee'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),

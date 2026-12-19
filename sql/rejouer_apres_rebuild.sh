@@ -877,6 +877,14 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/206_lyon_circo_1986_2012.sql" > "$RACINE/build/p206.log" 2>&1 \
         || { echo "  206 refusé — voir build/p206.log" >&2; exit 1; }
 
+    # Ajouté le 18 décembre 2026. `207` : Lyon, circonscriptions 1863-1869 et
+    # 1869-1870 canton par canton (Gaudillère p. 522-523) ; 8 rattachements
+    # changent d'unité, `69-02@1869` est créée. APRÈS `204`.
+    etape "207 — Lyon : circonscriptions 1863-1870"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/207_lyon_circo_1863_1870.sql" > "$RACINE/build/p207.log" 2>&1 \
+        || { echo "  207 refusé — voir build/p207.log" >&2; exit 1; }
+
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
     # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
     # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et
