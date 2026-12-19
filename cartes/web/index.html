@@ -1176,7 +1176,16 @@ function panneau() {
       apparaître une à une.</p>`;
   }
 
-  if (!kc && !kx) {
+  // OUTRE-MER, LE MESSAGE N'EST PAS LE MÊME — 18 décembre 2026. Mayotte
+  // affichait ici « le trou cantonal 1941-1998 et l'absence de série avant
+  // 1870 », deux lacunes de la métropole qui ne la concernent pas : sa
+  // carte commence en 2011, et ce qui lui manque est le fichier de
+  // rattachements (voir le bandeau, plus haut).
+  if (!kc && !kx && S.espace === "outremer") {
+    h += `<p class="avert">Aucun rattachement à cette date : les communes
+      sont dessinées, mais aucun fichier ne les range dans leurs cantons ni
+      leurs circonscriptions (voir le bandeau).</p>`;
+  } else if (!kc && !kx) {
     h += `<p class="avert">Aucune source à cette date. Le trou cantonal
       1941-1998 et l'absence de série avant 1870 sont des lacunes déclarées,
       pas des cartes vides par accident.</p>`;

@@ -240,7 +240,11 @@ BEGIN
                                            WHERE mx.atom_id = ox.atom_id
                                              AND mx.periode @> p_date
                                              AND ux.dep = p_dep)) x),
-                   'GEOMETRYCOLLECTION EMPTY'::geometry)), 3) AS l
+                   -- SRID 2154 : sans lui, une mère que rien d'autre ne
+                   -- recouvre faisait échouer ST_Difference (« mixed SRID
+                   -- geometries (2154 != 0) ») ; la Loire est tombée dessus
+                   -- au réexport du 18 décembre 2026.
+                   ST_SetSRID('GEOMETRYCOLLECTION EMPTY'::geometry, 2154))), 3) AS l
         FROM   mere m
     )
     UPDATE t99_part t

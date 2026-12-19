@@ -1416,6 +1416,24 @@ une règle « fraction réduite à des restes = union avec les arrondissements �
 Sauvegardes : `build/sauvegarde_avant_206_2026-12-17.dump`. Journaux : `build/p205.log`,
 `build/p206.log`, `build/98_2026-12-17_p206.log`.
 
+## 18 décembre 2026 — Lyon, circonscriptions 1863-1870 (`207`)
+
+Les deux cartes de Gaudillère (p. 522 « 1863-1869 », p. 523 « 1869-1870 ») n'ont pas de texte. Relues
+redressées et agrandies (`convert -crop -rotate -90 -resize 300%`), elles ne coupent aucun canton : les
+traits épais suivent les limites cantonales de 1862 et de 1867. La transcription croyait le 2e canton
+partagé en 1863 ; agrandie, la carte le met tout entier à la 2e. La 1re de 1863 a deux morceaux (le 1er
+canton, au sud du 2e ; le bloc 3e-4e-7e), comme les deux « 1 » de la carte.
+
+| | 1re | 2e | 3e |
+|---|---|---|---|
+| 1863-1869 | 1er, 3e, 4e, 7e | 2e, 5e, 6e (+ Limonest, Vaugneray) | 8e, part de Villeurbanne |
+| 1869-1870 | 1er, 2e, 6e, 8e, part de Villeurbanne (+ Vaugneray) | 3e, 4e, 5e, 7e | — |
+
+La base mettait tout Lyon à la 1re (sauf `#6933`, à la 3e en 1863). Ses communes rurales s'accordaient
+déjà avec les cartes. `207` change l'unité de huit rattachements (gardée dans `p207_modif`) et crée
+`69-02@1869`. Pas de ligne, pas de `98`. Partition : 1re de 1865, 984 ha en deux morceaux ; 2e de 1869,
+1 315 ha d'un tenant ; aucun recouvrement. Export du Rhône rejoué.
+
 ## 18 décembre 2026 — Caen, Est / Ouest de 1815 à 1967 (`14118-0`)
 
 Six plans de Caen envoyés par Adrien (`~/Téléchargements/5 Fi *.jpg`, `5FI*.jpg`). Le 5 Fi 948 (début du
@@ -1466,3 +1484,55 @@ Restent sans changement :
   peut-être un projet de découpage.
 
 Relevé complet : `cartes/sorties/decoupes/14118_caen/controle_plans/note.txt`.
+
+## 18 décembre 2026 (soir) — réexport national (`mere_anr`, Rhône, Caen) ; l'outre-mer regardé
+
+Demande d'Adrien : « fait les taches suivantes à faire ».
+
+**Le Rhône avait disparu de la carte.** `cartes/web/donnees/dep/69` n'existait plus : l'export
+relancé le matin après `207` (`build/export69_207.log`, vide, 9 h 35) a effacé les fichiers du
+département, comme il le fait d'abord, puis s'est arrêté avec la session qui l'avait lancé. Leçon :
+un export se lance détaché (`setsid nohup`) et par `export_partition.sh`, qui reprend.
+
+**La règle `mere_anr` (13 décembre) n'était passée que dans six départements** (13, 17, 49, 62, 73,
+83, exportés après elle). Indice brut, `sql/diag/diag_mere_anr.sql` (lecture seule,
+`build/diag/mere_anr_2026-12-18.log`) : aire ANR d'une mère sans rattachement hors des géométries de
+ses fractions, par polygone ANR, au 1er décembre de 1815 à 2012. 85 départements ont au moins une
+ville au-dessus de 1 km² ; en tête Arles 1815-1869 (277 km², déjà fait), Feytiat 1968-1972 (24),
+Avignon 1815-1869 (22), l'atome 4023 du 62 en 1993-1996 (21), 5135 du 50 en 1973-1976 (20). L'indice
+majore (`99` retranche ce que la partition donne aux voisins), mais il suffit à dire que la règle
+touche presque tout. D'où un **réexport national** : `build/export_national_2026-12-18.sh`,
+91 départements (tous ceux de la métropole sauf les six), `export_partition.sh --refaire --jobs 6`
+(reprenable : relancer le script reprend), puis `noms_cog.py` et `fonds_communes.py`. Lancé à
+22 h 36, log `build/export_national_2026-12-18.log` et `cartes/web/part_lots.log`.
+
+**L'outre-mer sur la carte** (tâche du § 0 bis, jamais vue pour les DOM). Mesuré sur les fichiers
+exportés (shapely, dernière version de chaque commune) puis regardé dans le navigateur :
+- 971, 972, 973, 974 : chaque contour de canton et de circonscription est posé sur des limites
+  communales (0,00 % du bord à plus de 2 m), couverture 100 %, recouvrement nul ; le contour du
+  département coïncide avec l'union des communes. Le `ST_SnapToGrid` en degrés n'a rien décollé.
+  Cadrage juste partout. Guadeloupe : 32 communes, sans Saint-Martin ni Saint-Barthélemy (déjà dit
+  dans `docs/note_outre_mer.md`).
+- 987 : l'aire des circonscriptions est celle des communes à 10⁻⁹ près. Le cadrage tient les
+  Marquises et les Australes ; à cette échelle le liseré de circonscription couvre les îles et
+  cache leur couleur (rien à corriger sans changer le style). Le sélecteur garde le nom
+  « Établissements français de l'Océanie » à toute date, l'en-tête dit bien « Polynésie
+  française » après 1957.
+- 988 : cadrage juste. Géométries invalides à la source : cinq communes (98802 « too few points »,
+  98807, 98808, 98820, 98829 auto-intersections) et une en Polynésie (98757, Marquises) ; le
+  navigateur les dessine sans défaut visible.
+- 976 : Mayotte dessinée sans couleur, avec son bandeau. **Corrigé** : le panneau latéral lui
+  servait le message de la métropole (« le trou cantonal 1941-1998 et l'absence de série avant
+  1870 ») ; outre-mer il dit désormais qu'aucun fichier ne range les communes dans leurs cantons ni
+  leurs circonscriptions (`cartes/web/index.html`, vérifié dans le navigateur).
+
+**Fin du réexport (19 décembre).** 90 départements écrits dans la nuit (dernier lot, le 69, à 6 h 14).
+La **Loire a échoué** : `lwgeom_difference_prec: Operation on mixed SRID geometries (2154 != 0)`
+dans la règle `mere_anr` de `99`. Quand rien d'autre que les fractions ne recouvre le polygone ANR
+de la mère, le `coalesce` retombait sur un `'GEOMETRYCOLLECTION EMPTY'` sans SRID. Reproduit sur le 42 de
+1815 à 1854 (`carte_partition_atome`), seul département touché. Corrigé (`ST_SetSRID(…, 2154)`),
+`99` rejoué seul (définitions de fonctions seulement, `build/p99_2026-12-19.log`) ; plus aucun échec
+de 1815 à 1855. Le script relancé n'a refait que le 42 (1 914 s), puis `noms_cog.py` et
+`fonds_communes.py` : **104 départements** dans `cartes/web/donnees/index.json` (généré le
+2026-12-19 06:56), tous postérieurs à la règle hormis les six exportés après elle. Rhône vérifié
+dans le navigateur (1865 : 28 cantons, 5 circonscriptions).
