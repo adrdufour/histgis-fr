@@ -885,6 +885,14 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
           -f "$ICI/207_lyon_circo_1863_1870.sql" > "$RACINE/build/p207.log" 2>&1 \
         || { echo "  207 refusé — voir build/p207.log" >&2; exit 1; }
 
+    # Ajouté le 19 décembre 2026. `208` : « Paris 1e à 3e circonscription
+    # (1945-1958) » renommées « Seine », comme les 4e à 6e de `88` : une seule
+    # série départementale. Noms seulement. APRÈS `55` et `88`.
+    etape "208 — Seine 1945-1958 : circonscriptions 1 à 3 renommées"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -f "$ICI/208_seine_circo_1945_1958_noms.sql" > "$RACINE/build/p208.log" 2>&1 \
+        || { echo "  208 refusé — voir build/p208.log" >&2; exit 1; }
+
     # Ajouté le 13 décembre 2026. `194` : les vingt cantons de Marseille de
     # 1973 (décret 73-812) — unités provisoires `C13-Marseille-I` à `-XX`,
     # fractions `21387#73-*`, rattachements 1973-09-23 – 1982-03-14 — et

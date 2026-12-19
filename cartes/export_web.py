@@ -1408,8 +1408,19 @@ def sql_om_geom(expr):
     La géométrie est déjà en 4326 : `ST_Transform` serait un geste nul, et
     l'écrire donnerait à croire qu'une conversion a lieu. On accroche, on
     revalide, on sérialise.
+
+    `ST_ReducePrecision` et non plus `ST_MakeValid(ST_SnapToGrid(...))`
+    (19 décembre 2026). L'ancienne paire rendait une forme valide AVANT
+    l'arrondi du GeoJSON, pas après : `ST_MakeValid` pose ses nœuds hors de la
+    grille, et au pas d'un mètre du Pacifique (plus fin que les cinq décimales,
+    ~1,1 m) l'arrondi de `ST_AsGeoJSON` rapprochait des sommets jusqu'à
+    l'auto-intersection. Six communes sortaient invalides : Ua-Pou (987),
+    Boulouparis, Hienghène, Houaïlou, Ouvéa, Thio (988), toutes valides en base.
+    `ST_ReducePrecision` arrondit sur la grille ET rend une forme valide sur
+    elle ; le pas est relevé à la précision du GeoJSON
+    (`exporte_departement_om`), pour que l'arrondi ne déplace plus rien.
     """
-    return f"ST_MakeValid(ST_SnapToGrid({expr}, %(pas)s))"
+    return f"ST_ReducePrecision({expr}, %(pas)s)"
 
 
 SQL_OM_VERSION = f"""
@@ -1949,7 +1960,9 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
     cur.execute(SQL_OM_TRAME, {"dep": dep})
     trame = (cur.fetchone() or [None])[0] or "geofla2015"
     pas_m = min(grille, PAS_TRAME_M.get(trame, grille))
-    params = {"dep": dep, "pas": pas_m * DEG_PAR_M, "prec": prec}
+    # Jamais plus fin que l'arrondi du GeoJSON : voir `sql_om_geom`.
+    params = {"dep": dep, "pas": max(pas_m * DEG_PAR_M, 10.0 ** -prec),
+              "prec": prec}
     an_debut = AN_DEBUT_DOM.get(dep, AN_DOM)
 
     def par_annee_signature(niveau):

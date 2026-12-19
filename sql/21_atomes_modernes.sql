@@ -399,6 +399,17 @@ SELECT 'S' || p.code, ST_Multi(g.geom), 'successeur', true
 FROM   am_partage p
 JOIN   geofla_commune g ON g.insee_com = p.code_geom;
 
+-- DÉCLARÉ LE 19 DÉCEMBRE 2026 : quatorze de ces quinze atomes `S…` ne
+-- reçoivent jamais de rattachement, et c'est voulu. Ce sont S14612, les dix
+-- codes corses S20044 à S20325, S57766, S69274, S91173 (Congerville). Leur
+-- polygone est, à l'identique (`ST_Equals`), celui d'atomes qui ont des
+-- rattachements : 33119 et 25907 pour S14612, 37478 et 10150 pour S91173,
+-- etc. Ils ne servent qu'à la correspondance code → atome de
+-- `commune_moderne`, et la chaîne a rattaché ces sols par leurs autres
+-- atomes. Sans rattachement, ils ne sont jamais dessinés : ce n'est ni un
+-- trou ni un doublon sur la carte. Seul S29302 (Pont-de-Buis) en reçoit
+-- (canton 2914 et circonscription 29-06, de 1965 à 2012). Les retirer
+-- obligerait à refaire `commune_moderne`, pour rien.
 -- Les atomes qui portaient déjà ce polygone deviennent partagés eux aussi.
 -- Le test est géométrique et non par code : le porteur peut avoir été trouvé
 -- par la voie `polygone`, auquel cas aucun code ne le désigne.

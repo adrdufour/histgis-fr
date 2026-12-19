@@ -1536,3 +1536,50 @@ de 1815 à 1855. Le script relancé n'a refait que le 42 (1 914 s), puis `noms_c
 `fonds_communes.py` : **104 départements** dans `cartes/web/donnees/index.json` (généré le
 2026-12-19 06:56), tous postérieurs à la règle hormis les six exportés après elle. Rhône vérifié
 dans le navigateur (1865 : 28 cantons, 5 circonscriptions).
+
+## 19 décembre 2026 — restes de l'outre-mer, Seine 1945-1958 (`208`), atomes `S…`, absents de 1870
+
+**Le sélecteur de département suit l'année.** Il prenait le nom de 1900 que calcule l'export
+(`nom_dep(…, 1900)`) : la Polynésie restait « Établissements français de l'Océanie » en 2012, et
+la métropole avait le même défaut sans que personne l'ait noté (Seine-Inférieure, Seine-et-Oise,
+Côtes-du-Nord, Loire-Inférieure à toute date). `dep.noms` portait déjà les plages datées ;
+`libellesDeps()` (`cartes/web/index.html`) réécrit les libellés à chaque changement d'année.
+Vérifié dans le navigateur : en 1950, « 987 — Établissements français de l'Océanie » ; en 1990,
+« Polynésie française », « Seine-Maritime », « Côtes-d'Armor ».
+
+**Les six communes « invalides à la source » ne l'étaient pas.** En base, les six (98757, 98802,
+98807, 98808, 98820, 98829) sont valides. L'export les rendait invalides : `ST_MakeValid(
+ST_SnapToGrid(g, pas))` donne une forme valide AVANT l'arrondi de `ST_AsGeoJSON`, et le pas du
+Pacifique (1 m, `PAS_TRAME_M`) est plus fin que les cinq décimales (~1,1 m) : l'arrondi rapprochait
+des sommets jusqu'à l'auto-intersection. Mesuré en base sur les 210 communes : 2 invalides en 987
+et 5 en 988 avec l'ancienne écriture ; 2 et 1 avec un simple pas de 10⁻⁵ ; **0 avec
+`ST_ReducePrecision(g, 10⁻⁵)`**, qui arrondit sur la grille et rend une forme valide sur elle.
+`sql_om_geom` l'emploie désormais, et le pas n'est jamais plus fin que la précision du GeoJSON.
+Outre-mer réexporté (7 s) : zéro commune et zéro unité invalide ; dans les DOM, couverture,
+recouvrement et bord hors des limites communales restent à 0. En Polynésie, le « 10 % de bord
+hors des limites » du 18 décembre disparaît : c'était l'effet des formes invalides sur la mesure.
+
+**`208` — Seine 1945-1958.** `V1945_1958#1` à `#3` s'appelaient « Paris 1e à 3e circonscription »
+(nommées par `55` comme toute la série parisienne), `#4` à `#6` « Seine 4e à 6e » (par `88`) : une
+seule série départementale de six, sous deux noms. Les trois premières sont renommées « Seine »
+(unités et versions, ancien nom dans `p208_trace`). Les autres séries parisiennes gardent
+« Paris » : sous la IIIᵉ République et de 1958 à 1967, Paris a sa propre numérotation. `208` est
+dans `rejouer_apres_rebuild.sh` (après `207`) et dans `diag_passages.sql` ; diagnostic avant et
+après identique hormis sa ligne. Carte 75 réexportée.
+
+**Les atomes `S…` de `21`.** Quinze en base, quatorze sans aucun rattachement : S14612, dix codes
+corses (S20044 à S20325), S57766, S69274, S91173 (Congerville). Chacun a un polygone identique
+(`ST_Equals`) à celui d'atomes rattachés (S91173 : 37478 et 10150), et ne sert qu'à la
+correspondance code → atome de `commune_moderne`. Sans rattachement, ils ne sont jamais dessinés.
+Déclarés dans `21` par un commentaire ; les retirer obligerait à refaire `commune_moderne` pour
+rien. S29302 (Pont-de-Buis) est rattaché (2914, 29-06, de 1965 à 2012).
+
+**Les absents de la partition de 1870, sans `LIMIT`.** `diag_partition.sql` à 1870-12-01 suivi de la
+requête du § 6 de `diag_sans_geometrie.sql`, liste complète (46 min, `build/diag/absents_1870_2026-12-19.log`).
+437 atomes vivants absents du résultat, contre 61 le 16 novembre ; mais 379 sont des filles rendues à
+leur mère (`partition_a_naitre`, `84` § 4 ter), absentes par construction. Les 58 autres : 52 fractions et
+6 entiers, les cinq corses (2A237, 2A294, 2B044, 2B076, 2B151) et **Tancua** (39524, atome 37055), sans
+polygone ANR à aucune date, au polygone GEOFLA identique à celui de Morbier (23948), et dans le même
+canton (3919) et la même liste (L3901) que lui en 1870. Venaco n'y figure plus. Aucun absent sans
+preneur ; l'emprise de la partition hors fractions (548 576 km²) dépasse celle d'ANR de 51 km², ce que
+le comblement ajoute. Rien à corriger.

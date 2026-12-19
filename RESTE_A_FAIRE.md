@@ -34,7 +34,7 @@ même.
 
 | tâche | état | qui |
 |---|---|---|
-| ~~**Regarder l'outre-mer sur la carte**~~ | **fait le 18 décembre** (JOURNAL) : contours des DOM exacts, cadrages justes, message de Mayotte corrigé. Restent, mineurs : six communes à géométrie invalide à la source (987, 988), le nom « Établissements français de l'Océanie » du sélecteur à toute date | seul |
+| ~~**Regarder l'outre-mer sur la carte**~~ | **fait le 18 décembre** (JOURNAL) : contours des DOM exacts, cadrages justes, message de Mayotte corrigé. ~~Restent, mineurs : six communes à géométrie invalide (987, 988), le nom « Établissements français de l'Océanie » du sélecteur à toute date~~ : **réglés le 19 décembre** — invalides à l'export et non à la source (arrondi du GeoJSON après `ST_MakeValid`), `ST_ReducePrecision` dans `export_web.py`, zéro invalide ; le sélecteur nomme chaque département à l'année affichée (vaut aussi pour la métropole) | seul |
 | **Les 15 atomes sans circonscription de 1986 à 2012** | **Remesuré le 9 décembre** : 68 atomes, pas 13. `176` en comble 53 (communes fusionnées avant 2012, absentes de la clé du ministère : canton non partagé, une seule circonscription chez les voisines). Restent, dans des cantons partagés ou à plusieurs candidats : Cappelle-la-Grande (1986-2012), Saint-Pol-sur-Mer (1986-2010), la fraction de Dunkerque du canton 5926 (1986-1994), Roubaix-Centre (`29736#5975`), ~~Lyon 2ᵉ, 3ᵉ, 8ᵉ, 9ᵉ~~ (fait le 17 décembre, `206`) et Marseille 1ᵉʳ, 6ᵉ, 10ᵉ à 13ᵉ, 15ᵉ (1999-2012). **Blancs sur la carte.** Ensuite : une table `circo_indetermine` et un figuré « indéterminé » dans `export_web.py`, pour ce que Gaudillère ne tranchera pas | **Adrien** (Gaudillère) |
 | ~~**Réexporter les départements dont une ville a une mère sans rattachement (règle `mere_anr` de `99`, 13 décembre)**~~ | Les fractions dont l'atome-mère n'a aucun rattachement à la date reçoivent désormais le sol ANR de la mère que personne ne tient (Arles avant 1870 : 59,4 km² rendus). Seul le 13 est réexporté. Indice (ANR de la mère hors repli GEOFLA, 1860) : Avignon 22 km², Issoudun 9, Saint-Étienne 4, puis une trentaine de villes entre 1 et 3 km² (Le Havre, Nîmes, Auch, Amiens, Strasbourg, Cahors, Vienne…) ; la règle joue à toute date où la mère est sans rattachement, pas seulement avant 1870 | **fait le 19 décembre** : réexport national (91 départements, `build/export_national_2026-12-18.sh`) ; indice par `sql/diag/diag_mere_anr.sql`, 85 départements au-dessus de 1 km² ; défaut de SRID de la règle corrigé dans `99` (la Loire échouait) |
 | **Aix-en-Provence avant 1982** | Aix-Nord et Aix-Sud (1801-1982) ne sont pas découpés : les deux cantons portent la commune entière, superposés (183 km² de recouvrement déclaré sur l'export du 13, de 1815 à 1981). Texte à chercher (arrêté de l'an X des Bouches-du-Rhône, celui qui a donné Arles) | **Adrien** ou une session |
@@ -129,8 +129,8 @@ porte ce que les découpages ont révélé et qui attend un SQL numéroté (lots
 | **Confronter la transcription de 1946 et 1958 au JO** | Légifrance ne reproduit pas les tableaux annexes | **téléchargement** |
 | Stabilité cantonale de la Seine 1945-1968 | aucun acte pour la Seine entre 1945 et 1967 hors 67-590 et 67-591 ; unités `provisoire` | seul, partiellement |
 | Belleville 1857-1863 | ligne par défaut posée le 29 octobre | Archives nationales C 1344 / C 1751 |
-| Renommer « Paris 1e à 3e » de 1945-1958 en « Seine » | `V1945_1958#1..3` | seul, 15 min (modifie de la donnée : passage à part) |
-| Les 14 atomes `S…` orphelins de `21` | Congerville (`S91173`) en est un : pas de polygone ANR, même géométrie que l'atome 37478, à Méréville de 1815 à 1968. Ce n'est pas un trou | seul (déclarer ou retirer) |
+| ~~Renommer « Paris 1e à 3e » de 1945-1958 en « Seine »~~ | `V1945_1958#1..3` : **fait le 19 décembre** (`208`, noms seulement ; carte 75 réexportée) | seul |
+| ~~Les 14 atomes `S…` orphelins de `21`~~ | **déclarés le 19 décembre** dans `21` (commentaire, aucune donnée) : polygone identique (`ST_Equals`) à celui d'atomes rattachés, utiles à la seule correspondance de `commune_moderne` ; jamais dessinés. S29302 (Pont-de-Buis) est le quinzième, rattaché | seul |
 
 ---
 
@@ -216,8 +216,15 @@ est **entièrement** repris : 834,97 km² à eux, 835,09 km² sous leurs voisins
 dans la partition. Le léger excédent vient des lisières. Aucun n'est à
 personne, aucun n'est repris à moins de 95 %. Sur les 9 non-fractions, le
 § 8 du journal (vingt premiers seulement, par département) en nomme 6, toutes
-corses : 2A237, 2A294, 2B044, 2B076, 2B151, Venaco. Les 3 autres ne sont pas
-nommées ; il faut relancer avec `LIMIT` levé pour les connaître. Rien n'est à
+corses : 2A237, 2A294, 2B044, 2B076, 2B151, Venaco. ~~Les 3 autres ne sont pas
+nommées~~ : **relancé sans `LIMIT` le 19 décembre** (`build/diag/absents_1870_2026-12-19.log`).
+437 absents, dont 379 filles rendues à la mère (règle `84` § 4 ter, voulu) ;
+restent 58, dont 52 fractions et **6 non-fractions** : les cinq corses
+ci-dessus et Tancua (39524, atome 37055), jamais pourvue par ANR, au polygone
+GEOFLA identique à celui de Morbier (23948), dans le même canton (3919) et la
+même liste (L3901) en 1870. Venaco n'y est plus. Chacun voit son sol repris à
+plus de 89 % par un seul voisin, et l'emprise de la partition (548 576 km²) est
+celle d'ANR à 51 km² près : pas de trou. Rien n'est à
 corriger dans la carte. Le reste est une question de légende :
 dire que ces atomes existent à la date sans y avoir de face propre.
 

@@ -187,6 +187,7 @@ INSERT INTO attendu (rang, fichier, temoin, role) VALUES
   (205, '205_lyon_cantons_1973_1999.sql', 'p205_trace', 'Lyon 1973-1999 : 13 fractions cantonales prolongees au 1999-01-01, circos 69-01 a 69-05@1973 au 1986-11-24 ; 26 rattachements, 1 nom (C69-Lyon-13)'),
   (206, '206_lyon_circo_1986_2012.sql', 'p206_trace', 'Lyon circos 1986-2012 : 4 fractions 20464#86-1 a #86-4, 4 rattachements ; 5 rattachements d''arrondissement retires (p206_retire)'),
   (207, '207_lyon_circo_1863_1870.sql', 'p207_trace', 'Lyon circos 1863-1870 : 8 rattachements de fractions cantonales changent d''unite (p207_modif), unite 69-02@1869 creee'),
+  (208, '208_seine_circo_1945_1958_noms.sql', 'p208_trace', 'Seine 1945-1958 : V1945_1958#1 a #3 renommees de Paris en Seine (3 unit, 3 unit_version), ancien nom dans la trace'),
   -- Déclarée après coup : elle existait en base sans figurer ici, et le § 1 ter
   -- la signalait comme orpheline à chaque passage.
   ( 95, '95_report_deux_bouts_1969_1999.sql', 'p95_qualite', 'fondement et profondeur de 95'),
