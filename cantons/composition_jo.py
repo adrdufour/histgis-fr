@@ -674,6 +674,36 @@ def main():
                                motif="code deja pris en piece par un autre canton",
                                extrait="%s (%s) -> %s" % (r["nom_texte"], insee, q2)))
 
+    # -----------------------------------------------------------------------
+    # CORRIGÉS À LA RELECTURE — le repli « autre departement » pris en faute
+    #
+    # Ajouté le 20 décembre 2026. Le repli hors du département accepte un nom
+    # dès qu'il est unique en France ; une lecture OCR fausse tombe alors sur
+    # une vraie commune d'ailleurs. « Bue » (Buc, Territoire de Belfort) devenait
+    # Bué (Cher) : la commune du Cher passait pour « nommée par un acte » en
+    # 1967, et `trous_reports.sql § 97` la laissait sans canton de 1941 à 1968
+    # (`cantons.sql § 213`). Même faute pour Saint-Claude (Guadeloupe → Jura) et
+    # pour « Rubecourt et Lamecourt » (une seule commune des Ardennes, lue en
+    # deux, dont la seconde moitié allait à Lamécourt, Oise).
+    # Clé : (url de l'acte, département de l'acte, canton, nom lu).
+    # -----------------------------------------------------------------------
+    RELUS = {
+        ("https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076", "90",
+         "Châtenois-les-Forges", "Bue"): ("90020", "BUC", "90"),
+        ("https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505", "08",
+         "Sedan-Est", "Rubecourt"): ("08371", "RUBECOURT-ET-LAMECOURT", "08"),
+        ("https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505", "08",
+         "Sedan-Est", "Lamecourt"): ("", "", ""),
+        ("https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073", "971",
+         "Saint-Claude", "Saint-Claude"): ("97124", "SAINT-CLAUDE", "971"),
+    }
+    for r in lignes:
+        k = (r["legifrance_url"], r["dep"], r["canton"], r["nom_texte"])
+        if k in RELUS:
+            r["insee"], r["nom_ref"], r["dep_insee"] = RELUS[k]
+            r["appariement"] = ("exact (corrigé à la relecture)" if r["insee"]
+                                else "partie de Rubécourt-et-Lamécourt (corrigé à la relecture)")
+
     lignes.sort(key=lambda r: (r["date"], r["dep"], r["canton"], r["nom_texte"]))
     with sortie.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0].keys()))

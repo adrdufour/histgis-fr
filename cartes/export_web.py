@@ -1731,6 +1731,42 @@ def affine_signatures(cfg, gouverne):
     return cfg2, sig2
 
 
+# Fenêtre de VIE d'un département, quand les rattachements la débordent.
+#
+# Les bornes du curseur sont déduites des données, et c'est la règle. Mais une
+# donnée peut survivre à son département : la circonscription `20-0x@1958`
+# court jusqu'aux législatives de 1978, deux ans après le partage de la Corse
+# (1er janvier 1976, loi n° 75-356). Servie sous `20`, elle ferait vivre une
+# « Corse » de 1976 à 1977 à côté de la Corse-du-Sud et de la Haute-Corse.
+# Décision d'Adrien du 20 décembre 2026 : la carte de la Corse s'arrête en
+# 1975, celles de ses deux départements commencent en 1976. Les années hors
+# fenêtre ne sont pas servies — la page dit « pas de département », pas
+# « aucune source ».
+#
+# (premier millésime, dernier millésime) ; None : pas de borne de ce côté.
+FENETRE_DEP = {
+    "20": (None, 1975),
+    "2A": (1976, None),
+    "2B": (1976, None),
+}
+
+
+def borne_fenetre(cfg, dep):
+    """Vide les années hors de la fenêtre de vie du département, et refait
+    la table signature -> année de référence sur les années restantes :
+    une signature dont l'année de référence tomberait hors fenêtre écrirait
+    un fichier que rien ne lit."""
+    debut, fin = FENETRE_DEP.get(dep, (None, None))
+    cfg2 = {a: ("" if (debut is not None and a < debut)
+                or (fin is not None and a > fin) else s)
+            for a, s in cfg.items()}
+    sig2 = {}
+    for a in sorted(cfg2):
+        if cfg2[a] and cfg2[a] not in sig2:
+            sig2[cfg2[a]] = a
+    return cfg2, sig2
+
+
 def exporte_departement(cur, dep, grille, prec, sortie, sql_com, anr,
                         partition=False):
     t0 = time.time()
@@ -1740,6 +1776,9 @@ def exporte_departement(cur, dep, grille, prec, sortie, sql_com, anr,
 
     cfg_canton, sig_canton = configurations(cur, dep, "canton", anr)
     cfg_circo, sig_circo = configurations(cur, dep, "circo", anr)
+    if dep in FENETRE_DEP:
+        cfg_canton, sig_canton = borne_fenetre(cfg_canton, dep)
+        cfg_circo, sig_circo = borne_fenetre(cfg_circo, dep)
 
     if not sig_canton and not sig_circo:
         return None

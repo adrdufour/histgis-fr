@@ -2322,16 +2322,57 @@ const etiquetteCarte = etiquetteCourte;
 // pour le découpage de 1831). Comparer les signatures couperait une
 // législature en deux. On compare donc les identifiants d'unités, qui portent
 // l'année de leur version (`21-01@1852`) et ne changent qu'avec le découpage.
+//
+// Les identifiants ne suffisent pas — 20 décembre 2026. Les circonscriptions
+// d'arrondissement de 1876-1940 gardent le même identifiant d'une loi à
+// l'autre (`U1903@1876`, Tulle-1) : en Corrèze, la loi de 1893 fait passer
+// Lapleau à Tulle-2 et Tulle-Nord à Tulle-1, celle de 1902 rétablit la carte
+// de 1876, et la page affichait « 1889-1918 » pour chacune des trois cartes.
+// On compare donc aussi les rattachements, commune par commune : la plage est
+// coupée quand une commune présente aux deux dates change de circonscription
+// SANS changer de canton (nom du canton, comme l'atlas : METHODE § 13.12).
+// Une commune transférée d'un canton à l'autre ne coupe pas la législature.
+//
+// Pourquoi pas la règle « canton -> circonscriptions » : après 1958, des
+// cantons redécoupés gardent leur nom ; un nom de canton
+// qui change de circonscription y signale un redécoupage cantonal, pas un
+// changement de la carte électorale. Mesurée sur tout l'export, cette règle
+// coupait 1958-1985 dans une trentaine de départements ; la règle par commune
+// ne touche que 19, 07 (Saint-Agrève, 1902), 51 (Verzy, 1893), 44
+// (Machecoul, 1936) avant 1940, et quelques communes ou fractions de ville
+// après 1958 (10, 38, 44, 80).
 // ---------------------------------------------------------------------------
 async function plageDecoupage() {
-  const ids = S.cfgCirco.unites.map(u => u.id).sort().join("|");
-  const an = S.depIndex.annees;
+  const an = S.depIndex.annees, memo = new Map();
   const [b0, b1] = bornes();
-  const memes = async a => {
+  // Pour une année : identifiants d'unités, et atome -> [circo, canton].
+  const compo = async a => {
     const e = an[String(a)];
-    if (!e || !e.x) return false;
-    const x = await charge(`${RACINE}/dep/${S.dep}/x_${e.x}.json`);
-    return x.unites.map(u => u.id).sort().join("|") === ids;
+    if (!e || !e.x) return null;
+    const cle = e.x + "/" + (e.c || "");
+    if (!memo.has(cle)) {
+      const x = await charge(`${RACINE}/dep/${S.dep}/x_${e.x}.json`);
+      const c = e.c ? await charge(`${RACINE}/dep/${S.dep}/c_${e.c}.json`) : null;
+      const nom = new Map(c ? c.unites.map(u => [u.id, u.nom]) : []);
+      const cr = (c && c.rattachement) || {};
+      const parAtome = new Map();
+      for (const [atome, circo] of Object.entries(x.rattachement || {})) {
+        const k = cr[atome];
+        parAtome.set(atome, [circo, k == null ? null : (nom.get(k) || k)]);
+      }
+      memo.set(cle, { ids: x.unites.map(u => u.id).sort().join("|"), parAtome });
+    }
+    return memo.get(cle);
+  };
+  const ref = await compo(S.annee);
+  const memes = async a => {
+    const o = await compo(a);
+    if (!o || !ref || o.ids !== ref.ids) return false;
+    for (const [atome, [circo, canton]] of ref.parAtome) {
+      const v = o.parAtome.get(atome);
+      if (v && v[0] !== circo && v[1] === canton) return false;
+    }
+    return true;
   };
   let a0 = S.annee, a1 = S.annee;
   while (a0 - 1 >= b0 && await memes(a0 - 1)) a0--;

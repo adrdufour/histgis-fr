@@ -46,7 +46,7 @@ departement,commune,insee,atome,sans_rattachement_du,au,annees,canton_avant,cant
 17,Romegoux,17302,29529,1955-01-01,1968-01-01,13.0,1732 Saint-Porchaire,1733 Saint-Savinien,,
 17,Royan,17306,29927,1973-09-23,1985-03-10,11.5,1725 Royan,,,
 17,Yves,17483,41416,1941-01-01,1968-01-01,27.0,1722 Rochefort-Sud,1721 Rochefort-Nord,,
-18,Bué,18039,6209,1941-01-01,1968-01-01,27.0,1825 Sancerre,1825 Sancerre,,
+18,Bué,18039,6209,1941-01-01,1968-01-01,27.0,1825 Sancerre,1825 Sancerre,posé (213),Sancerre en 1940 1954 et 1968 ; bloqué dans 97 par un faux appariement de « Bue » (Buc 90) corrigé dans composition_jo.csv
 19,Sérilhac,19257,36078,1941-01-01,1954-01-01,13.0,1904 Beynat,1901 Argentat,,
 19,Sérilhac,19257,36078,1955-01-01,1968-01-01,13.0,1901 Argentat,1904 Beynat,,
 20,Ajaccio,2A004,339,1973-09-23,1982-03-14,8.5,2001 Ajaccio,,,
@@ -196,7 +196,7 @@ departement,commune,insee,atome,sans_rattachement_du,au,annees,canton_avant,cant
 51,Vitry-le-François,51649,40895,1973-09-23,1985-03-10,11.5,5133 Vitry-le-François,,,
 52,Chamouilley,52099,7841,1955-01-01,1982-03-14,27.2,5225 Saint-Dizier,5232 Saint-Dizier-Sud-Est,,
 52,Chaumont,52121,8922,1973-09-23,1982-03-14,8.5,5207 Chaumont,,,
-52,Essey-les-Ponts,52192,13094,1941-01-01,1968-01-01,27.0,5206 Châteauvillain,,,
+52,Essey-les-Ponts,52192,13094,1941-01-01,1968-01-01,27.0,5206 Châteauvillain,,posé (213),Châteauvillain en 1940 1954 (p0525) et 1968 (178)
 52,Saint-Dizier,52448,31223,1973-09-23,1982-03-14,8.5,5225 Saint-Dizier,,,
 53,Château-Gontier,53062,8652,1973-09-23,1986-11-24,13.2,5306 Château-Gontier,,,
 53,Entrammes,53094,12663,1955-01-01,1986-11-24,31.9,5317 Laval-Est,5328 Laval-Est,,

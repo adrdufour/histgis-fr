@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — cantons.sql : les cantons 1999-2012, le registre des actes, les compositions de 1973-1982 et les correctifs cantonaux datés
 --
--- 18 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 22 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=24 -f sql/cantons.sql
@@ -47,11 +47,20 @@
 --          (ancien 210_saint_lucien_1955_1973.sql)
 --   § 211  trous de canton 1941-1968 comblés
 --          (ancien 211_notes_1954_transferts.sql)
+--   § 213  Bué, Essey-les-Ponts, Sébrazac : communes
+--          muettes que le même canton borne des deux côtés
+--   § 214  trous de canton 1941-1998 que les décrets du
+--          disque ferment (95 rattachements, 75 communes)
+--   § 216  trous de canton 1941-1998 : recensements de 1954
+--          et 1968 relus à l'image, tables du JO, décrets
+--          des villes (231 + 55 corr. + 30 coupées, 7 fractions)
+--   § 218  la Corse de 1973 à 1976 sous le code 20 : les
+--          douze cantons de 1973, Bonifacio, Chisa
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211).'
+\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211, 213, 214, 216, 218).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '24' AS _e24,
@@ -72,7 +81,11 @@ SELECT :'etape' = '24' AS _e24,
        :'etape' = '197' AS _e197,
        :'etape' = '210' AS _e210,
        :'etape' = '211' AS _e211,
-       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211') AS _etape_connue \gset
+       :'etape' = '213' AS _e213,
+       :'etape' = '214' AS _e214,
+       :'etape' = '216' AS _e216,
+       :'etape' = '218' AS _e218,
+       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211', '213', '214', '216', '218') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans cantons.sql :' :etape
@@ -4270,7 +4283,10 @@ SELECT quoi, count(*) FROM p134_trace GROUP BY 1 ORDER BY 1;
 --    lecture), et sept noms d'OCR isolés que la reconstruction des
 --    événements de `137` hors de son fichier ne retrouve pas (Nunlron,
 --    Cliinon, Puy-UEvéque, Sainl-Scine-l'Abbaye, Haumont, Pont-Château,
---    Trouville, Yvelot) — ceux-là demandent `137` lui-même.
+--    Trouville, Yvelot) — ceux-là demandent `137` lui-même : fait le 20
+--    décembre 2026 par `cantons/alias_ocr_137.csv`, que `137` lit (Marçay,
+--    Sainte-Anne-sur-Brivet ; cinq autres sont comblés par `211`,
+--    Boussières-sur-Sambre attend le canton de Hautmont de 1961).
 --
 -- D. Seine-et-Oise, 1964-1968 : Argenteuil, Sarcelles, Corbeil sans
 --    circonscription (RESTE_A_FAIRE § 4 bis). Les décrets du 28 janvier 1964
@@ -6286,4 +6302,1668 @@ SELECT c.commune, min(y) AS de, max(y) AS a, count(*) AS annees
 
 \endif
 -- fin du § 211
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 213 — Bué, Essey-les-Ponts, Sébrazac
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e213
+-- ============================================================================
+-- histgis — cantons.sql § 213 : trois communes muettes que le même canton
+--           borne des deux côtés
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=213 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=213 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=213 -f sql/cantons.sql
+--   Après `211`, AVANT `209` (il pose lui-même la liste 1945-1958 de ses atomes).
+--
+-- Signalé par Adrien le 20 décembre 2026 : « Bué disparaît à partir de 1945 ».
+--
+-- BUÉ (Cher, 18039, atome 6209). Sancerre (1825) jusqu'au 1941-01-01 et dès le
+-- 1968-01-01, rien entre les deux, ni canton ni circonscription : la commune
+-- était blanche sur la carte de 1941 à 1967. Deux fautes l'expliquent.
+--   * Sa ligne du recensement de 1954 est illisible côté population
+--     (`cog1954/ocr_brut/p0225.txt` : « 472 440 1 25 | Bué. ail 411 … ») et
+--     l'extraction l'a écartée : Bué est un « absent de 1954 ».
+--   * `trous_reports.sql § 97` pose les absents de 1954 quand 1940 et 1968
+--     s'accordent et qu'aucun acte ne nomme la commune. Or un acte la
+--     « nommait » : le décret 67-672 (Territoire de Belfort) range « Bue » —
+--     Buc, 90020, lu sans cédille — au canton de Châtenois-les-Forges, et le
+--     repli « autre departement » de `cantons/composition_jo.py`, faute de Bue
+--     dans le département, l'a donné à Bué, unique en France. Verdict de `97` :
+--     `accord_nomme`, laissé vide.
+--   La ligne est corrigée à la source (`composition_jo.csv`, table RELUS du
+--   script) et dans `acte_composition`. Au prochain rebuild, `97` posera Bué
+--   lui-même ; ce passage ne posera alors plus rien (garde du § 2).
+--   Trois relevés indépendants disent Sancerre : TRF-GIS 1940, le recensement
+--   de 1954 (« 1 25 » : arrondissement de Sancerre, canton 25), le jalon de
+--   1968. → 1825 sur [1941-01-01, 1968-01-01).
+--
+-- ESSEY-LES-PONTS (Haute-Marne, 52192, atome 13094), absorbée par
+-- Châteauvillain en 1972. Châteauvillain (5206) jusqu'en 1941 ; de 1968 à 1973
+-- Châteauvillain aussi, depuis `recensements.sql § 178` qui a rangé la ligne
+-- de 1968 (deux fractions, dont une « Saint-Dizier » impossible). `97` ne l'a
+-- pas vue, son bout droit n'existant pas encore ; `178` a laissé le trou
+-- (« pas de trou intérieur refermé d'office »). Le second bout manquait : le
+-- recensement de 1954 le donne, `p0525.txt` l. 11 : « Essey-les-Ponts » au
+-- canton « 06 » (chiffre d'arrondissement illisible), celui de Châteauvillain
+-- (« 1 06 », p0523). Même règle que `97` : trois relevés, un canton.
+-- → 5206 sur [1941-01-01, 1968-01-01).
+--
+-- SÉBRAZAC (Aveyron, 12265, atome 35797). `avant_1945.sql § 168` lui a rendu
+-- Estaing de 1815 à 1870, pas de 1870 à 1882 : ces douze ans, la commune est
+-- portée par l'atome 39194 (Vérières, son nom d'avant 1882), qui n'a pas de
+-- polygone ANR. Le polygone de Sébrazac restait muet (25,2 km²) — hors de la
+-- fenêtre de `diag_communes_muettes.sql`, qui commence en 1919.
+-- → 35797 reçoit les rattachements de 39194 sur [1870-01-01, 1882-01-01),
+--   canton et circonscriptions, comme `168` l'a fait avant 1870. 39194 n'est
+--   pas touché : la commune est comptée deux fois dans la composition
+--   d'Estaing de 1870 à 1882, une seule fois sur la carte.
+--
+-- CIRCONSCRIPTIONS (Bué, Essey) : la liste départementale L<dep>01@1945 sur
+-- [1945, 1958) — ni le Cher ni la Haute-Marne ne sont divisés (`212`) — puis,
+-- de 1958 à 1968, la circonscription de 1958 que portent tous les autres
+-- atomes du canton au début ET à la fin du segment (règle de `211`).
+--
+-- CE QUI RESTE MUET, ET POURQUOI (relevé du 20 décembre 2026) : les autres
+-- trous « même canton des deux côtés » sont laissés exprès — Mézidon 1985-1992
+-- (`177`, question ouverte), Changé, Maxéville, Mazingarbe, Chauvincourt (un
+-- acte les place ailleurs : `p120_reste`). Les trous de 1955-1958 (64) sont
+-- des transferts entre 1954 et 1968 dont la date manque.
+--
+-- Réversible, rejouable : `p213_trace`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p213_trace (
+    quoi text NOT NULL,            -- membership
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+DROP TABLE IF EXISTS t213_cas;
+CREATE TEMP TABLE t213_cas (
+    atom_id text, insee text, commune text,
+    unit_id text, du date, au date,
+    circo   text,      -- 'liste_1958' : liste de 1945 puis circo de 1958 du canton ;
+                       -- sinon : atome dont on recopie les circonscriptions
+    source  text
+);
+INSERT INTO t213_cas VALUES
+  ('6209',  '18039', 'Bué',             '1825', '1941-01-01', '1968-01-01', 'liste_1958',
+   'TRF-GIS 1940, recensement 1954 p0225 (1 25), jalon 1968'),
+  ('13094', '52192', 'Essey-les-Ponts', '5206', '1941-01-01', '1968-01-01', 'liste_1958',
+   'TRF-GIS 1940, recensement 1954 p0525 (06), jalon 1968 (178)'),
+  ('35797', '12265', 'Sébrazac',        '1213', '1870-01-01', '1882-01-01', '39194',
+   'rattachements de 39194 (Vérières), comme 168');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p213_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p213_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- § 1. Les bords : le même canton juste avant et juste après le segment ---------
+DO $$
+DECLARE r record; g text; d text;
+BEGIN
+    FOR r IN SELECT * FROM t213_cas LOOP
+        SELECT m.unit_id INTO g FROM membership m
+         WHERE m.atom_id = r.atom_id AND m.niveau = 'canton' AND m.valid_to = r.du;
+        SELECT m.unit_id INTO d FROM membership m
+         WHERE m.atom_id = r.atom_id AND m.niveau = 'canton' AND m.valid_from = r.au;
+        IF g IS DISTINCT FROM r.unit_id OR d IS DISTINCT FROM r.unit_id THEN
+            RAISE EXCEPTION 'REFUS : % (%) : bords % et % au lieu de %',
+                r.commune, r.atom_id, g, d, r.unit_id;
+        END IF;
+    END LOOP;
+END $$;
+
+-- § 2. Ce qui est à poser ---------------------------------------------------------
+DROP TABLE IF EXISTS t213_pose;
+CREATE TEMP TABLE t213_pose (atom_id text, unit_id text, niveau text, du date, au date, motif text);
+
+INSERT INTO t213_pose
+SELECT atom_id, unit_id, 'canton', du, au, commune || ' : ' || source FROM t213_cas;
+
+-- liste départementale 1945-1958
+INSERT INTO t213_pose
+SELECT c.atom_id, 'L' || substr(c.insee, 1, 2) || '01@1945', 'circo',
+       greatest(c.du, DATE '1945-01-01'), least(c.au, DATE '1958-01-01'),
+       c.commune || ' : liste départementale'
+  FROM t213_cas c
+ WHERE c.circo = 'liste_1958' AND c.du < DATE '1958-01-01' AND c.au > DATE '1945-01-01';
+
+-- circonscription de 1958 : celle des autres atomes du canton, au début et à la fin
+INSERT INTO t213_pose
+SELECT c.atom_id, min(d0.c), 'circo', greatest(c.du, DATE '1958-01-01'), c.au,
+       c.commune || ' : circonscription de tout le canton ' || c.unit_id
+  FROM t213_cas c
+ CROSS JOIN LATERAL (
+        SELECT min(m2.unit_id) AS c, count(DISTINCT m2.unit_id) AS n
+          FROM (VALUES (greatest(c.du, DATE '1958-01-01')), (c.au - 1)) j(jour)
+          JOIN membership m1 ON m1.niveau = 'canton' AND m1.unit_id = c.unit_id
+                            AND m1.periode @> j.jour AND m1.atom_id <> c.atom_id
+          JOIN membership m2 ON m2.niveau = 'circo' AND m2.atom_id = m1.atom_id
+                            AND m2.periode @> j.jour
+         GROUP BY j.jour) d0
+ WHERE c.circo = 'liste_1958' AND c.au > DATE '1958-01-01'
+ GROUP BY c.atom_id, c.du, c.au, c.commune, c.unit_id
+HAVING count(*) = 2 AND bool_and(d0.n = 1) AND count(DISTINCT d0.c) = 1;
+
+-- circonscriptions recopiées d'un autre atome (Sébrazac ← Vérières)
+INSERT INTO t213_pose
+SELECT c.atom_id, m.unit_id, 'circo', greatest(m.valid_from, c.du), least(m.valid_to, c.au),
+       c.commune || ' : circonscription de l''atome ' || c.circo
+  FROM t213_cas c
+  JOIN membership m ON m.atom_id = c.circo AND m.niveau = 'circo'
+                   AND m.periode && daterange(c.du, c.au)
+ WHERE c.circo <> 'liste_1958';
+
+-- rien là où l'atome a déjà quelque chose du même niveau (au rebuild, `97` aura
+-- posé Bué : ce passage n'y pose alors plus rien)
+DELETE FROM t213_pose p USING membership m
+ WHERE m.atom_id = p.atom_id AND m.niveau = p.niveau
+   AND m.periode && daterange(p.du, p.au)
+   AND NOT EXISTS (SELECT 1 FROM p213_trace t WHERE t.cle = m.membership_id::text);
+
+\echo '=== À poser'
+SELECT atom_id, niveau, unit_id, du, au, motif FROM t213_pose ORDER BY atom_id, niveau, du;
+SELECT niveau, count(*) AS rattachements, count(DISTINCT atom_id) AS atomes FROM t213_pose GROUP BY 1;
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, du, au FROM t213_pose
+    RETURNING membership_id)
+INSERT INTO p213_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p213_trace GROUP BY 1;
+\endif
+
+\echo ''
+\echo '=== Recette : années sans canton ou sans circonscription dans le segment (attendu : 1941-1944 sans circo, rien d''autre)'
+SELECT c.commune, n.niveau, min(y) AS de, max(y) AS a
+  FROM t213_cas c
+ CROSS JOIN (VALUES ('canton'), ('circo')) n(niveau)
+ CROSS JOIN LATERAL generate_series(extract(year FROM c.du)::int, extract(year FROM c.au)::int - 1) y
+ WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = c.atom_id AND m.niveau = n.niveau
+                     AND m.periode @> make_date(y, 7, 1))
+ GROUP BY 1, 2 ORDER BY 1, 2;
+
+\endif
+-- fin du § 213
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 214 — trous de canton 1941-1998 que les décrets du disque ferment
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e214
+-- ============================================================================
+-- histgis — cantons.sql § 214 : trous de canton 1941-1998 que les décrets
+--           du disque ferment
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=214 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=214 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=214 -f sql/cantons.sql
+--   Après `213`, AVANT `209` (qui pose la liste de 1945 sur ces cantons) et
+--   avant `215` (les circonscriptions des trous).
+--
+-- LA MESURE (20 décembre 2026). Trous INTÉRIEURS d'une commune-mère vivante
+-- (polygone ANR) : ni elle ni aucune de ses fractions n'a de canton, entre
+-- deux périodes qui en ont. Hors trous voulus (Alsace-Moselle 1871-1918).
+-- 216 trous sur 197 communes. Pour chacun, la commune est cherchée dans les
+-- JO du disque (`jorf_txt/`, fenêtre du trou) près du mot « canton », et
+-- dans les tables de transferts du projet (`cantons/transferts_*.csv`).
+--
+-- CE QUI EST POSÉ : 95 rattachements sur 75 communes, là où un texte dit où était la commune, ou d'où
+-- elle part, et où les deux bords de la base s'accordent avec lui. Six
+-- familles, chaque ligne de `t214_cas` porte sa source.
+--   A. Décret qui DIVISE ou REMPLACE le canton de gauche et range la commune
+--      dans un canton nouveau (Chalon-sur-Saône-Nord 1973, Laval-Est et
+--      Laval-Ouest 1973, Saint-Dizier 1973, Douvres et Troarn 1982, Évreux-Sud
+--      1982, Neuville-sur-Saône 1982 ; Caen 1967, sept communes, et Jeumont
+--      1958 à la date de bascule que la base donne au même décret ou, à
+--      défaut, à celle du décret) : canton de gauche jusqu'à l'élection
+--      cantonale qui suit le décret, canton nouveau ensuite. Les dates sont
+--      celles de la base pour les autres communes du même décret (1973-09-23,
+--      1982-03-14, 1985-03-10, 1992-03-22, 1998-03-15) ;
+--   B. Décret qui DÉTACHE la commune d'un canton nommé (Ligardes, Réminiac,
+--      Bages et Ortaffa, Anjoutey et six autres du Territoire de Belfort,
+--      Vasselin, Villebon et Saint-Denis-des-Puits, Cucq et Le Touquet,
+--      Marthod, Saint-Alban-de-Roche) : le canton nommé jusqu'à la bascule,
+--      qui est le bord droit de la base ;
+--   C. Corse, décret d'août 1973 (JORF 1973-08-19) : « En remplacement des
+--      cantons de A et de B … il est créé un nouveau canton ». La commune
+--      était dans A en 1954 (ou en 1940) et dans la fusion après 1973 : A
+--      jusqu'au 1973-09-23. Vingt communes ;
+--   D. Transferts datés par les tables analytiques du JO
+--      (`transferts_tables_jo.csv`, `transferts_tables_trous.csv`) : Marçay
+--      1957, Saint-Léger-sous-Cholet 1963, Sainte-Anne-sur-Brivet 1980 (la
+--      bascule à la date du décret, comme `211`) ; Rivière et Brouennes 1968,
+--      Tréglonou 1970, que la base laisse à gauche jusqu'en 1973 (on ne pose
+--      que le trou, à droite) ;
+--   E. Composition d'un décret de 1973 que la base porte déjà pour les
+--      voisines : Boulay-les-Barres (Patay), Bretteville (Tourlaville),
+--      Avion, Figari, Mexy (unité 5430 comme Longlaville), Navès (8108 comme
+--      Saïx), Saint-Alban-de-Roche (La Verpillière modifiée en 1985) ;
+--   F. Le même canton des deux côtés, confirmé par un texte (Entrammes 1984,
+--      Maxéville 1995) ; Stundwiller et Aschbach (fusion du 17 juin 1974,
+--      rattachée à Soultz-sous-Forêts au 1er juillet). Les cinq quartiers de
+--      Paris (PQ45, PQ46, PQ61-63) sans canton de 1885 à 1889 ne sont pas des
+--      trous : au scrutin de liste Paris est porté par ses arrondissements,
+--      aucun quartier n'a d'appartenance ; ces cinq-là ressortaient de la
+--      mesure parce qu'ils ont un polygone ANR.
+--
+-- CE QUI RESTE, ET POURQUOI (relevé du 20 décembre 2026, détail dans le
+-- JOURNAL) : les villes partagées entre cantons (Brest, Pau, Amiens, Annecy,
+-- Le Mans, Versailles, Argenteuil, Sarcelles…, 22 : affaire de découpe) ;
+-- Rennes 1973-1992 (les cantons numérotés de 1973 ne s'apparient pas aux
+-- unités) ; Mézidon 1985-1992 (`177`, question ouverte) ; Mazingarbe et
+-- Chauvincourt (un acte les place ailleurs) ; les allers-retours A → B → A
+-- entre 1941 et 1968 (Sérilhac, Lamargelle, Jeumont 1941-1954, Vaubecourt…), où la
+-- ligne du recensement de 1954 est probablement fausse — Vaubecourt, chef-lieu
+-- de son canton, est mise à Vavincourt en 1968 ; une trentaine de transferts
+-- 1954-1968 sans acte lu.
+--
+-- Ne pose que dans le vide : un rattachement de canton déjà là sur la
+-- période l'emporte (le cas est alors signalé, pas forcé).
+-- Réversible, rejouable : `p214_trace`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p214_trace (
+    quoi text NOT NULL,            -- membership
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+DROP TABLE IF EXISTS t214_cas;
+CREATE TEMP TABLE t214_cas (
+    famille text, atom_id text, insee text, commune text,
+    unit_id text, du date, au date, source text
+);
+INSERT INTO t214_cas VALUES
+-- A. canton divisé ou remplacé
+  ('A', '9873',  '14166', 'Colleville-Montgomery', '1414', '1973-09-23', '1982-03-14', 'décret de janvier 1982 (JORF 1982-01-28) : Douvres divisé, « Colleville » à Ouistreham-Riva-Bella'),
+  ('A', '9873',  '14166', 'Colleville-Montgomery', '1448', '1982-03-14', '1998-03-15', 'idem'),
+  ('A', '15723', '14306', 'Gonneville-en-Auge',    '1434', '1973-09-23', '1982-03-14', 'décret de janvier 1982 (JORF 1982-01-28) : Troarn divisé, « Gonneville » à Cabourg'),
+  ('A', '15723', '14306', 'Gonneville-en-Auge',    '1447', '1982-03-14', '1998-03-15', 'idem'),
+  ('A', '30493', '27684', 'Le Vieil-Évreux',       '2737', '1982-03-14', '1992-03-22', 'décret de janvier 1982 (JORF 1982-01-22, art. 1er) : Évreux-Sud divisé, « Viel-Evreux » à Évreux-Est'),
+  ('A', '6625',  '69034', 'Caluire-et-Cuire',      '6925', '1973-09-23', '1982-03-14', 'décret de janvier 1982 (JORF 1982-01-22, art. 3) : Neuville-sur-Saône divisé, canton de Caluire-et-Cuire'),
+  ('A', '6625',  '69034', 'Caluire-et-Cuire',      '6943', '1982-03-14', '1985-03-10', 'idem'),
+  ('A', '7841',  '52099', 'Chamouilley',           '5225', '1955-01-01', '1973-09-23', 'décret d''août 1973 (JORF 1973-08-17, art. 1er) : Saint-Dizier divisé en trois, Chamouilley à Saint-Dizier-Est ; Saint-Dizier en 1954'),
+  ('A', '12663', '53094', 'Entrammes',             '5317', '1955-01-01', '1973-09-23', 'décret de juillet 1973 (JORF 1973-07-17) : « en remplacement des cantons de Laval-Est et de Laval-Ouest » ; Laval-Est en 1954'),
+  ('A', '7932',  '71081', 'Champforgeuil',         '7106', '1941-01-01', '1973-09-23', 'décret d''août 1973 (JORF 1973-08-04, art. 4) : « le canton de Chalon-sur-Saône-Nord est divisé », la commune à Chalon-périphérie'),
+  ('A', '8798',  '71118', 'Châtenoy-le-Royal',     '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '11113', '71154', 'Crissey',               '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '13484', '71194', 'Farges-lès-Chalon',     '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '14547', '71204', 'Fragnes',               '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '20223', '71265', 'La Loyère',             '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '35422', '71502', 'Sassenay',              '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '40814', '71585', 'Virey-le-Grand',        '7106', '1955-01-01', '1973-09-23', 'idem'),
+  ('A', '1973',  '14030', 'Authie',                '1409', '1955-01-01', '1967-09-24', 'décret n° 67-668 du 8 août 1967 (JORF 1967-08-09) : « en remplacement des cantons de Caen-Est et de Caen-Ouest », quatre cantons ; Authie à Caen-Nord (unité 1439, « Caen 3e Canton »), bascule au 1967-09-24 comme les fractions de Caen'),
+  ('A', '1973',  '14030', 'Authie',                '1439', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '12792', '14242', 'Épron',                 '1408', '1955-01-01', '1967-09-24', 'idem : Épron à Caen-Nord (1439)'),
+  ('A', '12792', '14242', 'Épron',                 '1439', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '31025', '14566', 'Saint-Contest',         '1408', '1941-01-01', '1967-09-24', 'idem : Saint-Contest à Caen-Nord (1439)'),
+  ('A', '31025', '14566', 'Saint-Contest',         '1439', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '10377', '14181', 'Cormelles-le-Royal',    '1408', '1955-01-01', '1967-09-24', 'idem : Cormelles à Caen-Sud (unité 1440, « Caen 4e Canton »)'),
+  ('A', '10377', '14181', 'Cormelles-le-Royal',    '1440', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '453',   '14271', 'Fleury-sur-Orne',       '1408', '1941-01-01', '1967-09-24', 'idem : Fleury-sur-Orne à Caen-Sud (1440)'),
+  ('A', '453',   '14271', 'Fleury-sur-Orne',       '1440', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '17454', '14341', 'Ifs',                   '1408', '1955-01-01', '1967-09-24', 'idem : Ifs à Caen-Sud (1440) ; Caen-Hérouville (1442) en 1973 comme Cormelles et Fleury'),
+  ('A', '17454', '14341', 'Ifs',                   '1440', '1967-09-24', '1973-09-23', 'idem'),
+  ('A', '22884', '14437', 'Mondeville',            '1408', '1955-01-01', '1967-09-24', 'idem : Mondeville à Caen-Sud (1440)'),
+  ('A', '22884', '14437', 'Mondeville',            '1440', '1967-09-24', '1968-01-01', 'idem'),
+  ('A', '17844', '59324', 'Jeumont',               '5945', '1955-01-01', '1958-03-26', 'décret du 26 mars 1958 (JORF 1958-03-27, art. 2) créant Hautmont : Marpent et Jeumont « distraites » de Maubeuge-Sud pour Maubeuge-Nord ; Maubeuge-Sud en 1954 dans la base ; bascule à la date du décret, comme `211`'),
+  ('A', '17844', '59324', 'Jeumont',               '5944', '1958-03-26', '1968-01-01', 'idem'),
+-- B. détachée d'un canton nommé
+  ('B', '19518', '32212', 'Ligardes',              '3212', '1973-09-23', '1985-03-10', 'décret de décembre 1984 (JORF 1984-12-30) : « détachée du canton de Lectoure et rattachée au canton de Condom »'),
+  ('B', '28881', '56191', 'Réminiac',              '5619', '1941-01-01', '1985-03-10', 'décret de 1985 (JORF 1985-02-01) : « détachée du canton de Malestroit et rattachée au canton de Guer »'),
+  ('B', '2357',  '66011', 'Bages',                 '6628', '1985-03-10', '1998-03-15', 'décret de 1985 (JORF 1985-02-01) : Bages et Ortaffa « détachées du canton de Thuir et rattachées au canton d''Elne »'),
+  ('B', '25801', '66129', 'Ortaffa',               '6628', '1985-03-10', '1998-03-15', 'idem'),
+  ('B', '881',   '90003', 'Anjoutey',              '9004', '1955-01-01', '1985-03-10', 'décret de décembre 1984 (JORF 1984-12-30, art. 2) : « détachées du canton de Giromagny », rattachées à Rougemont-le-Château'),
+  ('B', '5256',  '90016', 'Bourg-sous-Châtelet',   '9004', '1970-03-08', '1985-03-10', 'idem'),
+  ('B', '13302', '90041', 'Étueffont',             '9004', '1970-03-08', '1985-03-10', 'idem'),
+  ('B', '20536', '90061', 'Lamadeleine-Val-des-Anges', '9004', '1970-03-08', '1985-03-10', 'idem'),
+  ('B', '13666', '90044', 'Félon',                 '9003', '1970-03-08', '1985-03-10', 'idem : « détachées du canton de Fontaine »'),
+  ('B', '8339',  '90058', 'Lachapelle-sous-Rougemont', '9003', '1970-03-08', '1985-03-10', 'idem : « détachées du canton de Fontaine »'),
+  ('B', '32040', '90091', 'Saint-Germain-le-Châtelet', '9003', '1970-03-08', '1985-03-10', 'idem : « détachées du canton de Fontaine »'),
+  ('B', '38938', '38525', 'Vasselin',              '3833', '1941-01-01', '1993-01-28', 'décret du 27 janvier 1993 (JORF 1993-01-29) : « Vasselin (canton de La Tour-du-Pin …) est rattachée au canton de Morestel »'),
+  ('B', '40119', '28414', 'Villebon',              '2817', '1973-09-23', '1995-04-16', 'décret du 10 avril 1995 (JORF 1995-04-15) : Saint-Denis-des-Puits et Villebon « (canton de La Loupe …) »'),
+  ('B', '31155', '28333', 'Saint-Denis-des-Puits', '2817', '1973-09-23', '1995-04-16', 'idem'),
+  ('B', '11361', '62261', 'Cucq',                  '6222', '1973-09-23', '1992-03-22', 'décret de février 1991 (JORF 1991-02-28, art. 5) : Cucq et Le Touquet « détachées au canton d''Étaples », rattachées à Montreuil'),
+  ('B', '37825', '62826', 'Le Touquet-Paris-Plage', '6222', '1973-09-23', '1992-03-22', 'idem'),
+  ('B', '21418', '73153', 'Marthod',               '7305', '1955-01-01', '1973-09-23', 'décret d''août 1973 (JORF 1973-08-04, art. 5) : « Marthod, dépendant de l''ancien canton d''Albertville … est rattachée au canton d''Ugine »'),
+  ('B', '21418', '73153', 'Marthod',               '7328', '1973-09-23', '1985-03-10', 'idem'),
+  ('B', '30272', '38352', 'Saint-Alban-de-Roche',  '3837', '1973-09-23', '1985-03-10', 'décret 85-92 (JORF 1985-01-25, art. 5) : canton de L''Isle-d''Abeau créé avec Saint-Alban, « le canton de La Verpillière est modifié par voie de conséquence »'),
+  ('B', '30272', '38352', 'Saint-Alban-de-Roche',  '3858', '1985-03-10', '1998-04-01', 'idem ; rattachée à Bourgoin-Jallieu-Sud au 1998-04-01 (décret du 26 février 1997)'),
+-- C. Corse, fusions de 1973 (JORF 1973-08-19, art. 2 et 3)
+  ('C', '25808', '2A196', 'Orto',                  '2056', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Soccia et de Vico »'),
+  ('C', '37152', '2A323', 'Tavaco',                '2052', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Bocognano et de Sarrola-Carcopino »'),
+  ('C', '1157',  '2B020', 'Aregno',                '2027', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Belgodere, Muro et Olmi-Cappella »'),
+  ('C', '21672', '2B156', 'Mausoléo',              '2031', '1955-01-01', '1973-09-23', 'idem'),
+  ('C', '38740', '2B339', 'Vallica',               '2031', '1941-01-01', '1973-09-23', 'idem'),
+  ('C', '1475',  '2B023', 'Asco',                  '2015', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Castifao et de Morosaglia »'),
+  ('C', '7162',  '2B080', 'Castifao',              '2015', '1941-01-01', '1973-09-23', 'idem (chef-lieu)'),
+  ('C', '2668',  '2B030', 'Barrettali',            '2023', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Luri et de Rogliano »'),
+  ('C', '6535',  '2B046', 'Cagnano',               '2023', '1955-01-01', '1973-09-23', 'idem'),
+  ('C', '20381', '2B152', 'Luri',                  '2023', '1955-01-01', '1973-09-23', 'idem (chef-lieu)'),
+  ('C', '22074', '2B159', 'Meria',                 '2023', '1955-01-01', '1973-09-23', 'idem'),
+  ('C', '11121', '2B102', 'Crocicchia',            '2013', '1941-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Campile et de Campitello »'),
+  ('C', '25559', '2B192', 'Olmo',                  '2013', '1941-01-01', '1973-09-23', 'idem'),
+  ('C', '13495', '2B109', 'Farinole',              '2043', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons d''Oletta et de Saint-Florent »'),
+  ('C', '18669', '2B137', 'Lano',                  '2044', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Piedicorte-di-Gaggio, San-Lorenzo et Sermano »'),
+  ('C', '26759', '2B218', 'Piedicorte-di-Gaggio',  '2036', '1955-01-01', '1973-09-23', 'idem (chef-lieu)'),
+  ('C', '26762', '2B220', 'Piedigriggio',          '2032', '1941-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Calacuccia et d''Omessa »'),
+  ('C', '26921', '2B234', 'Piobetta',              '2057', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Piedicroce et de Valle-d''Alesani »'),
+  ('C', '38708', '2B334', 'Valle-d''Alesani',      '2057', '1941-01-01', '1973-09-23', 'idem (chef-lieu)'),
+  ('C', '27307', '2B242', 'Poggio-Mezzana',        '2033', '1955-01-01', '1973-09-23', 'Corse 1973 : « en remplacement des cantons de Pero-Casevecchie et de [La Porta] »'),
+-- D. transferts datés par les tables analytiques du JO
+  ('D', '21381', '37144', 'Marçay',                '3719', '1955-01-01', '1957-07-20', 'table analytique du JO 1957, p. 7141 : rattachée à Chinon (`transferts_tables_trous.csv`)'),
+  ('D', '21381', '37144', 'Marçay',                '3707', '1957-07-20', '1968-01-01', 'idem'),
+  ('D', '32927', '49299', 'Saint-Léger-sous-Cholet', '4906', '1955-01-01', '1963-03-18', 'table analytique du JO 1963, p. 2770 : rattachée à Cholet-Ouest (unité 4935, créée le 1961-08-10)'),
+  ('D', '32927', '49299', 'Saint-Léger-sous-Cholet', '4935', '1963-03-18', '1968-01-01', 'idem'),
+  ('D', '31244', '44152', 'Sainte-Anne-sur-Brivet', '4443', '1973-09-23', '1980-06-12', 'table analytique du JO 1980, p. 5360 : rattachée à Pontchâteau, décret du 12 juin 1980'),
+  ('D', '31244', '44152', 'Sainte-Anne-sur-Brivet', '4431', '1980-06-12', '1985-03-10', 'idem'),
+  ('D', '29257', '37201', 'Rivière',               '3707', '1973-09-23', '1985-03-10', 'table analytique du JO 1968, p. 9757 : rattachée à Chinon en octobre 1968'),
+  ('D', '6070',  '55083', 'Brouennes',             '5520', '1973-09-23', '1998-03-15', 'table analytique du JO 1968, p. 5807 : rattachée à Stenay en juin 1968'),
+  ('D', '38058', '29290', 'Tréglonou',             '2920', '1973-09-23', '1992-03-22', 'table analytique du JO 1970, p. 3137 : rattachée à Lannilis en mars 1970'),
+-- E. composition d'un décret que la base porte pour les voisines
+  ('E', '5158',  '45046', 'Boulay-les-Barres',     '4528', '1973-09-23', '1982-03-14', 'décret de juillet 1973 (JORF 1973-07-25, art. 6) : « rattachée au canton de Patay »'),
+  ('E', '5778',  '50077', 'Bretteville',           '5051', '1973-09-23', '1982-03-14', 'décret de juillet 1973 (JORF 1973-07-17) : canton de Tourlaville avec « Bretteville-en-Saire »'),
+  ('E', '2191',  '62065', 'Avion',                 '6252', '1973-09-23', '1992-03-22', 'décret d''août 1973 (JORF 1973-08-17) : canton d''Avion créé (Avion, Drocourt, Méricourt, Rouvroy) ; « modifié par voie de conséquence » en 1984'),
+  ('E', '13861', '2A114', 'Figari',                '2A70', '1973-09-23', '1976-01-01', 'Corse 1973 (art. 4) : canton de Figari créé avec « la commune de Figari (canton de Levie) »'),
+  ('E', '22390', '54367', 'Mexy',                  '5430', '1973-09-23', '1998-03-15', 'décret d''août 1973 (JORF 1973-08-04) : canton d''Hersérange avec Longlaville et Mexy (Longlaville en 5430 dans la base)'),
+  ('E', '24634', '81195', 'Navès',                 '8108', '1973-09-23', '1998-03-15', 'décret de juillet 1973 (JORF 1973-07-17) : Castres-Sud avec Saïx et Navès (Saïx en 8108 dans la base)'),
+  ('E', '24634', '81195', 'Navès',                 '8146', '1998-03-15', '1998-04-01', 'décret de février 1997 (JORF 1997-02-23, art. 2) : Castres-Ouest avec Saïx et Navès (Saïx en 8146 dès le 1998-03-15)'),
+-- F. même canton des deux côtés ; fusion de 1974
+  ('F', '12663', '53094', 'Entrammes',             '5328', '1985-03-10', '1992-03-22', 'décret de décembre 1984 (JORF 1984-12-30) : « canton de Laval-Est comprenant la commune d''Entrammes »'),
+  ('F', '21711', '54357', 'Maxéville',             '5434', '1985-03-10', '1998-04-01', 'décret de novembre 1995 (JORF 1995-11-04) : « commune de Maxéville (canton de Pompey …) »'),
+  ('F', '36846', '67484', 'Stundwiller',           '6725', '1973-09-23', '1974-07-01', 'décret du 17 juin 1974 (JORF 1974-06-22) : Aschbach, Stundwiller (« canton de Seltz ») et Oberroedern fusionnées, rattachées à Soultz-sous-Forêts au 1er juillet 1974'),
+  ('F', '36846', '67484', 'Stundwiller',           '6726', '1974-07-01', '1992-03-22', 'idem'),
+  ('F', '1473',  '67012', 'Aschbach',              '6725', '1973-09-23', '1974-01-01', 'idem (« Aschbach (canton de Seltz) »)'),
+  ('F', '1473',  '67012', 'Aschbach',              '6726', '1988-01-01', '1992-03-22', 'idem : commune associée de Stundwiller, Soultz-sous-Forêts');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p214_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p214_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- § 1. Gardes : l'atome et l'unité existent, les segments d'un atome ne se
+--      chevauchent pas.
+DO $$
+DECLARE r record;
+BEGIN
+    FOR r IN SELECT c.* FROM t214_cas c
+              WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = c.atom_id)
+                 OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = c.unit_id AND u.niveau = 'canton') LOOP
+        RAISE EXCEPTION 'REFUS : % (%) : atome ou unité % introuvable', r.commune, r.atom_id, r.unit_id;
+    END LOOP;
+    FOR r IN SELECT a.atom_id, a.commune FROM t214_cas a JOIN t214_cas b
+               ON a.atom_id = b.atom_id AND a.ctid < b.ctid
+              AND daterange(a.du, a.au) && daterange(b.du, b.au) LOOP
+        RAISE EXCEPTION 'REFUS : % (%) : deux segments se chevauchent', r.commune, r.atom_id;
+    END LOOP;
+END $$;
+
+-- § 2. Ce qui est à poser : la part de chaque segment que rien n'occupe ----------
+DROP TABLE IF EXISTS t214_pose;
+CREATE TEMP TABLE t214_pose AS
+SELECT c.famille, c.atom_id, c.commune, c.unit_id, lower(g) AS du, upper(g) AS au, c.source
+  FROM t214_cas c,
+       unnest(datemultirange(daterange(c.du, c.au))
+              - coalesce((SELECT range_agg(m.periode) FROM membership m
+                           WHERE split_part(m.atom_id, '#', 1) = c.atom_id AND m.niveau = 'canton'
+                             AND NOT EXISTS (SELECT 1 FROM p214_trace t WHERE t.cle = m.membership_id::text)),
+                         '{}'::datemultirange)) g;
+
+\echo '=== Segments déjà occupés en tout ou partie (rien n''y est forcé)'
+SELECT c.famille, c.commune, c.atom_id, c.unit_id, c.du, c.au,
+       coalesce(sum(p.au - p.du), 0) AS jours_poses, c.au - c.du AS jours_voulus
+  FROM t214_cas c LEFT JOIN t214_pose p ON p.atom_id = c.atom_id AND p.unit_id = c.unit_id AND p.du >= c.du AND p.au <= c.au
+ GROUP BY 1, 2, 3, 4, 5, 6
+HAVING coalesce(sum(p.au - p.du), 0) <> c.au - c.du
+ ORDER BY 2, 5;
+
+\echo '=== À poser, par famille'
+SELECT famille, count(*) AS rattachements, count(DISTINCT atom_id) AS atomes,
+       round(sum(au - du) / 365.25, 1) AS annees_atome
+  FROM t214_pose GROUP BY ROLLUP (1) ORDER BY 1;
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'canton', du, au FROM t214_pose
+    RETURNING membership_id)
+INSERT INTO p214_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p214_trace GROUP BY 1;
+\endif
+
+\echo ''
+\echo '=== Recette : jours sans canton dans les segments voulus (attendu : 0 partout)'
+SELECT c.commune, c.atom_id, c.du, c.au,
+       (c.au - c.du) - coalesce((SELECT sum(upper(r) - lower(r))
+                                   FROM unnest((SELECT range_agg(m.periode) FROM membership m
+                                                 WHERE split_part(m.atom_id, '#', 1) = c.atom_id
+                                                   AND m.niveau = 'canton') * datemultirange(daterange(c.du, c.au))) r), 0) AS jours_vides
+  FROM t214_cas c
+ ORDER BY 5 DESC, 1 LIMIT 10;
+
+\endif
+-- fin du § 214
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 216 — trous de canton 1941-1985 : notes et lignes du recensement de 1954
+--          relues à l'image, tables analytiques du JO
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e216
+-- ============================================================================
+-- histgis — cantons.sql § 216 : trous de canton 1941-1985 que le
+--           recensement de 1954 relu et les tables du JO ferment
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=216 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=216 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=216 -f sql/cantons.sql
+--   psql -d histgis -1 -v atomes=1 -v etape=216 -f sql/cantons.sql   -- § 0 seul
+--   Après `214`, AVANT `209` et avant `215` (les circonscriptions des trous) ;
+--   le § 0 seul (`atomes`) AVANT `98`, pour les ancres de Sarcelles 1964.
+--
+-- Suite de `214` (20 décembre 2026), sur les trous qu'il laissait. Dix-neuf
+-- familles, chaque ligne de `t216_cas` porte sa source.
+--   G. Les renvois du recensement de 1954 dont `notes_transferts_1954.csv`
+--      n'avait pas lu la date, relus sur l'image de la page
+--      (`sources/rp1954/`, pdftoppm) : Arthenas (p. 416, décret du 17 avril
+--      1947, Beaufort → Orgelet) ; Dossenheim-sur-Zinsel et
+--      Neuwiller-lès-Saverne (p. 687, décret du 16 janvier 1947, La
+--      Petite-Pierre → Bouxwiller) ; La Villotte (p. 885, décret du 7 juillet
+--      1947, Aillant → Toucy, à la date que la base donne déjà à
+--      Villiers-Saint-Benoît, même décret) ; Villers-sur-Mer, que la table du
+--      JO de 1949 (p. 4183) range à Trouville avec Blonville et Tourgéville,
+--      décret du 22 avril 1949 (renvoi p. 185) ; Saint-Julien-sur-Dheune
+--      (p. 731, 29 avril 1947, Couches → Montchanin) ; Sabarros (p. 677,
+--      6 décembre 1940, Castelnau-Magnoac → Galan : Galan dès 1941) ;
+--      Sainte-Magnance (p. 882, 11 mai 1950, Quarré-les-Tombes → Guillon) ;
+--      Pont-d'Ouilly (p. 193, 23 août 1947, réunion de Saint-Marc-d'Ouilly,
+--      canton de Thury-Harcourt, et d'Ouilly-le-Basset, rattachée à
+--      Falaise-Nord). Ces quatre renvois manquent à
+--      `notes_transferts_1954.csv`. Et deux renvois du recensement de 1968 :
+--      Andrézieux-Bouthéon (décret du 18 janvier 1965, Saint-Rambert →
+--      Saint-Galmier) et Faux-Vésigneul (22 mars 1967, Sompuis → Écury). Le
+--      canton de gauche jusqu'au décret, celui de droite ensuite.
+--   H. Des lignes du recensement de 1954 que l'appariement n'a pas prises :
+--      la trame des noms (`noms_1954.csv`) n'a pas de nom pour ces codes
+--      (« sans nom »), la ligne est restée « nom introuvable ». Lues sur
+--      l'OCR et, au moindre doute, sur l'image (p. 604 : « Villers-Pol 1 50 »
+--      que l'OCR lit « 1 59 »). Le jalon de 1954 est posé, et prolongé comme
+--      le font `93` et `97` : jusqu'en 1941 si la ligne de 1940 donne le même
+--      canton, jusqu'en 1968 si le jalon de 1968 le donne. Le Quesnoy-Ouest
+--      (Bry, Eth, Villereau, Villers-Pol, Wargnies-le-Grand et -le-Petit :
+--      1954-1968 ; 1941-1954 reste vide, la ligne de 1940 met tout le
+--      canton rural au Quesnoy-Est) ; Yves, Quitteur, Bischtroff-sur-Sarre
+--      (1941-1955, 1940 et 1954 d'accord) ; Camon (Amiens-3 en 1954 et en
+--      1968, « Camor 2 9 »).
+--   I. Les tables analytiques du JO (`cantons/tables_jo_actes.csv`), décret
+--      daté, canton d'arrivée nommé, et qui s'accorde avec le bord droit de
+--      la base : Julliangès et Saint-Victor-sur-Arlanc (Craponne, JO 1946
+--      p. 10475 ; date de parution estimée par la page, comme
+--      `transferts_tables_jo.csv` : 1946-10-14 ; la ligne de 1954, « 2 08 »,
+--      le confirme) ; Bischtroff-sur-Sarre et Wolfskirchen (Sarre-Union,
+--      21 déc. 1961) ; Domarin (Bourgoin, 18 déc. 1964) ; Belmont et La
+--      Lanterne-et-les-Armonts (Mélisey, 10 nov. 1966) ; Saint-Genest-Lerpt
+--      (Saint-Étienne-Nord-Ouest, JO 1960 p. 6725 ; la base coupe déjà Le
+--      Chambon-Feugerolles au 1960-07-23) ; Maurens (Gimont, 16 oct. 1981) ;
+--      Saint-Martin-de-la-Cluze (Monestier-de-Clermont, 11 juin 1979) ;
+--      Porcieu-Amblagnieu (Morestel, 30 mai 1984) ; Cazals (Saint-Antonin,
+--      17 nov. 1982 ; Nègrepelisse, son canton de 1954, jusque-là).
+--      Bascule à la date du décret, comme `211`.
+--   J. Deux jalons de 1954 faux par un défaut de découpe de la ligne : la
+--      barre de colonne lue « 1 » derrière le numéro de canton décale la
+--      lecture d'un cran (« 1 04 1 Sérilhac » → arr. 4, canton 1 : Brive au
+--      lieu de Beynat ; « 2 07 1|Bosc-Roger » → canton 1, Amfreville au lieu
+--      de Bourgtheroulde). 36 lignes de `communes_1954_redecoupe.csv` ont
+--      cette forme, ces deux-là seules étaient entrées dans `membership`.
+--      Le jalon est corrigé en place (`p216_corrige`), puis 1941-1954 et
+--      1955-1968 comblés : 1940, 1954 relu et 1968 donnent le même canton.
+--      L'aller-retour A → B → A de ces deux communes n'était que cela.
+--   K. Les autres allers-retours A → B → A : le jalon du milieu est une
+--      faute de lecture d'UN chiffre, voisine du vrai canton, que `96` (qui
+--      ne juge que les cantons non contigus) laisse passer. Relus sur
+--      l'image : en 1954, Lamargelle « 2 30 » (lu 36), Ceyssac « 2 19 » (lu
+--      12), Hitte « 3 23 » (lu 22), Laboissière-en-Thelle « 1 28 » (lu 23) ;
+--      en 1968 (lecture « contestée » ou « majorité » dans
+--      `communes_1968_fusion.csv`, la base avait pris la mauvaise), Boisset
+--      « 3 03 », Lisle-en-Barrois et Vaubecourt « 1 23 », Rauzan « 5 37 »,
+--      Saint-Christol-lès-Alès « 1 03 », Maucourt-sur-Orne « 3 08 », Naves
+--      « 2 13 », Romagné « 1 13 », Vergaville « 2 08 », Ittenheim « 6 22 »
+--      (sa ligne « 6 31 » est celle d'Ittlenheim). Le jalon — et pour 1968
+--      son report de `81` jusqu'au 1973-09-23 — est corrigé en place ; les
+--      trous de part et d'autre ont alors le même canton aux deux bords.
+--      Second lot, les trous 1955-1968 dont le bord droit était le jalon de
+--      1968 : Daumazan-sur-Arize « 2 08 », Vivario « 3 58 », Josse « 1 23 »,
+--      La Mayrand « 3 03 », Monnetay « 2 27 », Quitteur « 2 08 », Yves
+--      « 2 22 », Brain-sur-l'Authion « 1 03 », Annappes « 5 33 » (avec son
+--      report jusqu'en 1982) ; Trélazé « 1 03 », dont la
+--      ligne avait été prise pour celle de Seiches-sur-le-Loir (pas de jalon
+--      posé). Restent lus tels quels : Ittenheim 1973-1992 (Truchtersheim,
+--      posé par l'acte, `137`) ; Yves 1973-1985, Rochefort-Nord, que `95`
+--      avait posé parce que le faux jalon de 1968 et le décret de 1985
+--      s'accordaient : il n'a plus de fondement (RESTE_A_FAIRE).
+--   L. La composition d'un décret que la base porte déjà pour les voisines
+--      du même décret : Roncourt (Rombas 1967, Marange-Silvange 1985, comme
+--      Amanvillers) ; Eybens et Échirolles (canton d'Échirolles de 1973, que
+--      la base range en 3814 avec Bresson) ; Laxou (canton de Laxou, décret
+--      82-82, 5439 au bord droit) ; Lebetain (Beaucourt 1970, comme ses six
+--      voisines du décret, jusqu'à Delle en 1985).
+--   P. Le Quesnoy-Ouest. L'arrêté de l'an X (Rondonneau t. 8) lui donne
+--      Bry, Eth, Frasnoy, Gommegnies, Jenlain, Maresches, Orsinval,
+--      Preux-au-Sart, Sepmeries, Villereau, Villers-Pol et les deux
+--      Wargnies ; le recensement de 1954 aussi. La base les met toutes au
+--      Quesnoy-Est jusqu'en 1954 (Le Quesnoy-Ouest n'y a que son chef-lieu) :
+--      les six sans ligne de 1940 sont posées à l'Ouest de 1941 à 1954, les
+--      sept autres corrigées aux mêmes dates (`t216_faux`). 1815-1941 reste
+--      faux pour les treize : RESTE_A_FAIRE.
+--   M. Le canton d'Hautmont, créé le 26 mars 1958 (JORF du 27, p. 3009)
+--      avec cinq communes de Maubeuge-Nord et Neuf-Mesnil, de Bavay, que la
+--      base n'ouvrait qu'en 1968 : leurs lignes 1955-1968 sont coupées au
+--      décret (`t216_coupe`, ancienne fin gardée dans `p216_coupe`), la suite
+--      posée à Hautmont ; Boussières-sur-Sambre y entre le 15 novembre 1961.
+--      Le même décret dit Marpent et Jeumont « dépendant actuellement » de
+--      Maubeuge-Sud, comme le recensement de 1954 : Jeumont y est posée de
+--      1941 à 1954, et la ligne de Marpent (Maubeuge-Nord 1941-1968) coupée
+--      au décret et corrigée avant.
+--   N. Des actes lus dans le texte intégral du JO ou ses tables, pour des
+--      communes que leur canton de départ, qui continue, garde jusqu'à
+--      l'acte : Étouvans (Pont-de-Roide, 1982), Crasville et
+--      Crosville-la-Vieille (la coquille « Crosville » du décret 82-56,
+--      rectifiée au JO du 5 février 1982), Plans (ligne de 1968 prise pour
+--      celle des Plantiers), Brouilh-Monbert (1974), Sérignac-Péboudou
+--      (1974), Vy-lès-Rupt (1975), Livilliers (1951), Grandchamp,
+--      Saint-Seurin-de-Cadourne (1956), Vaivre (Vesoul-Ouest, 1973),
+--      Livry-sur-Seine (Melun-Sud, 1975), Chauvincourt-Provemont (Étrépagny,
+--      aucun acte de 1982 à 1992).
+--   O. Des communes rétablies (tables du JO 1979-1987) : le canton de la
+--      commune dont elles sortent, qui est aussi celui du bord droit
+--      (Luzy-sur-Marne, La Haie-Traversaine, Mouacourt, Desseling,
+--      Kolbsheim, et Kolbsheim 1973 au canton de Mundolsheim, du décret).
+--
+--   Q. Rennes et Brest, 1955-1992. Acigné, Saint-Grégoire et Gouesnou
+--      manquaient à l'extraction de 1968 ; leurs lignes, relues à l'image,
+--      confirment le jalon de 1954. De 1973 à 1992, un canton numéroté qui
+--      continue garde son unité : Rennes-VI (Acigné), que la base range en
+--      3531 avec Cesson-Sévigné ; Rennes-VII, dont VII-1 garde Chantepie et
+--      Vern en 1982 et devient Rennes-Sud-Est en 1985 (3546) ; Brest-VII,
+--      dont le nom passe à la part de Bohars, Gouesnou et Guilers en 1985
+--      (Guipavas en sort) et que 91-211 partage : 2944, qui en prend la plus
+--      grande part (règle du 13 octobre). Guipavas et Le Relecq, que la base
+--      mettait à Landerneau de 1973 à 1985, corrigés (`t216_faux`).
+--   R. Mézidon-Canon 1985-1992 : Lisieux-III (1449) avec les douze autres
+--      communes de l'article de 85-144. 91-210 « crée » Lisieux-III sans
+--      les six : s'il faut tenir 85-144 pour tombé, ce sont les dix-huit
+--      qu'il faut revoir, pas seulement celles-ci (RESTE_A_FAIRE).
+--   S. Des décrets relus qui ne déplacent pas la commune : Mazingarbe
+--      (Liévin-Nord, 6232 en base), Duttlenheim (Geispolsheim jusqu'en
+--      1992), Méricourt (commune entière au canton d'Avion de 1973),
+--      Idron (Pau-II-Est jusqu'en 1982).
+--   T. Chis et Camon, 1941-1954 : le canton du recensement de 1954, sans
+--      renvoi et sans acte dans les tables du JO 1941-1953 ; la base
+--      d'avant 1941 les met ailleurs (RESTE_A_FAIRE).
+--   U. Des villes qu'aucun texte ne coupait encore pendant le trou : la
+--      commune entière dans son canton (Castelsarrasin avant 1973,
+--      Thonon-les-Bains avant 1998, Aix-les-Bains et Saint-Avold avant 1985).
+--      Anglet (1973-1982) et Vénissieux (1973-1985) ont formé seules un
+--      canton que la base n'a pas : l'unité de la plus grande part au partage
+--      (règle du 13 octobre).
+--   V. Castelsarrasin 1973-1992 : la ligne du décret de 1973 et les ancres
+--      sont déjà en base ; seules manquaient les appartenances des fractions.
+--   W. Pau, Amiens, Brest (1941-1968) et Annecy (1941-1973) : les décrets
+--      de 1973 remplacent nommément les cantons de 1940, et les tables du JO
+--      n'ont aucun acte cantonal pour ces villes entre-temps : leurs
+--      fractions de 1940 continuent (règle A de `116`, que la ville entière
+--      du jalon de 1968 avait empêchée). Ces fractions n'ont pas de ligne de
+--      coupe avant 1973, pas plus qu'en 1870-1940 (RESTE_A_FAIRE).
+--   X. Les villes que la Seine-et-Oise, le Rhône et les Yvelines partagent
+--      en 1964 et 1967 (§ 127 de `seine_idf.sql` les avait laissées sans
+--      canton). Décret du 28 janvier 1964 (JO du 30, art. 7, 14, 16) :
+--      Sarcelles entre Écouen-Lochères (7810) et Sarcelles-Centre, Argenteuil
+--      entre Argenteuil-Nord (7801, qui garde le code) et Argenteuil-Sud,
+--      Versailles entre ses quatre cantons (« tracé sur le plan »). Décret du
+--      10 janvier 1964 (JO du 15) : Villeurbanne-Nord et -Sud, sur plan, les
+--      fractions de 1968. Décret 67-589 des Yvelines (JO du 22 juillet 1967) :
+--      Versailles-Nord, -Sud, -Nord-Ouest, -Ouest, jusqu'au décret 91-222
+--      (JO du 28 février 1991), qui réunit la part de l'Ouest au Nord-Ouest ;
+--      le décret de 1976 (Le Chesnay, Saint-Cyr-l'École) n'est pas dans le
+--      dépôt : la ville y est supposée inchangée, ce que 91-222 confirme (le
+--      Nord-Ouest n'est plus qu'une « portion de territoire de la commune de
+--      Versailles », l'Ouest en a encore une). Décret 67-593 du Val-d'Oise
+--      (JO du 22 juillet 1967) : « canton de Sarcelles comprenant la commune
+--      de Sarcelles », sans unité en base jusqu'à sa division de 1976 :
+--      règle du 13 octobre, Sarcelles-Est (9523, 478 ha contre 365).
+--   Y. Le Mans 1967-1982 et Joué-lès-Tours 1982-1985.
+--      Le Mans : décret du 8 août 1967 (JO du 9), six cantons à la place des
+--      trois de 1892 ; la base gardait les trois jusqu'en 1982, communes
+--      rurales comprises. Les codes de 1982 suivent l'ordre alphabétique de
+--      1967 : Centre 7219, Est 7220, Nord 7221 gardent les anciens, Nord-Ouest
+--      7234, Sud 7235, Sud-Ouest 7236 sont les nouveaux. Les 23 communes
+--      rurales passent au canton que le décret leur donne (lignes coupées au
+--      8 août 1967, `t216_coupe`).
+--      Joué-lès-Tours : décret 82-66 (JO du 22 janvier 1982, art. 3), Joué-Ville
+--      et la part de Joué au canton de Ballan-Miré (3731), séparées par le
+--      C.D. 751, le boulevard Jean-Jaurès, la rue des Martyrs et la voie
+--      ferrée. Joué-Ville n'a pas d'unité : règle du 13 octobre, Joué-Sud de
+--      1985 (3735), qui en est la plus grande part (2 401 ha de 3 245 ; le
+--      Nord de 1985 prend la part de Ballan-Miré).
+--      Les fractions nouvelles (`#7801`, `#C78-…`, `#Y78-Versailles-Ouest`,
+--      `17916#3731`) sont créées ici (§ 0), sans ligne de coupe : les lignes
+--      d'Argenteuil 1964, de Joué 1982, du Mans 1967 et de Versailles
+--      1964-1992 restent à tracer, et la ligne de Sarcelles 1964
+--      (`95585-1964`) attend ses ancres, que `98` ne peut charger qu'une
+--      fois ces atomes créés avant lui (RESTE_A_FAIRE).
+--
+-- Blonville-sur-Mer et Tourgéville (famille G) : à Dozulé de 1941 au décret
+-- de 1949, comme le disent le renvoi de 1954 et l'acte ; la base les met à
+-- Pont-l'Évêque jusqu'en 1941 (1872-1941 pour Blonville) : à revoir avec la
+-- source d'avant 1941 (RESTE_A_FAIRE), comme Le Quesnoy et Marpent.
+--
+-- Ne pose que dans le vide. Réversible, rejouable : `p216_trace`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p216_trace (
+    quoi text NOT NULL,            -- membership
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+DROP TABLE IF EXISTS t216_cas;
+CREATE TEMP TABLE t216_cas (
+    famille text, atom_id text, insee text, commune text,
+    unit_id text, du date, au date, source text
+);
+INSERT INTO t216_cas VALUES
+-- G. renvois du recensement de 1954, date relue sur l'image
+  ('G', '1418',  '39021', 'Arthenas',              '3903', '1941-01-01', '1947-04-17', 'recensement de 1954, p. 416, renvoi (2) : « Par décret du 17 avril 1947, la commune d''ARTHENAS, qui était rattachée au canton de BEAUFORT, est désormais rattachée au canton d''ORGELET »'),
+  ('G', '1418',  '39021', 'Arthenas',              '3921', '1947-04-17', '1968-01-01', 'idem ; ligne « 2 21 » (Orgelet) en 1954, Orgelet en 1968'),
+  ('G', '12099', '67103', 'Dossenheim-sur-Zinsel', '6717', '1941-01-01', '1947-01-16', 'recensement de 1954, p. 687, renvoi (2) : « Par décret du 16 janvier 1947, les communes de DOSSENHEIM-SUR-ZINSEL et NEUWILLER-LÈS-SAVERNE, qui étaient rattachées au canton de LA PETITE-PIERRE, sont désormais rattachées au canton de BOUXWILLER »'),
+  ('G', '12099', '67103', 'Dossenheim-sur-Zinsel', '6704', '1947-01-16', '1954-01-01', 'idem'),
+  ('G', '24960', '67322', 'Neuwiller-lès-Saverne', '6717', '1941-01-01', '1947-01-16', 'idem'),
+  ('G', '24960', '67322', 'Neuwiller-lès-Saverne', '6704', '1947-01-16', '1968-01-01', 'idem ; ligne « 4 04 » (Bouxwiller) en 1954, Bouxwiller en 1968'),
+  ('G', '40702', '89476', 'La Villotte',           '8901', '1941-01-01', '1947-07-09', 'recensement de 1954, p. 885, renvoi (1) : « Par décret du 7 juillet 1947, les communes de VILLIERS-SAINT-BENOÎT et de LA VILLOTTE, qui étaient rattachées au canton d''AILLANT, sont désormais rattachées au canton de TOUCY » ; date de la base pour Villiers-Saint-Benoît'),
+  ('G', '40702', '89476', 'La Villotte',           '8933', '1947-07-09', '1954-01-01', 'idem'),
+  ('G', '40543', '14754', 'Villers-sur-Mer',       '1415', '1941-01-01', '1949-04-22', 'table analytique du JO 1949, p. 4183 : « Villers-sur-Mer, Blonville-sur-Mer et Tourgeville au canton de Trouville-sur-Mer » ; décret du 22 avril 1949 (recensement de 1954, p. 185, renvoi (1)) ; Dozulé, bord gauche de la base'),
+  ('G', '40543', '14754', 'Villers-sur-Mer',       '1435', '1949-04-22', '1954-01-01', 'idem'),
+  ('G', '4556',  '14079', 'Blonville-sur-Mer',     '1415', '1941-01-01', '1949-04-22', 'renvoi du recensement de 1954 (p. 185) et table du JO 1949 (p. 4183) : décret du 22 avril 1949, de Dozulé à Trouville-sur-Mer, avec Villers-sur-Mer ; aucun transfert dans les tables de 1941 à 1948. La base la met à Pont-l''Évêque de 1872 à 1941 (RESTE_A_FAIRE)'),
+  ('G', '37853', '14701', 'Tourgéville',           '1415', '1941-01-01', '1949-04-22', 'idem ; Pont-l''Évêque dans la base de 1815 à 1941'),
+  ('G', '32722', '71435', 'Saint-Julien-sur-Dheune', '7113', '1941-01-01', '1947-04-29', 'recensement de 1954, p. 731, renvoi (1) : « Par décret du 29 avril 1947, la commune de SAINT-JULIEN-SUR-DHEUNE, qui était rattachée au canton de COUCHES-LES-MINES, est désormais rattachée au canton de MONTCHANIN-LES-MINES »'),
+  ('G', '32722', '71435', 'Saint-Julien-sur-Dheune', '7133', '1947-04-29', '1985-03-10', 'idem ; ligne « 2 33 » (Montchanin) en 1954, Montchanin au bord droit de la base (1985)'),
+  ('G', '30112', '65381', 'Sabarros',              '6510', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 677, renvoi (1) : « Par décret du 6 décembre 1940, la commune de SABARROS, qui était rattachée au canton de CASTELNAU-MAGNOAC, est désormais rattachée au canton de GALAN » ; Galan en 1954'),
+  ('G', '31471', '89351', 'Sainte-Magnance',       '8923', '1941-01-01', '1950-05-11', 'recensement de 1954, p. 882, renvoi (1) : « Par décret du 11 mai 1950, la commune de SAINTE-MAGNANCE, qui était rattachée au canton de QUARRÉ-LES-TOMBES, est désormais rattachée au canton de GUILLON »'),
+  ('G', '31471', '89351', 'Sainte-Magnance',       '8917', '1950-05-11', '1954-01-01', 'idem'),
+  ('G', '33119', '14764', 'Pont-d''Ouilly',        '1431', '1941-01-01', '1947-08-23', 'recensement de 1954, p. 193, renvoi (1) : « Par décret du 23 août 1947, les communes de SAINT-MARC-D''OUILLY (canton de THURY-HARCOURT) et d''OUILLY-LE-BASSET (canton de FALAISE-NORD) ont été réunies en une seule commune qui prend le nom de PONT-D''OUILLY et est rattachée au canton de FALAISE-NORD » ; l''atome est Saint-Marc-d''Ouilly'),
+  ('G', '33119', '14764', 'Pont-d''Ouilly',        '1417', '1947-08-23', '1954-01-01', 'idem'),
+  ('G', '780',   '42005', 'Andrézieux-Bouthéon',   '4231', '1955-01-01', '1965-01-18', 'recensement de 1968 (Loire p. 5, image), renvoi (1) : « Par décret du 18 janvier 1965, les communes d''Andrézieux (canton de Saint-Rambert-sur-Loire […]) et de Bouthéon (canton de Saint-Galmier […]) ont été réunies en une seule commune qui prend le nom d''Andrézieux-Bouthéon (canton de Saint-Galmier) »'),
+  ('G', '780',   '42005', 'Andrézieux-Bouthéon',   '4223', '1965-01-18', '1968-01-01', 'idem ; ligne « 1 23 005 » en 1968'),
+  ('G', '13554', '51244', 'Faux-Vésigneul',        '5126', '1955-01-01', '1967-03-22', 'recensement de 1968 (Marne p. 11, image), renvoi (1) : « Par décret du 22 mars 1967, les communes de Faux-sur-Coole (canton de Sompuis […]) et de Vésigneul-sur-Coole (canton d''Écury-sur-Coole […]) ont été réunies en une seule commune qui prend le nom de Faux-Vésigneul (canton d''Écury-sur-Coole) » ; l''atome est Faux-sur-Coole'),
+  ('G', '13554', '51244', 'Faux-Vésigneul',        '5110', '1967-03-22', '1968-01-01', 'idem'),
+-- H. lignes de 1954 que l'appariement n'a pas prises (trame « sans nom »)
+  ('H', '6179',  '59116', 'Bry',                   '5950', '1954-01-01', '1968-01-01', 'recensement de 1954, p. 594 : « Bry 1 50 » (Le Quesnoy-Ouest) ; Le Quesnoy-Ouest en 1968'),
+  ('H', '13227', '59217', 'Eth',                   '5950', '1954-01-01', '1968-01-01', 'idem, p. 596 : « Eth 1 50 »'),
+  ('H', '40413', '59619', 'Villereau',             '5950', '1954-01-01', '1968-01-01', 'idem, p. 604, lu sur l''image : « Villereau 1 50 »'),
+  ('H', '40512', '59626', 'Villers-Pol',           '5950', '1954-01-01', '1968-01-01', 'idem, p. 604, lu sur l''image : « Villers-Pol 1 50 » (l''OCR lit « 1 59 », Solre-le-Château)'),
+  ('H', '41189', '59639', 'Wargnies-le-Grand',     '5950', '1954-01-01', '1968-01-01', 'idem, p. 604 : « Wargnies-le-Grand 1 50 »'),
+  ('H', '41190', '59640', 'Wargnies-le-Petit',     '5950', '1954-01-01', '1968-01-01', 'idem, p. 604 : « Wargnies-le-Petit 1 50 »'),
+  ('H', '41416', '17483', 'Yves',                  '1722', '1941-01-01', '1955-01-01', 'recensement de 1954, p. 223 : « Yves 2 22 » (Rochefort-Sud, l''OCR lit « vves ») ; Rochefort-Sud en 1940'),
+  ('H', '28521', '70434', 'Quitteur',              '7008', '1941-01-01', '1955-01-01', 'recensement de 1954, p. 720 : « Quitteur 2 08 » (Fresne-Saint-Mamès) ; idem en 1940'),
+  ('H', '6687',  '80164', 'Camon',                 '8009', '1954-01-01', '1968-01-01', 'recensement de 1954, p. 812 : « Camon 2 9 » (Amiens-3, l''OCR lit « Camor ») ; Amiens-3 en 1968'),
+-- I. tables analytiques du JO
+  ('I', '26952', '67376', 'Bischtroff-sur-Sarre',  '6706', '1941-01-01', '1961-12-21', 'recensement de 1954, p. 686 : « Bischtroff-sur-Sarre 4 06 » (Drulingen), Drulingen en 1940 ; puis table analytique du JO 1961, p. 11952 : « Communes de Bischtroff-sur-Sarre et de Wolfskirchen, au canton de Sarre-Union. — D. 21 déc. 1961 »'),
+  ('I', '26952', '67376', 'Bischtroff-sur-Sarre',  '6720', '1961-12-21', '1968-01-01', 'idem'),
+  ('I', '41340', '67552', 'Wolfskirchen',          '6706', '1955-01-01', '1961-12-21', 'idem (Drulingen en 1954 dans la base)'),
+  ('I', '41340', '67552', 'Wolfskirchen',          '6720', '1961-12-21', '1968-01-01', 'idem'),
+  ('I', '17999', '43108', 'Julliangès',            '4307', '1941-01-01', '1946-10-14', 'table analytique du JO 1946 : « Jullianges au canton de Craponne (Haute-Loire), p. 10475 » ; date de parution estimée par la page (`transferts_tables.py`) ; ligne « 2 08 » (Craponne) en 1954'),
+  ('I', '17999', '43108', 'Julliangès',            '4308', '1946-10-14', '1954-01-01', 'idem'),
+  ('I', '34921', '43228', 'Saint-Victor-sur-Arlanc', '4307', '1941-01-01', '1946-10-14', 'même table, même page : « Saint-Victor-sur-Arlanc au canton de Craponne » ; ligne « St-Victor-Arlanc 2 08 » en 1954 (p. 452), Craponne en 1968'),
+  ('I', '34921', '43228', 'Saint-Victor-sur-Arlanc', '4308', '1946-10-14', '1968-01-01', 'idem'),
+  ('I', '11926', '38149', 'Domarin',               '3837', '1955-01-01', '1964-12-18', 'table analytique du JO 1964, p. 11472 : « Domarin, Maubec et Meyrie, au canton de Bourgoin (Isère). — D. 18 déc. 1964 »'),
+  ('I', '11926', '38149', 'Domarin',               '3804', '1964-12-18', '1968-01-01', 'idem'),
+  ('I', '3599',  '70062', 'Belmont',               '7014', '1955-01-01', '1966-11-10', 'table analytique du JO 1966, p. 9996 : « Belmont et La Lanterne-et-les-Armonts. Rattachement au canton de Melisey (Haute-Saône). — D. 10 nov. 1966 »'),
+  ('I', '3599',  '70062', 'Belmont',               '7016', '1966-11-10', '1968-01-01', 'idem'),
+  ('I', '18695', '70295', 'La Lanterne-et-les-Armonts', '7014', '1955-01-01', '1966-11-10', 'idem'),
+  ('I', '18695', '70295', 'La Lanterne-et-les-Armonts', '7016', '1966-11-10', '1968-01-01', 'idem'),
+  ('I', '31866', '42223', 'Saint-Genest-Lerpt',    '4221', '1960-07-23', '1968-01-01', 'table analytique du JO 1960, p. 6725 : « Commune de Saint-Genest-Lerpt au canton de Saint-Etienne-Nord-Ouest (Loire) » ; la base clôt Le Chambon-Feugerolles au 1960-07-23 ; Saint-Étienne-Nord-Ouest en 1968'),
+  ('I', '21644', '32247', 'Maurens',               '3210', '1973-09-23', '1981-10-16', 'table analytique du JO 1981, p. 9351 : « Maurens (Gers). Rattachement au canton de Gimont. — D. 16 oct. 1981 »'),
+  ('I', '21644', '32247', 'Maurens',               '3209', '1981-10-16', '1985-03-10', 'idem'),
+  ('I', '9767',  '38115', 'Saint-Martin-de-la-Cluze', '3840', '1973-09-23', '1979-06-11', 'table analytique du JO 1979, p. 4960 : « Commune de Saint-Martin-de-la-Cluze. Rattachement au canton de Monestier-de-Clermont (Isère). — D. 11 juin 1979 »'),
+  ('I', '9767',  '38115', 'Saint-Martin-de-la-Cluze', '3818', '1979-06-11', '1998-03-15', 'idem'),
+  ('I', '605',   '38320', 'Porcieu-Amblagnieu',    '3808', '1973-09-23', '1984-05-30', 'table analytique du JO 1984, p. 5058 : « Porcieu-Amblagnieu (Isère). Rattachement au canton de Morestel. — D. 30 mai 1984 »'),
+  ('I', '605',   '38320', 'Porcieu-Amblagnieu',    '3819', '1984-05-30', '1998-03-15', 'idem'),
+  ('I', '7331',  '82041', 'Cazals',                '8219', '1955-01-01', '1982-11-17', 'table analytique du JO 1982, p. 10473 : « Cazals (Tarn-et-Garonne). Rattachement au canton de Saint-Antonin-Noble-Val. — D. 17 nov. 1982 » ; Nègrepelisse, son canton de 1954, jusque-là'),
+  ('I', '7331',  '82041', 'Cazals',                '8220', '1982-11-17', '1992-03-22', 'idem'),
+  ('I', '3947',  '16041', 'Bessac',                '1621', '1955-01-01', '1970-08-19', 'table analytique du JO 1970, p. 8096 : « Bessac (Charente) au canton de Blanzac. — D. 19 août 1970 » ; Montmoreau, son canton de 1954, jusque-là'),
+  ('I', '3947',  '16041', 'Bessac',                '1607', '1970-08-19', '1982-03-14', 'idem'),
+-- J. jalon de 1954 mal découpé (voir t216_faux) : 1940, 1954 relu et 1968 d'accord
+  ('J', '36078', '19257', 'Sérilhac',              '1904', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 235 : « 1 04 | Sérilhac » (Beynat), que l''extraction a lu arr. 4, canton 1 ; Beynat en 1940 et en 1968'),
+  ('J', '36078', '19257', 'Sérilhac',              '1904', '1955-01-01', '1968-01-01', 'idem'),
+  ('J', '4986',  '27090', 'Le Bosc-Roger-en-Roumois', '2707', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 308 : « 2 07 1|Bosc-Roger-en-Roumois (Le) » (Bourgtheroulde), lu arr. 7, canton 1 ; Bourgtheroulde en 1940 et en 1968'),
+  ('J', '4986',  '27090', 'Le Bosc-Roger-en-Roumois', '2707', '1955-01-01', '1968-01-01', 'idem'),
+-- K. jalons de 1954 ou de 1968 mal lus, relus sur l'image (voir t216_faux)
+  ('K', '21168', '21338', 'Lamargelle', '2130', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 251, image : « 2 30 Lamargelle » (Saint-Seine-l''Abbaye ; l''OCR lit « 2 36 », Venarey) ; idem en 1940 et en 1968'),
+  ('K', '21168', '21338', 'Lamargelle', '2130', '1955-01-01', '1968-01-01', 'idem'),
+  ('K', '7388', '43045', 'Ceyssac', '4319', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 449, image : « 2 19 Ceyssac » (Le Puy-Nord-Ouest ; l''OCR lit « 2 12 ») ; idem en 1940 et en 1968'),
+  ('K', '7388', '43045', 'Ceyssac', '4319', '1955-01-01', '1968-01-01', 'idem'),
+  ('K', '17172', '65222', 'Hitte', '6523', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 674, image : « 3 23 Hitte » (l''OCR lit « 3 22 ») ; idem en 1940 et en 1968'),
+  ('K', '17172', '65222', 'Hitte', '6523', '1955-01-01', '1968-01-01', 'idem'),
+  ('K', '4715', '60330', 'Laboissière-en-Thelle', '6028', '1941-01-01', '1954-01-01', 'recensement de 1954, p. 611, image : « 1 28 » (Noailles ; l''OCR lit « 1 23 », Méru) ; recensement de 1968 (Oise p. 11, image) : « 1 28 330 » ; Noailles en 1940 et en 1998'),
+  ('K', '4715', '60330', 'Laboissière-en-Thelle', '6028', '1955-01-01', '1998-03-15', 'idem'),
+  ('K', '4696', '43034', 'Boisset', '4303', '1955-01-01', '1968-01-01', 'recensement de 1968 (Haute-Loire p. 5, image) : « 3 03 034 Boisset » (Bas-en-Basset ; lecture contestée, la base avait pris 08, Craponne) ; Bas-en-Basset en 1954 et en 1985'),
+  ('K', '4696', '43034', 'Boisset', '4303', '1973-09-23', '1985-03-10', 'idem'),
+  ('K', '17493', '55295', 'Lisle-en-Barrois', '5523', '1955-01-01', '1968-01-01', 'recensement de 1968 (Meuse p. 10, image) : « 1 23 295 » (Vaubecourt ; lecture contestée, la base avait pris 25, Vavincourt) ; Vaubecourt en 1954 et en 1998'),
+  ('K', '17493', '55295', 'Lisle-en-Barrois', '5523', '1985-01-01', '1998-03-15', 'idem'),
+  ('K', '38966', '55532', 'Vaubecourt', '5523', '1955-01-01', '1968-01-01', 'recensement de 1968 (Meuse p. 16, image) : « 1 23 532 Vaubecourt », chef-lieu de son canton (lecture contestée, la base avait pris 25, Vavincourt)'),
+  ('K', '38966', '55532', 'Vaubecourt', '5523', '1973-09-23', '1998-03-15', 'idem'),
+  ('K', '28684', '33350', 'Rauzan', '3337', '1955-01-01', '1968-01-01', 'recensement de 1968 (Gironde p. 13, image) : « 5 37 350 Rauzan » (Pujols ; la base avait pris 47, Sauveterre) ; Pujols en 1954 et en 1982'),
+  ('K', '28684', '33350', 'Rauzan', '3337', '1973-09-23', '1982-03-14', 'idem'),
+  ('K', '30879', '30243', 'Saint-Christol-lès-Alès', '3003', '1955-01-01', '1968-01-01', 'recensement de 1968 (Gard p. 10, image) : « 1 03 243 » (Alès-Ouest ; la base avait pris 05, Anduze) ; Alès-Ouest en 1954 et en 1992'),
+  ('K', '30879', '30243', 'Saint-Christol-lès-Alès', '3003', '1973-09-23', '1992-03-22', 'idem'),
+  ('K', '21602', '55325', 'Maucourt-sur-Orne', '5508', '1955-01-01', '1968-01-01', 'recensement de 1968 (Meuse p. 11, image) : « 3 08 325 » (Étain ; la base avait pris 06, Damvillers) ; Étain en 1954 et en 1998'),
+  ('K', '21602', '55325', 'Maucourt-sur-Orne', '5508', '1973-09-23', '1998-03-15', 'idem'),
+  ('K', '24630', '59422', 'Naves', '5913', '1955-01-01', '1968-01-01', 'recensement de 1968 (Nord p. 15, image) : « 2 13 422 Naves » (Cambrai-Est ; la base avait pris 15, Carnières) ; Cambrai-Est en 1954 et en 1994'),
+  ('K', '24630', '59422', 'Naves', '5913', '1982-03-14', '1994-03-20', 'idem'),
+  ('K', '29495', '35243', 'Romagné', '3513', '1955-01-01', '1968-01-01', 'recensement de 1968 (Ille-et-Vilaine p. 10, image) : « 1 13 243 Romagné » (Fougères-Sud ; la base avait pris 15, La Guerche) ; Fougères-Sud en 1954 et en 1992'),
+  ('K', '29495', '35243', 'Romagné', '3513', '1973-09-23', '1992-03-22', 'idem'),
+  ('K', '39392', '57706', 'Vergaville', '5708', '1955-01-01', '1968-01-01', 'recensement de 1968 (Moselle p. 21, image) : « 2 08 706 Vergaville » (Dieuze ; la base avait pris 06, Château-Salins) ; Dieuze en 1954 et en 1992'),
+  ('K', '39392', '57706', 'Vergaville', '5708', '1973-09-23', '1992-03-22', 'idem'),
+  ('K', '17668', '67226', 'Ittenheim', '6722', '1955-01-01', '1968-01-01', 'recensement de 1968 (Bas-Rhin p. 10, image) : « 6 22 226 Ittenheim » ; la ligne « 6 31 » prise pour elle est celle d''Ittlenheim (67228) ; Schiltigheim en 1954, Truchtersheim par l''acte de 1973 (`137`)'),
+  ('K', '11644', '09105', 'Daumazan-sur-Arize', '0908', '1955-01-01', '1968-01-01', 'recensement de 1968 (Ariège p. 6, image) : « 2 08 105 » (lecture « majorité » 06, la base l''avait prise) ; idem en 1954 et dès 1985'),
+  ('K', '15140', '2B354', 'Vivario', '2058', '1955-01-01', '1968-01-01', 'recensement de 1968 (Corse p. 12, image) : « 3 58 354 Vivario » (lecture unique 56) ; idem en 1954 et en 1973'),
+  ('K', '17904', '40129', 'Josse', '4023', '1955-01-01', '1968-01-01', 'recensement de 1968 (Landes p. 6, image) : « 1 23 129 Josse » (« majorité » 25) ; idem en 1954 et dès 1973'),
+  ('K', '21729', '63217', 'La Mayrand', '6303', '1955-01-01', '1968-01-01', 'recensement de 1968 (Puy-de-Dôme, image) : « 3 03 217 Mayrand (La) » (lecture unique 05) ; idem en 1954'),
+  ('K', '22914', '39343', 'Monnetay', '3927', '1955-01-01', '1968-01-01', 'recensement de 1968 (Jura p. 12, image) : « 2 27 343 Monnetay » (lecture unique 21) ; idem en 1954 et dès 1973'),
+  ('K', '28521', '70434', 'Quitteur', '7008', '1955-01-01', '1968-01-01', 'recensement de 1968 (Haute-Saône p. 13, image) : « 2 08 434 Quitteur » (« majorité » 06) ; idem en 1954 (famille H)'),
+  ('K', '41416', '17483', 'Yves', '1722', '1955-01-01', '1968-01-01', 'recensement de 1968 (Charente-Maritime p. 15, image) : « 2 22 483 Yves » (« majorité » 21) ; idem en 1954 (famille H) ; Rochefort-Nord par le décret 85-128'),
+  ('K', '5559', '49042', 'Brain-sur-lAuthion', '4903', '1955-01-01', '1968-01-01', 'recensement de 1968 (Maine-et-Loire p. 6, image) : « 1 03 042 » (lecture contestée, la base avait pris 05) ; idem en 1954'),
+  ('K', '38088', '49353', 'Trélazé', '4903', '1955-01-01', '1973-09-23', 'recensement de 1968 (Maine-et-Loire p. 13, image) : « 1 03 353 Trélazé » — la ligne lue pour 49353 était celle de Seiches-sur-le-Loir, le jalon n''avait pas été posé ; idem en 1954'),
+  ('K', '696',   '59009', 'Annappes',              '5933', '1955-01-01', '1968-01-01', 'recensement de 1968 (Nord p. 7, image) : « 5 33 009 Annappes », Lannoy (lecture unique 35, prise par la base, et reportée par `81` jusqu''en 1982) ; Lannoy en 1954 ; Anstaing et Ascq, ses voisines, à Lannoy de 1968 à 1982'),
+-- L. composition d'un décret que la base porte déjà pour les voisines
+  ('L', '29566', '57593', 'Roncourt',              '5742', '1973-09-23', '1985-03-10', 'décret 67-670 (JORF 1967-08-09) : Roncourt au canton de Rombas ; décret 84-1235 (JORF 1984-12-30) : au canton de Marange-Silvange (« Roneourt ») ; Amanvillers, des deux mêmes listes, est en 5742 puis 5748 aux mêmes dates dans la base'),
+  ('L', '29566', '57593', 'Roncourt',              '5748', '1985-03-10', '1992-03-22', 'idem'),
+  ('L', '13370', '38158', 'Eybens',                '3814', '1955-01-01', '1985-03-10', 'Grenoble-Sud en 1954 (« 1 14 ») ; décret 73-766 (JORF 1973-08-04) : canton d''Échirolles avec Bresson et Échirolles, que la base range en 3814 de 1973 à 1985 (Bresson) ; Eybens au canton d''Eybens par le décret 85-92'),
+  ('L', '12421', '38151', 'Échirolles',            '3814', '1973-09-23', '1985-03-10', 'décret 73-766 : la commune d''Échirolles au canton d''Échirolles, 3814 dans la base pour Bresson ; Grenoble-Sud en 1968 ; scindée en 1985 (3847, 3854)'),
+  ('L', '19045', '54304', 'Laxou',                 '5439', '1985-03-10', '1998-11-13', 'décret 82-82 (JORF 1982-01-26) : canton de Laxou, avec la commune de Laxou ; Laxou (5439) au bord droit de la base. La base la laisse à Pompey jusqu''en 1985 (RESTE_A_FAIRE)'),
+  ('L', '19080', '90063', 'Lebetain',              '9012', '1982-03-14', '1985-03-10', 'décret de janvier 1970 ([500541], JORF 1970-01-19) : Lebetain au canton de Beaucourt, avec Beaucourt, Croix, Fêche-l''Église, Montbouton, Saint-Dizier-l''Évêque, Villars-le-Sec, que la base garde à Beaucourt de 1982 à 1985 ; à Delle au 10 mars 1985'),
+-- P. Le Quesnoy-Ouest, 1941-1954 (voir t216_faux pour ses sept autres communes)
+  ('P', '6179', '59116', 'Bry', '5950', '1941-01-01', '1954-01-01', 'arrêté du 9 pluviôse an X (29 janvier 1802, Rondonneau t. 8, Nord, arrondissement d''Avesnes) : « Quesnoy (Ouest). […] Bry, Eth, Frasnoy, Gommegnies, Jenlain, Maresches, Orsinval, Preux-au-Sart, le Quesnoy (partie de l''Ouest), Sepmeries, Villereau, Villers-Pol, le Grand-Wargnies, le Petit-Wargnies » ; Le Quesnoy-Ouest au recensement de 1954 ; aucun acte dans les tables du JO de 1941 à 1953'),
+  ('P', '13227', '59217', 'Eth', '5950', '1941-01-01', '1954-01-01', 'idem'),
+  ('P', '40413', '59619', 'Villereau', '5950', '1941-01-01', '1954-01-01', 'idem'),
+  ('P', '40512', '59626', 'Villers-Pol', '5950', '1941-01-01', '1954-01-01', 'idem'),
+  ('P', '41189', '59639', 'Wargnies-le-Grand', '5950', '1941-01-01', '1954-01-01', 'idem'),
+  ('P', '41190', '59640', 'Wargnies-le-Petit', '5950', '1941-01-01', '1954-01-01', 'idem'),
+-- M. la composition d'Hautmont, 1958-1968 (voir t216_coupe)
+  ('M', '17844', '59324', 'Jeumont',               '5945', '1941-01-01', '1954-01-01', 'décret du 26 mars 1958, art. 2 : « les communes de Marpent et de Jeumont, dépendant actuellement du canton de Maubeuge-Sud » ; Maubeuge-Sud au recensement de 1954 (« 1 45 ») ; la coupe de Maubeuge en 1910 donne déjà Boussois, Recquignies, Rousies au Sud'),
+  ('M', '21322', '59385', 'Marpent',               '5944', '1958-03-26', '1968-01-01', 'idem ; « 1 45 Murpeni » au recensement de 1954 ; sa ligne 1941-1968 au Nord est coupée au décret et corrigée avant (`t216_coupe`, `t216_faux`)'),
+  ('M', '3158',  '59058', 'Beaufort',              '5969', '1958-03-26', '1968-01-01', 'décret du 26 mars 1958 (JORF 1958-03-27, p. 3009), art. 1er : canton d''Hautmont créé avec Hautmont, Saint-Remy-du-Nord, Limont-Fontaine, Éclaibes et Beaufort, « dépendant actuellement du canton de Maubeuge-Nord », et Neuf-Mesnil, « distraite du canton de Bavay » ; la base ne l''ouvrait qu''en 1968'),
+  ('M', '12429', '59187', 'Éclaibes',              '5969', '1958-03-26', '1968-01-01', 'idem'),
+  ('M', '16811', '59291', 'Hautmont',              '5969', '1958-03-26', '1968-01-01', 'idem'),
+  ('M', '19617', '59351', 'Limont-Fontaine',       '5969', '1958-03-26', '1968-01-01', 'idem'),
+  ('M', '24753', '59424', 'Neuf-Mesnil',           '5969', '1958-03-26', '1968-01-01', 'idem'),
+  ('M', '34399', '59543', 'Saint-Remy-du-Nord',    '5969', '1958-03-26', '1968-01-01', 'idem'),
+  ('M', '5426',  '59103', 'Boussières-sur-Sambre', '5910', '1955-01-01', '1961-11-15', 'table analytique du JO 1961 : « Commune de Boussières-sur-Sambre, au canton d''Haumont (Nord). — D. 15 nov. 1961 » ; Berlaimont en 1954'),
+  ('M', '5426',  '59103', 'Boussières-sur-Sambre', '5969', '1961-11-15', '1968-01-01', 'idem'),
+-- N. actes lus dans le texte intégral du JO ou ses tables, pour des communes
+--    que leur canton de départ garde jusqu'à l'acte (il continue, toutes ses
+--    autres communes avec lui)
+  ('N', '13252', '25224', 'Étouvans',              '2503', '1973-09-23', '1982-03-14', 'Audincourt depuis 1820 ; aucun acte de 1973 ne touche Audincourt (vingt communes en 1973 et en 1981 dans la base) ; le décret du 20 janvier 1982 (Doubs, JORF 1982-01-22, art. 5) la met au nouveau canton de Pont-de-Roide'),
+  ('N', '10942', '27184', 'Crasville',             '2739', '1982-03-14', '1992-03-22', 'décret 82-56 (Eure, JORF 1982-01-22, art. 3) : canton de Louviers-Sud « Crosville », que le rectificatif du JO du 5 février 1982 (p. 337) fait lire « Crasville » ; Louviers-Sud au bord droit'),
+  ('N', '11207', '27192', 'Crosville-la-Vieille',  '2724', '1985-03-10', '1992-03-22', 'idem : la ligne de Louviers-Sud 1982-1985 venait de la coquille « Crosville » (corrigée, voir t216_faux) ; Le Neubourg avant et après'),
+  ('N', '27041', '30197', 'Plans',                 '3002', '1955-01-01', '1973-09-23', 'recensement de 1968 (Gard p. 9, image) : « 1 02 197 Plans (Les) », Alès-Est ; la ligne avait été prise pour celle des Plantiers ; Alès-Est en 1954 ; décret 73-721 : Alès-Sud-Est'),
+  ('N', '20084', '32065', 'Brouilh-Monbert',       '3211', '1973-09-23', '1974-07-08', 'table analytique du JO 1974 : « Communes de Monbert et Le Brouilh (Gers). Fusion et rattachement au canton d''Auch-Sud-Ouest. — D. 8 juil. 1974, p. 7352 » ; Jegun jusque-là'),
+  ('N', '20084', '32065', 'Brouilh-Monbert',       '3231', '1974-07-08', '1985-03-10', 'idem'),
+  ('N', '36108', '47299', 'Sérignac-Péboudou',     '4717', '1973-09-23', '1974-02-04', 'table analytique du JO 1974 : « Commune de Sérignac-Péboudou (Lot-et-Garonne). Rattachement au canton de Castillonnès. — D. 4 février 1974, p. 1591 » ; Lauzun jusque-là'),
+  ('N', '36108', '47299', 'Sérignac-Péboudou',     '4709', '1974-02-04', '1988-09-25', 'idem'),
+  ('N', '41138', '70582', 'Vy-lès-Rupt',           '7006', '1973-09-23', '1975-06-04', 'table analytique du JO 1975 : « Commune de Vy-lès-Rupt. Rattachement au canton de Scey-sur-Saône (Haute-Saône). — D. 4 juin 1975, p. 5883 » ; Dampierre-sur-Salon jusque-là'),
+  ('N', '41138', '70582', 'Vy-lès-Rupt',           '7024', '1975-06-04', '1985-03-10', 'idem'),
+  ('N', '19386', '95341', 'Livilliers',            '7815', '1941-01-01', '1951-05-25', 'table analytique du JO 1951 : « Livilliers au canton de Pontoise (Seine-et-Oise), p. 5233 » (date de parution estimée par la page : 1951-05-25) ; L''Isle-Adam en 1940 ; `127` (seine_idf.sql) la pose à Pontoise dès 1955'),
+  ('N', '19386', '95341', 'Livilliers',            '7832', '1951-05-25', '1955-01-01', 'idem'),
+  ('N', '15952', '52228', 'Grandchamp',            '5217', '1973-09-23', '1974-01-01', 'Longeau en 1968 ; le décret 73-816 ne touche que Chaumont et Saint-Dizier ; absorbée au 1er janvier 1974 (fin de sa vie ANR)'),
+  ('N', '34638', '33476', 'Saint-Seurin-de-Cadourne', '3329', '1955-01-01', '1956-10-28', 'table analytique du JO 1956 : « Commune de Saint-Seurin-de-Cadourne, au canton de Pauillac (Gironde), p. 10368 » (parution estimée par la page : 1956-10-28) ; Lesparre en 1954 (« 4 29 »), Pauillac en 1968 (« 4 33 »)'),
+  ('N', '34638', '33476', 'Saint-Seurin-de-Cadourne', '3333', '1956-10-28', '1968-01-01', 'idem'),
+  ('N', '38592', '70513', 'Vaivre-et-Montoille',   '7029', '1973-09-23', '1985-03-10', 'décret du 13 juillet 1973 (JORF 1973-07-17) : canton de Vesoul-Ouest « comprenant les communes d''Andelarre, […] Pusy et Epenoux et La Vaivre » ; Vesoul-Ouest au bord droit'),
+  ('N', '19740', '77255', 'Livry-sur-Seine',       '7718', '1955-01-01', '1976-03-07', 'décret du 28 octobre 1975 (JORF 1975-11-09) : « En remplacement des cantons de Melun-Nord et de Melun-Sud […] un canton de Melun-Sud […] comprend les communes de La Rochette et Livry-sur-Seine » ; Melun-Nord de 1815 à 1954 ; effet aux cantonales du 7 mars 1976'),
+  ('N', '19740', '77255', 'Livry-sur-Seine',       '7719', '1976-03-07', '1994-03-20', 'idem'),
+  ('N', '8967',  '27153', 'Chauvincourt-Provemont', '2715', '1982-03-14', '1992-03-22', 'Étrépagny depuis le décret de 1947 (table du JO 1947, p. 5899) et au bord droit ; les décrets de l''Eure de 1982 (82-56 : Évreux, Vernon, Louviers) ne touchent pas Étrépagny, qui garde ses dix-neuf autres communes'),
+-- O. communes rétablies : le canton de la commune dont elles sortent
+  ('O', '20456', '52297', 'Luzy-sur-Marne',        '5229', '1979-01-01', '1982-03-14', 'table analytique du JO 1979 : « Luzy-sur-Marne (Haute-Marne). Détachement de la commune de Foulain. — Arr. 23 janv. 1979 » ; Foulain à Chaumont-Sud depuis 1976 dans la base, Chaumont-Sud au bord droit'),
+  ('O', '16563', '53111', 'La Haie-Traversaine',   '5301', '1986-01-01', '1992-03-22', 'table analytique du JO 1987 : « La Haie-Traversaine (Mayenne). Erection en commune distincte d''Ambrières-les-Vallées. — Arr. 7 nov. 1986 et 17 déc. 1986 » ; Ambrières-les-Vallées et le bord droit : Ambrières'),
+  ('O', '22789', '54388', 'Mouacourt',             '5401', '1986-01-01', '1998-03-15', 'table analytique du JO 1987 : « Coincourt, Mouacourt et Xures (Meurthe-et-Moselle). Erection en communes distinctes de Parroy. — Arr. 26 déc. 1986 » ; Parroy, Coincourt, Xures et le bord droit : Arracourt'),
+  ('O', '11743', '57173', 'Desseling',             '5710', '1985-01-01', '1992-03-22', 'table analytique du JO 1985 : « Desseling (Moselle). Erection en commune distincte de Belles-Forêts. — Arr. 22 nov. 1985 » ; Belles-Forêts et le bord droit : Fénétrange'),
+  ('O', '18157', '67247', 'Kolbsheim',             '6743', '1973-09-23', '1974-01-01', 'décret de juillet 1973 (JORF 1973-07-17, art. 3) : canton de Mundolsheim « comprenant les communes d''Achenheim, Breuschwickersheim, […] Kolbsheim » ; associée à Duppigheim de 1974 à 1982'),
+  ('O', '18157', '67247', 'Kolbsheim',             '6708', '1982-01-01', '1992-03-22', 'table analytique du JO 1982 : « Kolbsheim (Bas-Rhin). Erection en commune distincte de Duppigheim. — Arr. 6 janv. 1982 » ; Duppigheim et le bord droit : Geispolsheim'),
+-- Z. Saint-Étienne 1969-1973 : l'ancienne commune de Saint-Victor-sur-Loire,
+--    annexée en 1969, reste au canton de Firminy jusqu'au décret 73-662, qui
+--    la nomme pour la donner à Nord-Ouest-II (une annexion ne déplace pas les
+--    limites de canton). Fraction de la ville dans un autre canton, modèle de
+--    Chambéry 1961-1973. Terrenoire et Rochetaillée, dans des cantons de la
+--    ville, ne demandent que des ancres (coupes_ville_ancres.csv).
+  ('Z', '31635#4208', '42218', 'Saint-Étienne (ancienne commune de Saint-Victor-sur-Loire)', '4208', '1969-01-01', '1973-09-23', 'annexée le 18 octobre 1969 (ANR : 1969-01-01), restée du canton de Firminy jusqu''au décret 73-662 du 13 juillet 1973 (JO du 17 juillet, jorf_txt/JORF_19730717_164_col.txt), qui donne « l''ancienne commune de Saint-Victor-sur-Loire » à Nord-Ouest-II ; ligne fermée 42218-4. RÈGLE appliquée le 20 décembre 2026, à valider par Adrien'),
+  ('O', '39852', '18279', 'Vierzon (commune créée en 1886)', '1829', '1886-01-01', '1887-01-01', 'signalé par Adrien le 20 décembre 2026 (trou à Vierzon en 1886) : l''ANR fait naître l''atome le 1er janvier 1886 et réduit d''autant Vierzon-Village (39851, canton de Vierzon, 7 206 → 6 165 ha), mais ses rattachements ne commencent qu''en 1887 ; le canton de la commune dont il sort, qui est aussi le sien de 1887 à 1937'),
+-- Q. Rennes et Brest, 1955-1992 : recensements relus, puis l'unité du canton
+--    numéroté qui continue (voir l'en-tête)
+  ('Q', '104',   '35001', 'Acigné',                '3531', '1955-01-01', '1973-09-23', 'recensement de 1954 (3531, p93_1954) et de 1968, relu à l''image (« 3 31 001 Acigné », p. 9 du fascicule) : la ligne manquait à l''extraction de 1968'),
+  ('Q', '104',   '35001', 'Acigné',                '3531', '1973-09-23', '1992-03-22', 'décret 73-723 : Rennes-VI « Acigné, Cesson-Sévigné, Thorigné » et une part de la ville ; la base range Rennes-VI en 3531 (Cesson-Sévigné 1973-1992) ; renommé Rennes-Est en 1985'),
+  ('Q', '32220', '35278', 'Saint-Grégoire',        '3529', '1955-01-01', '1973-09-23', 'recensement de 1954 (3529) et de 1968, relu à l''image (« 3 29 278 Saint-Grégoire », p. 17) : la ligne manquait à l''extraction'),
+  ('Q', '8107',  '35055', 'Chantepie',             '3546', '1973-09-23', '1992-03-22', 'décret 73-723 : Rennes-VII « Chantepie, Vern-sur-Seiche » et une part de la ville ; 82-80 le divise, Rennes-VII-1 garde les deux communes ; renommé Rennes-Sud-Est en 1985 (décret du 16 janvier 1985), 3546 en 1992'),
+  ('Q', '39441', '35352', 'Vern-sur-Seiche',       '3546', '1973-09-23', '1992-03-22', 'idem'),
+  ('Q', '15781', '29061', 'Gouesnou',              '2904', '1955-01-01', '1973-09-23', 'recensement de 1954 (2904) et de 1968, relu à l''image (« 1 04 061 Gouesnou », p. 10) : la ligne manquait à l''extraction'),
+  ('Q', '15781', '29061', 'Gouesnou',              '2944', '1973-09-23', '1992-03-22', 'décret 73-720 : Brest-VII « Bohars, Gouesnou, Guipavas, Le Relecq-Kerhuon » ; 85-74 garde le nom Brest-VII (Bohars, Gouesnou, Guilers) et en sort Guipavas ; 91-211 le partage, la plus grande part (26,5 km² contre 12,3) va à 2944'),
+  ('Q', '4606',  '29011', 'Bohars',                '2944', '1973-09-23', '1992-03-22', 'idem'),
+  ('Q', '16427', '29069', 'Guilers',               '2944', '1985-03-10', '1992-03-22', 'décret 85-74 : Brest-VII « Bohars, Gouesnou, Guilers » ; 2944 comme ci-dessus'),
+-- R. Mézidon-Canon et Lisieux-III, 1985-1992 : l'article de 85-144 dont la
+--    base porte déjà les douze autres communes en 1449
+  ('R', '11072', '14201', 'Crèvecœur-en-Auge',     '1449', '1985-03-10', '1992-03-22', 'décret 85-144 (JORF 1985-02-01) : Lisieux-III, dix-huit communes ; les douze autres y sont en base (1449). 91-210 « crée » Lisieux-III sans elles : si 85-144 est tombé, les dix-huit sont à revoir ensemble (RESTE_A_FAIRE)'),
+  ('R', '12371', '14359', 'Lécaude',               '1449', '1985-03-10', '1992-03-22', 'idem'),
+  ('R', '23326', '14444', 'Monteille',             '1449', '1985-03-10', '1992-03-22', 'idem'),
+  ('R', '19718', '14473', 'Notre-Dame-de-Livaye',  '1449', '1985-03-10', '1992-03-22', 'idem'),
+  ('R', '32875', '14604', 'Saint-Laurent-du-Mont', '1449', '1985-03-10', '1992-03-22', 'idem'),
+  ('R', '33035', '14608', 'Saint-Loup-de-Fribois', '1449', '1985-03-10', '1992-03-22', 'idem'),
+-- S. des décrets relus qui ne déplacent pas la commune
+  ('S', '21779', '62563', 'Mazingarbe',            '6232', '1973-09-23', '1982-03-14', 'décret 73-818 (JORF 1973-08-17) : Liévin-Nord perd Nœux-les-Mines (art. 7) et prend Éleu (art. 6), rien d''autre ; 82-35 la dit encore à Liévin-Nord, avec Grenay. La base range Liévin-Nord en 6232 (Nœux 1964-1973, Grenay 1941-1999) ; les deux bords y sont'),
+  ('S', '12336', '67112', 'Duttlenheim',           '6708', '1973-09-23', '1992-03-22', 'recensement de 1968 (« 1 08 », Geispolsheim) ; décret 73-670 (JORF 1973-07-17) : Geispolsheim perd Illkirch, Ostwald et Lingolsheim, rien d''autre ; aucun acte vers Molsheim dans les tables du JO 1973-1990 : le passage est celui de 1992 que la base porte'),
+  ('S', '22076', '62570', 'Méricourt',             '6252', '1973-09-23', '1985-03-10', 'décret 73-818, art. 5 : « Canton d''Avion comprenant les communes d''Avion, Drocourt, Méricourt et Rouvroy » : commune entière ; coupée en 1985'),
+  ('S', '17449', '64269', 'Idron',                 '6431', '1976-03-07', '1982-03-14', 'décret 73-669 : Pau-II-Est « Nousty, Artigueloutan, Ousse, Lée et Idron » ; le décret de 1975 (JORF 1975-09-26) ne récrit que Pau-III et Pau-IV : Idron reste entière à Pau-II-Est jusqu''en 1982'),
+-- T. 1941-1954 : le canton de 1954, sans acte entre les deux
+  ('T', '9392',  '65146', 'Chis',                  '6521', '1941-01-01', '1954-01-01', 'recensement de 1954 (« 3 21 Chis », p. 673, sans renvoi) ; aucun acte dans les tables du JO 1941-1953. La base la met à Pouyastruc jusqu''en 1941, l''arrêté de l''an X à Aubarède : écart d''avant 1941 (RESTE_A_FAIRE)'),
+  ('T', '6687',  '80164', 'Camon',                 '8009', '1941-01-01', '1954-01-01', 'recensement de 1954 (Amiens-3) ; aucun acte dans les tables du JO 1941-1953. La base la met à Amiens-2 jusqu''en 1941 : écart d''avant 1941 (RESTE_A_FAIRE)'),
+-- U. villes qu'aucun texte ne coupait encore pendant le trou : commune entière
+  ('U', '7140',  '82033', 'Castelsarrasin',        '8204', '1955-01-01', '1973-09-23', 'recensement de 1954 (8204) ; décret 73-676 (JORF 1973-07-17), art. 2 : « En remplacement du canton de Castelsarrasin » sont créés Castelsarrasin-I et -II : la ville n''était pas coupée avant'),
+  ('U', '37523', '74281', 'Thonon-les-Bains',      '7427', '1955-01-01', '1998-03-15', 'recensement de 1954 (7427) ; décret du 26 février 1997 (JORF 1997-02-27) : crée Thonon-Ouest, « Le canton de Thonon-les-Bains est modifié par voie de conséquence et prend la dénomination de Thonon-les-Bains-Est » ; 7427 est l''unité de Thonon-Est'),
+  ('U', '319',   '73008', 'Aix-les-Bains',         '7303', '1955-01-01', '1985-03-10', 'recensement de 1954 (7303) ; décret de 1973 (JORF 1973-08-04), art. 3 : « L''ancien canton d''Aix-les-Bains [...] est composé de la seule commune d''Aix-les-Bains » ; coupée par le décret de 1985 (JORF 1985-01-24, art. 3), 7303 au Centre'),
+  ('U', '30616', '57606', 'Saint-Avold',           '5727', '1973-09-23', '1985-03-10', 'décret de 1967 (JORF 1967-08-09), art. 6 : « Le canton de Saint-Avold comprend les communes de Saint-Avold, Altviller [...] » ; coupée par le décret de 1984 (JORF 1984-12-30, art. 3), « en remplacement des cantons de Freyming-Merlebach et de Saint-Avold »'),
+  ('U', '840',   '64024', 'Anglet',                '6442', '1973-09-23', '1982-03-14', 'décret 73-669 (JORF 1973-07-17), art. 2 : « Canton d''Anglet, constitué par la totalité de la commune d''Anglet » ; partagé en 1982 entre Anglet-Nord (6442, 13,70 km²) et Anglet-Sud (6450, 13,21 km²) : la plus grande part (règle du 13 octobre)'),
+  ('U', '39301', '69259', 'Vénissieux',            '6941', '1973-09-23', '1985-03-10', 'décret de 1973 (JORF 1973-07-17), art. 1 : « un canton comprenant la commune de Vénissieux » ; divisé par 82-66 (art. 5), effet en 1985 comme Villeurbanne (art. 6) dans la base ; Vénissieux-Nord (6941, 9,13 km²) contre Sud (6942, 6,29 km²) : la plus grande part (règle du 13 octobre)'),
+-- V. fractions de ville dont la ligne et les ancres sont déjà en base
+  ('V', '7140#8204', '82033', 'Castelsarrasin-I',  '8204', '1973-09-23', '1992-03-22', 'décret 73-676, art. 2 : Castelsarrasin-I, la portion de la ville que délimitent la rue de l''Usine, l''avenue de Moissac, les boulevards du 4-Septembre et de la République et l''avenue de Toulouse ; ligne 82033-1973 (1973-2013) et ancres non datées déjà en base, la fraction n''avait d''appartenance qu''à partir de 1992'),
+  ('V', '7140#8225', '82033', 'Castelsarrasin-II', '8225', '1973-09-23', '1992-03-22', 'idem, Castelsarrasin-II : le reste de la ville et cinq communes'),
+-- W. villes coupées dont le régime de 1940 dure jusqu'au décret de 1973 : leurs fractions de 1940
+  ('W', '26299#6430', '64445', 'Pau-Est (fraction)', '6430', '1941-01-01', '1968-01-01', 'décret 73-669 (JORF 1973-07-17), art. 1 : « En remplacement des cantons de Pau-Est et Pau-Ouest » ; aucun acte cantonal pour Pau dans les tables du JO 1941-1973 : les fractions de 1940 valent jusqu''au jalon de 1968'),
+  ('W', '26299#6431', '64445', 'Pau-Ouest (fraction)', '6431', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '659#8007', '80021', 'Amiens (8007)', '8007', '1941-01-01', '1968-01-01', 'décret de 1973 (JORF 1973-08-04), art. 1 : « En remplacement des cantons d''Amiens-Nord-Est, Amiens-Nord-Ouest, Amiens-Sud-Est et Amiens-Sud-Ouest » ; aucun acte cantonal pour Amiens dans les tables du JO 1941-1973'),
+  ('W', '659#8008', '80021', 'Amiens (8008)', '8008', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '659#8009', '80021', 'Amiens (8009)', '8009', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '659#8010', '80021', 'Amiens (8010)', '8010', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '5761#2903', '29019', 'Brest (2903)', '2903', '1941-01-01', '1968-01-01', 'décret 73-720 (JORF 1973-07-25), art. 2 : « En remplacement des cantons de Brest-I, Brest-II et Brest-III » ; aucun acte cantonal dans les tables du JO 1941-1973 (la fusion de 1945, décret 45-2342, ne touche pas aux cantons)'),
+  ('W', '5761#2904', '29019', 'Brest (2904)', '2904', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '5761#2905', '29019', 'Brest (2905)', '2905', '1941-01-01', '1968-01-01', 'idem'),
+  ('W', '891#7403', '74010', 'Annecy-Nord (fraction)', '7403', '1941-01-01', '1973-09-23', 'décret de 1973, art. 4 : « Les cantons d''Annecy-Nord et Annecy-Sud sont » redécoupés ; aucun acte cantonal pour Annecy dans les tables du JO 1941-1973'),
+  ('W', '891#7404', '74010', 'Annecy-Sud (fraction)', '7404', '1941-01-01', '1973-09-23', 'idem'),
+-- X. Seine-et-Oise, Rhône, Yvelines, Val-d'Oise 1964-1992
+  ('X', '35344#7810', '95585', 'Sarcelles (Écouen-Lochères)', '7810', '1964-03-08', '1968-01-01', 'décret du 28 janvier 1964 (JO du 30 janvier 1964, jorf_txt/JORF_19640130_25_col.txt), art. 7 : « la partie de la commune de Sarcelles sise à l''Est et au Sud » de la déviation de la RN 16 ; ligne 95585-1964 déjà tracée'),
+  ('X', '35344#C78-Sarcelles-Centre', '95585', 'Sarcelles (Sarcelles-Centre)', 'C78-Sarcelles-Centre', '1964-03-08', '1968-01-01', 'idem, « la partie de la ville de Sarcelles sise à l''Ouest et au Nord »'),
+  ('X', '35344', '95585', 'Sarcelles', '9523', '1968-01-01', '1976-03-07', 'décret 67-593 (JO du 22 juillet 1967), art. 1er, 22 : « canton de Sarcelles comprenant la commune de Sarcelles » ; pas d''unité en base : règle du 13 octobre, Sarcelles-Est de 1976 (478 ha contre 365 à Sarcelles-Saint-Brice)'),
+  ('X', '1196#7801', '95018', 'Argenteuil (Argenteuil-Nord)', '7801', '1964-03-08', '1968-01-01', 'décret du 28 janvier 1964 (JO du 30 janvier 1964, jorf_txt/JORF_19640130_25_col.txt), art. 14 : « la partie de la ville d''Argenteuil sise au Nord » des rues Jean-Borderel, Paul-Vaillant-Couturier, de la Chaussée, Henri-Barbusse, du Colonel-Prud''hon, Louis-Lhérault, des Cévennes et Vignol ; 7801 est le canton remplacé (§ 127)'),
+  ('X', '1196#C78-Argenteuil-Sud', '95018', 'Argenteuil (Argenteuil-Sud)', 'C78-Argenteuil-Sud', '1964-03-08', '1968-01-01', 'idem, la partie au Sud, avec Bezons'),
+  ('X', '39569#7838', '78646', 'Versailles (Versailles-Nord)', '7838', '1964-03-08', '1968-01-01', 'décret du 28 janvier 1964 (JO du 30 janvier 1964, jorf_txt/JORF_19640130_25_col.txt), art. 16 : « tracé jaune sur ledit plan » ; aucun texte de limite'),
+  ('X', '39569#C78-Versailles-Nord-Ouest', '78646', 'Versailles (Versailles-Nord-Ouest)', 'C78-Versailles-Nord-Ouest', '1964-03-08', '1968-01-01', 'idem, art. 16 : Versailles partagée entre quatre cantons par des tracés de couleur sur le plan annexé (tracé vert)'),
+  ('X', '39569#7839', '78646', 'Versailles (Versailles-Ouest)', '7839', '1964-03-08', '1968-01-01', 'idem, art. 16 : Versailles partagée entre quatre cantons par des tracés de couleur sur le plan annexé (tracé rouge)'),
+  ('X', '39569#7840', '78646', 'Versailles (Versailles-Sud)', '7840', '1964-03-08', '1968-01-01', 'idem, art. 16 : Versailles partagée entre quatre cantons par des tracés de couleur sur le plan annexé (tracé bleu)'),
+  ('X', '39569#7826', '78646', 'Versailles (Versailles-Nord)', '7826', '1968-01-01', '1994-03-20', 'décret 67-589 (Yvelines, JO du 22 juillet 1967, jorf_txt/JORF_19670722_169_col.txt l. 1749-1795), art. 1er, 1 : Versailles-Nord, de la place Louis-XIV par l''avenue de Paris, les rues Montbauron, de Provence, du Parc-de-Clagny, l''avenue Jean-Jaurès ; inchangé par 91-222'),
+  ('X', '39569#7827', '78646', 'Versailles (Versailles-Nord-Ouest)', '7827', '1968-01-01', '1994-03-20', 'décret 67-589 (Yvelines, JO du 22 juillet 1967, jorf_txt/JORF_19670722_169_col.txt l. 1749-1795), art. 1er, 3 ; 91-222 (JO du 28 février 1991) lui réunit la part de l''Ouest au renouvellement de 1992'),
+  ('X', '39569#7829', '78646', 'Versailles (Versailles-Sud)', '7829', '1968-01-01', '1994-03-20', 'décret 67-589 (Yvelines, JO du 22 juillet 1967, jorf_txt/JORF_19670722_169_col.txt l. 1749-1795), art. 1er, 2 : avenue de Paris, avenue Thiers, rue Royale, rue des Bourdonnais, rue Édouard-Charton, voie ferrée de Chartres'),
+  ('X', '39569#Y78-Versailles-Ouest', '78646', 'Versailles (Versailles-Ouest)', 'Y78-Versailles-Ouest', '1968-01-01', '1992-03-22', 'décret 67-589 (Yvelines, JO du 22 juillet 1967, jorf_txt/JORF_19670722_169_col.txt l. 1749-1795), art. 1er, 4 ; supprimé par 91-222 au renouvellement de 1992'),
+  ('X', '40608#6933', '69266', 'Villeurbanne (Villeurbanne-Nord)', '6933', '1964-03-08', '1968-01-01', 'décret du 10 janvier 1964 (JO du 15 janvier 1964, jorf_txt/JORF_19640115_12_col.txt l. 4041-4053) : « Villeurbanne-Nord et Villeurbanne-Sud », limites « conformément au plan annexé » ; mêmes fractions qu''au jalon de 1968'),
+  ('X', '40608#6934', '69266', 'Villeurbanne (Villeurbanne-Sud)', '6934', '1964-03-08', '1968-01-01', 'idem'),
+-- Y. Le Mans 1967-1982, Joué-lès-Tours 1982-1985
+  ('Y', '20932#7219', '72181', 'Le Mans (Le Mans-Centre)', '7219', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 2. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '20932#7220', '72181', 'Le Mans (Le Mans-Est)', '7220', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 3. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '20932#7221', '72181', 'Le Mans (Le Mans-Nord)', '7221', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 1. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '20932#7234', '72181', 'Le Mans (Le Mans-Nord-Ouest)', '7234', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 6. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '20932#7235', '72181', 'Le Mans (Le Mans-Sud)', '7235', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 4. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '20932#7236', '72181', 'Le Mans (Le Mans-Sud-Ouest)', '7236', '1967-08-08', '1982-03-14', 'décret du 8 août 1967 (Sarthe, JO du 9 août 1967, jorf_txt/JORF_19670809_184_col.txt l. 600-700), art. 1er, 5. a) ; code selon l''ordre alphabétique de 1967 (Centre, Est, Nord gardent 7219-7221 ; Nord-Ouest, Sud, Sud-Ouest prennent 7234-7236)'),
+  ('Y', '10517', '72095', 'Coulaines', '7221', '1967-08-08', '1982-03-14', 'idem, 1. b)'),
+  ('Y', '24855', '72217', 'Neuville-sur-Sarthe', '7221', '1967-08-08', '1982-03-14', 'idem, 1. b)'),
+  ('Y', '34025', '72310', 'Saint-Pavace', '7221', '1967-08-08', '1982-03-14', 'idem, 1. b)'),
+  ('Y', '7713', '72053', 'Challes', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '8061', '72058', 'Changé', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '26201', '72231', 'Parigné-l''Évêque', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '35359', '72328', 'Sargé-lès-le-Mans', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '35675', '72329', 'Savigné-l''Évêque', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '41431', '72386', 'Yvré-l''Évêque', '7220', '1967-08-08', '1982-03-14', 'idem, 3. b)'),
+  ('Y', '1290', '72008', 'Arnage', '7235', '1967-08-08', '1982-03-14', 'idem, 4. b)'),
+  ('Y', '29983', '72260', 'Ruaudin', '7235', '1967-08-08', '1982-03-14', 'idem, 4. b)'),
+  ('Y', '506', '72003', 'Allonnes', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '8894', '72073', 'Chaufour-Notre-Dame', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '13597', '72130', 'Fay', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '28147', '72247', 'Pruillé-le-Chétif', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '29798', '72257', 'Rouillon', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '16005', '72280', 'Saint-Georges-du-Bois', '7236', '1967-08-08', '1982-03-14', 'idem, 5. b)'),
+  ('Y', '212', '72001', 'Aigné', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '3082', '72024', 'La Bazoge', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '30508', '72065', 'La Chapelle-Saint-Aubin', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '22493', '72198', 'La Milesse', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '34528', '72320', 'Saint-Saturnin', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '37990', '72360', 'Trangé', '7234', '1967-08-08', '1982-03-14', 'idem, 6. b)'),
+  ('Y', '17916#3735', '37122', 'Joué-lès-Tours (Joué-Ville)', '3735', '1982-03-14', '1985-03-10', 'décret 82-66 (Indre-et-Loire, JO du 22 janvier 1982, jorf_txt/JORF_19820122_18_col.txt l. 821-837), art. 3 : Joué-Ville, bornée par le C.D. 751, le boulevard Jean-Jaurès, la rue des Martyrs, la voie ferrée et les limites de Chambray, Monts et Ballan-Miré ; pas d''unité : règle du 13 octobre, Joué-Sud de 1985 (3735)'),
+  ('Y', '17916#3731', '37122', 'Joué-lès-Tours (part de Ballan-Miré)', '3731', '1982-03-14', '1985-03-10', 'décret 82-66 (Indre-et-Loire, JO du 22 janvier 1982, jorf_txt/JORF_19820122_18_col.txt l. 821-837), art. 3 : la part de Joué au canton de Ballan-Miré, côté Tours et La Riche');
+
+-- Les deux jalons de 1954 faux : la barre de colonne lue « 1 » après le numéro
+-- de canton décale la lecture d'un cran (« 1 04 1 Sérilhac » → arr. 4,
+-- canton 1). 36 lignes du fichier ont cette forme ; ces deux-là seules sont
+-- entrées dans `membership` (les autres ont été écartées ou corrigées par
+-- `96`). Corrigées EN PLACE, comme `96` : la ligne garde son identifiant et
+-- sa trace `c54_trace` ; l'unité d'avant est gardée dans `p216_corrige`.
+DROP TABLE IF EXISTS t216_faux;
+CREATE TEMP TABLE t216_faux (atom_id text, du date, au date, faux text, juste text);
+INSERT INTO t216_faux VALUES
+  ('36078', '1954-01-01', '1955-01-01', '1901', '1904'),
+  ('4986',  '1954-01-01', '1955-01-01', '2701', '2707'),
+-- famille K : quatre jalons de 1954, dix de 1968 (avec leur report de `81` jusqu'au 1973-09-23)
+  ('21168', '1954-01-01', '1955-01-01', '2136', '2130'),
+  ('7388', '1954-01-01', '1955-01-01', '4312', '4319'),
+  ('17172', '1954-01-01', '1955-01-01', '6522', '6523'),
+  ('4715', '1954-01-01', '1955-01-01', '6023', '6028'),
+  ('4696', '1968-01-01', '1969-01-01', '4308', '4303'),
+  ('4696', '1969-01-01', '1973-09-23', '4308', '4303'),
+  ('17493', '1968-01-01', '1969-01-01', '5525', '5523'),
+  ('17493', '1969-01-01', '1973-09-23', '5525', '5523'),
+  ('38966', '1968-01-01', '1969-01-01', '5525', '5523'),
+  ('38966', '1969-01-01', '1973-09-23', '5525', '5523'),
+  ('28684', '1968-01-01', '1969-01-01', '3347', '3337'),
+  ('28684', '1969-01-01', '1973-09-23', '3347', '3337'),
+  ('30879', '1968-01-01', '1969-01-01', '3005', '3003'),
+  ('30879', '1969-01-01', '1973-09-23', '3005', '3003'),
+  ('21602', '1968-01-01', '1969-01-01', '5506', '5508'),
+  ('21602', '1969-01-01', '1973-09-23', '5506', '5508'),
+  ('29495', '1968-01-01', '1969-01-01', '3515', '3513'),
+  ('29495', '1969-01-01', '1973-09-23', '3515', '3513'),
+  ('39392', '1968-01-01', '1969-01-01', '5706', '5708'),
+  ('39392', '1969-01-01', '1973-09-23', '5706', '5708'),
+  ('17668', '1968-01-01', '1969-01-01', '6731', '6722'),
+  ('17668', '1969-01-01', '1973-09-23', '6731', '6722'),
+  ('24630', '1968-01-01', '1969-01-01', '5915', '5913'),
+  ('24630', '1969-01-01', '1982-03-14', '5915', '5913'),
+  ('11644', '1968-01-01', '1969-01-01', '0906', '0908'),
+  ('11644', '1969-01-01', '1985-03-10', '0906', '0908'),
+  ('15140', '1968-01-01', '1969-01-01', '2056', '2058'),
+  ('15140', '1969-01-01', '1973-09-23', '2056', '2058'),
+  ('17904', '1968-01-01', '1969-01-01', '4025', '4023'),
+  ('17904', '1969-01-01', '1973-09-23', '4025', '4023'),
+  ('22914', '1968-01-01', '1969-01-01', '3921', '3927'),
+  ('22914', '1969-01-01', '1973-09-23', '3921', '3927'),
+  ('28521', '1968-01-01', '1969-01-01', '7006', '7008'),
+  ('28521', '1969-01-01', '1973-09-23', '7006', '7008'),
+  ('41416', '1968-01-01', '1969-01-01', '1721', '1722'),
+  ('41416', '1969-01-01', '1973-09-23', '1721', '1722'),
+  ('5559', '1968-01-01', '1969-01-01', '4905', '4903'),
+  ('5559', '1969-01-01', '1973-09-23', '4905', '4903'),
+  ('21729', '1968-01-01', '1969-01-01', '6305', '6303'),
+  ('21729', '1969-01-01', '1982-03-14', '6305', '6303'),
+  ('11207', '1982-03-14', '1985-03-10', '2739', '2724'),
+  ('696',   '1968-01-01', '1969-01-01', '5935', '5933'),
+  ('696',   '1969-01-01', '1982-03-14', '5935', '5933'),
+-- famille P : les sept autres communes du Quesnoy-Ouest de l'an X, 1941-1954
+  ('14641', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('15686', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('17841', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('21133', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('25827', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('28039', '1941-01-01', '1954-01-01', '5949', '5950'),
+  ('36034', '1941-01-01', '1954-01-01', '5949', '5950'),
+-- Marpent, Maubeuge-Sud jusqu'au décret de 1958 (la ligne est d'abord coupée, voir t216_coupe)
+  ('21322', '1941-01-01', '1958-03-26', '5944', '5945'),
+-- Guipavas et Le Relecq-Kerhuon : Brest-VII de 1973 (décret 73-720), pas Landerneau (famille Q)
+  ('16462', '1973-09-23', '1985-03-10', '2917', '2944'),
+  ('28847', '1973-09-23', '1985-03-10', '2917', '2944');
+-- Les circonscriptions 1958-1986 qu'une passe avait déduites des jalons de
+-- canton faux ci-dessus : remises à celle des autres communes du canton
+-- corrigé (Brain-sur-l'Authion 1973-1986 : trois sur quatre). Même mécanique,
+-- même table `p216_corrige`.
+DROP TABLE IF EXISTS t216_faux_circo;
+CREATE TEMP TABLE t216_faux_circo (atom_id text, du date, au date, faux text, juste text);
+INSERT INTO t216_faux_circo VALUES
+  ('15140', '1968-01-01', '1978-01-01', '20-01@1958', '20-03@1958'),  -- Vivario, Venaco
+  ('28684', '1968-01-01', '1969-01-01', '33-08@1958', '33-09@1958'),  -- Rauzan, Pujols
+  ('28684', '1969-01-01', '1973-09-23', '33-08@1958', '33-09@1958'),
+  ('29495', '1968-01-01', '1973-09-23', '35-03@1958', '35-05@1958'),  -- Romagné, Fougères-Sud
+  ('36078', '1958-01-01', '1968-01-01', '19-01@1958', '19-02@1958'),  -- Sérilhac, Beynat
+  ('4696',  '1968-01-01', '1986-11-24', '43-02@1958', '43-01@1958'),  -- Boisset, Bas-en-Basset
+  ('5559',  '1968-01-01', '1986-11-24', '49-03@1958', '49-02@1958'),  -- Brain-sur-l'Authion
+  ('696',   '1968-01-01', '1969-01-01', '59-03@1958', '59-07@1958'),  -- Annappes, Lannoy
+  ('696',   '1969-01-01', '1982-03-14', '59-03@1958', '59-07@1958');
+
+-- Les lignes 1955-1968 que le canton d'Hautmont (26 mars 1958) coupe : la
+-- ligne garde son identifiant, sa fin est ramenée au décret (`p216_coupe`
+-- garde l'ancienne), la suite est posée par la famille M.
+DROP TABLE IF EXISTS t216_coupe;
+CREATE TEMP TABLE t216_coupe (atom_id text, du date, au date, unit_id text, coupe date);
+INSERT INTO t216_coupe VALUES
+  ('3158',  '1955-01-01', '1968-01-01', '5944', '1958-03-26'),
+  ('12429', '1955-01-01', '1968-01-01', '5944', '1958-03-26'),
+  ('16811', '1955-01-01', '1968-01-01', '5944', '1958-03-26'),
+  ('19617', '1955-01-01', '1968-01-01', '5944', '1958-03-26'),
+  ('24753', '1955-01-01', '1968-01-01', '5908', '1958-03-26'),
+  ('34399', '1955-01-01', '1968-01-01', '5944', '1958-03-26'),
+  ('21322', '1941-01-01', '1968-01-01', '5944', '1958-03-26'),   -- Marpent
+-- Le Mans : les 23 communes rurales, coupées au décret du 8 août 1967 (famille Y)
+  ('10517', '1955-01-01', '1982-03-14', '7219', '1967-08-08'),
+  ('24855', '1955-01-01', '1982-03-14', '7219', '1967-08-08'),
+  ('34025', '1955-01-01', '1982-03-14', '7219', '1967-08-08'),
+  ('212', '1941-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('506', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('3082', '1941-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('30508', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('8894', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('13597', '1941-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('22493', '1941-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('28147', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('29798', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('16005', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('34528', '1941-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('37990', '1955-01-01', '1982-03-14', '7220', '1967-08-08'),
+  ('1290', '1941-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('7713', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('8061', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('26201', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('29983', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('35359', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('35675', '1955-01-01', '1982-03-14', '7221', '1967-08-08'),
+  ('41431', '1955-01-01', '1982-03-14', '7221', '1967-08-08');
+CREATE TABLE IF NOT EXISTS p216_coupe (
+    membership_id bigint PRIMARY KEY,
+    au_avant      date NOT NULL,
+    au_apres      date NOT NULL,
+    pose          timestamptz NOT NULL DEFAULT now()
+);
+
+-- Le Mans, DEUX NIVEAUX (20 décembre 2026, soir). Les circonscriptions de
+-- l'ordonnance de 1958 sont faites des cantons de 1958 et ne changent pas
+-- avec le décret 67-669 : de 1967 à 1986, Le Mans-1, -2, -3 (cantons de
+-- 1892, lignes 72181-31 à -33) restent la 1re, la 4e et la 2e. Les fractions
+-- `#7219` à `#7221` portent dès 1967 les cantons Centre, Est et Nord, d'une
+-- autre forme : leurs circonscriptions sont coupées au décret et la suite va à
+-- trois fractions de circonscription (créées au § 0, avant `98`, qui charge
+-- leurs ancres ; lignes de niveau circo `72181-c58-*` dans
+-- `cartes/coupes_ville_circo.csv`). Modèle de Marseille 1958-1986 (`189`).
+DROP TABLE IF EXISTS t216_circo58;
+CREATE TEMP TABLE t216_circo58 (atom_id text, unit_id text, ancien text, du date, au date, coupe date);
+INSERT INTO t216_circo58 VALUES
+  ('20932#c58-1', '72-01@1958', '20932#7219', '1958-01-01', '1986-11-24', '1967-08-08'),   -- Le Mans-1
+  ('20932#c58-2', '72-04@1958', '20932#7220', '1958-01-01', '1986-11-24', '1967-08-08'),   -- Le Mans-2
+  ('20932#c58-3', '72-02@1958', '20932#7221', '1958-01-01', '1986-11-24', '1967-08-08');   -- Le Mans-3
+
+-- Versailles-Ouest (1968-1992) dans la 1re circonscription des Yvelines de 1986
+-- (20 décembre 2026, soir). Loi 86-1197 : la 1re est faite des cantons de
+-- Versailles-Nord, Versailles-Nord-Ouest, Versailles-Ouest et Viroflay
+-- (Wikipédia, « Première circonscription des Yvelines », composition de 1988
+-- à 2012 ; la 2e a Versailles-Sud) ; Guyancourt et Montigny, ses communes
+-- rurales, y sont déjà dans la base. La fraction n'avait pas de
+-- circonscription : un trou de 1 153 ha dès que la ville est coupée.
+DROP TABLE IF EXISTS t216_circo_pose;
+CREATE TEMP TABLE t216_circo_pose (atom_id text, unit_id text, du date, au date);
+INSERT INTO t216_circo_pose VALUES
+  ('39569#Y78-Versailles-Ouest', '78-01@1986', '1986-11-24', '1992-03-22'),
+  -- Vierzon, la commune née le 1er janvier 1886 (famille O) : scrutin de liste
+  -- de 1885-1889, la liste du Cher, celle de Vierzon-Village dont elle sort.
+  -- `215` ne la pose pas : le trou est au début de la vie de l'atome.
+  ('39852', 'L1801@1870', '1886-01-01', '1887-01-01'),
+  -- Saint-Victor-sur-Loire dans Saint-Étienne, 1969-1973 (famille Z) : la 4e,
+  -- celle du canton de Firminy (ordonnance 58-945 ; l'atome 34944 l'a jusqu'en 1969).
+  ('31635#4208', '42-04@1958', '1969-01-01', '1973-09-23'),
+  -- Nantes-6 (décret 73-725, même unité jusqu'en 1999) : sans circonscription
+  -- de 1973 à 1985, la 1re de 1985 à 1986, dans le même régime de 1958 ;
+  -- celle du bord droit (règle 4 de `215`, à valider par Adrien).
+  ('12140#4425', '44-01@1958', '1973-09-23', '1985-03-10'),
+  -- Angers-Trélazé : la 2e de 1973 à 1985 et en 1986 (49-02@1986), rien de
+  -- 1985 à 1986 ; celle des deux bords (règle 4 a de `215`).
+  ('804#4936', '49-02@1958', '1985-03-10', '1986-11-24');
+
+CREATE TABLE IF NOT EXISTS p216_corrige (
+    membership_id bigint PRIMARY KEY,
+    unit_avant    text NOT NULL,
+    unit_apres    text NOT NULL,
+    pose          timestamptz NOT NULL DEFAULT now()
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?atomes}
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p216_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p216_trace WHERE quoi = 'membership';
+-- Les fractions créées (§ 0) restent au rejeu : les ancres de `98`, joué
+-- avant, les référencent (clé étrangère en cascade). `defaire` seul les ôte.
+\if :{?defaire}
+DELETE FROM atom a USING p216_trace t
+ WHERE t.quoi = 'atom' AND t.cle = a.atom_id;
+DELETE FROM p216_trace;
+\endif
+UPDATE membership m SET unit_id = c.unit_avant
+  FROM p216_corrige c WHERE c.membership_id = m.membership_id;
+DELETE FROM p216_corrige;
+UPDATE membership m SET valid_to = c.au_avant
+  FROM p216_coupe c WHERE c.membership_id = m.membership_id;
+DELETE FROM p216_coupe;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- § 0. Les fractions nouvelles (familles X et Y) : même modèle que les
+--      autres fractions, géométrie de la commune partagée (`fraction_cog`).
+--      `-v atomes=1` ne joue que ce paragraphe : la chaîne l'appelle AVANT
+--      `98`, dont les ancres (Sarcelles 1964) référencent ces fractions.
+\if :{?appliquer}
+\set creer 1
+\elif :{?atomes}
+\set creer 1
+\endif
+\if :{?creer}
+WITH f AS (
+    SELECT DISTINCT x.atom_id, split_part(x.atom_id, '#', 1) AS mere
+      FROM (SELECT atom_id FROM t216_cas UNION SELECT atom_id FROM t216_circo58) x
+     WHERE x.atom_id LIKE '%#%' AND NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = x.atom_id)),
+ins AS (
+    INSERT INTO atom (atom_id, cassini, fraction, insee_geofla)
+    SELECT f.atom_id, a.cassini, true, a.insee_geofla FROM f JOIN atom a ON a.atom_id = f.mere
+    RETURNING atom_id)
+INSERT INTO p216_trace (quoi, cle) SELECT 'atom', atom_id FROM ins;
+INSERT INTO atom_geom (atom_id, geom, source, partagee)
+SELECT t.cle, g.geom, 'fraction_cog', true
+  FROM p216_trace t JOIN atom_geom g ON g.atom_id = split_part(t.cle, '#', 1)
+ WHERE t.quoi = 'atom' AND NOT EXISTS (SELECT 1 FROM atom_geom x WHERE x.atom_id = t.cle);
+\echo '=== Fractions créées'
+SELECT cle FROM p216_trace WHERE quoi = 'atom' ORDER BY 1;
+\else
+\echo '=== À blanc : fractions à créer'
+SELECT DISTINCT x.atom_id FROM (SELECT atom_id FROM t216_cas UNION SELECT atom_id FROM t216_circo58) x
+ WHERE x.atom_id LIKE '%#%' AND NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = x.atom_id);
+\endif
+
+\if :{?atomes}
+\echo '=== Fractions seules (avant 98) : le reste de 216 joue plus loin dans la chaîne.'
+\else
+
+-- § 1. Gardes : l'atome et l'unité existent, les segments d'un atome ne se
+--      chevauchent pas.
+DO $$
+DECLARE r record;
+BEGIN
+    FOR r IN SELECT c.* FROM t216_cas c
+              WHERE (NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = c.atom_id)
+                     AND NOT (c.atom_id LIKE '%#%' AND EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = split_part(c.atom_id, '#', 1))))
+                 OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = c.unit_id AND u.niveau = 'canton') LOOP
+        RAISE EXCEPTION 'REFUS : % (%) : atome ou unité % introuvable', r.commune, r.atom_id, r.unit_id;
+    END LOOP;
+    FOR r IN SELECT a.atom_id, a.commune FROM t216_cas a JOIN t216_cas b
+               ON a.atom_id = b.atom_id AND a.ctid < b.ctid
+              AND daterange(a.du, a.au) && daterange(b.du, b.au) LOOP
+        RAISE EXCEPTION 'REFUS : % (%) : deux segments se chevauchent', r.commune, r.atom_id;
+    END LOOP;
+END $$;
+
+-- § 2. Ce qui est à poser : la part de chaque segment que rien n'occupe ----------
+DROP TABLE IF EXISTS t216_pose;
+CREATE TEMP TABLE t216_pose AS
+SELECT c.famille, c.atom_id, c.commune, c.unit_id, lower(g) AS du, upper(g) AS au, c.source
+  FROM t216_cas c,
+       unnest(datemultirange(daterange(c.du, c.au))
+              - coalesce((SELECT range_agg(CASE WHEN k.coupe IS NULL THEN m.periode
+                                                ELSE daterange(m.valid_from, k.coupe) END)
+                            FROM membership m
+                            LEFT JOIN t216_coupe k ON k.atom_id = m.atom_id AND k.du = m.valid_from
+                                 AND k.au = m.valid_to AND k.unit_id = m.unit_id AND m.niveau = 'canton'
+                           WHERE split_part(m.atom_id, '#', 1) = c.atom_id AND m.niveau = 'canton'
+                             AND NOT EXISTS (SELECT 1 FROM p216_trace t WHERE t.cle = m.membership_id::text)),
+                         '{}'::datemultirange)) g;
+
+\echo '=== Segments déjà occupés en tout ou partie (rien n''y est forcé)'
+SELECT c.famille, c.commune, c.atom_id, c.unit_id, c.du, c.au,
+       coalesce(sum(p.au - p.du), 0) AS jours_poses, c.au - c.du AS jours_voulus
+  FROM t216_cas c LEFT JOIN t216_pose p ON p.atom_id = c.atom_id AND p.unit_id = c.unit_id AND p.du >= c.du AND p.au <= c.au
+ GROUP BY 1, 2, 3, 4, 5, 6
+HAVING coalesce(sum(p.au - p.du), 0) <> c.au - c.du
+ ORDER BY 2, 5;
+
+\echo '=== À poser, par famille'
+SELECT famille, count(*) AS rattachements, count(DISTINCT atom_id) AS atomes,
+       round(sum(au - du) / 365.25, 1) AS annees_atome
+  FROM t216_pose GROUP BY ROLLUP (1) ORDER BY 1;
+
+\echo '=== Jalons à corriger (attendu : 55 lignes ; celle de Marpent n'existe qu'après la coupe)'
+SELECT f.*, m.membership_id FROM t216_faux f
+  LEFT JOIN membership m ON m.atom_id = f.atom_id AND m.niveau = 'canton'
+       AND m.valid_from = f.du AND m.valid_to = f.au AND m.unit_id = f.faux;
+
+\echo '=== Circonscriptions à corriger (attendu : 9 lignes, toutes avec membership_id)'
+SELECT f.*, m.membership_id FROM t216_faux_circo f
+  LEFT JOIN membership m ON m.atom_id = f.atom_id AND m.niveau = 'circo'
+       AND m.valid_from = f.du AND m.valid_to = f.au AND m.unit_id = f.faux;
+
+\echo '=== Lignes à couper (attendu : 30, toutes avec membership_id)'
+SELECT k.*, m.membership_id FROM t216_coupe k
+  LEFT JOIN membership m ON m.atom_id = k.atom_id AND m.niveau = 'canton'
+       AND m.valid_from = k.du AND m.valid_to = k.au AND m.unit_id = k.unit_id;
+
+\echo '=== Le Mans, circonscriptions de 1958 à couper (attendu : 3, toutes avec membership_id)'
+SELECT k.*, m.membership_id FROM t216_circo58 k
+  LEFT JOIN membership m ON m.atom_id = k.ancien AND m.niveau = 'circo'
+       AND m.valid_from = k.du AND m.valid_to = k.au AND m.unit_id = k.unit_id;
+
+\echo '=== Circonscriptions à poser (attendu : 5, sans chevauchement)'
+SELECT k.*, (SELECT count(*) FROM membership m WHERE m.atom_id = k.atom_id AND m.niveau = 'circo'
+              AND m.periode && daterange(k.du, k.au)
+              AND NOT EXISTS (SELECT 1 FROM p216_trace t WHERE t.cle = m.membership_id::text)) AS deja
+  FROM t216_circo_pose k;
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT k.atom_id, k.unit_id, 'circo', k.du, k.au FROM t216_circo_pose k
+     WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = k.atom_id AND m.niveau = 'circo'
+                        AND m.periode && daterange(k.du, k.au))
+    RETURNING membership_id)
+INSERT INTO p216_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+WITH c AS (
+    UPDATE membership m SET valid_to = k.coupe
+      FROM t216_circo58 k
+     WHERE m.atom_id = k.ancien AND m.niveau = 'circo'
+       AND m.valid_from = k.du AND m.valid_to = k.au AND m.unit_id = k.unit_id
+    RETURNING m.membership_id, k.au, k.coupe)
+INSERT INTO p216_coupe (membership_id, au_avant, au_apres) SELECT * FROM c;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT k.atom_id, k.unit_id, 'circo', k.coupe, k.au FROM t216_circo58 k
+     WHERE EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = k.atom_id)
+    RETURNING membership_id)
+INSERT INTO p216_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+WITH c AS (
+    UPDATE membership m SET valid_to = k.coupe
+      FROM t216_coupe k
+     WHERE m.atom_id = k.atom_id AND m.niveau = 'canton'
+       AND m.valid_from = k.du AND m.valid_to = k.au AND m.unit_id = k.unit_id
+    RETURNING m.membership_id, k.au, k.coupe)
+INSERT INTO p216_coupe (membership_id, au_avant, au_apres) SELECT * FROM c;
+WITH c AS (
+    UPDATE membership m SET unit_id = f.juste
+      FROM t216_faux f
+     WHERE m.atom_id = f.atom_id AND m.niveau = 'canton'
+       AND m.valid_from = f.du AND m.valid_to = f.au AND m.unit_id = f.faux
+    RETURNING m.membership_id, f.faux, f.juste)
+INSERT INTO p216_corrige (membership_id, unit_avant, unit_apres) SELECT * FROM c;
+WITH c AS (
+    UPDATE membership m SET unit_id = f.juste
+      FROM t216_faux_circo f
+     WHERE m.atom_id = f.atom_id AND m.niveau = 'circo'
+       AND m.valid_from = f.du AND m.valid_to = f.au AND m.unit_id = f.faux
+    RETURNING m.membership_id, f.faux, f.juste)
+INSERT INTO p216_corrige (membership_id, unit_avant, unit_apres) SELECT * FROM c;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'canton', du, au FROM t216_pose
+    RETURNING membership_id)
+INSERT INTO p216_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p216_trace GROUP BY 1;
+\endif
+
+\echo ''
+\echo '=== Recette : jours sans canton dans les segments voulus (attendu : 0 partout)'
+SELECT c.commune, c.atom_id, c.du, c.au,
+       (c.au - c.du) - coalesce((SELECT sum(upper(r) - lower(r))
+                                   FROM unnest((SELECT range_agg(m.periode) FROM membership m
+                                                 WHERE split_part(m.atom_id, '#', 1) = split_part(c.atom_id, '#', 1)
+                                                   AND m.niveau = 'canton') * datemultirange(daterange(c.du, c.au))) r), 0) AS jours_vides
+  FROM t216_cas c
+ ORDER BY 5 DESC, 1 LIMIT 10;
+
+\endif
+\endif
+-- fin du § 216
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 218 — la Corse de 1973 à 1976 : un département, un codage
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e218
+-- ============================================================================
+-- histgis — cantons.sql § 218 : les cantons corses de 1973 à 1976 sous le
+--           code de la Corse entière ; Bonifacio et Chisa au 1er janvier 1976
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=218 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=218 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=218 -f sql/cantons.sql
+--   DERNIÈRE ÉTAPE MÉTROPOLITAINE, après `217`. Il découpe des lignes que
+--   d'autres étapes ont posées (`75`, `95`, `161`, `179`, `214`) : pour rejouer
+--   l'une d'elles seule, défaire `218` d'abord.
+--
+-- Signalé par Adrien le 20 décembre 2026 : « il y a des cantons absents en
+-- Corse à partir de 1973 ». Accord d'Adrien le même jour pour corriger dans la
+-- base, en créant les unités 2063 à 2070.
+--
+-- LE DÉFAUT. La Corse n'est partagée en Corse-du-Sud et Haute-Corse qu'au
+-- 1er janvier 1976 (loi n° 75-356 du 15 mai 1975). La base range déjà sous
+-- `20NN` jusqu'à cette date, puis sous `2ANN` / `2BNN`, les cantons qui
+-- existaient avant le décret n° 73-825 (`trous_reports.sql § 95`, règle
+-- `accord_corse_1976`). Mais les douze cantons CRÉÉS par ce décret portaient
+-- `2A`/`2B` dès le 23 septembre 1973 : Ajaccio-I à V, Bastia-I à V,
+-- Tallano-Scopamène, Figari. La carte, qui range un canton dans le département
+-- de son code (`unit.dep`), montrait donc de 1973 à 1975 une Corse à 37
+-- cantons, trouée à Ajaccio, Bastia, dans l'Alta Rocca et à Figari, et une
+-- Corse-du-Sud et une Haute-Corse partielles trois ans avant leur création.
+--
+-- LE GESTE.
+--   1. Les douze cantons de 1973 prennent sur [1973-09-23, 1976-01-01) le code
+--      `20NN` de même numéro — c'est le numéro qu'ils portaient avant le
+--      partage, et que le recodage de 1976 a conservé (2A63 ← 2063). 2001,
+--      2003, 2004, 2055 existent (Ajaccio, Bastia-Terravecchia, Bastia-
+--      Terranova, Serra-di-Scopamène, fermés le 1973-09-23) ; 2063 à 2070 sont
+--      créés. Les fractions d'Ajaccio et de Bastia (`339#2A01`…) gardent leur
+--      identifiant : seul leur rattachement change sur la fenêtre. Les noms de
+--      1973 (Ajaccio-I…) passent sur la version 1973-1976 du code 20NN.
+--   2. Bonifacio (2A041, atome 4806) restait dans `2007` jusqu'au 1982-03-14 :
+--      sa ligne, d'un seul tenant depuis 1955, n'était pas un trou et `95` ne
+--      l'a pas recodée. → 2007 jusqu'au 1976-01-01, 2A07 ensuite.
+--      Sa circonscription restait `20-03@1958` jusqu'au 1986-11-24, pour la
+--      même raison : `161` ne reclasse que dans sa fenêtre et n'a pas coupé une
+--      ligne qui la traverse. La loi de 1975 range Bonifacio dans la 2e de
+--      Corse-du-Sud (`161`, tableau). → 20-03@1958 jusqu'au 1978-01-01,
+--      2A-02@1978 ensuite.
+--   3. Chisa (2B366, atome N2B366) n'avait aucun canton du 1973-09-23 au
+--      1982-03-14, entre Prunelli-di-Fiumorbo (2041) et 2B41 : même numéro aux
+--      deux bouts, aucun acte ne la nomme, mais `95` l'a écartée comme
+--      fraction. → 2041 jusqu'au 1976-01-01, 2B41 ensuite (règle de `95`).
+--   4. Les seize cantons que 1973 a renommés en gardant leur numéro (La Porta
+--      devenu Fiumalto-d'Ampugnani…) portaient l'ancien nom de 1973 à 1976 —
+--      la « réserve » de `95`. Ils reçoivent sur cette fenêtre le nom de leur
+--      successeur de 1976. L'Île-Rousse / Île-Rousse n'est pas un renommage.
+--
+-- Réversible, rejouable : `p218_trace` (créé), `p218_avant` (modifié).
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p218_trace (
+    quoi text NOT NULL,            -- membership | unit_version | unit : créés ici
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+CREATE TABLE IF NOT EXISTS p218_avant (
+    quoi       text   NOT NULL,    -- membership | unit_version : valeurs d'origine
+    cle        bigint NOT NULL,
+    unit_id    text,
+    valid_from date,
+    valid_to   date,
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p218_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p218_avant a WHERE a.quoi = 'membership' AND a.cle = m.membership_id;
+DELETE FROM unit_version v USING p218_trace t
+ WHERE t.quoi = 'unit_version' AND t.cle = v.unit_version_id::text;
+UPDATE unit_version v SET valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p218_avant a WHERE a.quoi = 'unit_version' AND a.cle = v.unit_version_id;
+DELETE FROM unit u USING p218_trace t WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+DELETE FROM p218_trace;
+DELETE FROM p218_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- § 1. Les douze cantons de 1973 -------------------------------------------------
+DROP TABLE IF EXISTS t218_neuf;
+CREATE TEMP TABLE t218_neuf AS
+SELECT u.unit_id AS neuf, '20' || substr(u.unit_id, 3) AS ancien,
+       coalesce((SELECT v.nom FROM unit_version v
+                  WHERE v.unit_id = u.unit_id AND v.periode @> DATE '1974-06-01'), u.nom) AS nom
+FROM   unit u
+WHERE  u.niveau = 'canton' AND u.dep IN ('2A', '2B')
+  AND  EXISTS (SELECT 1 FROM membership m
+                WHERE m.unit_id = u.unit_id AND m.niveau = 'canton'
+                  AND m.valid_from < DATE '1976-01-01');
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT count(*), string_agg(neuf, ' ' ORDER BY neuf) INTO n, l FROM t218_neuf;
+    IF l IS DISTINCT FROM '2A01 2A55 2A63 2A64 2A65 2A66 2A70 2B03 2B04 2B67 2B68 2B69' THEN
+        RAISE EXCEPTION 'REFUS : cantons 2A/2B rattachés avant 1976 : % (12 attendus)', l;
+    END IF;
+    SELECT count(*) INTO n FROM membership m JOIN t218_neuf k ON m.unit_id = k.neuf
+     WHERE m.niveau = 'canton' AND m.valid_from < DATE '1976-01-01'
+       AND m.valid_from <> DATE '1973-09-23';
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % ligne(s) de 2A/2B commencent avant 1976 ailleurs qu''au 1973-09-23', n; END IF;
+    -- les codes 20NN cibles : libres sur la fenêtre, et créés seulement s'ils manquent
+    SELECT count(*) INTO n FROM membership m JOIN t218_neuf k ON m.unit_id = k.ancien
+     WHERE m.niveau = 'canton' AND m.periode && daterange('1973-09-23', '1976-01-01');
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % ligne(s) déjà dans un code 20NN cible sur 1973-1976', n; END IF;
+    SELECT string_agg(k.ancien, ' ' ORDER BY k.ancien) INTO l FROM t218_neuf k
+     WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = k.ancien);
+    IF l IS DISTINCT FROM '2063 2064 2065 2066 2067 2068 2069 2070' THEN
+        RAISE EXCEPTION 'REFUS : codes à créer : % (2063 à 2070 attendus)', l;
+    END IF;
+    SELECT count(*) INTO n FROM unit_version v JOIN t218_neuf k ON v.unit_id = k.ancien
+     WHERE v.periode && daterange('1973-09-23', '1976-01-01');
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % version(s) de nom déjà sur 1973-1976', n; END IF;
+    SELECT count(*) INTO n FROM unit_version v JOIN t218_neuf k ON v.unit_id = k.neuf
+     WHERE v.valid_from < DATE '1976-01-01' AND v.valid_to <= DATE '1976-01-01';
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % version(s) de 2A/2B finissent avant 1976', n; END IF;
+END $$;
+
+-- § 2. Les lignes à couper ---------------------------------------------------------
+-- gauche jusqu'au jour, droite ensuite (droite NULL : la ligne finit avant le jour)
+DROP TABLE IF EXISTS t218_coupe;
+CREATE TEMP TABLE t218_coupe AS
+SELECT m.membership_id, m.atom_id, m.niveau, m.valid_from AS du, m.valid_to AS au,
+       m.unit_id AS avant, k.ancien AS gauche,
+       CASE WHEN m.valid_to > DATE '1976-01-01' THEN m.unit_id END AS droite,
+       DATE '1976-01-01' AS jour, 'canton créé en 1973' AS motif
+FROM   membership m JOIN t218_neuf k ON k.neuf = m.unit_id
+WHERE  m.niveau = 'canton' AND m.valid_from < DATE '1976-01-01'
+UNION ALL
+-- Bonifacio : un code 20NN qui traverse le 1er janvier 1976
+SELECT m.membership_id, m.atom_id, m.niveau, m.valid_from, m.valid_to,
+       m.unit_id, m.unit_id, left(a.insee_geofla, 2) || substr(m.unit_id, 3),
+       DATE '1976-01-01', 'code 20NN au-delà du partage'
+FROM   membership m JOIN atom a ON a.atom_id = m.atom_id
+WHERE  m.niveau = 'canton' AND m.unit_id ~ '^20[0-9]{2}$'
+  AND  m.valid_from < DATE '1976-01-01' AND m.valid_to > DATE '1976-01-01'
+UNION ALL
+-- Bonifacio : la circonscription de 1958 au-delà de 1978 (loi de 1975 : 2e de Corse-du-Sud)
+SELECT m.membership_id, m.atom_id, m.niveau, m.valid_from, m.valid_to,
+       m.unit_id, m.unit_id, '2A-02@1978', DATE '1978-01-01', 'circonscription de 1958 au-delà de 1978'
+FROM   membership m
+WHERE  m.niveau = 'circo' AND m.unit_id LIKE '20-%' AND m.valid_to > DATE '1978-01-01';
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT string_agg(atom_id || ':' || avant || '>' || droite, ' ') INTO l FROM t218_coupe
+     WHERE motif <> 'canton créé en 1973';
+    IF l IS DISTINCT FROM '4806:2007>2A07 4806:20-03@1958>2A-02@1978' THEN
+        RAISE EXCEPTION 'REFUS : lignes Bonifacio attendues, trouvé : %', l;
+    END IF;
+    SELECT count(*) INTO n FROM t218_coupe c
+     WHERE c.droite IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = c.droite AND u.niveau = c.niveau);
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % unité(s) de droite inconnues', n; END IF;
+    SELECT count(*) INTO n FROM t218_coupe c JOIN membership m
+        ON m.atom_id = c.atom_id AND m.niveau = c.niveau AND m.membership_id <> c.membership_id
+       AND m.unit_id = '2A-02@1978' AND c.droite = '2A-02@1978';
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : Bonifacio a déjà une ligne dans 2A-02@1978'; END IF;
+END $$;
+
+-- § 3. Chisa ------------------------------------------------------------------------
+DROP TABLE IF EXISTS t218_pose;
+CREATE TEMP TABLE t218_pose (atom_id text, unit_id text, niveau text, du date, au date, motif text);
+INSERT INTO t218_pose
+SELECT 'N2B366', u, 'canton', du, au, 'Chisa : Prunelli-di-Fiumorbo aux deux bouts (règle de 95)'
+FROM (VALUES ('2041', DATE '1973-09-23', DATE '1976-01-01'),
+             ('2B41', DATE '1976-01-01', DATE '1982-03-14')) v(u, du, au)
+WHERE EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = 'N2B366' AND m.niveau = 'canton'
+                 AND m.unit_id = '2041' AND m.valid_to = DATE '1973-09-23')
+  AND EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = 'N2B366' AND m.niveau = 'canton'
+                 AND m.unit_id = '2B41' AND m.valid_from = DATE '1982-03-14')
+  AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = 'N2B366' AND m.niveau = 'canton'
+                     AND m.periode && daterange('1973-09-23', '1982-03-14'));
+
+-- § 4. Les noms de 1973-1976 ------------------------------------------------------
+DROP TABLE IF EXISTS t218_nom;
+CREATE TEMP TABLE t218_nom AS
+SELECT k.ancien AS unit_id, k.nom, DATE '1973-09-23' AS du, DATE '1976-01-01' AS au,
+       'canton créé en 1973 (' || k.neuf || ')' AS motif
+FROM   t218_neuf k
+UNION ALL
+SELECT u.unit_id, coalesce(xv.nom, x.nom), DATE '1973-09-23', DATE '1976-01-01',
+       'renommé en 1973 (' || x.unit_id || ')'
+FROM   unit u
+JOIN   unit x ON x.niveau = 'canton' AND x.unit_id ~ '^2[AB][0-9]{2}$'
+             AND substr(x.unit_id, 3) = substr(u.unit_id, 3)
+LEFT   JOIN unit_version v  ON v.unit_id = u.unit_id  AND v.periode  @> DATE '1974-06-01'
+LEFT   JOIN unit_version xv ON xv.unit_id = x.unit_id AND xv.periode @> DATE '1976-06-01'
+WHERE  u.niveau = 'canton' AND u.unit_id ~ '^20[0-9]{2}$'
+  AND  u.unit_id <> '2020'                    -- L'Île-Rousse / Île-Rousse : l'article seul
+  AND  u.unit_id NOT IN (SELECT ancien FROM t218_neuf)
+  AND  EXISTS (SELECT 1 FROM membership m WHERE m.unit_id = u.unit_id AND m.niveau = 'canton'
+                  AND m.periode && daterange('1973-09-23', '1976-01-01'))
+  AND  coalesce(v.nom, u.nom) <> coalesce(xv.nom, x.nom);
+
+DO $$
+DECLARE n int;
+BEGIN
+    SELECT count(*) INTO n FROM t218_nom WHERE motif LIKE 'renommé%';
+    IF n <> 16 THEN RAISE EXCEPTION 'REFUS : % renommage(s) de 1973, 16 attendus', n; END IF;
+    SELECT count(*) INTO n FROM t218_nom t JOIN unit_version v
+        ON v.unit_id = t.unit_id AND v.periode && daterange(t.du, t.au);
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % nom(s) déjà posés sur 1973-1976', n; END IF;
+END $$;
+
+\echo '=== Unités à créer'
+SELECT ancien AS unit_id, nom, neuf AS successeur FROM t218_neuf
+ WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = ancien) ORDER BY 1;
+\echo '=== Lignes coupées'
+SELECT motif, niveau, count(*) AS lignes, count(DISTINCT atom_id) AS atomes,
+       string_agg(DISTINCT avant || '>' || gauche || coalesce('|' || droite, ''), ' ') AS codes
+  FROM t218_coupe GROUP BY 1, 2 ORDER BY 1, 2;
+\echo '=== Posé dans le vide'
+SELECT * FROM t218_pose;
+\echo '=== Noms 1973-1976'
+SELECT unit_id, nom, motif FROM t218_nom ORDER BY 1;
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO unit (unit_id, niveau, dep, code, nom)
+    SELECT ancien, 'canton', '20', NULL, nom FROM t218_neuf
+     WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = ancien)
+    RETURNING unit_id)
+INSERT INTO p218_trace (quoi, cle) SELECT 'unit', unit_id FROM ins;
+
+INSERT INTO p218_avant (quoi, cle, unit_id, valid_from, valid_to)
+SELECT 'unit_version', v.unit_version_id, v.unit_id, v.valid_from, v.valid_to
+  FROM unit_version v JOIN t218_neuf k ON v.unit_id = k.neuf
+ WHERE v.valid_from < DATE '1976-01-01';
+UPDATE unit_version v SET valid_from = DATE '1976-01-01'
+  FROM p218_avant a WHERE a.quoi = 'unit_version' AND a.cle = v.unit_version_id;
+WITH ins AS (
+    INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT unit_id, nom, du, au FROM t218_nom
+    RETURNING unit_version_id)
+INSERT INTO p218_trace (quoi, cle) SELECT 'unit_version', unit_version_id::text FROM ins;
+
+INSERT INTO p218_avant (quoi, cle, unit_id, valid_from, valid_to)
+SELECT 'membership', membership_id, avant, du, au FROM t218_coupe;
+UPDATE membership m SET unit_id = c.gauche, valid_to = least(c.au, c.jour)
+  FROM t218_coupe c WHERE m.membership_id = c.membership_id;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, droite, niveau, jour, au FROM t218_coupe WHERE droite IS NOT NULL
+    UNION ALL
+    SELECT atom_id, unit_id, niveau, du, au FROM t218_pose
+    RETURNING membership_id)
+INSERT INTO p218_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p218_trace GROUP BY 1 UNION ALL
+SELECT 'avant:' || quoi, count(*) FROM p218_avant GROUP BY 1 ORDER BY 1;
+\endif
+
+\echo ''
+\echo '=== Recette : cantons corses par code, au 1er juin (attendu : 62 en 20 jusqu''en 1973 ;'
+\echo '    49 en 20 de 1974 à 1975 ; 20 en 2A, 29 en 2B de 1976 à 1981 ; 22 et 30 ensuite)'
+SELECT y, count(DISTINCT m.unit_id) FILTER (WHERE m.unit_id LIKE '20%') AS "20",
+          count(DISTINCT m.unit_id) FILTER (WHERE m.unit_id LIKE '2A%') AS "2A",
+          count(DISTINCT m.unit_id) FILTER (WHERE m.unit_id LIKE '2B%') AS "2B"
+  FROM generate_series(1972, 1983) y
+  JOIN membership m ON m.niveau = 'canton' AND m.unit_id ~ '^2[0AB][0-9]{2}$'
+                   AND m.periode @> make_date(y, 6, 1)
+ GROUP BY y ORDER BY y;
+\echo '=== Recette : atomes corses avec une circonscription et sans canton, 1973-1982 (attendu : 339 et 2849, portés par leurs fractions)'
+SELECT DISTINCT c.atom_id
+  FROM generate_series(1973, 1982) y
+  JOIN membership c ON c.niveau = 'circo' AND c.periode @> make_date(y, 6, 1)
+  JOIN unit u ON u.unit_id = c.unit_id AND u.dep IN ('20', '2A', '2B')
+ WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = c.atom_id AND m.niveau = 'canton'
+                     AND m.periode @> make_date(y, 6, 1))
+ ORDER BY 1;
+\echo '=== Recette : codes hors de leur temps (attendu : aucune ligne)'
+SELECT m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to
+  FROM membership m JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = m.niveau
+ WHERE (u.dep IN ('2A', '2B') AND m.valid_from < DATE '1976-01-01')
+    OR (u.dep = '20' AND m.niveau = 'canton' AND m.valid_to > DATE '1976-01-01')
+    OR (u.dep = '20' AND m.niveau = 'circo'  AND m.valid_to > DATE '1978-01-01');
+
+\endif
+-- fin du § 218
 \endif

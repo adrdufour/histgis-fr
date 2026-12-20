@@ -780,7 +780,7 @@ JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Banvillars,90007,BA
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Bavilliers,90008,BAVILLIERS,90,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Bermont,90011,BERMONT,90,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Botans,90015,BOTANS,90,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
-JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Bue,18039,BUE,18,autre departement,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
+JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Bue,90020,BUC,90,exact (corrigé à la relecture),ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Châtenois-les-Forges,90022,CHATENOIS-LES-FORGES,90,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Dorans,90035,DORANS,90,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
 JORF_19670810_185,67-672,1967-08-09,90,Châtenois-les-Forges,Trétudans,90097,Trétudans,90,disparue,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000702076
@@ -1607,11 +1607,11 @@ JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Daigny,08136,DAIGNY,08,exact,an
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Escombres,08153,ESCOMBRES-ET-LE-CHESNOIS,08,prefixe,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Francheval,08179,FRANCHEVAL,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,La Moncelle,08294,LA MONCELLE,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
-JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Lamecourt,60345,LAMECOURT,60,autre departement,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
+JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Lamecourt,,,,partie de Rubécourt-et-Lamécourt (corrigé à la relecture),ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Le Chesnois,,,,aucun,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Pouru-Saint-Rémy,08343,POURU-SAINT-REMY,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Pouru-aux-Bois,08342,POURU-AUX-BOIS,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
-JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Rubecourt,,,,prefixe ambigu,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
+JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Rubecourt,08371,RUBECOURT-ET-LAMECOURT,08,exact (corrigé à la relecture),ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Est,Villers-Cernay,08475,VILLERS-CERNAY,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Nord,Fleigneux,08170,FLEIGNEUX,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
 JORF_19730725_171,73-715,1973-07-23,08,Sedan-Nord,Floing,08174,FLOING,08,exact,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000858505
@@ -4691,7 +4691,7 @@ JORF_19850130_25,85-131,1985-01-29,971,Petit-Bourg,,,,,fraction seule,ancre,http
 JORF_19850130_25,85-131,1985-01-29,971,Pointe-à-Pitre - II,,,,,fraction seule,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073
 JORF_19850130_25,85-131,1985-01-29,971,Pointe-à-Pitre -1,,,,,fraction seule,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073
 JORF_19850130_25,85-131,1985-01-29,971,Pointe-à-Pitre-III,,,,,fraction seule,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073
-JORF_19850130_25,85-131,1985-01-29,971,Saint-Claude,Saint-Claude,39478,Saint-Claude,39,autre departement,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073
+JORF_19850130_25,85-131,1985-01-29,971,Saint-Claude,Saint-Claude,97124,SAINT-CLAUDE,971,exact (corrigé à la relecture),ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000682073
 JORF_19850130_25,85-132,1985-01-29,973,Matoury,Matoury,,,,aucun,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000507699
 JORF_19850130_25,85-132,1985-01-29,973,Rémire-Montjoly,Rémire-Montjoly,97309,Remire,973,prefixe lu,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000507699
 JORF_19850131_26,85-139,1985-01-30,972,Fort-de-France-1,,,,,fraction seule,ancre,https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000688579

@@ -767,7 +767,6 @@ PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),
 14453#3512,canton Fougères-Nord (point explicite),POINT(390386 6814611),,
 14453#3513,canton Fougères-Sud (point explicite),POINT(388516 6814006),,
 17916#3728,canton Joué-lès-Tours-Nord (nord),POINT(523855.64 6698048.5),,
-17916#3735,canton Joué-lès-Tours-Sud (sud),POINT(522701.49 6694491.45),,
 12421#3854,canton Échirolles-Ouest (point explicite),POINT(912300 6453000),,
 12421#3847,canton Échirolles-Est (point explicite),POINT(914700 6453400),,
 37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1973-09-23,1982-03-14
@@ -1944,3 +1943,74 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 6530#1444,canton Caen  8e  Canton (point explicite),POINT(454600 6903100),1982-03-14,2013-01-01
 6530#1445,canton Caen  9e  Canton (point explicite),POINT(455900 6901700),1982-03-14,2013-01-01
 6530#1446,canton Caen 10e  Canton (point explicite),POINT(455000 6901300),1982-03-14,2013-01-01
+35344#7810,canton d'Ecouen-Lochères 1964-1968 (point de la note de 95585-1964),POINT(655044 6876179),1964-03-08,1968-01-01
+35344#C78-Sarcelles-Centre,canton de Sarcelles-Centre 1964-1968 (point de la note de 95585-1964),POINT(654272 6877785),1964-03-08,1968-01-01
+17916#3735,canton Joué-lès-Tours-Sud (point explicite),POINT(522701.49 6694491.45),,
+17916#3731,canton Ballan-Miré (nord),POINT(523610.88 6698048.95),,
+20932#7221,canton Le Mans-3 (point explicite),POINT(492500 6771500),1967-08-08,1982-03-14
+20932#7219,canton Le Mans-1 (point explicite),POINT(491100 6770700),1967-08-08,1982-03-14
+20932#7220,canton Le Mans-2 (point explicite),POINT(492500 6769300),1967-08-08,1982-03-14
+20932#7235,canton Mans-Sud-Est (point explicite),POINT(491000 6767000),1967-08-08,1982-03-14
+20932#7236,canton Mans-Sud-Ouest (point explicite),POINT(489136 6770103),1967-08-08,1982-03-14
+20932#7234,canton Mans-Nord-Ouest (point explicite),POINT(489500 6772500),1967-08-08,1982-03-14
+39569#7826,canton Versailles-Nord (point explicite),POINT(637500 6857000),1968-01-01,1992-03-22
+39569#7827,canton Versailles-Nord-Ouest (point explicite),POINT(636700 6857300),1968-01-01,1992-03-22
+39569#7829,canton Versailles-Sud (point explicite),POINT(635279 6854834),1968-01-01,1992-03-22
+39569#Y78-Versailles-Ouest,canton Versailles-Ouest (point explicite),POINT(634000 6856500),1968-01-01,1992-03-22
+39569#7826,canton Versailles-Nord (point explicite),POINT(637500 6857000),1992-03-22,2013-01-01
+39569#7827,canton Versailles-Nord-Ouest (point explicite),POINT(636700 6857300),1992-03-22,2013-01-01
+39569#7829,canton Versailles-Sud (point explicite),POINT(635279 6854834),1992-03-22,2013-01-01
+20932#c58-1,"circonscription 72-01@1958, canton Le Mans-1 de 1892 (point de 1892-1967)",POINT(492000 6772500),1967-08-08,1986-11-24
+20932#c58-2,"circonscription 72-04@1958, canton Le Mans-2 de 1892 (point de 1892-1967)",POINT(489000 6771500),1967-08-08,1986-11-24
+20932#c58-2,"circonscription 72-04@1958, canton Le Mans-2 de 1892, la Cite (point de 1892-1967)",POINT(490892 6771343),1967-08-08,1986-11-24
+20932#c58-3,"circonscription 72-02@1958, canton Le Mans-3 de 1892 (point de 1892-1967)",POINT(491500 6767000),1967-08-08,1986-11-24
+39569#7838,"circonscription 78-05@1967, ancien canton Versailles-Nord (point de 1801-1964)",POINT(637129 6857360),1968-01-01,1986-11-24
+39569#7839,"circonscription 78-05@1967, ancien canton Versailles-Ouest (point de 1801-1964)",POINT(634200 6857560),1968-01-01,1986-11-24
+39569#7840,"circonscription 78-06@1967, ancien canton Versailles-Sud (point de 1801-1964)",POINT(634286 6854979),1968-01-01,1986-11-24
+4923#c58-3308,"circonscription de la veille (1973-09-22), canton 3308 : point de l'ancre cantonale",POINT(419257 6426693),1973-09-23,1986-11-24
+4923#c58-3309,"circonscription de la veille (1973-09-22), canton 3309 : point de l'ancre cantonale",POINT(417186 6422867),1973-09-23,1986-11-24
+4923#c58-3310,"circonscription de la veille (1973-09-22), canton 3310 : point de l'ancre cantonale",POINT(417252 6422046),1973-09-23,1986-11-24
+4923#c58-3311,"circonscription de la veille (1973-09-22), canton 3311 : point de l'ancre cantonale",POINT(415854 6420799),1973-09-23,1986-11-24
+4923#c58-3312,"circonscription de la veille (1973-09-22), canton 3312 : point de l'ancre cantonale",POINT(417357 6420418),1973-09-23,1986-11-24
+4923#c58-3313,"circonscription de la veille (1973-09-22), canton 3313 : point de l'ancre cantonale",POINT(419019 6420149),1973-09-23,1986-11-24
+4923#c58-3314,"circonscription de la veille (1973-09-22), canton 3314 : point de l'ancre cantonale",POINT(419333 6422541),1973-09-23,1986-11-24
+23741#c58-3422,"circonscription de la veille (1973-09-22), canton 3422 : point de l'ancre cantonale",POINT(770750 6279500),1973-09-23,1986-11-24
+23741#c58-3423,"circonscription de la veille (1973-09-22), canton 3423 : point de l'ancre cantonale",POINT(773000 6280000),1973-09-23,1986-11-24
+23741#c58-3424,"circonscription de la veille (1973-09-22), canton 3424 : point de l'ancre cantonale",POINT(768000 6278500),1973-09-23,1986-11-24
+9705#c58-6310,"circonscription de la veille (1982-03-13), canton 6310 : point de l'ancre cantonale",POINT(710500 6521000),1982-03-14,1986-11-24
+9705#c58-6311,"circonscription de la veille (1982-03-13), canton 6311 : point de l'ancre cantonale",POINT(705200 6521200),1982-03-14,1986-11-24
+9705#c58-6312,"circonscription de la veille (1982-03-13), canton 6312 : point de l'ancre cantonale",POINT(707500 6518500),1982-03-14,1986-11-24
+9705#c58-6313,"circonscription de la veille (1982-03-13), canton 6313 : point de l'ancre cantonale",POINT(705800 6518500),1982-03-14,1986-11-24
+31635#c58-4219,circonscription 1973-1986 : canton 4219 de 1973,POINT(812761 6482342),1973-09-23,1986-11-24
+31635#c58-4220,circonscription 1973-1986 : canton 4220 de 1973,POINT(809800 6485000),1973-09-23,1986-11-24
+31635#c58-4221,circonscription 1973-1986 : canton 4221 de 1973,POINT(807600 6485500),1973-09-23,1986-11-24
+31635#c58-4222,circonscription 1973-1986 : canton 4222 de 1973,POINT(807000 6483500),1973-09-23,1986-11-24
+31635#c58-sv,circonscription 1973-1986 : ancienne commune de Saint-Victor-sur-Loire (4e),POINT(799941 6483003),1973-09-23,1986-11-24
+31635#c58-4235,circonscription 1973-1986 : canton 4235 de 1973,POINT(814269 6479050),1973-09-23,1986-11-24
+31635#c58-4236,circonscription 1973-1986 : canton 4236 de 1973,POINT(810000 6481500),1973-09-23,1986-11-24
+31635#c58-4237,circonscription 1973-1986 : canton 4237 de 1973,POINT(809800 6482600),1973-09-23,1986-11-24
+31635#c58-4238,circonscription 1973-1986 : canton 4238 de 1973,POINT(807000 6482000),1973-09-23,1986-11-24
+31635#c58-4239,circonscription 1973-1986 : canton 4239 de 1973,POINT(808000 6480500),1973-09-23,1986-11-24
+31635#4219,"canton Saint-Étienne-Nord-Est, ancienne commune de Terrenoire (annexée en 1969, restée de Nord-Est jusqu'au décret 73-662) : point intérieur à son ANR d'avant 1969",POINT(812896 6482463),1969-01-01,1973-09-23
+31635#4220,"canton Saint-Étienne-Sud-Est, ancienne commune de Rochetaillée (annexée le 1er janvier 1973, restée de Sud-Est jusqu'au décret 73-662) : point intérieur à son ANR d'avant 1973",POINT(814310 6478678),1973-01-01,1973-09-23
+31635#4208,"canton de Firminy, ancienne commune de Saint-Victor-sur-Loire (annexée en 1969, restée de Firminy jusqu'au décret 73-662 ; sql/cantons.sql 216 famille Z) : point intérieur à son ANR d'avant 1969",POINT(800031 6483057),1969-01-01,1973-09-23
+37812#c58-8327,"circonscription de la veille (1964-01-27), canton 8327 : point de l'ancre cantonale",POINT(937243 6231574),1964-01-28,1986-11-24
+37812#c58-8328,"circonscription de la veille (1964-01-27), canton 8328 : point de l'ancre cantonale",POINT(938438 6229401),1964-01-28,1986-11-24
+37812#c58-8329,"circonscription de la veille (1964-01-27), canton 8329 : point de l'ancre cantonale",POINT(940712 6229675),1964-01-28,1986-11-24
+37812#c58-8330,"circonscription de la veille (1964-01-27), canton 8330 : point de l'ancre cantonale",POINT(942134 6230001),1964-01-28,1986-11-24
+19609#c58-8713,"3e circonscription, canton Ouest de 1901",POINT(561180 6529002),1958-01-01,1986-11-24
+19609#c58-8711,"1re circonscription, cantons Nord, Est, Sud de 1901",POINT(565212 6527626),1958-01-01,1986-11-24
+19609#c58-8713,"3e circonscription, ancienne commune de Beaune-les-Mines (canton d Ambazac), partie ouest",POINT(567527 6534754),1962-01-01,1986-11-24
+19609#c58-8713,"3e circonscription, ancienne commune de Beaune-les-Mines (canton d Ambazac), partie est de la RN20",POINT(567684 6532737),1962-01-01,1986-11-24
+24984#c58-n6,"3e circonscription, 6e canton (decret de 1955)",POINT(1040178 6298354),1958-01-01,1986-11-24
+24984#c58-0617,"2e circonscription, 4e et 5e cantons",POINT(1044287 6301248),1958-01-01,1986-11-24
+24984#c58-0614,"1re circonscription, 1er, 2e et 3e cantons",POINT(1045848 6299341),1958-01-01,1986-11-24
+29736#c86-5953,"8e circonscription (Nord, Ouest, nord du Centre)",POINT(712307 7066425),1986-11-24,2012-06-10
+29736#c86-5952,"7e circonscription (Est, sud du Centre)",POINT(713529 7064964),1986-11-24,2012-06-10
+5199#c86-9207,"9e circonscription (Nord-Ouest, Nord-Est, nord du Sud)",POINT(644130 6860118),1986-11-24,2012-06-10
+5199#c86-9208,10e circonscription (sud du canton Sud),POINT(644219 6858750),1986-11-24,2012-06-10
+5199#c12-9207,9e circonscription de 2009,POINT(644130 6860118),2012-06-10,2013-01-01
+5199#c12-9208,10e circonscription de 2009,POINT(644219 6858750),2012-06-10,2013-01-01
+36842#c58-6730,"1re circonscription, canton Nord",POINT(1050055 6842701),1958-01-01,1986-11-24
+36842#c58-6730,"1re circonscription, partie meridionale du canton Sud",POINT(1052781 6837677),1958-01-01,1986-11-24
+36842#c58-6729,"2e circonscription, cantons Ouest et Est",POINT(1051361 6841560),1958-01-01,1986-11-24

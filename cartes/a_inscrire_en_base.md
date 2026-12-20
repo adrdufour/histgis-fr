@@ -493,6 +493,17 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   Roubaix entre 1982 et 1994. Et, pour 1994, le décret qui a fait le « nouveau découpage »
   (non trouvé dans le dépôt) : il confirmerait la rue d'Avelghem et le tronçon sans rue au
   sud (voir la note de `59512-1994-ce`).
+- **Circonscriptions de 1986 (relevé le 20 décembre 2026, nuit)** : `29736#5975` (Centre) n'a pas de
+  circonscription de 1986 à 2012 (`circo/circo_1986_indetermine.csv` : « 7 et 8 ») ; une fois la ville
+  coupée (1994), c'est un blanc de 466 ha dans la carte des circonscriptions. La loi 86-1197, selon
+  Wikipédia (« Septième circonscription du Nord », composition 1988-2010), donne à la 7e la partie
+  de Roubaix-Centre « située au sud d'une ligne définie par l'axe des voies ci-après : rue de
+  Barbieux, rue H. Bossut et rue Jean-Moulin », jusqu'à la limite de Roubaix-Ouest, puis par les
+  limites de Roubaix-Ouest et de Roubaix-Nord jusqu'à la place de la Liberté, puis place de la
+  Liberté, rue de Lannoy, boulevard de Belfort et rue Monge jusqu'à la limite de Roubaix-Est ; le
+  reste à la 8e (avec Nord et Ouest ; Est en 7e). Les limites de canton citées sont celles de 1982,
+  que la base n'a pas : à tracer avec le décret 82-128, puis deux niveaux de 1994 à 2012 (texte de
+  la loi à collationner au JO du 25 novembre 1986).
 - **Avant 1892** : tracé le 3 décembre 2026 sur le plan général de 1886 (AM Roubaix 6Fi21/2),
   `59512-1815`, de 1815 à 1892 ; limite supposée inchangée depuis 1815, à confirmer.
 
@@ -965,6 +976,8 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 42. Le Mans : les trois cantons avant 1870 et de 1941 à 1967
 
 - **Non inscrit par `144` (15 novembre 2026)** : 1815-1870 et 1941-1967 déjà en base ; reste les six cantons de 1967-1982 : ni lignes ni correspondance d'unités.
+
+- **Inscrit par `sql/cantons.sql § 216` et tracé le 20 décembre 2026** : les six fractions de 1967-1982 (`20932#7219` Centre, `#7220` Est, `#7221` Nord, `#7234` Nord-Ouest, `#7235` Sud, `#7236` Sud-Ouest ; codes déduits de l'ordre alphabétique, à valider), les 23 communes rurales du décret 67-669 (JO du 9 août 1967) ; lignes `72181-1967-*` (7) et ancres datées 1967-1982.
 
 - **Sources** :
   - Gaudillère, extraits donnés par Adrien le 1er octobre 2026 : 1801-1892 (la Sarthe et la
@@ -1812,6 +1825,8 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 ### 52. Sarcelles : 1964-1985
 
 - **Inscrit par `sql/villes.sql § 115` (13 octobre 2026)** : Est sous 9523 (Nord-Est) et Saint-Brice sous 9533 (Sud-Ouest) du 1976-03-07 au 1985-03-10, ancres datées. Reste : 1964-1976 ; la commune de Saint-Brice.
+
+- **Inscrit par `sql/cantons.sql § 216` (20 décembre 2026)** : 1964-1968, fractions `35344#7810` (Écouen-Lochères) et `35344#C78-Sarcelles-Centre`, créées par le § 0 de `216`, joué AVANT `98` dans la chaîne (`-v atomes=1`) ; ancres de la ligne `95585-1964` posées (points de sa note) ; 1968-1976 : Sarcelles entière à 9523 (règle du 13 octobre, à valider).
   Règle de nomenclature du 13 octobre 2026 (Adrien) : pas d'unité nouvelle, le canton disparu est porté par l'unité du régime suivant qui hérite de la plus grande part de son territoire dans la ville.
 
 - **Sources** :
@@ -6930,3 +6945,131 @@ extrait par quartier `75PQnn_*.geojson`.
     V/IX) : onze lignes, + 12/13 (Berliet, Santy, Beauvisage) ; douze ancres `#6911` à `#6922` (12e déplacé à
     POINT(846500 6517000)) ; le 13e (959 ha, Gerland) : ancres `20464#64-13` à POINT(843500 6515800) posées le 17 décembre
     (`204`). 1973-1999 : aucune appartenance en base, les ancres datées jouent seules.
+
+## Circonscriptions de 2012 : trois cantons partagés sans fractions de circonscription (20 décembre 2026, nuit)
+
+- **Constat** (`sql/diag/circo_villes_coupees.sql`) : de 2012-06-10 à 2013-01-01, `37818#3144` (Toulouse),
+  `5199#9208` (Boulogne-Billancourt) et `10602#9217` (Courbevoie) ont un canton et aucune
+  circonscription de 2009 ; `circo/circo_2012.csv` partage chacun entre deux circonscriptions (31-03 et
+  31-09 ; 92-09 et 92-10 ; 92-03 et 92-06). Blancs mesurés : 1 239, 244 et 231 ha.
+- **Textes relevés dans Wikipédia** (à collationner sur l'ordonnance 2009-935 et la loi 86-1197) :
+  - Toulouse-9 : la 3e a le canton « moins la commune de Ramonville-Saint-Agne et la partie de la
+    commune de Toulouse située à l'ouest du canal du Midi » ; la 9e le reste. Limite : le canal du Midi.
+  - Boulogne-Billancourt-Sud : la 9e a la « partie située au nord d'une ligne définie par l'axe des
+    voies » rue Yves-Kermen, avenue Pierre-Grenier, boulevard de la République jusqu'au pont d'Issy ;
+    la 10e le reste. Les pages le datent de 1988 : la base met tout `9208` en 92-09 de 1986 à 2012,
+    à revoir aussi.
+  - Courbevoie : la 6e a « une partie » de Courbevoie, sans limite dite.
+- **À faire** : deux niveaux comme Aix 2012 (`193`) : fractions de circonscription, lignes de niveau
+  circo, retrait des circonscriptions des fractions cantonales sur la fenêtre.
+
+---
+
+## Gaudillère, pages photographiées le 20 décembre 2026 (soir)
+
+Photos : `cartes/sorties/decoupes/lot_circo_veille/gaudillere_2026-12-20/` (12 vues). Transcription, Claude, à vérifier sur les
+originaux.
+
+### Strasbourg (p. 502-504)
+
+- **Découpage cantonal (1880 environ-1962)**, limites : *du canton Sud* — E-A-H-G : Grande-Rue, rues des Hallebardes, des
+  Frères, des Écrivains, quai des Bateliers, place du Corbeau, rue d'Austerlitz, place d'Austerlitz, rue de la Brigade
+  Alsace-Lorraine, quais Fustel de Coulanges, Pasteur, l'Ill ; I-J : le Rhin tortu, le Ziegelwasser, rues des Corps-de-Garde,
+  Guynemer, lignes diverses de son extrémité à Linsenkopf et à l'avant-port Sud. *A-B* : rues des Juifs, du Parchemin, quai
+  Lezay-Marnesia, passerelle des Juifs, avenue de la Marseillaise, pont Royal, boulevard de la Victoire, rue Vauban, avenue de
+  la Forêt-Noire, place de Kehl, rues Tarade, de Kehl, bassin des Remparts, canal de la Marne au Rhin. *C-D* : rues du
+  Fossé-des-Tanneurs, du Noyer, fossé du Faux-Rempart, rue du Fossé-des-Treize, place du Faubourg-de-Pierre, rue de Haguenau,
+  place de Haguenau, route de Brumath. *G-F* : canal du Rhône au Rhin. Le canton Sud est en deux parties (le sud de la Grande
+  Île, et le Neudorf jusqu'au Rhin). « Ces limites cantonales datent de l'augmentation de superficie de la ville, durant
+  l'occupation allemande… aux environs de 1880. Elles ne sont en fait que la prolongation des anciennes limites. »
+- **1958-1986** : Nord et Sud (les deux parties) en 1re, Ouest et Est en 2e (ordonnance 58-945).
+- **1986** (p. 504) : limites de la 1re circonscription : rue Marc-Aurèle, Vieux-Chemin, rues du Chemin-de-Fer, P. Verlaine,
+  du Gazon, chemin des Bornes, cimetière militaire, rues de la Gare-aux-Marchandises, G. Wodli, voie ferrée, limite communale,
+  quai M. Barrès, pont de Schiltigheim, avenue Herrenschmidt, place de Bordeaux, Ill, bassin de l'Ill, canal de la Marne au
+  Rhin, bassin des Remparts, rues de Kehl, Tarade, place de Kehl, avenue de la Forêt-Noire, rue Vauban, boulevard de la
+  Victoire, l'Ill, rue Saint-Nicolas, place de l'Hôpital, rue de la Porte-de-l'Hôpital, quai Pasteur, canal du Rhône au Rhin,
+  limite communale ; entre 2e et 3e : canal de la Marne au Rhin (écluse Nord).
+- **Fait (circonscriptions)** : 1958-1986, ville à deux niveaux (`trous_reports.sql § 217`, lignes `67482-c58-1` et `-2`) : la
+  limite {Nord, Sud} / {Ouest, Est} = C-D, C-E (Grand'Rue), E-G (l'Ill, non décrite, lue sur le plan), G-H-A, A-B, et I-J.
+  **Reste pour les cantons** : la base n'a de fraction ni pour Nord ni pour Est
+  avant 1973, et porte de 1968 à 1973 des fractions « Saverne » (6721) et « Truchtersheim » (6731) sur l'atome de Strasbourg.
+
+### Toulon (p. 502-503)
+
+- **1958-1986** : 1er canton en 4e, 2e, 3e et 4e en 3e (cantons de 1901, lignes `83137-1` à `-3`). **Fait** par
+  `trous_reports.sql § 217` (veille du décret du 28 janvier 1964).
+- 1928-1940 : le 1er canton divisé : avenue Mal Lyautey, rue du Roi René, avenue de l'Élysée, rue Thiers, boulevard L. Picon, rue
+  Janvier, route de Plaisance, voie ferrée, rues A. Mabily, Tourville, Antoine, boulevard du Faron ; l'Ouest en 2e, l'Est en 1re
+  (arrêté préfectoral du 2 avril 1928).
+- 1986 : limite : voie ferrée, avenues des Dardanelles, Mal Lyautey, Gal Noguès, rue du Roi René, rues Saint-Laurent, Thiers,
+  Bossuet, boulevard Flamenq, voie ferrée, ligne droite de l'intersection de la voie ferrée et du chemin du Temple à
+  l'extrémité Est de l'impasse Taradel, quai Cdt Rivière, boulevard Gal Brosset, avenue d'Estienne d'Orves, ligne à travers
+  l'arsenal.
+
+### Nice (p. 113 et page précédente)
+
+- **1958-1986** (cantons du décret du 19 janvier 1955) : 6e en 3e, 4e et 5e en 2e, 1er à 3e en 1re ; limites de la 2e :
+  avenues de Gairaut, du Ray, de Saint-Sylvestre, boulevards de Cessole, Gambetta, promenade des Anglais, place Masséna, avenue
+  J-Médecin, boulevard Raimbaldi, de Cimiez, avenues Dr Moriez, des Arènes, Ratti, de Savoie, P. Loti, de l'Arbre inférieur, rue
+  de la Gendarmerie, le Paillon. **Fait** (`06088-c58-ouest`, `-est`, § 217).
+- 1986 : entre 1re et 3e : le Paillon ; 2e : boulevards Gambetta, de Cessole, avenues de Saint-Sylvestre, de Gairaut, limite
+  communale, viaduc de la Banquière, autoroute, limite Ouest de l'hôpital Sainte-Marie, le Paillon, rue de la Gendarmerie,
+  avenues Ratti, des Arènes, Docteur Moriez, voie ferrée, avenue Jacques Médecin, place Masséna, avenue des Phocéens ; entre 3e
+  et 5e : avenues Docteur Roux, Saint-Augustin, Sainte-Marguerite, chemin de la Ginestière, ligne entre le carrefour
+  Ginestière-Corniche fleurie et le carrefour Fabron-Terron, avenue de Fabron, raccourci de Fabron, boulevard Napoléon III,
+  impasse des Deux-Cyprès, Sud du Parc Carol, avenue de Fabron, boulevards de Cambrai, E. Herriot, Magnan, avenues J. Revelli,
+  R. Schuman, d'Estienne d'Orves, Beau-Site, route de Saint-Pierre-de-Féric, avenue du Petit-Piol, chemin des Sablières, route
+  de Saint-Pierre-de-Féric, corniche des Oliviers, chemin de la Costière, chemin du Vallon-de-Magnan.
+- 1928-1940 (loi du 7 février 1919) : A-B : avenues de Gairaut, du Ray, Borriglione, Malaussena, J. Médecin, place Masséna ;
+  C-D : le Paillon ; D-E : place Garibaldi, rues Ségurane, de Foresta, place Guynemer. 1910-1919 : Ouest / Est par le Paillon
+  (décret du 25 octobre 1860).
+
+### Limoges (p. 669)
+
+- **1958-1986** (cantons de 1901, plan annexé à la loi du 3 juillet 1901) : Ouest en 3e, Nord, Est, Sud en 1re. A-B : ligne du
+  lieu-dit La Mazelle à la R.N.20, R.N.20, avenue Mal Leclerc, boulevards des Arcades, du Vigenal, rues de Bellac, Macé,
+  Bourgeois, avenue des Ruchoux, rues de la Mauvendière, R. Couraud, O. Peconnet, place de la Motte, rue des Halles, place des
+  Bancs, rue Vigne de Fer, avenues Gambetta, G. Dumas, Mal de Lattre ; C-D : C.D. 142, allée de Faugeras, rue A. Briand, avenue
+  Gal de Gaulle, place Jourdan, rues Porte Tourny, St-Pierre, place St-Pierre, rues Fourie, du Consulat, place des Bancs, rues
+  Vigne de Fer, A. Mandonnaud, F. Buisson, Labiche, C. Legendre, avenue D. Larrey. **Fait** (`87085-c58-ouest`, et l'ancienne
+  limite de Beaune-les-Mines `87085-c58-beaune`, § 217).
+- 1986 : entre 1re et 3e : l'Aurence, rues de Saint-Gence, Michaud, des Palmiers, avenue des Ruchoux, voie ferrée, ligne droite
+  de la voie ferrée à l'extrémité Nord de la rue J. Claretie, rues Meissonier, L. Cladel, A. Dutreix, Fustel de Coulanges, P. de
+  Champaigne, Clouet, Van Dyck, Clouet, boulevard de Vanteaux, avenue A. Carrel ; entre 1re et 4e : rue des Tulipes, boulevards
+  des Lilas, du Vigenal, des Arcades, avenue Mal Leclerc, rues Saint-Léonard, du Chinchauvaud, voie ferrée, rue A. Briand,
+  avenues Gal de Gaulle, des Bénédictins, rues Donzelot, de Masgoulet, boulevard des Petites-Carmes, rue du Port-de-Naveix
+  prolongée, pont St-Étienne, la Vienne, limite communale, avenue Mal de Lattre, rue de Toulouse, R.N.20.
+
+### Roubaix (p. 449)
+
+- Découpage cantonal 1892-1982 (plan annexé à la loi du 20 juillet 1892) : A-B : rues Langevin, de Lille, Mal Foch,
+  Grande-Place, Grande-Rue ; C-D : boulevard de la République, rue d'Alsace, chemin de fer, place de la Gare, avenue J.-B. Lebas.
+- **1986** : « Le canton Centre est divisé. » Limite : rues de Barbieux, H. Bossut, J. Moulin, Mal Foch, Grande-Place,
+  Grande-Rue, place de la Liberté, rue de Lannoy, boulevard de Belfort, rues Monge, J. Guesde, ligne de la rue Marceau au quai de
+  Wattrelos, quai de Wattrelos. Nord et Ouest en 8e, Est en 7e.
+
+### Boulogne-Billancourt (1986)
+
+- « Le canton Sud est divisé entre les deux circonscriptions. La limite entre celles-ci emprunte l'avenue Gal. Leclerc, la rue
+  Y. Kermen, les avenues P. Grenier et de la République. » Nord-Ouest et Nord-Est en 9e.
+
+### Toulouse (p. 273 et suivantes)
+
+- Découpage cantonal 1801-1973 (A. N., F. 14. 10. 270) : A-B : route de Launaguet, avenues F. Estèbe, des Minimes, canal du
+  Midi, rue de la Colombette, boulevard L. Carnot, rues des Trois-Journées, Lafayette, place du Capitole, rues Romiguières,
+  Pargaminières, place Saint-Pierre ; C-D : place du Pont-Neuf, rue de Metz, place d'Assézat, rues des Marchands de la Trinité,
+  place Rouaix, rues Croix-Baragnon, Riguepels, B. de l'Isle, allées F. Verdier, des Soupirs, rue B. Mulé, avenue J. Rieux, rue
+  L. Cassagne, avenues C. Pujol, J. Chaubet ; E-F : la Garonne (les îles dans le canton Sud). 1958-1986 : Nord 1re, Centre 2e,
+  Sud 3e, Ouest 4e.
+- 1986 : 1re : lignes du pont de Blagnac à l'extrémité Nord du chemin des Sept-Deniers, puis de ce point à l'usine d'épuration,
+  chemin du Prat-Long, boulevards S. Trentin, P. Curie, avenues F. Estèbe, des Minimes, canal du Midi, rue Marengo, avenue G.
+  Pompidou, ligne droite de son extrémité à l'extrémité Est de la rue Cl. Toussaint, chemin Maurice, rue de Giroussens, avenue de
+  Lavaur, chemin de Michoun, avenue Bellevue, rue du Faubourg-Bonnefoy, voie ferrée, l'Hers, limite communale, ligne D-C de la
+  carte cantonale précédente, la Garonne ; 4e : route de Seysses, chemin de Lestang, route de Seysses, rue de Rimont, route de
+  Seysses, rues Lalanne, Guenot, avenue de Reynerie, ligne à l'Est de la rue E. Baudot, avenue de Reynerie, ligne à l'Est de la
+  rue E. Baudot, avenue du Franc, route de Saint-Simon, contour Est de l'Hippodrome, voie ferrée, avenue du Groupe-Morange, rue
+  Chardonnet, la Garonne, rue de Metz, place d'Assézat, rues des Marchands, de la Trinité, place Rouaix, rues Croix-Baragnon,
+  Riguepels, B. de l'Isle, allées F. Verdier, des Soupirs, canal du Midi, avenue Crampel, boulevards Delacourtie, des Récollets,
+  la Garonne (à l'Ouest des îles) ; entre 2e et 5e : route de Launaguet ; entre 5e et 6e : chemins Teynier, des Capelles, voie
+  ferrée ; entre 2e et 3e : rues P. Brossolette, Noulet, avenue J. Rieux, rue Lartat, chemin de Firmis. Ne règle pas le trou de
+  2012 (Toulouse-9, ordonnance 2009-935).

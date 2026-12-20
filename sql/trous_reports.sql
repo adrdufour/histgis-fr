@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — trous_reports.sql : les reports entre deux bouts attestés et les trous comblés par la lecture des actes
 --
--- 14 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 15 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=79 -f sql/trous_reports.sql
@@ -39,11 +39,13 @@
 --          (ancien 157_trous_c54_1955_1968.sql)
 --   § 166  Charleville, Saint-Aignan et
 --          (ancien 166_ardennes_trous_1941.sql)
+--   § 215  les circonscriptions des trous : liste du
+--          département, ou circonscription unanime du canton
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'trous_reports.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (79, 81, 85, 93, 95, 97, 110, 111, 120, 121, 136, 137, 157, 166).'
+\warn 'trous_reports.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (79, 81, 85, 93, 95, 97, 110, 111, 120, 121, 136, 137, 157, 166, 215).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '79' AS _e79,
@@ -60,7 +62,9 @@ SELECT :'etape' = '79' AS _e79,
        :'etape' = '137' AS _e137,
        :'etape' = '157' AS _e157,
        :'etape' = '166' AS _e166,
-       :'etape' IN ('79', '81', '85', '93', '95', '97', '110', '111', '120', '121', '136', '137', '157', '166') AS _etape_connue \gset
+       :'etape' = '215' AS _e215,
+       :'etape' = '217' AS _e217,
+       :'etape' IN ('79', '81', '85', '93', '95', '97', '110', '111', '120', '121', '136', '137', '157', '166', '215', '217') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans trous_reports.sql :' :etape
@@ -6003,6 +6007,36 @@ INSERT INTO p120_nom
 SELECT 'table_trou', t.dep, t.decret, t.date, t.insee, t.canton_destination, t.date_jo + 1
 FROM   p137_table_trou t WHERE t.insee <> '';
 
+-- Les noms de canton que l'OCR a défigurés au-delà de ce que `resout`
+-- (§ 5) tolère — une lettre doublée ou perdue (« Cliinon », « Haumont »),
+-- un trait d'union de trop (« Pont-Château »), la ligne suivante collée au
+-- nom (« Yvelot Schaffhouse-sur-Zorn à la commune de ») : relus à la main
+-- dans `cantons/alias_ocr_137.csv` (20 décembre 2026), clé (département,
+-- nom lu, commune). La colonne `effet` remplace la date d'effet quand la
+-- lecture l'a faussée aussi (Marçay : page d'une autre entrée ; Sainte-Anne-
+-- sur-Brivet : page du numéro complémentaire). Seules les lignes
+-- `applique` jouent ; les lignes `laisse` disent pourquoi un nom résolu ne
+-- doit pas l'être ici (cinq trous comblés par `211` à la date du décret, que
+-- `137` daterait autrement — `211` refuserait alors un segment vide ;
+-- Hautmont, canton sans autre commune avant 1968).
+CREATE TEMP TABLE p137_alias (
+    dep text, nom_lu text, insee text, canton text, effet date, statut text, note text);
+\copy p137_alias FROM 'cantons/alias_ocr_137.csv' WITH (FORMAT csv, HEADER true)
+DO $$
+DECLARE n int;
+BEGIN
+    SELECT count(*) INTO n FROM p137_alias a
+     WHERE a.statut = 'applique'
+       AND NOT EXISTS (SELECT 1 FROM p120_nom x
+                        WHERE x.dep = a.dep AND x.insee = a.insee AND x.canton = a.nom_lu);
+    IF n > 0 THEN
+        RAISE EXCEPTION 'REFUS : % alias `applique` de cantons/alias_ocr_137.csv ne trouvent plus leur lecture.', n;
+    END IF;
+END $$;
+UPDATE p120_nom x SET canton = a.canton, effet = coalesce(a.effet, x.effet)
+  FROM p137_alias a
+ WHERE a.statut = 'applique' AND x.dep = a.dep AND x.insee = a.insee AND x.canton = a.nom_lu;
+
 \echo ''
 \echo '-- 4. les trous restants, au tamis de `120`'
 SELECT verdict, count(*) AS trous, count(DISTINCT atom_id) AS atomes, count(DISTINCT dep) AS deps,
@@ -6177,13 +6211,15 @@ FROM   p137_juge WHERE NOT pose GROUP BY 1 ORDER BY 2 DESC;
 
 \echo ''
 \echo '-- 5 ter. témoins : Harly, Torvilliers, Portel (déjà posés par 136 : absents) ;'
-\echo '   Marnaz, Montois-la-Montagne, Grabels, Bernin, Penchard, Crécy-la-Chapelle, Sainte-Jalle'
+\echo '   Marnaz, Montois-la-Montagne, Grabels, Bernin, Penchard, Crécy-la-Chapelle, Sainte-Jalle ;'
+\echo '   Marçay, Sainte-Anne-sur-Brivet (alias d''OCR)'
 SELECT j.insee, n.nom, j.valid_from, j.valid_to, j.nom_g, j.nom_d, j.verdict120, j.regle, j.motif,
        (SELECT string_agg(p.unit_id || ' ' || p.valid_from || '→' || p.valid_to, ', ' ORDER BY p.valid_from)
           FROM p137_pose p WHERE p.atom_id = j.atom_id AND p.valid_from >= j.valid_from
            AND p.valid_to <= j.valid_to) AS pose
 FROM   p137_juge j LEFT JOIN noms_geofla n ON n.insee = j.insee
-WHERE  j.insee IN ('02371', '10381', '11295', '74169', '57481', '34116', '38039', '77358', '77125', '26306')
+WHERE  j.insee IN ('02371', '10381', '11295', '74169', '57481', '34116', '38039', '77358', '77125', '26306',
+                   '37144', '44152')
 ORDER  BY 1, 3;
 
 -- ---------------------------------------------------------------------------
@@ -6827,4 +6863,768 @@ ORDER BY 1, 2;
 
 \endif
 -- fin du § 166
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 215 — les circonscriptions des trous
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e215
+-- ============================================================================
+-- histgis — trous_reports.sql § 215 : les circonscriptions des trous —
+--           liste du département, ou circonscription unanime du canton
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=215 -f sql/trous_reports.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=215 -f sql/trous_reports.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=215 -f sql/trous_reports.sql
+--   DERNIÈRE ÉTAPE MÉTROPOLITAINE, après `212` : elle lit les circonscriptions
+--   que toutes les autres ont posées.
+--
+-- Écrit le 20 décembre 2026. LA CIBLE : les trous INTÉRIEURS de circonscription
+-- d'une commune-mère vivante (polygone ANR) — ni elle ni aucune de ses
+-- fractions n'a de circonscription, entre deux périodes qui en ont. Sont hors
+-- cible : 1941-1944 (aucune circonscription n'existe, `ABSENCES_CIRCO` de
+-- `export_web.py`), l'Alsace-Moselle de 1871 à 1918, et les communes dont une
+-- fraction porte un rattachement pendant le trou (villes partagées : leur
+-- circonscription se décide par la découpe, décision d'Adrien du 30 novembre).
+-- Mesure du 20 décembre, avant `214` : 198 trous sur 177 communes, dont 189
+-- sans canton non plus — ce sont les mêmes communes muettes que `214` et les
+-- passes de canton comblent ; ce passage leur donne ensuite leur député.
+--
+-- LES QUATRE RÈGLES, dans cet ordre, morceau par morceau (le trou est coupé à chaque date où
+-- un rattachement de la base, canton ou circonscription, commence ou finit) :
+--   1. AVANT le 1986-11-24, la commune a un canton : les AUTRES communes de
+--      ce canton portent, au premier jour ET au dernier jour du morceau, une
+--      seule et même circonscription → on la pose. C'est la composition par
+--      cantons des lois électorales, pas un voisinage ; ce que `211` et `213`
+--      font déjà. Pas après 1986 : la loi 86-1197 et l'ordonnance 2009-935
+--      partagent des cantons entre circonscriptions, et l'unanimité des
+--      voisines ne dit plus rien de la commune qui manque (Cappelle-la-Grande,
+--      canton 5926 avec une fraction de Dunkerque : RESTE § 0 bis, Gaudillère) ;
+--   2. la commune n'a pas de canton et le morceau tombe dans un scrutin de
+--      liste départementale (1848-1852, 1870-1876, 1885-1889, 1919-1928,
+--      1945-1958) : si toutes les communes du département portent la même
+--      liste (département non divisé), on la pose. Le département est celui
+--      du canton le plus proche de la commune, avant ou après le trou ;
+--   3. (ajoutée le 20 décembre au soir) même cas dans un département DIVISÉ
+--      (1945-1958 : Nord en trois, Pas-de-Calais, Seine-Inférieure…, `212`) :
+--      le canton d'avant le trou et celui d'après ont, au premier et au
+--      dernier jour du morceau, toutes leurs autres communes sur une seule et
+--      même liste → on la pose. Le Quesnoy-Est et -Ouest, Maubeuge-Nord et
+--      -Sud, tous de la 3e liste du Nord : Bry, Eth, Villereau, Villers-Pol,
+--      Wargnies-le-Grand et -le-Petit, Jeumont, 1945-1954 (que `216` a
+--      depuis posées dans leur canton : la règle 1 les prend ; la 3 reste
+--      pour les cas sans canton) ;
+--   4. (ajoutée le 20 décembre, matin) la circonscription que la commune
+--      garde : (a) celle des deux bords du trou quand c'est la même ; (b)
+--      dans le régime de 1958, celle du bord gauche, si c'est une
+--      circonscription de 1958 : le tableau de l'ordonnance 58-945 définit les
+--      circonscriptions par les cantons de 1958, et la base garde la leur aux
+--      communes que les décrets de 1973 à 1985 changent de canton
+--      (Cesson-Sévigné, Thorigné, Guipavas, Le Relecq). Rennes, Brest,
+--      Maxéville, Kolbsheim 1973-1974, et des villes sans canton aux deux
+--      bords égaux (Anglet, Vaivre) ; (c) dans le régime de 1958, quand rien
+--      n'est à gauche, celle que toute la commune porte au bord droit, si
+--      c'est une circonscription de 1958 (Pau, Amiens 1958-1968). La règle 4
+--      prime la règle 1 dans le régime de 1958 (Bohars, Gouesnou : 29-02).
+-- LES FRACTIONS (§ 4 quater) : la part de leur canton qu'aucune
+-- circonscription ne couvre, ni la leur ni celle de la commune entière,
+-- coupée aux régimes (1945, 1958, 1986-11-24) ; mêmes règles, la 4 sur
+-- leurs propres bords, puis la 2, puis la 1 (cantons de la fraction).
+-- LES TEXTES (§ 4 quinquies) : ce qu'une loi place là où aucune règle ne
+-- décide. Cappelle-la-Grande et Saint-Pol-sur-Mer, 1986, 12e du Nord.
+-- Sinon rien. Ne pose que dans le vide.
+--
+-- Réversible, rejouable : `p215_trace`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p215_trace (
+    quoi text NOT NULL,            -- membership
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p215_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p215_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+SET work_mem = '512MB';
+
+-- § 1. Les trous --------------------------------------------------------------
+DROP TABLE IF EXISTS t215_cov;
+CREATE TEMP TABLE t215_cov AS
+SELECT split_part(atom_id, '#', 1) AS mere, niveau, range_agg(periode) AS mr
+  FROM membership GROUP BY 1, 2;
+CREATE INDEX ON t215_cov (mere, niveau);
+
+DROP TABLE IF EXISTS t215_vie;
+CREATE TEMP TABLE t215_vie AS
+SELECT split_part(atom_id, '#', 1) AS mere, range_agg(periode) AS mr
+  FROM atom_geom_anr GROUP BY 1;
+CREATE INDEX ON t215_vie (mere);
+
+DROP TABLE IF EXISTS t215_am;
+CREATE TEMP TABLE t215_am AS
+SELECT DISTINCT split_part(m.atom_id, '#', 1) AS mere
+  FROM membership m JOIN unit u USING (unit_id, niveau)
+ WHERE trim(u.dep::text) IN ('57', '67', '68');
+CREATE INDEX ON t215_am (mere);
+
+DROP TABLE IF EXISTS t215_trou;
+CREATE TEMP TABLE t215_trou AS
+SELECT c.mere, g AS p
+  FROM t215_cov c
+  JOIN t215_vie v ON v.mere = c.mere
+  JOIN atom a ON a.atom_id = c.mere AND NOT a.fraction
+  LEFT JOIN t215_am am ON am.mere = c.mere,
+       unnest((datemultirange(daterange(lower(c.mr), upper(c.mr))) - c.mr) * v.mr
+              - '{[1941-01-01,1945-01-01)}'::datemultirange
+              - CASE WHEN am.mere IS NOT NULL THEN '{[1871-01-01,1919-01-01)}'::datemultirange
+                     ELSE '{}'::datemultirange END) g
+ WHERE c.niveau = 'circo';
+
+-- villes partagées : une fraction a un rattachement pendant le trou
+-- (20 décembre, matin) on ne retire que la PÉRIODE où une fraction a un
+-- rattachement, pas le trou entier : Castelsarrasin, sans circonscription de
+-- 1958 à 1986, n'a de fractions qu'à partir de 1973 ; 1958-1973 est un trou
+-- de commune entière. Les fractions sont prises au § 4 quater.
+CREATE TEMP TABLE t215_trou2 AS
+SELECT t.mere, g AS p
+  FROM t215_trou t
+  LEFT JOIN LATERAL (SELECT range_agg(m.periode) AS fr FROM membership m
+                      WHERE m.atom_id LIKE t.mere || '#%' AND m.periode && t.p) f ON true,
+       unnest(datemultirange(t.p) - coalesce(f.fr, '{}'::datemultirange)) g;
+DROP TABLE t215_trou;
+ALTER TABLE t215_trou2 RENAME TO t215_trou;
+
+\echo '=== Trous de circonscription visés'
+SELECT count(*) AS trous, count(DISTINCT mere) AS communes,
+       round(sum(upper(p) - lower(p)) / 365.25) AS annees_commune
+  FROM t215_trou;
+
+-- § 2. Les morceaux -----------------------------------------------------------
+DROP TABLE IF EXISTS t215_dates;
+CREATE TEMP TABLE t215_dates AS
+SELECT DISTINCT d FROM (
+    SELECT valid_from AS d FROM membership
+    UNION SELECT valid_to FROM membership) x;
+CREATE INDEX ON t215_dates (d);
+
+DROP TABLE IF EXISTS t215_morceau;
+CREATE TEMP TABLE t215_morceau AS
+WITH bornes AS (
+    SELECT t.mere, t.p, lower(t.p) AS d FROM t215_trou t
+    UNION SELECT t.mere, t.p, upper(t.p) FROM t215_trou t
+    UNION SELECT t.mere, t.p, x.d FROM t215_trou t JOIN t215_dates x ON t.p @> x.d
+    UNION SELECT t.mere, t.p, b.d
+            FROM t215_trou t
+            JOIN membership m ON m.atom_id = t.mere AND m.niveau = 'canton' AND m.periode && t.p
+           CROSS JOIN LATERAL (VALUES (lower(m.periode)), (upper(m.periode))) b(d)
+           WHERE t.p @> b.d)
+SELECT mere, p, daterange(d, lead(d) OVER (PARTITION BY mere, p ORDER BY d)) AS q
+  FROM bornes;
+DELETE FROM t215_morceau WHERE upper(q) IS NULL OR isempty(q);
+
+-- § 3. Règle 1 : la circonscription unanime du canton -------------------------
+DROP TABLE IF EXISTS t215_cand;
+CREATE TEMP TABLE t215_cand AS
+SELECT k.mere, k.q, 1 AS regle, min(s.c) AS circo
+  FROM t215_morceau k
+ CROSS JOIN LATERAL (
+        SELECT j.jour, min(m2.unit_id) AS c, count(DISTINCT m2.unit_id) AS n
+          FROM (SELECT DISTINCT unnest(ARRAY[lower(k.q), upper(k.q) - 1]) AS jour) j
+          JOIN membership m0 ON m0.atom_id = k.mere AND m0.niveau = 'canton' AND m0.periode @> j.jour
+          JOIN membership m1 ON m1.niveau = 'canton' AND m1.unit_id = m0.unit_id
+                            AND m1.periode @> j.jour AND split_part(m1.atom_id, '#', 1) <> k.mere
+          JOIN membership m2 ON m2.niveau = 'circo' AND m2.atom_id = m1.atom_id AND m2.periode @> j.jour
+         GROUP BY j.jour) s
+ WHERE upper(k.q) <= DATE '1986-11-24'
+ GROUP BY k.mere, k.q
+HAVING count(*) = least(upper(k.q) - lower(k.q), 2) AND bool_and(s.n = 1) AND count(DISTINCT s.c) = 1;
+
+-- § 4. Règle 2 : la liste du département, sans canton --------------------------
+DROP TABLE IF EXISTS t215_dep;
+CREATE TEMP TABLE t215_dep AS
+SELECT DISTINCT ON (k.mere, k.q) k.mere, k.q, trim(u.dep::text) AS dep
+  FROM t215_morceau k
+  JOIN membership m ON split_part(m.atom_id, '#', 1) = k.mere AND m.niveau = 'canton'
+  JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = 'canton'
+ WHERE NOT EXISTS (SELECT 1 FROM t215_cand c WHERE c.mere = k.mere AND c.q = k.q)
+   AND NOT EXISTS (SELECT 1 FROM membership m0 WHERE m0.atom_id = k.mere
+                     AND m0.niveau = 'canton' AND m0.periode && k.q)
+   AND '{[1848-01-01,1852-01-01),[1870-01-01,1876-01-01),[1885-01-01,1889-01-01),[1919-01-01,1928-01-01),[1945-01-01,1958-01-01)}'::datemultirange @> k.q
+ ORDER BY k.mere, k.q,
+          least(abs(lower(m.periode) - upper(k.q)), abs(upper(m.periode) - lower(k.q)));
+
+-- le département ne doit pas être ambigu (bords dans deux départements)
+DELETE FROM t215_dep d
+ WHERE (SELECT count(DISTINCT trim(u.dep::text))
+          FROM membership m JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = 'canton'
+         WHERE split_part(m.atom_id, '#', 1) = d.mere AND m.niveau = 'canton'
+           AND (upper(m.periode) = lower(d.q) OR lower(m.periode) = upper(d.q)
+                OR upper(m.periode) BETWEEN lower(d.q) - 3700 AND lower(d.q)
+                OR lower(m.periode) BETWEEN upper(d.q) AND upper(d.q) + 3700)) > 1;
+
+INSERT INTO t215_cand
+SELECT d.mere, d.q, 2, min(s.c)
+  FROM t215_dep d
+ CROSS JOIN LATERAL (
+        -- toutes les circonscriptions du département qui ont un rattachement
+        -- ce jour-là : en scrutin de liste, une seule si le département
+        -- n'est pas divisé
+        SELECT j.jour, min(u.unit_id) AS c, count(*) AS n
+          FROM (SELECT DISTINCT unnest(ARRAY[lower(d.q), upper(d.q) - 1]) AS jour) j
+          JOIN unit u ON u.niveau = 'circo' AND u.dep = d.dep
+         WHERE EXISTS (SELECT 1 FROM membership m2
+                        WHERE m2.niveau = 'circo' AND m2.unit_id = u.unit_id
+                          AND m2.valid_from <= j.jour AND m2.valid_to > j.jour)
+         GROUP BY j.jour) s
+ GROUP BY d.mere, d.q
+HAVING count(*) = least(upper(d.q) - lower(d.q), 2) AND bool_and(s.n = 1) AND count(DISTINCT s.c) = 1;
+
+-- § 4 bis. Règle 3 : département divisé, scrutin de liste, pas de canton ------
+INSERT INTO t215_cand
+SELECT k.mere, k.q, 3, min(s.c)
+  FROM t215_morceau k
+ CROSS JOIN LATERAL (
+        SELECT (SELECT m.unit_id FROM membership m
+                 WHERE m.atom_id = k.mere AND m.niveau = 'canton' AND upper(m.periode) <= lower(k.q)
+                 ORDER BY upper(m.periode) DESC LIMIT 1) AS g,
+               (SELECT m.unit_id FROM membership m
+                 WHERE m.atom_id = k.mere AND m.niveau = 'canton' AND lower(m.periode) >= upper(k.q)
+                 ORDER BY lower(m.periode) LIMIT 1) AS d) b
+ CROSS JOIN LATERAL (
+        SELECT j.jour, x.u, min(m2.unit_id) AS c, count(DISTINCT m2.unit_id) AS n
+          FROM (SELECT DISTINCT unnest(ARRAY[lower(k.q), upper(k.q) - 1]) AS jour) j
+         CROSS JOIN (SELECT DISTINCT u FROM (VALUES (b.g), (b.d)) v(u)) x
+          JOIN membership m1 ON m1.niveau = 'canton' AND m1.unit_id = x.u
+                            AND m1.periode @> j.jour AND split_part(m1.atom_id, '#', 1) <> k.mere
+          JOIN membership m2 ON m2.niveau = 'circo' AND m2.atom_id = m1.atom_id AND m2.periode @> j.jour
+         GROUP BY j.jour, x.u) s
+ WHERE b.g IS NOT NULL AND b.d IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM t215_cand c WHERE c.mere = k.mere AND c.q = k.q)
+   AND NOT EXISTS (SELECT 1 FROM membership m0 WHERE m0.atom_id = k.mere
+                     AND m0.niveau = 'canton' AND m0.periode && k.q)
+   AND '{[1848-01-01,1852-01-01),[1870-01-01,1876-01-01),[1885-01-01,1889-01-01),[1919-01-01,1928-01-01),[1945-01-01,1958-01-01)}'::datemultirange @> k.q
+ GROUP BY k.mere, k.q, b.g, b.d
+HAVING count(*) = least(upper(k.q) - lower(k.q), 2) * (CASE WHEN b.g = b.d THEN 1 ELSE 2 END)
+   AND bool_and(s.n = 1) AND count(DISTINCT s.c) = 1;
+
+-- § 5. Morceaux contigus de même circonscription réunis -----------------------
+-- § 4 ter. Règle 4 : la circonscription que la commune garde. (a) Les deux
+-- bords du trou portent la même circonscription : c'est elle. (b) Le trou
+-- est dans le régime de 1958 (avant le 24 novembre 1986) et le bord gauche
+-- porte une circonscription de 1958 : le tableau de l'ordonnance 58-945
+-- définit les circonscriptions par les cantons de 1958, et la base garde la
+-- circonscription des communes que les décrets de 1973 à 1985 changent de
+-- canton (Cesson-Sévigné, Thorigné, Guipavas, Le Relecq-Kerhuon). Seulement
+-- là où les règles 1 à 3 ne décident pas.
+-- Les bords sont lus sur la commune ET ses fractions, qui doivent tous porter
+-- la même circonscription (Vénissieux : 69-11 avant 1973 sur la commune, après
+-- 1985 sur ses deux fractions). (c) Le morceau est dans le régime de 1958
+-- et toute la commune porte au bord droit une même circonscription de 1958 :
+-- elle vaut depuis 1958 (Pau, Amiens 1958-1968, entières en 64-01 et 80-01
+-- jusqu'en 1986 ; aucune loi ne déplace une commune dans le régime).
+DROP TABLE IF EXISTS t215_circo_mere;
+CREATE TEMP TABLE t215_circo_mere AS
+SELECT split_part(atom_id, '#', 1) AS mere, unit_id, valid_from, valid_to
+  FROM membership WHERE niveau = 'circo';
+CREATE INDEX ON t215_circo_mere (mere, valid_to);
+CREATE INDEX ON t215_circo_mere (mere, valid_from);
+ANALYZE t215_circo_mere;
+INSERT INTO t215_cand
+SELECT k.mere, k.q, 4, CASE WHEN b.cg = b.cd THEN b.cg ELSE b.cd END
+  FROM t215_morceau k
+ CROSS JOIN LATERAL (
+        SELECT (SELECT CASE WHEN count(DISTINCT m.unit_id) = 1 THEN min(m.unit_id) END
+                  FROM t215_circo_mere m
+                 WHERE m.mere = k.mere AND m.valid_to = lower(k.p)) AS cg,
+               (SELECT CASE WHEN count(DISTINCT m.unit_id) = 1 THEN min(m.unit_id) END
+                  FROM t215_circo_mere m
+                 WHERE m.mere = k.mere AND m.valid_from = upper(k.p)) AS cd) b
+ WHERE NOT EXISTS (SELECT 1 FROM t215_cand c WHERE c.mere = k.mere AND c.q = k.q)
+   AND ((b.cg IS NOT NULL AND b.cg = b.cd)
+        OR (lower(k.q) >= DATE '1958-01-01' AND b.cd LIKE '%@1958'
+            AND upper(k.p) <= DATE '1986-11-24'));
+-- (b) de proche en proche : le bord gauche du morceau est la ligne de la
+-- base qui finit à son premier jour, ou le morceau précédent déjà décidé.
+DO $$
+DECLARE n int;
+BEGIN
+  LOOP
+    INSERT INTO t215_cand
+    SELECT k.mere, k.q, 4, g.c
+      FROM t215_morceau k
+     CROSS JOIN LATERAL (
+            SELECT coalesce(
+                     (SELECT c.circo FROM t215_cand c
+                       WHERE c.mere = k.mere AND upper(c.q) = lower(k.q) LIMIT 1),
+                     (SELECT m.unit_id FROM membership m
+                       WHERE m.atom_id = k.mere AND m.niveau = 'circo' AND upper(m.periode) = lower(k.q)
+                       ORDER BY m.unit_id LIMIT 1)) AS c) g
+     WHERE NOT EXISTS (SELECT 1 FROM t215_cand c WHERE c.mere = k.mere AND c.q = k.q)
+       AND g.c LIKE '%@1958'
+       AND lower(k.q) >= DATE '1958-01-01' AND upper(k.q) <= DATE '1986-11-24';
+    GET DIAGNOSTICS n = ROW_COUNT;
+    EXIT WHEN n = 0;
+  END LOOP;
+END $$;
+
+-- (b) l'emporte, dans le régime de 1958, sur l'unanimité d'un canton
+-- redécoupé après 1958 (règle 1) : Brest-VII de 1973 mêle Bohars et Gouesnou
+-- (Brest-2 en 1958, 2e circonscription) à Guipavas et au Relecq (Landerneau,
+-- 3e) ; chacune garde la sienne.
+DO $$
+DECLARE n int;
+BEGIN
+  LOOP
+    UPDATE t215_cand k SET circo = g.c, regle = 4
+      FROM (SELECT k2.mere, k2.q,
+                   coalesce(
+                     (SELECT c.circo FROM t215_cand c
+                       WHERE c.mere = k2.mere AND upper(c.q) = lower(k2.q) LIMIT 1),
+                     (SELECT m.unit_id FROM membership m
+                       WHERE m.atom_id = k2.mere AND m.niveau = 'circo' AND upper(m.periode) = lower(k2.q)
+                       ORDER BY m.unit_id LIMIT 1)) AS c
+              FROM t215_cand k2) g
+     WHERE g.mere = k.mere AND g.q = k.q
+       AND g.c LIKE '%@1958' AND k.circo <> g.c
+       AND lower(k.q) >= DATE '1958-01-01' AND upper(k.q) <= DATE '1986-11-24';
+    GET DIAGNOSTICS n = ROW_COUNT;
+    EXIT WHEN n = 0;
+  END LOOP;
+END $$;
+
+DROP TABLE IF EXISTS t215_pose;
+CREATE TEMP TABLE t215_pose AS
+SELECT mere AS atom_id, circo AS unit_id, min(regle) AS regle,
+       lower(g) AS du, upper(g) AS au
+  FROM (SELECT mere, circo, regle, q FROM t215_cand) c,
+       LATERAL (SELECT unnest(range_agg(c2.q)) AS g FROM t215_cand c2
+                 WHERE c2.mere = c.mere AND c2.circo = c.circo) r
+ WHERE r.g @> c.q
+ GROUP BY mere, circo, g;
+
+-- § 4 quater. Les FRACTIONS d'une ville dont aucune partie n'a de
+-- circonscription pendant que la fraction a un canton (Castelsarrasin
+-- 1973-1986 ; Agon-Coutainville et Saint-Pair 1973-1982, chaque fraction de la
+-- même circonscription aux deux bords). Mêmes règles, dans l'ordre 4a, 4b, 1 :
+-- le bord gauche de 4b peut être la circonscription de la commune-mère, ou
+-- celle que ce passage vient de lui donner.
+DROP TABLE IF EXISTS t215_ftrou;
+CREATE TEMP TABLE t215_ftrou AS
+WITH c AS (
+    SELECT atom_id, split_part(atom_id, '#', 1) AS mere,
+           range_agg(periode) FILTER (WHERE niveau = 'canton') AS can,
+           range_agg(periode) FILTER (WHERE niveau = 'circo')  AS cir
+      FROM membership WHERE atom_id LIKE '%#%' GROUP BY 1, 2),
+mc AS (
+    SELECT split_part(atom_id, '#', 1) AS mere, range_agg(periode) AS cir
+      FROM membership WHERE niveau = 'circo' GROUP BY 1)
+SELECT c.atom_id, c.mere, g AS p
+  FROM c LEFT JOIN mc USING (mere),
+       unnest(c.can - coalesce(c.cir, '{}'::datemultirange) - coalesce(mc.cir, '{}'::datemultirange)
+              - '{[1941-01-01,1945-01-01)}'::datemultirange) g
+ WHERE c.can IS NOT NULL;
+
+-- Coupés aux changements de régime (1945, 1958, 1986-11-24).
+DROP TABLE IF EXISTS t215_fmorceau;
+CREATE TEMP TABLE t215_fmorceau AS
+-- (un tableau de bornes, pas un multirange : celui-ci fusionnerait les
+-- tranches contiguës et ne couperait rien)
+SELECT f.atom_id, f.mere, f.p, f.p * r AS q
+  FROM t215_ftrou f,
+       unnest(ARRAY[daterange('1800-01-01','1945-01-01'), daterange('1945-01-01','1958-01-01'),
+                    daterange('1958-01-01','1986-11-24'), daterange('1986-11-24','2100-01-01')]) r
+ WHERE f.p && r;
+
+DROP TABLE IF EXISTS t215_fpose;
+CREATE TEMP TABLE t215_fpose (atom_id text, unit_id text, regle int, du date, au date);
+DO $$
+DECLARE n int;
+BEGIN
+  LOOP
+    INSERT INTO t215_fpose
+    SELECT f.atom_id, x.c, x.regle, lower(f.q), upper(f.q)
+      FROM t215_fmorceau f
+     CROSS JOIN LATERAL (
+            SELECT (SELECT m.unit_id FROM membership m WHERE m.atom_id = f.atom_id AND m.niveau = 'circo'
+                     AND upper(m.periode) = lower(f.q) LIMIT 1) AS fg,
+                   (SELECT m.unit_id FROM membership m WHERE m.atom_id = f.atom_id AND m.niveau = 'circo'
+                     AND lower(m.periode) = upper(f.q) LIMIT 1) AS fd,
+                   coalesce(
+                     (SELECT t.unit_id FROM t215_fpose t WHERE t.atom_id = f.atom_id AND t.au = lower(f.q) LIMIT 1),
+                     (SELECT m.unit_id FROM membership m WHERE m.atom_id = f.atom_id AND m.niveau = 'circo'
+                       AND upper(m.periode) = lower(f.q) LIMIT 1),
+                     (SELECT m.unit_id FROM membership m WHERE m.atom_id = f.mere AND m.niveau = 'circo'
+                       AND upper(m.periode) = lower(f.q) LIMIT 1),
+                     (SELECT t.unit_id FROM t215_pose t WHERE t.atom_id = f.mere AND t.au = lower(f.q) LIMIT 1)) AS g4b,
+                   (SELECT CASE WHEN count(DISTINCT m.unit_id) = 1 THEN min(m.unit_id) END
+                      FROM t215_circo_mere m WHERE m.mere = f.mere AND m.valid_from = upper(f.q)) AS d4c,
+                   (SELECT min(m2.unit_id) FROM membership m0
+                      JOIN membership m1 ON m1.niveau = 'canton' AND m1.unit_id = m0.unit_id
+                                        AND m1.periode @> lower(f.q) AND m1.periode @> (upper(f.q) - 1)
+                                        AND split_part(m1.atom_id, '#', 1) <> f.mere
+                      JOIN membership m2 ON m2.niveau = 'circo' AND m2.atom_id = m1.atom_id
+                                        AND m2.periode @> lower(f.q) AND m2.periode @> (upper(f.q) - 1)
+                     WHERE m0.atom_id = f.atom_id AND m0.niveau = 'canton' AND m0.periode @> lower(f.q)
+                       AND m0.periode @> (upper(f.q) - 1)
+                    HAVING count(DISTINCT m2.unit_id) = 1) AS s1,
+                   -- règle 2 : liste départementale unique, aux deux bouts du morceau
+                   (SELECT min(u.unit_id) FROM membership m0
+                      JOIN unit uc ON uc.unit_id = m0.unit_id AND uc.niveau = 'canton'
+                      JOIN unit u ON u.niveau = 'circo' AND u.dep = uc.dep
+                     WHERE m0.atom_id = f.atom_id AND m0.niveau = 'canton' AND m0.periode @> lower(f.q)
+                       AND '{[1945-01-01,1958-01-01),[1919-01-01,1928-01-01),[1885-01-01,1889-01-01),[1870-01-01,1876-01-01),[1848-01-01,1852-01-01)}'::datemultirange @> f.q
+                       AND EXISTS (SELECT 1 FROM membership m2 WHERE m2.niveau = 'circo' AND m2.unit_id = u.unit_id
+                                     AND m2.periode @> lower(f.q))
+                    HAVING count(DISTINCT u.unit_id) = 1) AS s2) b
+     CROSS JOIN LATERAL (
+            SELECT CASE WHEN b.fg IS NOT NULL AND b.fg = b.fd THEN b.fg
+                        WHEN b.g4b LIKE '%@1958' AND lower(f.q) >= DATE '1958-01-01'
+                             AND upper(f.q) <= DATE '1986-11-24' THEN b.g4b
+                        WHEN b.s2 IS NOT NULL THEN b.s2
+                        WHEN upper(f.q) <= DATE '1986-11-24' AND b.s1 IS NOT NULL THEN b.s1
+                        WHEN b.d4c LIKE '%@1958' AND lower(f.q) >= DATE '1958-01-01'
+                             AND upper(f.q) <= DATE '1986-11-24' THEN b.d4c END AS c,
+                   CASE WHEN b.fg IS NOT NULL AND b.fg = b.fd THEN 4
+                        WHEN b.g4b LIKE '%@1958' AND lower(f.q) >= DATE '1958-01-01'
+                             AND upper(f.q) <= DATE '1986-11-24' THEN 4
+                        WHEN b.s2 IS NOT NULL THEN 2
+                        WHEN upper(f.q) <= DATE '1986-11-24' AND b.s1 IS NOT NULL THEN 1
+                        ELSE 4 END AS regle) x
+     WHERE x.c IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM t215_fpose t WHERE t.atom_id = f.atom_id AND t.du = lower(f.q));
+    GET DIAGNOSTICS n = ROW_COUNT;
+    EXIT WHEN n = 0;
+  END LOOP;
+END $$;
+
+\echo '=== Fractions : trous visés, et à poser'
+SELECT (SELECT count(*) FROM t215_fmorceau) AS morceaux_de_fraction, count(*) AS a_poser FROM t215_fpose;
+SELECT * FROM t215_fpose ORDER BY 1, 4;
+
+-- § 4 quinquies. Des communes qu'un texte place, là où aucune règle ne
+-- décide (canton partagé entre deux circonscriptions après 1986). Posées
+-- seulement dans le vide.
+--   Loi 86-1197, tableau, Nord : la 12e circonscription a « canton de
+--   Dunkerque-Ouest (moins la partie de la commune de Dunkerque située à
+--   l'est d'une ligne [...]) », Grande-Synthe et Gravelines ; la 13e « la
+--   partie non comprise dans la douzième ». Cappelle-la-Grande et
+--   Saint-Pol-sur-Mer, communes entières du canton (5926), sont donc à la
+--   12e (texte cité par Wikipédia, « Douzième circonscription du Nord de 1958
+--   à 2012 », d'après le JORF du 25 novembre 1986). La fraction de Dunkerque
+--   du canton reste à découper (RESTE_A_FAIRE).
+DROP TABLE IF EXISTS t215_texte;
+CREATE TEMP TABLE t215_texte (atom_id text, unit_id text, du date, au date, source text);
+INSERT INTO t215_texte VALUES
+  ('1160',  '59-12@1986', '1986-11-24', '2012-06-10', 'loi 86-1197, Nord 12e : canton de Dunkerque-Ouest moins l''est de Dunkerque'),
+  ('34255', '59-12@1986', '1986-11-24', '2010-01-01', 'idem ; Saint-Pol-sur-Mer, associée à Dunkerque en 2010');
+DELETE FROM t215_texte t
+ WHERE EXISTS (SELECT 1 FROM membership m WHERE split_part(m.atom_id, '#', 1) = t.atom_id
+                  AND m.niveau = 'circo' AND m.periode && daterange(t.du, t.au));
+\echo '=== Textes à poser'
+SELECT * FROM t215_texte;
+
+\echo '=== À poser'
+SELECT regle, count(*) AS rattachements, count(DISTINCT atom_id) AS communes,
+       round(sum(au - du) / 365.25) AS annees_commune
+  FROM t215_pose GROUP BY ROLLUP (1) ORDER BY 1;
+\echo '=== Détail'
+SELECT p.regle, a.insee_geofla AS insee, p.atom_id, p.unit_id, p.du, p.au
+  FROM t215_pose p JOIN atom a USING (atom_id) ORDER BY 2, 5;
+\echo '=== Morceaux laissés vides (aucune règle ne décide)'
+SELECT count(*) AS morceaux, count(DISTINCT mere) AS communes,
+       round(sum(upper(q) - lower(q)) / 365.25) AS annees_commune
+  FROM t215_morceau k
+ WHERE NOT EXISTS (SELECT 1 FROM t215_cand c WHERE c.mere = k.mere AND c.q = k.q);
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', du, au FROM t215_pose
+    UNION ALL
+    SELECT atom_id, unit_id, 'circo', du, au FROM t215_fpose
+    UNION ALL
+    SELECT atom_id, unit_id, 'circo', du, au FROM t215_texte
+    RETURNING membership_id)
+INSERT INTO p215_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p215_trace GROUP BY 1;
+\endif
+
+\endif
+-- fin du § 215
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 217 — les circonscriptions des villes coupées : la carte de la veille
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e217
+-- ============================================================================
+-- histgis — trous_reports.sql § 217 : circonscriptions des villes coupées,
+--           reportées de la veille d'un découpage cantonal
+--
+--   psql -d histgis -v etape=217 -f sql/trous_reports.sql                    -- à blanc
+--   psql -d histgis -1 -v atomes=1 -v etape=217 -f sql/trous_reports.sql    -- § 0 seul, AVANT 98
+--   psql -d histgis -1 -v appliquer=1 -v etape=217 -f sql/trous_reports.sql  -- après 215
+--   psql -d histgis -1 -v defaire=1 -v etape=217 -f sql/trous_reports.sql
+--
+-- LE TROU (20 décembre 2026, nuit). Les circonscriptions de 1958 sont faites
+-- de cantons et ne bougent pas quand une ville est redécoupée en 1973 ou 1982.
+-- La base les portait sur les fractions cantonales : celles de la veille
+-- gardaient leur circonscription avec leur NOUVELLE forme, les cantons créés
+-- n'en avaient pas. Une fois la ville coupée par ses lignes, la carte des
+-- circonscriptions avait des blancs : Bordeaux 1975, 737 ha ; Montpellier
+-- 1980, 538 ha ; Clermont-Ferrand 1982, 1 357 ha. La mesure des trous par
+-- commune mère ne les voyait pas (la mère est couverte par ses fractions).
+--
+-- LA RÈGLE. Du changement à la loi 86-825 (24 novembre 1986), la ville a ses
+-- circonscriptions de la veille, à la ligne près : une fraction de
+-- circonscription par fraction cantonale de la veille (`<mère>#c58-<code>`,
+-- même circonscription qu'elle la veille), les lignes cantonales de la veille
+-- reprises au niveau circo (`cartes/coupes_ville_circo.csv`, `<insee>-c58-*`,
+-- générées par `cartes/sorties/decoupes/lot_circo_veille/genere.py`), leurs
+-- ancres aux points de la veille. Les fractions cantonales perdent leur
+-- circonscription sur la fenêtre (gardée dans `p217_retire`). Modèle de
+-- Marseille 1958-1986 (`189`) et du Mans (`216`).
+--
+-- SEULES LES VILLES DONT LA VEILLE EST COUPÉE (`99` l'accepte) : Bordeaux,
+-- Montpellier, Clermont-Ferrand ; et Saint-Étienne, par le texte (ci-dessous :
+-- la veille y perd les communes annexées, mais le décret de 1973 DIVISE les
+-- anciens cantons). Angers (aire perdue la veille), Nantes (treize fractions pour sept morceaux), Strasbourg, Limoges,
+-- Nice (pas de ligne la veille) restent à faire. Toulon : veille de 1964.
+--
+-- Plus trois rattachements de 2012 oubliés : la fraction de la commune dans
+-- un canton dont toutes les communes sont dans une seule circonscription de
+-- 2009 (`circo/circo_2012.csv`), comme l'autre fraction de la commune.
+-- ============================================================================
+SET search_path = histgis, public;
+
+DROP TABLE IF EXISTS t217_ville;
+CREATE TEMP TABLE t217_ville (insee text, cassini text, nom text, chg date, fin date);
+INSERT INTO t217_ville VALUES
+  ('33063', '4923',  'Bordeaux',         '1973-09-23', '1986-11-24'),
+  ('34172', '23741', 'Montpellier',      '1973-09-23', '1986-11-24'),
+  ('63113', '9705',  'Clermont-Ferrand', '1982-03-14', '1986-11-24'),
+  ('42218', '31635', 'Saint-Étienne',    '1973-09-23', '1986-11-24'),
+  -- Toulon (ajouté le 20 décembre au soir, Gaudillère p. 502 « 1958-1986 » :
+  -- le 1er canton en 4e, les 2e, 3e et 4e en 3e ; ordonnance 58-945) : la
+  -- veille est celle du décret du 28 janvier 1964, lignes 83137-1 à -3 de 1901.
+  ('83137', '37812', 'Toulon',           '1964-01-28', '1986-11-24'),
+  -- Limoges (Gaudillère p. 669, carte 1958-1986 sur les cantons de 1901 :
+  -- Ouest en 3e, Nord, Est, Sud en 1re) : aucune ligne cantonale d'avant 1973,
+  -- la limite de circonscription est tracée (87085-c58-ouest), plus l'ancienne
+  -- limite de Beaune-les-Mines (annexée en 1962, canton d'Ambazac, 3e).
+  ('87085', '19609', 'Limoges',          '1958-01-01', '1986-11-24'),
+  -- Nice (Gaudillère p. 113, carte 1958-1986 sur les cantons de 1955 : 6e en
+  -- 3e, 4e et 5e en 2e, 1er à 3e en 1re) : la base n'a aucune fraction en 3e
+  -- (Nice-5 et Nice-6 sans unité) ; « n6 » en tient lieu (atome d'origine 0617).
+  ('06088', '24984', 'Nice',             '1958-01-01', '1986-11-24'),
+  -- Strasbourg (Gaudillère p. 503) : Nord et Sud (en deux parties) en 1re, Ouest et Est
+  -- en 2e ; la base n'a ni Nord ni Est avant 1973.
+  ('67482', '36842', 'Strasbourg',       '1958-01-01', '1986-11-24'),
+  -- Après 1986 (fractions `<mère>#c86-<code>`, puis `#c12-` pour l'ordonnance
+  -- 2009-935), un canton partagé par la loi 86-1197 (Gaudillère, 1986) :
+  -- Roubaix-Centre entre 7e et 8e (p. 449), Boulogne-Billancourt-Sud entre 9e et
+  -- 10e, la même limite en 2012 (Wikipédia, ordonnance 2009-935).
+  ('59512', '29736', 'Roubaix',          '1986-11-24', '2012-06-10'),
+  ('92012', '5199',  'Boulogne-Billancourt', '1986-11-24', '2012-06-10'),
+  ('92012', '5199',  'Boulogne-Billancourt 2012', '2012-06-10', '2013-01-01');
+
+-- `force` : la circonscription donnée par le texte, quand ce n'est pas celle
+-- de la fraction la veille. SAINT-ÉTIENNE (décret 73-662 : les quatre cantons
+-- de 1860 « divisés » en neuf) : chaque canton de 1973 garde la circonscription
+-- de son canton d'origine (ordonnance 58-945 : Nord-Est et Nord-Ouest en 1re,
+-- Sud-Est et Sud-Ouest en 2e) ; l'ancienne commune de Saint-Victor-sur-Loire
+-- (annexée en 1969, Nord-Ouest-II en 1973) reste dans la 4e, celle du canton de
+-- Firminy. La base donnait la 2e à 4220 et 4222, codes de Sud-Est et Sud-Ouest
+-- avant 1973, de Nord-Est-II et Nord-Ouest-II après, et rien à Sud-Est-I.
+DROP TABLE IF EXISTS t217_frac;
+CREATE TEMP TABLE t217_frac AS
+SELECT v.insee, v.chg, v.fin, v.cassini || '#c58-' || c AS atom_id,
+       v.cassini || '#' || CASE WHEN c = 'sv' THEN '4222' WHEN c = 'n6' THEN '0617' ELSE c END AS ancien, f.force
+  FROM t217_ville v
+  JOIN (VALUES ('4923', '3308', NULL), ('4923', '3309', NULL), ('4923', '3310', NULL), ('4923', '3311', NULL),
+               ('4923', '3312', NULL), ('4923', '3313', NULL), ('4923', '3314', NULL),
+               ('23741', '3422', NULL), ('23741', '3423', NULL), ('23741', '3424', NULL),
+               ('9705', '6310', NULL), ('9705', '6311', NULL), ('9705', '6312', NULL), ('9705', '6313', NULL),
+               ('31635', '4219', '42-01@1958'), ('31635', '4220', '42-01@1958'),
+               ('31635', '4221', '42-01@1958'), ('31635', '4222', '42-01@1958'),
+               ('31635', '4235', '42-02@1958'), ('31635', '4236', '42-02@1958'), ('31635', '4237', '42-02@1958'),
+               ('31635', '4238', '42-02@1958'), ('31635', '4239', '42-02@1958'),
+               ('31635', 'sv',   '42-04@1958'),
+               ('37812', '8327', NULL), ('37812', '8328', NULL), ('37812', '8329', NULL), ('37812', '8330', NULL),
+               ('19609', '8711', '87-01@1958'), ('19609', '8713', '87-03@1958'),
+               ('24984', '0614', '06-01@1958'), ('24984', '0617', '06-02@1958'), ('24984', 'n6', '06-03@1958'),
+               ('36842', '6730', '67-01@1958'), ('36842', '6729', '67-02@1958')) f(cas, c, force)
+    ON f.cas = v.cassini AND v.chg < '1986-11-24'
+UNION ALL
+-- fractions datées : une fenêtre de la ville par rangée (`du` = son début)
+SELECT v.insee, v.chg, v.fin,
+       v.cassini || CASE WHEN v.chg >= '2012-06-10' THEN '#c12-' ELSE '#c86-' END || d.c AS atom_id,
+       v.cassini || '#' || d.c AS ancien, d.force
+  FROM t217_ville v
+  JOIN (VALUES ('29736', '5953', '59-08@1986', DATE '1986-11-24'), ('29736', '5952', '59-07@1986', DATE '1986-11-24'),
+               ('5199',  '9207', '92-09@1986', DATE '1986-11-24'), ('5199',  '9208', '92-10@1986', DATE '1986-11-24'),
+               ('5199',  '9207', '92-09@2009', DATE '2012-06-10'), ('5199',  '9208', '92-10@2009', DATE '2012-06-10')) d(cas, c, force, du)
+    ON d.cas = v.cassini AND d.du = v.chg;
+
+DROP TABLE IF EXISTS t217_pose;
+CREATE TEMP TABLE t217_pose (atom_id text, unit_id text, du date, au date, source text);
+INSERT INTO t217_pose VALUES
+  ('481#4325',   '43-02@2009', '2012-06-10', '2013-01-01', 'circo_2012.csv : canton 4325 et Alleyras (4306) en 43-02'),
+  ('14339#5751', '57-06@2009', '2012-06-10', '2013-01-01', 'circo_2012.csv : canton 5751 et Forbach (5712) en 57-06'),
+  ('125#7023',   '70-02@2009', '2012-06-10', '2013-01-01', 'circo_2012.csv : canton 7023 et Adelans (7031) en 70-02');
+
+CREATE TABLE IF NOT EXISTS p217_trace (quoi text NOT NULL, cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS p217_coupe (membership_id bigint PRIMARY KEY, du_avant date NOT NULL, au_avant date NOT NULL,
+                                       pose timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS p217_retire (membership_id bigint PRIMARY KEY, atom_id text NOT NULL, unit_id text NOT NULL,
+                                        niveau text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL,
+                                        pose timestamptz NOT NULL DEFAULT now());
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?atomes}
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p217_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p217_trace WHERE quoi = 'membership';
+UPDATE membership m SET valid_from = c.du_avant, valid_to = c.au_avant
+  FROM p217_coupe c WHERE c.membership_id = m.membership_id;
+DELETE FROM p217_coupe;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM p217_retire;
+DELETE FROM p217_retire;
+\if :{?defaire}
+DELETE FROM atom a USING p217_trace t WHERE t.quoi = 'atom' AND t.cle = a.atom_id;
+DELETE FROM p217_trace;
+\endif
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- § 0. Les fractions de circonscription (géométrie de la commune partagée,
+--      comme toutes les fractions). `-v atomes=1` ne joue que ceci, AVANT 98.
+\if :{?appliquer}
+\set creer 1
+\elif :{?atomes}
+\set creer 1
+\endif
+\if :{?creer}
+WITH ins AS (
+    INSERT INTO atom (atom_id, cassini, fraction, insee_geofla)
+    SELECT f.atom_id, a.cassini, true, a.insee_geofla
+      FROM t217_frac f JOIN atom a ON a.atom_id = f.ancien
+     WHERE NOT EXISTS (SELECT 1 FROM atom x WHERE x.atom_id = f.atom_id)
+    RETURNING atom_id)
+INSERT INTO p217_trace (quoi, cle) SELECT 'atom', atom_id FROM ins;
+INSERT INTO atom_geom (atom_id, geom, source, partagee)
+SELECT f.atom_id, g.geom, 'fraction_cog', true
+  FROM t217_frac f JOIN atom_geom g ON g.atom_id = split_part(f.atom_id, '#', 1)
+ WHERE NOT EXISTS (SELECT 1 FROM atom_geom x WHERE x.atom_id = f.atom_id);
+\else
+\echo '=== À blanc : fractions à créer'
+SELECT f.atom_id FROM t217_frac f WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = f.atom_id) ORDER BY 1;
+\endif
+
+\if :{?atomes}
+\echo '=== Fractions seules (avant 98) : le reste de 217 joue après 215.'
+\else
+
+-- § 1. Ce qui sera posé, retiré, coupé
+DROP TABLE IF EXISTS t217_circo;
+CREATE TEMP TABLE t217_circo AS
+SELECT f.*, coalesce(f.force, (SELECT string_agg(m.unit_id, '+') FROM membership m
+              WHERE m.atom_id = f.ancien AND m.niveau = 'circo' AND m.periode @> (f.chg - 1))) AS unit_id
+  FROM t217_frac f;
+
+\echo '=== Fractions de circonscription (attendu : 24, une circonscription chacune)'
+SELECT insee, atom_id, ancien, unit_id, chg, fin FROM t217_circo ORDER BY 1, 2;
+
+DROP TABLE IF EXISTS t217_touche;
+CREATE TEMP TABLE t217_touche AS
+SELECT v.insee, v.chg, v.fin, m.membership_id, m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to,
+       CASE WHEN m.valid_from >= v.chg AND m.valid_to <= v.fin THEN 'retire'
+            WHEN m.valid_from < v.chg AND m.valid_to <= v.fin THEN 'fin'
+            WHEN m.valid_from >= v.chg AND m.valid_to > v.fin THEN 'debut'
+            ELSE 'scinde' END AS quoi
+  FROM t217_ville v
+  JOIN atom a ON a.cassini = v.cassini AND a.fraction
+  JOIN membership m ON m.atom_id = a.atom_id AND m.niveau = 'circo' AND m.periode && daterange(v.chg, v.fin)
+ WHERE a.atom_id NOT IN (SELECT atom_id FROM t217_frac)
+   AND NOT EXISTS (SELECT 1 FROM p217_trace t WHERE t.cle = m.membership_id::text);
+
+\echo '=== Circonscriptions des fractions cantonales sur la fenêtre (attendu : aucune « scinde »)'
+SELECT insee, quoi, count(*), string_agg(DISTINCT atom_id, ' ') FROM t217_touche GROUP BY 1, 2 ORDER BY 1, 2;
+
+\echo '=== Rattachements de 2012 à poser (attendu : 3, déjà = 0)'
+SELECT p.*, (SELECT count(*) FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'circo'
+              AND m.periode && daterange(p.du, p.au)
+              AND NOT EXISTS (SELECT 1 FROM p217_trace t WHERE t.cle = m.membership_id::text)) AS deja,
+       EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = p.unit_id) AS unite
+  FROM t217_pose p;
+
+\if :{?appliquer}
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM t217_touche WHERE quoi = 'scinde') THEN RAISE EXCEPTION '217 : un rattachement à scinder'; END IF;
+  IF EXISTS (SELECT 1 FROM t217_circo WHERE unit_id IS NULL OR unit_id LIKE '%+%') THEN RAISE EXCEPTION '217 : une fraction de la veille sans circonscription unique'; END IF;
+END $$;
+INSERT INTO p217_retire (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM t217_touche WHERE quoi = 'retire';
+DELETE FROM membership m USING t217_touche t WHERE t.quoi = 'retire' AND t.membership_id = m.membership_id;
+INSERT INTO p217_coupe (membership_id, du_avant, au_avant)
+SELECT membership_id, valid_from, valid_to FROM t217_touche WHERE quoi IN ('fin', 'debut');
+UPDATE membership m SET valid_to = t.chg FROM t217_touche t WHERE t.quoi = 'fin' AND t.membership_id = m.membership_id;
+UPDATE membership m SET valid_from = t.fin FROM t217_touche t WHERE t.quoi = 'debut' AND t.membership_id = m.membership_id;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', chg, fin FROM t217_circo
+    UNION ALL
+    SELECT p.atom_id, p.unit_id, 'circo', p.du, p.au FROM t217_pose p
+     WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'circo'
+                        AND m.periode && daterange(p.du, p.au))
+    RETURNING membership_id)
+INSERT INTO p217_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace'
+SELECT 'trace ' || quoi, count(*) FROM p217_trace GROUP BY 1
+UNION ALL SELECT 'coupés', count(*) FROM p217_coupe
+UNION ALL SELECT 'retirés', count(*) FROM p217_retire;
+\endif
+
+\echo ''
+\echo '=== Recette : fractions de circonscription sans circonscription au changement (attendu : 0 partout)'
+SELECT v.insee, count(*) FILTER (WHERE m.atom_id IS NULL) AS fractions_c58_sans_circo
+  FROM t217_ville v JOIN t217_frac f ON f.insee = v.insee AND f.chg = v.chg
+  LEFT JOIN membership m ON m.atom_id = f.atom_id AND m.niveau = 'circo' AND m.periode @> v.chg
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+\endif
+-- fin du § 217
 \endif

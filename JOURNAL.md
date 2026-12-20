@@ -1832,3 +1832,362 @@ celui du 13 et du 59.
 **Reste** : l'ordonnance du 17 août 1945, pour les élections d'octobre 1945 et
 de juin 1946, n'est pas lue. La base applique le découpage de 1946 dès 1945,
 comme elle le fait pour la Seine.
+
+## 20 décembre 2026 — Bué, et le repli « autre departement » (213)
+
+Signalé par Adrien : « Bué disparaît à partir de 1945 ». Bué (Cher, 18039,
+atome 6209) n'avait ni canton ni circonscription de 1941 à 1968 — Sancerre
+avant, Sancerre après, du blanc entre les deux.
+
+Deux fautes empilées. Sa ligne du recensement de 1954 est illisible côté
+population (`p0225` : « Bué. ail 411 … ») et l'extraction l'a écartée : Bué est
+un absent de 1954. `97` pose ces absents quand 1940 et 1968 s'accordent et
+qu'aucun acte ne nomme la commune — et un acte la nommait : « Bue » du décret
+67-672, au canton de Châtenois-les-Forges (Territoire de Belfort), c'est Buc
+(90020) lu sans cédille ; le repli « autre departement » de
+`cantons/composition_jo.py`, ne trouvant pas Bue dans le 90, l'a donné à Bué,
+seule de ce nom en France. Verdict `accord_nomme`, trou laissé.
+
+Les 52 lignes « autre departement » de `acte_composition` relues : 48 justes
+(le décret 82-82 sans département, Arthieul 95/78, deux numéros de département
+faux dans la ligne), quatre fausses, corrigées dans `composition_jo.csv`, dans la
+base, et dans le script (table `RELUS`, pour qu'une régénération ne les
+remette pas) : Bue → Buc (90020) ; Saint-Claude (Guadeloupe, 85-131) → 97124 et
+non le Jura ; « Rubecourt et Lamecourt » (Sedan-Est, 73-715), une seule commune
+des Ardennes, lue en deux : Rubecourt → 08371, Lamecourt sans code (elle allait
+à Lamécourt, Oise). Seul Bué en souffrait encore : Rubécourt, Buc, Lamécourt et
+Saint-Claude (39) ont leurs rattachements justes.
+
+Les cas semblables, cherchés de trois façons : `diag_communes_muettes.sql`
+relancé (194 périodes muettes), les atomes vivants sans canton au recensement
+de 1954 (28), les trous dont le canton est le même des deux côtés. Deux ont le
+profil de Bué :
+- **Essey-les-Ponts** (52192, absorbée par Châteauvillain en 1972) :
+  Châteauvillain en 1940 et en 1968 (`178`), absente de 1954 dans
+  `communes_1954.csv` mais présente dans l'OCR (`p0525` : canton « 06 »,
+  Châteauvillain). `178` n'avait pas comblé, faute de second bout.
+- **Sébrazac** (12265) : muette de 1870 à 1882, la commune étant portée par
+  l'atome 39194 (Vérières) sans polygone ; `168` n'avait traité que 1815-1870
+  et le diagnostic des muets commence en 1919.
+
+`cantons.sql § 213` les pose : canton de 1941 à 1968 (Bué, Essey) ou de 1870 à
+1882 (Sébrazac), liste de 1945 et circonscription de 1958 du canton, ou les
+circonscriptions de Vérières. 3 cantons, 6 circos, `p213_trace`. Il ne pose
+que dans le vide : au prochain rebuild, `97` posera Bué de lui-même.
+Diagnostic des muets : 192 périodes après, contre 194.
+
+Laissés exprès, et notés dans l'en-tête de `213` : Mézidon 1985-1992 (`177`,
+question ouverte), Changé, Maxéville, Mazingarbe, Chauvincourt (un acte les
+place ailleurs, `p120_reste`), les 64 trous de 1955-1958 (transferts de 1954 à
+1968 sans date), les villes coupées muettes de 1941 à 1958-1968 (Brest, Annecy,
+Amiens, Pau).
+
+Réexport : `build/export_213_2026-12-20.sh` (12, 18, 52).
+
+## 20 décembre 2026 (nuit) — les trous de canton et de circonscription (214, 215, 216)
+
+Demande d'Adrien : « résous les trous de canton/circo ». Mesure à la commune
+mère (un trou = une période intérieure sans canton, ou sans circonscription,
+entre deux périodes qui en ont), hors trous de structure (circonscriptions
+1941-1945, Alsace-Moselle 1871-1919) :
+
+| | trous canton | communes | années | trous circo | communes | années |
+|---|---|---|---|---|---|---|
+| au départ | 216 | 197 | 3 680 | 198 | 177 | 2 107 |
+| après 214 et 215 | 142 | 125 | 2 318 | 84 | 76 | 888 |
+| après le premier 216 | 65 | 64 | 934 | 47 | 46 | 438 |
+| au matin | 35 | 35 | 591 | 28 | 28 | 288 |
+| après les familles Q à V et la règle 4 | 10 | 10 | 181 | 3 | 3 | 46 |
+| au soir (familles W à Y, textes de 1986) | **0** | **0** | **0** | **0** | **0** | **0** |
+
+Cinq quartiers de Paris (PQ45, PQ46, PQ61-63) sortaient aussi de la mesure, en
+1870-1876 et 1885-1889. Ce ne sont pas des trous : au scrutin de liste, Paris
+est porté par ses arrondissements et aucun quartier n'a d'appartenance. Ils
+ressortaient parce qu'ils ont un polygone ANR. `214` les avait mis dans leur
+canton pour 1885-1889 ; c'est retiré.
+
+**`cantons.sql § 214`** (décrets du disque), étendu : famille A, Caen 1967
+(décret 67-668) pour Authie, Épron, Saint-Contest, Cormelles, Fleury-sur-Orne,
+Ifs, Mondeville ; Jeumont, décret du 26 mars 1958 (Maubeuge-Sud → Nord). 95
+rattachements sur 75 communes. Le rapport des segments déjà occupés comptait
+deux fois les segments d'une même unité : jointure faite sur les bornes.
+
+**`trous_reports.sql § 215`** (nouveau) : la circonscription des trous comblés.
+Règle 1, avant le 24 novembre 1986 : la circonscription unanime des autres
+communes du canton à la date (c'est ce que fait la base : Domarin, l'atome
+17666, des communes d'Ardennes suivent leur canton) ; après, plus rien
+(Cappelle-la-Grande). Règle 2 : aux fenêtres de scrutin de liste, la liste du
+département. Règle 3 (département divisé, 1945-1958) : la liste unanime des
+cantons d'avant et d'après le trou. 208 rattachements, 158 communes. À
+rejouer après chaque passe de canton : il rend sa trace et repose.
+
+**`cantons.sql § 216`** (nouveau) : 145 rattachements, 53 jalons de canton et
+9 circonscriptions corrigés en place (`p216_corrige`, qui garde l'unité
+d'avant), 7 lignes coupées (`p216_coupe`, qui garde la fin d'avant). Défait et
+rejoué à l'identique. Familles :
+- **G. Les renvois des recensements**, lus à l'image : de 1954 (Arthenas,
+  Dossenheim, Neuwiller, La Villotte, Villers-sur-Mer, Blonville-sur-Mer,
+  Tourgéville, Saint-Julien-sur-Dheune, Sabarros, Sainte-Magnance,
+  Pont-d'Ouilly) et de 1968 (Andrézieux-Bouthéon, décret du 18 janvier 1965 ;
+  Faux-Vésigneul, 22 mars 1967). Quatre notes de 1954 manquent à
+  `notes_transferts_1954.csv`.
+- **H. Les lignes de 1954 que l'appariement n'a pas prises** : la trame
+  `noms_1954.csv` en a « sans nom » (Bry, Eth, Villereau, Villers-Pol,
+  Wargnies-le-Grand et -le-Petit, Yves, Quitteur, Camon).
+- **I. Les tables analytiques du JO** : Bischtroff, Wolfskirchen (1961),
+  Julliangès, Saint-Victor-sur-Arlanc (1946), Domarin (1964), Belmont, La
+  Lanterne (1966), Saint-Genest-Lerpt (1960), Maurens (1981),
+  Saint-Martin-de-la-Cluze (1979), Porcieu-Amblagnieu (1984), Cazals (1982),
+  Bessac (1970).
+- **J. Un défaut d'analyse du recensement de 1954** : un « 1 » isolé décale la
+  ligne (« 1 04 1 Sérilhac »). 36 lignes en souffrent ; deux seulement
+  touchaient la base (Sérilhac, Bosc-Roger).
+- **K. Les jalons mal lus d'un chiffre**, vus à l'image : en 1954, Lamargelle,
+  Ceyssac, Hitte, Laboissière ; en 1968, Boisset, Lisle-en-Barrois,
+  Vaubecourt, Rauzan, Saint-Christol, Maucourt, Naves, Romagné, Vergaville,
+  Ittenheim (la ligne lue était celle d'Ittlenheim), Daumazan-sur-Arize,
+  Vivario, Josse, La Mayrand, Monnetay, Quitteur, Yves, Brain-sur-l'Authion,
+  Annappes ; et Trélazé, dont la ligne de 1968 était celle de
+  Seiches-sur-le-Loir. Ces jalons touchent une période voisine, et `96`, qui
+  ne corrige que les jalons isolés, ne les voyait pas. Neuf circonscriptions
+  1958-1986 avaient été déduites de ces jalons faux (Vivario, Rauzan, Romagné,
+  Sérilhac, Boisset, Brain, Annappes) : remises à celle des autres communes du
+  canton corrigé.
+- **L. La composition d'un décret que la base porte déjà pour les voisines** :
+  Roncourt, Eybens, Échirolles, Laxou, Lebetain.
+- **M. Hautmont.** Le décret du 26 mars 1958 (JO du 27, p. 3009) crée le
+  canton avec cinq communes de Maubeuge-Nord et Neuf-Mesnil, de Bavay ; la
+  base ne l'ouvrait qu'en 1968. Leurs lignes 1955-1968 sont coupées au décret.
+  Boussières-sur-Sambre y entre le 15 novembre 1961. Le même décret dit
+  Marpent et Jeumont « dépendant actuellement » de Maubeuge-Sud, comme le
+  recensement de 1954 (« 1 45 Murpeni ») : Jeumont posée au Sud de 1941 à
+  1954 ; Marpent, au Nord de 1941 à 1968 dans la base, corrigée jusqu'au
+  décret.
+- **N. Des actes du texte intégral ou des tables du JO**, pour des communes que
+  leur canton, qui continue, garde jusqu'à l'acte : Étouvans (décret du Doubs
+  de janvier 1982), Crasville et Crosville-la-Vieille (la coquille
+  « Crosville » du décret 82-56, rectifiée au JO du 5 février 1982 : la base
+  avait mis Crosville-la-Vieille à Louviers-Sud), Plans (ligne de 1968 prise
+  pour celle des Plantiers), Brouilh-Monbert (1974), Sérignac-Péboudou
+  (1974), Vy-lès-Rupt (1975), Livilliers (1951), Grandchamp,
+  Saint-Seurin-de-Cadourne (1956), Vaivre (Vesoul-Ouest, 1973),
+  Livry-sur-Seine (Melun-Sud, décret du 28 octobre 1975),
+  Chauvincourt-Provemont.
+- **O. Des communes rétablies** (tables 1979-1987) : le canton de la commune
+  dont elles sortent (Luzy-sur-Marne, La Haie-Traversaine, Mouacourt,
+  Desseling, Kolbsheim).
+- **P. Le Quesnoy-Ouest.** L'arrêté du 9 pluviôse an X (Rondonneau t. 8, sur
+  le disque) lui donne Bry, Eth, Frasnoy, Gommegnies, Jenlain, Maresches,
+  Orsinval, Preux-au-Sart, Sepmeries, Villereau, Villers-Pol et les deux
+  Wargnies ; le recensement de 1954 aussi. La base les met au Quesnoy-Est
+  jusqu'en 1954, et Le Quesnoy-Ouest n'y a que son chef-lieu. Posées à l'Ouest
+  pour 1941-1954 (six), corrigées pour les sept autres.
+
+**La suite de `216` (après-midi et soir), familles Q à Y** : 231 rattachements
+sur 148 communes, 55 jalons et 9 circonscriptions corrigés, 30 lignes coupées,
+7 fractions créées (§ 0 de `216`, géométrie partagée `fraction_cog`, rendues au
+rejeu).
+- **Q. Rennes et Brest, 1955-1992.** Acigné et Saint-Grégoire (1968 relu à
+  l'image), Chantepie et Vern (Rennes-VII → Rennes-Sud-Est, 3546), Gouesnou,
+  Bohars, Guilers (Brest-VII, 2944) ; Guipavas et Le Relecq corrigés
+  1973-1985. **Règle du 13 octobre appliquée hors de la liste validée** :
+  Brest-VII → 2944 et Rennes-VII → 3546.
+- **R. Mézidon-Canon 1985-1992** : les six communes à Lisieux-III (1449),
+  comme les douze autres de 85-144 ; le doute sur 91-210 vaut pour les 18.
+- **S. Des décrets relus qui ne déplacent pas la commune** : Mazingarbe
+  1973-1982 (6232, Liévin-Nord : 73-818 ne touche que Nœux et Éleu),
+  Duttlenheim 1973-1992 (Molsheim, aucun acte 1973-1990), Méricourt 1973-1985
+  (Avion), Idron 1976-1982 (Pau-II-Est).
+- **T. Chis et Camon 1941-1954** : le canton du recensement de 1954, aucun acte
+  dans les tables 1941-1953.
+- **U. Des villes entières pendant le trou** : Castelsarrasin, Thonon,
+  Aix-les-Bains, Saint-Avold ; **Anglet** (6442) et **Vénissieux** (6941) par
+  la règle du 13 octobre.
+- **V. Castelsarrasin 1973-1992** : les fractions de la ligne de 1973.
+- **W. Pau, Amiens, Brest (1941-1968), Annecy (1941-1973)** : les décrets de
+  1973 remplacent nommément les cantons de 1940, aucun acte entre-temps ; les
+  fractions de 1940 continuent.
+- **X. Seine-et-Oise 1964, Villeurbanne 1964, Versailles 1964-1994,
+  Sarcelles 1968-1976.** Décret du 28 janvier 1964 : Sarcelles
+  (Écouen-Lochères / Sarcelles-Centre, la ligne `95585-1964` existe),
+  Argenteuil (Nord 7801 / Sud), Versailles en quatre (sur plan) ; décret du
+  10 janvier 1964 : Villeurbanne-Nord et -Sud (sur plan) ; décret 67-589 :
+  Versailles-Nord, -Sud, -Nord-Ouest, -Ouest jusqu'à 91-222, qui supprime
+  l'Ouest en 1992 ; décret 67-593 : « canton de Sarcelles comprenant la
+  commune de Sarcelles », sans unité : **règle du 13 octobre**, Sarcelles-Est
+  (9523).
+- **Y. Le Mans 1967-1982 et Joué-lès-Tours 1982-1985.** Le décret du 8 août
+  1967 remplace les trois cantons du Mans par six ; la base gardait les trois
+  jusqu'en 1982, **communes rurales comprises** : les 23 communes sont coupées
+  au décret et posées dans leur canton de 1967 (codes de 1982 dans l'ordre
+  alphabétique : Centre 7219, Est 7220, Nord 7221, Nord-Ouest 7234, Sud 7235,
+  Sud-Ouest 7236). Joué : 82-66, Joué-Ville et la part de Ballan-Miré (3731) ;
+  Joué-Ville sans unité, **règle du 13 octobre** : Joué-Sud de 1985 (3735).
+
+**`215`, la suite** : règle 4 (la circonscription que la commune garde : mêmes
+bords ; ou, dans le régime de 1958, le bord gauche, à défaut le bord droit,
+s'il est de 1958), qui prime la règle 1 de 1958 à 1986 (Bohars et Gouesnou
+restent à 29-02) ; les fractions (§ 4 quater : la part de leur canton
+qu'aucune circonscription ne couvre, coupée aux régimes ; le premier essai
+coupait par un multirange, qui fusionne les tranches contiguës et ne coupait
+rien) ; les textes (§ 4 quinquies) : **Cappelle-la-Grande et Saint-Pol-sur-Mer
+1986, à la 12e du Nord** (loi 86-1197 : « canton de Dunkerque-Ouest, moins la
+partie de la commune de Dunkerque située à l'est d'une ligne… », la 13e a « la
+partie non comprise dans la douzième » ; texte lu dans la transcription de
+Wikipédia, JO du 25 novembre 1986 à collationner). 216 rattachements de
+commune et 25 de fraction.
+
+**Ce qui reste** : aucun trou de canton ni de circonscription à la commune
+mère (hors trous de structure). Mais :
+- **les lignes de coupe** des régimes posés sans ligne (chaque fraction y porte la commune
+  entière dans l'export) : tracées l'après-midi pour Joué 1982, Le Mans 1967, Versailles
+  1968-2013 et les ancres de Sarcelles 1964 (ci-dessus) ; restent, faute de texte, Argenteuil
+  1964, Versailles 1964-1968, Villeurbanne 1964-1985, Pau, Amiens, Brest, Annecy avant 1973 ;
+- **les règles du 13 octobre appliquées hors de la liste validée**, à valider :
+  Brest-VII, Rennes-VII 1973-1982, Anglet, Vénissieux, Sarcelles 1968-1976,
+  Joué-Ville 1982-1985 ; les codes du Mans en 1967 (déduits de l'ordre) ;
+- Mézidon et Lisieux-III : 85-144 ou 91-210 ;
+- la fraction de Dunkerque du canton 5926 (1986-1994) n'a toujours pas de
+  ligne ;
+- le décret de 1976 des Yvelines n'est pas sur le disque.
+
+**Après-midi : les lignes des régimes posés par `216`.** Le contrôle de l'export (Le Mans 1967 :
+six cantons superposés) a conduit à tracer ce que les textes du disque permettent :
+- **Joué-lès-Tours 1982-1985** (décret 82-66) : `37122-1982`, la ligne de 1985 jusqu'au giratoire
+  Jean-Jaurès, puis la rue des Martyrs et la voie ferrée jusqu'à la limite de Tours ; Joué-Ville
+  2 557 ha, part de Ballan-Miré 688 ha.
+- **Le Mans 1967-1982** (décret 67-669, qui confirme les 23 communes rurales posées par `216`) :
+  sept lignes `72181-1967-*` ; la Sarthe, la voie ferrée et le détour de la Cité de 1892 repris
+  (le détour corrigé par la rue Denfert-Rochereau et la rue Wilbur-Wright), trois limites
+  nouvelles (rue Poitevin … avenue Bollée ; rue Gambetta … rue de Beaugé ; Huisne … avenue du
+  Docteur-Jean-Mac, D304). Sud 2 167 ha, Nord-Ouest 848, Nord 829, Est 641, Sud-Ouest 503,
+  Centre 268.
+- **Versailles 1968-1992** (décret 67-594) : cinq lignes `78646-1968-*` ; l'avenue Thiers est
+  l'avenue du Général-de-Gaulle, la rue de Tessé du Mans n'existe plus (avenue de Paderborn et
+  place des Jacobins). **1992-2013** : le décret 91-222 réunit l'Ouest au Nord-Ouest, quatre
+  lignes `78646-1992-*` (aucun décret postérieur sur le disque, à vérifier).
+- **Sarcelles 1964-1968** : les ancres de `95585-1964` posées. `98` ne pouvait pas les charger :
+  les fractions viennent de `216`, joué après lui. Le § 0 de `216` se joue désormais seul AVANT
+  `98` (`-v atomes=1`, nouvelle étape de `rejouer_apres_rebuild.sh`), et le rejeu de `216` ne
+  supprime plus ces atomes (la clé étrangère des ancres est en cascade).
+- **Le trou que les lignes ont ouvert.** Au Mans en 1970, la carte des circonscriptions ne
+  couvrait plus que 1 813 ha sur 5 256 : les circonscriptions de 1958 étaient portées par `#7219`
+  à `#7221`, devenues en 1967 les cantons Centre, Est et Nord ; les trois autres morceaux
+  n'avaient pas de circonscription. Tant que la ville n'était pas coupée, chaque fraction portait
+  la commune entière et le trou ne se voyait pas, ni à la mesure par commune mère. Les
+  circonscriptions de 1958 gardent les cantons de 1892 jusqu'en 1986 : modèle à deux niveaux,
+  comme Marseille. `216` crée trois fractions de circonscription (`20932#c58-1` à `-3`, § 0,
+  donc avant `98`), coupe au 8 août 1967 les circonscriptions de `#7219` à `#7221` et pose la
+  suite jusqu'au 24 novembre 1986 ; lignes `72181-c58-31` à `-33` (celles de 1892) dans
+  `coupes_ville_circo.csv`. À Versailles, `99` refusait toute la ville (sept fractions pour
+  quatre morceaux) : les anciennes fractions `#7838` à `#7840` portent seules les 5e et 6e
+  circonscriptions de 1967-1986 (`seine_idf.sql` § 128, Gaudillère : la limite est la ligne A-D) ;
+  elles ont maintenant leurs lignes de niveau circo (`78646-c67-1`, `-2`) et leurs ancres.
+- **Les trous de circonscription des villes coupées (nuit, `217`).** Le contrôle qui a trouvé
+  Le Mans, étendu à toutes les villes coupées : une fraction a un canton à une date, pas de
+  circonscription, et la ville n'a pas de ligne de niveau circo. Vingt villes. Mesuré dans la
+  partition des circonscriptions (`carte_partition(date, 'circo', dep)`) : Strasbourg 1980,
+  577 ha couverts sur 7 822 ; Limoges 1980, 1 718 sur 7 966 ; Saint-Étienne 1980, 1 950 ha
+  blancs ; Clermont 1982, 1 357 ; Toulouse 2012, 1 239 ; Alleyras 2012, 1 039 ; Bordeaux 1975,
+  737 ; Adelans 2012, 659 ; Montpellier 1980, 538 ; Roubaix 1995, 466 ; Angers 1985, 288 ;
+  Boulogne 2012, 244 ; Courbevoie 2012, 231 ; Vincennes 1976, 120 ; Forbach 2012, 104. Nice
+  1980 et Toulon 1973 sont couvertes, mais superposées. Les circonscriptions de 1958 ne
+  bougent pas quand une ville est redécoupée : là où la ville était déjà coupée la veille et
+  que `99` l'acceptait, `217` reporte la carte de la veille jusqu'en 1986, à la ligne près
+  (Bordeaux et Montpellier 1973, Clermont 1982 : quatorze fractions `c58`, lignes cantonales
+  de la veille reprises au niveau circo par `lot_circo_veille/genere.py`, rattachements des
+  fractions cantonales retirés sur la fenêtre et gardés). Alleyras, Forbach et Adelans 2012
+  sont des oublis : toute la commune et tout le canton dans une seule circonscription de 2009.
+  Le reste demande des sources (voir RESTE_A_FAIRE).
+- **Vierzon en 1886 (signalé par Adrien).** L'ANR fait naître `39852` le 1er janvier 1886, détaché de
+  Vierzon-Village (`39851`, 7 206 → 6 165 ha), mais ses rattachements ne commençaient qu'en 1887 :
+  1 040 ha sans canton ni circonscription pendant un an. `216` famille O (canton de Vierzon, 1829) et
+  `t216_circo_pose` (liste du Cher, `L1801@1870`) : `215` ne prend que les trous intérieurs, pas ceux
+  du début de la vie d'un atome. Contrôle de 1870 à 1941 sur toute la base (ANR sans canton ; canton
+  sans circonscription, hors fractions dont la mère la porte) : hors Alsace-Moselle allemande, quartiers
+  de Paris en scrutin de liste et Marseille (circonscriptions par arrondissements), c'était le seul.
+  Avant 1870, 1 545 périodes d'atome sans canton (1 468 depuis 1815) : chantier à part, non regardé.
+- **Saint-Étienne 1969-1973 : les communes annexées restent dans leur canton.** Une annexion ne
+  déplace pas les limites de canton (le décret 73-662 nomme encore « l'ancienne commune de
+  Saint-Victor-sur-Loire ») : Terrenoire au Nord-Est, Rochetaillée au Sud-Est, Saint-Victor au canton
+  de Firminy et en 4e circonscription jusqu'au 23 septembre 1973. Fraction `31635#4208` (`216`, famille
+  Z, règle à valider par Adrien), trois ancres sur les lignes déjà tracées `42218-3`, `-4`, `-5`.
+  `98` conforme, `99` découpe la ville en 1970 et en 1973 (5 morceaux, aire exacte) ; l'export
+  superposait jusque-là cantons et circonscriptions (somme 2,7 et 1,7 fois l'union).
+- **Nantes-6 1973-1985 et Angers-Trélazé 1985-1986** : deux fractions sans circonscription au milieu
+  du régime de 1958, comblées par le bord (`216`, `t216_circo_pose`) : la 1re pour Nantes-6 (celle que
+  la base lui donne en 1985-1986, même unité de canton), la 2e pour Trélazé (celle des deux bords).
+  À valider par Adrien.
+- **Les plans de Gaudillère (douze pages photographiées par Adrien) : Toulon, Limoges, Nice 1958-1986, Roubaix et
+  Boulogne-Billancourt 1986-2012.** Tous à deux niveaux par `217` (fractions de circonscription de la commune, lignes de
+  niveau circo, rattachements de circonscription des fractions cantonales retirés sur la fenêtre) :
+  Toulon, la veille du décret de 1964 (lignes de 1901 : 1er canton en 4e, les autres en 3e) ; Limoges, la limite
+  Ouest (3e) / reste (1re) tracée sur le texte des cantons de 1901, plus l'ancienne limite de Beaune-les-Mines (annexée
+  en 1962, canton d'Ambazac, 3e jusqu'en 1986 : 110 ha à l'est de la RN20) ; Nice, la 2e circonscription des cantons de
+  1955 (lignes de 1973 et 1919 reprises à l'ouest, Masséna-Gendarmerie tracé, Paillon repris), et la 3e qui n'avait
+  aucune fraction (Nice-5 et 6 sans unité) ; Roubaix-Centre entre 8e et 7e (loi 86-1197) ; Boulogne-Sud entre 9e et
+  10e de 1986 à 2013 (la base mettait tout le canton en 9e, et rien en 2012). `217` prend désormais des fractions datées
+  (`#c86-`, `#c12-`) pour les fenêtres d'après 1986. Textes transcrits dans `a_inscrire_en_base.md` ; photos dans
+  `cartes/sorties/decoupes/lot_circo_veille/gaudillere_2026-12-20/`. Strasbourg 1958-1986 aussi (Nord et Sud en 1re, Ouest et Est en
+  2e, p. 503) : deux lignes, D-C-E-G-H-A-B du Rhin à Schiltigheim (la limite Sud / Ouest E-G, non décrite, prise sur l'Ill
+  d'après le plan ; canal, Victoire-Kehl et canal de la Marne au Rhin repris des lignes de 1962) et I-J (Rhin tortu,
+  Ziegelwasser, Corps-de-Garde, Guynemer, puis un segment droit jusqu'à l'entrée sud du port). Les fractions « Saverne »
+  et « Truchtersheim » de Strasbourg (1968-1973) perdent leur circonscription sur la fenêtre.
+- **Non tracés, faute de texte** : Argenteuil 1964 (texte sans bouts, deux rues disparues, plan
+  à demander), Versailles 1964-1968 et Villeurbanne 1964-1985 (« conformément au plan annexé »),
+  Pau, Amiens, Brest et Annecy avant 1973 (régimes « sans texte », comme leur période 1815-1941 ;
+  à Brest une ligne d'hypothèse, `29019-1801-P`, attend Adrien).
+
+**Erreurs d'avant 1941 vues en passant, laissées** : Le Quesnoy-Ouest
+(1815-1941, treize communes au Quesnoy-Est), Jeumont et Marpent (Maubeuge-Nord
+jusqu'en 1941 alors que la coupe de 1910 les met au Sud), Blonville et
+Tourgéville (Pont-l'Évêque 1872-1941, l'acte de 1949 les dit à Dozulé), Chis
+(Pouyastruc, ou Aubarède selon l'an X ?), Camon. Yves 1973-1985 reste à
+Rochefort-Nord (posé par `95`), sans fondement depuis, à relire.
+
+`rejouer_apres_rebuild.sh` : 216 après 214, 215 après 212 (comme avant).
+`diag_passages.sql` : 214, 215, 216 présents. Sauvegarde :
+`build/avant_214bis_2026-12-20.dump`. Réexports :
+`build/export_216_2026-12-20.sh` (52 départements) puis
+`build/export_216bis_2026-12-20.sh` (23), puis
+`build/export_216ter_2026-12-20.sh` (22 départements touchés par Q à Y et `215`).
+
+## 20 décembre 2026 (soir) — la Corse de 1973 à 1976 (`218`)
+
+Signalé par Adrien : « il y a des cantons absents en Corse à partir de 1973 ».
+La base couvrait toute l'île (49 cantons de septembre 1973 à mars 1982) ; c'est
+la carte qui les perdait, parce que l'export range un canton dans le
+département de son code (`unit.dep`) et que la Corse avait deux codages à la
+fois. Les cantons antérieurs au décret 73-825 restaient en `20NN` jusqu'au
+partage du 1er janvier 1976 (`95`, règle `accord_corse_1976`) ; les douze qu'il
+crée (Ajaccio-I à V, Bastia-I à V, Tallano-Scopamène, Figari) portaient
+`2A`/`2B` dès 1973. De 1973 à 1975, la carte « Corse » avait 37 cantons et des
+trous à Ajaccio, Bastia, dans l'Alta Rocca et à Figari ; la Corse-du-Sud et la
+Haute-Corse s'affichaient trois ans avant d'exister, avec 7 et 5 cantons.
+Bonifacio restait en `2007` jusqu'en 1982 (sa ligne n'était pas un trou, `95`
+ne l'a pas recodée) et en `20-03@1958` jusqu'en 1986 (`161` ne coupe pas une
+ligne qui traverse sa fenêtre) : seul sur la carte « Corse » de 1976 à 1985,
+absent de la Corse-du-Sud. Chisa (N2B366) n'avait aucun canton de 1973 à 1982 :
+`95` l'avait écartée comme fraction.
+
+**`cantons.sql § 218`** (accord d'Adrien pour corriger en base et créer
+2063-2070) : les douze cantons de 1973 en `20NN` sur [1973-09-23, 1976-01-01),
+32 lignes coupées, fractions d'Ajaccio et de Bastia comprises (leur
+identifiant `339#2A01`… ne change pas) ; Bonifacio `2007` > `2A07` au
+1976-01-01 et `20-03@1958` > `2A-02@1978` au 1978-01-01 ; Chisa dans 2041 puis
+2B41 ; les noms de 1973 sur la version 1973-1976 des seize cantons renommés
+(La Porta > Fiumalto-d'Ampugnani…, la « réserve » de `95`). Défait et rejoué à
+l'identique. Recette : 49 cantons sous `20` en 1974-1975, 20 et 29 sous `2A`
+et `2B` en 1976-1981, aucun code hors de son temps.
+
+**Export** (décision d'Adrien) : `FENETRE_DEP` dans `export_web.py` — la Corse
+de 1815 à 1975, la Corse-du-Sud et la Haute-Corse à partir de 1976. Sans elle,
+les circonscriptions de 1958 (qui vivent jusqu'en 1978) faisaient servir une
+« Corse » en 1976-1977. Ces deux années n'ont donc plus de circonscriptions
+nulle part : noté dans `RESTE_A_FAIRE.md`. Réexport de 20, 2A, 2B
+(`--partition`, `build/export_corse_218.log`) ; vérifié dans la page : Corse
+1974 à 49 cantons sans trou, curseur arrêté en 1975 ; Corse-du-Sud 1977 à 20
+cantons avec Bonifacio.
+
+`rejouer_apres_rebuild.sh` : 218 après 217, en dernier. `diag_passages.sql` :
+218 présent.

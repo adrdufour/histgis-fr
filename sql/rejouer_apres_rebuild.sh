@@ -944,6 +944,22 @@ PY
             $PSQL -1 -v appliquer=1 -v etape=101 -f "$ICI/paris.sql"
         fi
 
+        # `216` § 0 AVANT `98` (20 décembre 2026) : les fractions que `216`
+        # crée (Sarcelles, Argenteuil, Versailles 1964, Joué 1982) portent
+        # des ancres de `98`. Le reste de `216` joue à sa place, plus loin.
+        etape "216 § 0 — fractions de 1964-1985 créées par 216 (prérequis de 98)"
+        $PSQL -P pager=off -1 -v atomes=1 \
+              -v etape=216 -f "$ICI/cantons.sql" > "$RACINE/build/p216_atomes.log" 2>&1 \
+            || { echo "  216 § 0 refusé — voir build/p216_atomes.log" >&2; exit 1; }
+
+        # `217` § 0 AVANT `98` (20 décembre 2026, nuit) : les fractions de
+        # circonscription de Bordeaux, Montpellier et Clermont-Ferrand portent
+        # des ancres de `98`. Le reste de `217` joue après `215`.
+        etape "217 § 0 — fractions de circonscription des villes coupées (prérequis de 98)"
+        $PSQL -P pager=off -1 -v atomes=1 \
+              -v etape=217 -f "$ICI/trous_reports.sql" > "$RACINE/build/p217_atomes.log" 2>&1 \
+            || { echo "  217 § 0 refusé — voir build/p217_atomes.log" >&2; exit 1; }
+
         etape "98 — les villes multicantonales, découpées par leurs lignes"
         $PSQL -1 -v appliquer=1 -v etape=98 -f "$ICI/villes.sql"
     else
@@ -1657,6 +1673,31 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=211 -f "$ICI/cantons.sql" > "$RACINE/build/p211.log" 2>&1 \
     || { echo "  211 refusé — voir build/p211.log" >&2; exit 1; }
 
+# Ajouté le 20 décembre 2026. `213` : Bué (18039) et Essey-les-Ponts (52192)
+# dans leur canton de 1941 à 1968 (1940, 1954 et 1968 d'accord), Sébrazac
+# (12265) dans Estaing de 1870 à 1882 ; liste de 1945 et circonscription de
+# 1958 du canton. Après la correction de `composition_jo.csv`, `97` pose Bué
+# lui-même : `213` ne pose que là où rien n'est posé. AVANT `209`.
+etape "213 — Bué, Essey-les-Ponts, Sébrazac"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=213 -f "$ICI/cantons.sql" > "$RACINE/build/p213.log" 2>&1 \
+    || { echo "  213 refusé — voir build/p213.log" >&2; exit 1; }
+
+# Ajouté le 20 décembre 2026. `214` : soixante-douze communes sans canton dans
+# un intervalle de 1941 à 1998, que ferment les décrets du disque (division ou
+# remplacement du canton, détachement d'un canton nommé, fusions corses de
+# 1973, transferts datés des tables du JO). Ne pose que dans le vide. AVANT
+# `209`, qui pose la liste de 1945 sur ces cantons.
+etape "214 — trous de canton fermés par les décrets du disque"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=214 -f "$ICI/cantons.sql" > "$RACINE/build/p214.log" 2>&1 \
+    || { echo "  214 refusé — voir build/p214.log" >&2; exit 1; }
+
+etape "216 — trous de canton : recensement de 1954 relu, tables du JO"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=216 -f "$ICI/cantons.sql" > "$RACINE/build/p216.log" 2>&1 \
+    || { echo "  216 refusé — voir build/p216.log" >&2; exit 1; }
+
 # Ajouté le 19 décembre 2026. `209` : la liste départementale de 1945-1958
 # (`L<dep>01@1945`) sur les périodes de canton que les passes postérieures à
 # `142` ont ouvertes (Indre, Pas-de-Calais, Haute-Vienne, Orne… 59 atomes).
@@ -1700,6 +1741,36 @@ etape "212 — départements divisés de 1945-1958"
 ( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=212 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p212.log" 2>&1 ) \
     || { echo "  212 refusé — voir build/p212.log" >&2; exit 1; }
+
+# Ajouté le 20 décembre 2026. `215` : les circonscriptions des trous — liste du
+# département pendant les scrutins de liste, sinon la circonscription que
+# portent unanimement les autres communes du canton. Elle lit tout ce que les
+# étapes précédentes ont posé : DERNIÈRE ÉTAPE MÉTROPOLITAINE, après `212`.
+etape "215 — circonscriptions des trous"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=215 -f "$ICI/trous_reports.sql" > "$RACINE/build/p215.log" 2>&1 \
+    || { echo "  215 refusé — voir build/p215.log" >&2; exit 1; }
+
+# Ajouté le 20 décembre 2026 (nuit). Les villes redécoupées en 1973 ou 1982
+# gardent jusqu'en 1986 les circonscriptions de la veille, à la ligne près :
+# fractions de circonscription, rattachements des fractions cantonales retirés
+# sur la fenêtre. Après `215`, qui pose les circonscriptions des trous.
+etape "217 — circonscriptions des villes coupées, reportées de la veille"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=217 -f "$ICI/trous_reports.sql" > "$RACINE/build/p217.log" 2>&1 \
+    || { echo "  217 refusé — voir build/p217.log" >&2; exit 1; }
+
+# Ajouté le 20 décembre 2026. `218` : la Corse de 1973 à 1976 sous le code 20.
+# Les douze cantons créés par le décret 73-825 (2A01… 2B69) prennent leur code
+# d'avant le partage (2001… 2069, dont 2063-2070 créés) jusqu'au 1er janvier
+# 1976 ; Bonifacio passe en 2A07 en 1976 et en 2A-02@1978 en 1978 ; Chisa
+# entre dans Prunelli-di-Fiumorbo de 1973 à 1982. Il COUPE des lignes posées
+# par `75`, `95`, `161`, `179`, `214` : APRÈS TOUT, et à défaire avant de
+# rejouer l'une d'elles seule.
+etape "218 — la Corse de 1973 à 1976 sous le code 20"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=218 -f "$ICI/cantons.sql" > "$RACINE/build/p218.log" 2>&1 \
+    || { echo "  218 refusé — voir build/p218.log" >&2; exit 1; }
 
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit

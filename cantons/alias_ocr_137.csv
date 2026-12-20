@@ -1,0 +1,9 @@
+dep,nom_lu,insee,canton,effet,statut,note
+37,Cliinon,37144,Chinon,1957-04-19,applique,"Marçay, table analytique de 1957 : la ligne OCR colle deux entrées (« Marçay, au canton de Cliinon (Indre-et-Loire), p. 3975 Commune de Saint-Nazaire-en-Royans… p. 7141 ») ; la page de Marçay est 3975, parution estimée 1957-04-18 (transferts_tables.date_jo), non 7141"
+44,Pont-Château,44152,Pontchâteau,1980-06-13,applique,"Sainte-Anne-sur-Brivet, décret du 12 juin 1980, p. N.C. 5360 : la pagination du numéro complémentaire n'est pas celle de l'estimateur, qui donne le 31 décembre 1980 ; parution non lue, lendemain du décret (règle de transferts_tables_trous.py quand l'estimation précède l'acte)"
+59,Haumont,59103,Hautmont,,laisse,"Boussières-sur-Sambre, table analytique de 1961 : le canton de Hautmont (5969) n'a en base aucune commune avant 1968, ses six autres sont dans Maubeuge-Sud et Maubeuge-Nord ; résolu, l'alias poserait Boussières seule dans un canton d'une commune. Il faut d'abord la création du canton (décret de 1961, effet au renouvellement de 1964 ?)"
+24,Nunlron,24528,Nontron,,laisse,"Sceau-Saint-Angel : posée par 211 (notes de 1954, décret du 18 octobre 1950) ; 137 la daterait autrement et 211 refuserait"
+46,Puy-UEvéque,46061,Puy-l'Évêque,,laisse,"Cassagnes : posée par 211 (décret du 10 mai 1954)"
+21,Sainl-Scine-l'Abbaye,21142,Saint-Seine-l'Abbaye,,laisse,"Chanceaux : posée par 211 (décret du 7 août 1950)"
+76,Yvelot Schaffhouse-sur-Zorn à la commune de,76055,Yvetot,,laisse,"Baons-le-Comte : posée par 211 (décret du 27 mai 1949) ; la lecture a collé au nom la ligne suivante de la table"
+14,Trouville-sur Sociétés nationales de constructions aeroMer,14701,Trouville-sur-Mer,,laisse,"Tourgéville : côté droit posé par 211 (décret du 22 avril 1949) ; le bord gauche (Dozulé selon le décret, Pont-l'Évêque selon la base) reste ouvert"

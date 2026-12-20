@@ -2301,7 +2301,22 @@ SELECT 'retrait', count(*)::int FROM membership m
    AND EXISTS (SELECT 1 FROM p96_trace t WHERE t.atom_id = '9804' AND t.unit_pose = '1613')
    AND NOT EXISTS (SELECT 1 FROM membership x WHERE x.niveau = 'canton'
                     AND x.atom_id = '9804' AND x.unit_id = '1615'
-                    AND x.periode <@ daterange(DATE '1968-01-01', DATE '1973-09-23', '[)'));
+                    AND x.periode <@ daterange(DATE '1968-01-01', DATE '1973-09-23', '[)'))
+-- n° 83 — Lamécourt (Oise) dans Sedan-Est : depuis le 20 décembre 2026,
+-- `composition_jo.csv` lit « Rubecourt et Lamecourt » (décret 73-715) comme
+-- une seule commune des Ardennes et ne donne plus Lamécourt à Sedan-Est ;
+-- le retrait est fait en amont quand elle n'y est plus et que son canton de
+-- l'Oise (6008) la porte sur toute la période.
+UNION ALL
+SELECT 'retrait', 1
+ WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.niveau = 'canton' AND m.atom_id = '18451'
+                    AND m.unit_id = '0827'
+                    AND m.periode && daterange(DATE '1973-09-23', DATE '1982-03-14', '[)'))
+   AND (SELECT sum(upper(m.periode * daterange(DATE '1973-09-23', DATE '1982-03-14', '[)'))
+                 - lower(m.periode * daterange(DATE '1973-09-23', DATE '1982-03-14', '[)')))
+          FROM membership m WHERE m.niveau = 'canton' AND m.atom_id = '18451' AND m.unit_id = '6008'
+           AND m.periode && daterange(DATE '1973-09-23', DATE '1982-03-14', '[)'))
+       = DATE '1982-03-14' - DATE '1973-09-23';
 
 \echo ''
 \echo '=== 0. Déjà fait en amont par `96` (retiré de ce passage) ==='
@@ -2335,7 +2350,7 @@ BEGIN
     SELECT count(*) + (SELECT f.n FROM t114_fait_amont f WHERE f.quoi = 'unite') INTO n FROM t114_unite;
     IF n <> 35 THEN RAISE EXCEPTION 'UNITÉ : % ligne(s) à changer, 35 attendues '
                                     '(30 à Rennes, 2 pour Javrezac, 3 à Nice).', n; END IF;
-    SELECT count(*) + (SELECT f.n FROM t114_fait_amont f WHERE f.quoi = 'retrait') INTO n FROM t114_retire;
+    SELECT count(*) + (SELECT sum(f.n) FROM t114_fait_amont f WHERE f.quoi = 'retrait') INTO n FROM t114_retire;
     IF n <> 22 THEN RAISE EXCEPTION 'RETRAIT : % ligne(s), 22 attendues.', n; END IF;
     SELECT count(*) INTO n FROM t114_borne;
     IF n <> 13 THEN RAISE EXCEPTION 'AUBAGNE : % borne(s) à déplacer, 13 attendues.', n; END IF;
