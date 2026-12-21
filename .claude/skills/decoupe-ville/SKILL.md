@@ -545,6 +545,9 @@ seul côté, c'est la rue.
   `lot_circo_veille/genere.py` en reprend lignes et ancres (Bordeaux, Toulon) ; sinon on trace la limite de
   circonscription sur le plan de Gaudillère (Limoges, Nice). Une commune annexée après 1958 garde la circonscription de
   son ancien canton jusqu'en 1986 (Beaune-les-Mines à Limoges) : son ancienne limite devient une ligne de circo.
+- **Ne jamais réécrire un fichier SQL pendant que psql le joue** (21 décembre 2026) : psql lit le script au fil de
+  l'exécution ; un paragraphe ajouté à `villes.sql` pendant que `98` tournait a décalé la lecture (« relation coupe_OM does
+  not exist ») et toute la transaction de `98` est tombée. Attendre la fin de `98`, ou écrire dans un autre fichier.
 - **Une boucle fermée pour une enclave** (Perpignan : la partie urbaine de l'Ouest, entourée par
   l'Est) : fermer la ligne (premier point = dernier) ; nettoyer les recoupements par
   `ST_ExteriorRing` du plus grand polygone de `ST_MakeValid(ST_MakePolygon(ligne))`, pas par

@@ -2133,6 +2133,10 @@ six cantons superposés) a conduit à tracer ce que les textes du disque permett
   d'après le plan ; canal, Victoire-Kehl et canal de la Marne au Rhin repris des lignes de 1962) et I-J (Rhin tortu,
   Ziegelwasser, Corps-de-Garde, Guynemer, puis un segment droit jusqu'à l'entrée sud du port). Les fractions « Saverne »
   et « Truchtersheim » de Strasbourg (1968-1973) perdent leur circonscription sur la fenêtre.
+- **Nantes 1968-1973 : une seule famille de fractions (`villes.sql § 219`).** Les cantons de Nantes étaient portés deux
+  fois, par `24557#4420`-`#4426` et par `12140#4421`-`#4426` (fractions COG sur l'atome de Doulon) : l'export montrait la
+  ville superposée. Adrien a tranché pour 24557 ; les 24 rattachements de 12140 sur la fenêtre sont retirés (trace
+  `p219_trace`). Reste Angers 1964-1973 (unité du canton Est), en attente de décision.
 - **Non tracés, faute de texte** : Argenteuil 1964 (texte sans bouts, deux rues disparues, plan
   à demander), Versailles 1964-1968 et Villeurbanne 1964-1985 (« conformément au plan annexé »),
   Pau, Amiens, Brest et Annecy avant 1973 (régimes « sans texte », comme leur période 1815-1941 ;
@@ -2191,3 +2195,54 @@ cantons avec Bonifacio.
 
 `rejouer_apres_rebuild.sh` : 218 après 217, en dernier. `diag_passages.sql` :
 218 présent.
+
+## 21 décembre 2026 (nuit) — les derniers trous de circonscription des villes
+
+- **Toulouse et Courbevoie en 2012** (`217`, deux niveaux, fenêtre 2012-06-10 → 2013-01-01) : l'ordonnance
+  2009-935 (projet publié par la Banque des Territoires, déjà lu pour Marseille) donne les deux limites.
+  À Toulouse, le canal du Midi coupe le canton IX : la 9e a 71,7 ha à l'ouest, la 3e le reste (axe BD TOPO
+  du canal, 4 621 m). Les quinze lignes cantonales sont reprises au niveau circo. À Courbevoie, la limite
+  part de Puteaux par la voie de Versailles, puis suit la rue de Bezons, la place Victor-Hugo et la rue
+  de l'Abreuvoir jusqu'à Neuilly (1 682 m). La 3e a le nord, la 6e le sud avec La Défense. Pour
+  Boulogne, l'ordonnance dit « sans changement » pour les 9e et 10e : la limite de 1986 vaut jusqu'en 2013.
+- **Vincennes, Fontenay-sous-Bois et Villejuif de 1976 à 1985** (`villes.sql § 220`) : les six fractions
+  cantonales de 1976 sans circonscription prennent celle de 1967 de leur ville, entière dans une seule
+  circonscription de 1968 à 1976 (7e pour Vincennes et Fontenay, 1re pour Villejuif). C'est la règle
+  « circonscriptions de 1967 faites des cantons de 1967 jusqu'à la loi 86-825 », appliquée sans ligne.
+  **À valider par Adrien.**
+- **Le même `220`, élargi après l'export du 94** (Villejuif 1976 superposé à 2,19) :
+  - dix fractions créées en 1985 avaient leur circonscription de 1967 dès le 1976-03-07, avant leur canton.
+    `99` les comptait sans leur trouver de morceau et refusait la ville entière (refus mesuré en 1980 à
+    Villejuif, Vincennes et Saint-Maur ; Champigny, Villeneuve-Saint-Georges, Vitry, Alfortville et Créteil ont
+    le même défaut, sans mesure avant correction). Leur circonscription commence désormais au 1985-03-10. Villeneuve-Saint-Georges et
+    Alfortville, entières dans un canton jusqu'en 1985, reçoivent la circonscription de 1968-1976 sur
+    l'atome entier ;
+  - `40749#9430` (la part de Vincennes dans Fontenay-sous-Bois-Ouest, 1968-1985) n'avait pas de
+    géométrie : elle reçoit celle de sa sœur `#9431` ;
+  - la ligne `94076-1976-nord` (Villejuif) est prolongée de 300 m hors de la commune. La géométrie du
+    treillis (520,6 ha) dépasse l'ANR de 213 m à son bout ; sans ce prolongement, la découpe de `99` ne
+    fermait pas. La découpe de la cible ne change pas.
+- **Incident** : le paragraphe 220 a été ajouté à `villes.sql` pendant que `98` le lisait. Le `98` est
+  tombé (« relation coupe_OM does not exist »), puis a été rejoué. Le piège est noté dans le skill
+  `decoupe-ville`.
+- **`villes.sql § 221`** : le même motif dans toute la base. 85 circonscriptions de fractions commençaient
+  avant le premier canton de la fraction, dans 37 villes. Dans treize villes qui ont des lignes de canton,
+  la circonscription commence désormais au premier canton (23 lignes) : Carcassonne, Lisieux, Brest,
+  Cherbourg, Béthune, Boulogne-sur-Mer, Albi, Castres, Hyères, Toulon, Auxerre, Colombes et Argenteuil.
+  Essai avant / après dans une transaction annulée : dix passent ; Lisieux, Brest et Toulon passent à
+  « aire perdue ou en trop ». Rennes est exclue, car elle perdrait deux circonscriptions (35-01, 35-05). Les
+  autres cas sont décrits dans `a_inscrire_en_base.md`.
+- **`villes.sql § 222`** : huit villes entières dans un canton, dont la circonscription n'était portée que par
+  deux fractions encore sans canton (Thonon-les-Bains 1986-1998 ; Corbeil-Essonnes, Évry, Massy,
+  Savigny-sur-Orge, Garges-lès-Gonesse, Cergy 1976-1985 ; Sarcelles 1968-1976). L'atome entier reçoit la
+  circonscription (Cergy l'avait déjà), et celle des fractions commence à leur premier canton.
+- **`villes.sql § 223`** : Toulon de 1973 à 1998. Les cantons I, II et VI à IX du décret 73-771 n'avaient
+  leur fraction en base qu'à partir de 1998, alors que les lignes et les neuf ancres de 1973 étaient déjà
+  posées. Les six fractions reçoivent leur canton du 1973-09-23 au 1998-03-15. Toulon sort en 9 morceaux en
+  1980 et en 1990. `223` joue avant `221`, d'où Toulon est retirée (douze villes, 19 lignes).
+- **Contrôle des recouvrements** (années servies de 1958 à 2012 : intersection
+  des unités deux à deux dans les fichiers exportés, seuil 20 ha), départements 11, 14, 29, 31, 50, 62, 74, 81, 83,
+  89, 91, 92, 94, 95. Rien en 11, 31, 50, 81, 89, 91, 92, 94 et 95. Restent superposés : Lisieux (cantons 1958-1959
+  et 1985-1991, circonscriptions 1958-1959 et 1985 : le 3e canton de 1985, `19690#1449`, n'est en base qu'en 1992),
+  Brest (cantons 1958-1967 et 1973-1991, circonscriptions 1986-1991), Caen (cantons 1973-1981), Calais (cantons
+  1968-2012, circonscriptions 1986-2011), Annecy (cantons 1958-1972), Toulon (cantons 1964-1972).

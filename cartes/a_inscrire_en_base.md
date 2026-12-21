@@ -1085,6 +1085,16 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   bord nord de la ville face au Revest est au 1er et au 3e canton (2,8 km de contact avec le
   1er). Le 4e canton ne touche que La Valette et La Garde. À vérifier.
 - **Tracé** : `83137-1` (A-B), `-2` (C-D), `-3` (E-F), de 1901 à 1964, ancres datées.
+- **1973-1998, fait le 21 décembre 2026** (`villes.sql § 223`) : Toulon-I, II et VI à IX (`#8327`, `#8328`,
+  `#8332` à `#8335`) n'avaient de canton qu'à partir du 1998-03-15 ; ils l'ont désormais depuis le 1973-09-23
+  (décret 73-771, lignes `83137-1973-*` et ancres déjà posées). Restent 1964-1973 : seuls `#8329`, `#8330`
+  (et `#8331` dès 1968) ont un canton. Il manque Toulon-1 et -2 de 1964 à 1973, et Toulon-5 de 1964 à 1968,
+  et aucune ligne de canton n'est tracée pour ce régime. Le décret du 28 janvier 1964 est dans
+  `jorf_txt/JORF_19640130_25_col.txt` (l. 2266-2310) : « en remplacement des 1er et 3e cantons », il crée
+  Toulon-I, III et V, chacun « délimité par un tracé rouge [violet, jaune] sur le plan annexé ». Le texte ne
+  décrit aucune limite. Il faut le plan annexé (Archives nationales ou AD du Var), ou Gaudillère si son atlas
+  le reproduit. II et IV ne changent pas : leurs limites de 1901 (`83137-1` à `-3`) restent valables là où
+  elles bordent II et IV.
 - **Avant 1901 (12 décembre 2026)** : aucune ligne Toulon-Est / Toulon-Ouest en base. Indice
   seulement : deux plans des terrains acquis par l'État pour l'agrandissement de Toulon (août et
   septembre 1854, 1/2 500, source et cote à préciser), annotés au crayon « Toulon (Est) 13e »
@@ -1587,7 +1597,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 58. Nantes : 1941-1973, et les fractions de 1968-1973 sous l'atome de Doulon
 
-- **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Nantes-I, VIII, IX, X (`12140#4420`, `#4448`, `#4449`, `#4450`) de 1973 à 1985, sur l'atome 12140 comme leurs sœurs et leurs ancres ; le choix 12140 / 24557 reste à trancher (voir surprises : double compte 1968-1973).
+- **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Nantes-I, VIII, IX, X (`12140#4420`, `#4448`, `#4449`, `#4450`) de 1973 à 1985, sur l'atome 12140 comme leurs sœurs et leurs ancres ; le choix 12140 / 24557 reste à trancher (voir surprises : double compte 1968-1973). **Tranché pour 24557 par Adrien le 20 décembre 2026** : `sql/villes.sql § 219` retire les rattachements de `12140#4421` à `#4426` sur [1968-01-01, 1973-09-23) ; après 1973, rien ne change (fractions et ancres sur 12140).
 
 - **Sources** : Gaudillère, Nantes 1801-1908 (extrait donné par Adrien le 3 octobre 2026) ;
   chronologie p. 802 (Nantes-7 créé le 3 avril 1908 par division de Nantes-6).
@@ -6962,6 +6972,18 @@ extrait par quartier `75PQnn_*.geojson`.
   - Courbevoie : la 6e a « une partie » de Courbevoie, sans limite dite.
 - **À faire** : deux niveaux comme Aix 2012 (`193`) : fractions de circonscription, lignes de niveau
   circo, retrait des circonscriptions des fractions cantonales sur la fenêtre.
+- **Fait le 21 décembre 2026** (`sql/trous_reports.sql § 217`, deux niveaux), texte de l'ordonnance 2009-935 lu
+  dans le projet publié par la Banque des Territoires
+  (`cartes/sorties/decoupes/13055_marseille/ordonnance_2009-935_projet_banque_territoires.txt`) :
+  - Toulouse, l. 730-752 : le canal du Midi coupe le canton IX, 71,7 ha à l'ouest en 9e, 1 182 ha à l'est en 3e.
+    Quinze lignes cantonales reprises sous `31555-c12-*`, plus `31555-c12-canal` ; cinq fractions
+    `37818#c12-3133/3134/3136/3141/3145` (4e, 3e, 1re, 2e, 9e).
+  - Courbevoie, l. 1681-1694 : la voie de Versailles depuis Puteaux, puis la rue de Bezons, la place
+    Victor-Hugo et la rue de l'Abreuvoir (`92026-c12-sud`, 1 682 m) ; fractions `10602#c12-9216` (3e) et
+    `#c12-9217` (6e).
+  - Boulogne-Billancourt : l'ordonnance dit « sans changement » pour les 9e et 10e des Hauts-de-Seine ;
+    la limite de 1986 (`92012-c86-sud`) vaut donc jusqu'en 2013, comme posé le 20 décembre. Les pages
+    Wikipédia qui la datent de 1988 restent à collationner sur la loi 86-1197.
 
 ---
 
@@ -7073,3 +7095,31 @@ originaux.
   la Garonne (à l'Ouest des îles) ; entre 2e et 5e : route de Launaguet ; entre 5e et 6e : chemins Teynier, des Capelles, voie
   ferrée ; entre 2e et 3e : rues P. Brossolette, Noulet, avenue J. Rieux, rue Lartat, chemin de Firmis. Ne règle pas le trou de
   2012 (Toulouse-9, ordonnance 2009-935).
+
+---
+
+## Circonscriptions de fractions qui commencent avant leur canton (21 décembre 2026)
+
+- **Constat** : une fraction peut avoir une circonscription avant son premier canton, le plus souvent au
+  1986-11-24 pour une fraction cantonale de 1992 ou 1998. Il y avait 85 lignes dans 37 villes. Dans une ville
+  qui a des lignes de canton, `99` compte cette fraction sans lui trouver de morceau et refuse toute la
+  découpe : les cantons sortent superposés.
+- **Fait** : le Val-de-Marne 1976-1985 (`villes.sql § 220`, dix lignes) et douze villes coupées
+  (`villes.sql § 221`, 19 lignes) : la circonscription commence au premier canton de la fraction. Toulon est
+  réglée par `§ 223` (ses cantons de 1973 manquaient). Lisieux et Brest restent refusées en 1990 (« aire perdue
+  ou en trop ») et superposées à l'export : il leur manque aussi des cantons en base (Lisieux-3, `19690#1449`,
+  de 1985 à 1992, si le décret de 1985 n'a pas été annulé ; Brest-IV, VI, VII et VIII de 1973 à 1992).
+- **Laissé, à trancher** (requête dans l'en-tête de `§ 221`, sans le filtre des villes) :
+  - **Rennes 1986-1992** : les circonscriptions 35-01 et 35-05 de la ville ne tiennent que par ces
+    fractions de 1992 (`28930#3544` à `#3551`). La base n'a que quatre morceaux cantonaux en 1990. Les
+    lignes et les ancres de 1973 et 1982 sont posées : il manque les cantons V à X de 1973 à 1992, dont les
+    codes sont à valider (entrée n° 64) ;
+  - **villes partagées entre deux circonscriptions par des fractions sans canton**, découpe à deux niveaux
+    manquante : Perpignan 1986-1998 (66-01 / 66-03, sept fractions), Le Havre 1986-1992 (76-06, -07, -08,
+    neuf fractions), Chamrousse 1986-1989 (`N38567`, 38-02 / 38-05) ;
+  - **sans effet sur la carte** (une seule circonscription, aucune ligne de canton dans la fenêtre) :
+    Vandœuvre-lès-Nancy, Metz, Villeneuve-d'Ascq, Douai, Lille, Seclin, Bruay-la-Buissière, Calais (1958-1968),
+    Hénin-Beaumont, Adelans-et-le-Val-de-Bithaine, Rouen, Montauban ;
+  - **fait par `villes.sql § 222` le 21 décembre** — l'atome entier perdait sa circonscription (posée sur lui, comme Villeneuve-Saint-Georges et
+    Alfortville par `220`) : Thonon-les-Bains (1986-1998), Corbeil-Essonnes, Évry, Massy, Savigny-sur-Orge,
+    Garges-lès-Gonesse (1976-1985), Sarcelles (1968-1976) ; Cergy (1976-1985) sans perte.

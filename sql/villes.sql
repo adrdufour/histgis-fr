@@ -57,11 +57,20 @@
 --          (ancien 183_circo_fractions_179_182.sql)
 --   § 188  les cinq communes rurales que
 --          (ancien 188_la_rochelle_1973_communes.sql)
+--   § 219  Nantes 1968-1973 : le double compte 12140 / 24557
+--          tranché pour 24557 (Adrien, 20 décembre 2026)
+--   § 220  Vincennes, Fontenay-sous-Bois, Villejuif 1976-1985 :
+--          la circonscription de 1967 de la ville entière
+--   § 221  Quatorze villes coupées : la circonscription d'une fraction
+--          commence avec son canton
+--   § 222  Huit villes entières dans un canton : la circonscription
+--          passe des fractions à l'atome entier
+--   § 223  Toulon 1973-1998 : les cantons I, II et VI à IX du décret 73-771
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'villes.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (98, 108, 109, 112, 114, 115, 116, 117, 124, 139, 140, 144, 152, 164, 167, 171, 175, 179, 180, 181, 182, 183, 188).'
+\warn 'villes.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (98, 108, 109, 112, 114, 115, 116, 117, 124, 139, 140, 144, 152, 164, 167, 171, 175, 179, 180, 181, 182, 183, 188, 219, 220, 221, 222, 223).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '98' AS _e98,
@@ -87,7 +96,12 @@ SELECT :'etape' = '98' AS _e98,
        :'etape' = '182' AS _e182,
        :'etape' = '183' AS _e183,
        :'etape' = '188' AS _e188,
-       :'etape' IN ('98', '108', '109', '112', '114', '115', '116', '117', '124', '139', '140', '144', '152', '164', '167', '171', '175', '179', '180', '181', '182', '183', '188') AS _etape_connue \gset
+       :'etape' = '219' AS _e219,
+       :'etape' = '220' AS _e220,
+       :'etape' = '221' AS _e221,
+       :'etape' = '222' AS _e222,
+       :'etape' = '223' AS _e223,
+       :'etape' IN ('98', '108', '109', '112', '114', '115', '116', '117', '124', '139', '140', '144', '152', '164', '167', '171', '175', '179', '180', '181', '182', '183', '188', '219', '220', '221', '222', '223') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans villes.sql :' :etape
@@ -7363,4 +7377,666 @@ SELECT m.unit_id,
 
 \endif
 -- fin du § 188
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 219 — Nantes 1968-1973 : le double compte tranché pour 24557
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e219
+-- ============================================================================
+-- histgis — villes.sql § 219 : Nantes de 1968 à 1973, une seule famille de
+--           fractions
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=219 -f sql/villes.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=219 -f sql/villes.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=219 -f sql/villes.sql
+--
+-- LE DÉFAUT. Sur [1968-01-01, 1973-09-23), deux familles d'atomes portent
+-- les mêmes cantons de Nantes : `24557#4420` à `#4426` (Nantes-1 à 7, depuis
+-- 1941, avec leurs circonscriptions de 1958 et les ancres des lignes de 1801
+-- et 1908), et `12140#4421` à `#4426` (Nantes-2 à 7, fractions COG posées
+-- sur l'atome de Doulon, sans ancre avant 1973). L'export de la
+-- Loire-Atlantique montrait Nantes superposée en 1968-1972 (somme des aires
+-- 3,9 fois l'union au niveau canton, 1,36 au niveau circo).
+-- `cartes/a_inscrire_en_base.md`, Nantes : « le choix 12140 / 24557 reste à
+-- trancher (double compte 1968-1973) ».
+--
+-- LA DÉCISION. Adrien, 20 décembre 2026 : « garde 24557 pour Nantes ». On
+-- retire les rattachements (canton et circo) de `12140#4421` à `#4426` sur la
+-- fenêtre ; ceux d'après 1973 (régime de 1973, ancres sur 12140) restent.
+--
+-- Garde : on refuse si l'on ne trouve pas exactement les 24 lignes mesurées
+-- le 20 décembre 2026 (6 fractions × 2 niveaux × 2 périodes, toutes dans la
+-- fenêtre), ou si une ancre de ces fractions vaut avant 1973.
+-- Recette bloquante : au 1er janvier 1970, Nantes n'a plus que les sept
+-- fractions 24557, chacune avec un canton et une circonscription.
+--
+-- Réversible : `p219_trace`. Rejouable. En fin de chaîne (après `218`).
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p219_trace (
+    quoi text NOT NULL,              -- 'retire'
+    cle  text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT cle::bigint, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p219_trace WHERE quoi = 'retire'
+   AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.membership_id = p219_trace.cle::bigint);
+TRUNCATE p219_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p219_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t219_retire;
+CREATE TEMP TABLE t219_retire AS
+SELECT m.membership_id, m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.atom_id IN ('12140#4421', '12140#4422', '12140#4423', '12140#4424', '12140#4425', '12140#4426')
+   AND m.periode && daterange('1968-01-01', '1973-09-23');
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t219_retire) <> 24
+       OR EXISTS (SELECT 1 FROM t219_retire WHERE valid_from < DATE '1968-01-01' OR valid_to > DATE '1973-09-23') THEN
+        RAISE EXCEPTION 'ATTENDU : 24 lignes de 12140#4421 à #4426 dans [1968-01-01, 1973-09-23) (mesure du 20 décembre 2026), trouvé %',
+            (SELECT count(*) FROM t219_retire);
+    END IF;
+    IF EXISTS (SELECT 1 FROM coupe_ville_ancre WHERE atom_id ~ '^12140#442[1-6]$'
+                  AND (valid_from IS NULL OR valid_from < DATE '1973-09-23')) THEN
+        RAISE EXCEPTION 'une ancre de 12140#4421 à #4426 vaut avant 1973 : la décision 24557 est à revoir';
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera retiré (attendu : 24 lignes)'
+SELECT niveau, unit_id, count(*), min(valid_from), max(valid_to) FROM t219_retire GROUP BY 1, 2 ORDER BY 1, 2;
+
+\if :{?appliquer}
+INSERT INTO p219_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'retire', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM t219_retire;
+DELETE FROM membership WHERE membership_id IN (SELECT membership_id FROM t219_retire);
+\echo '=== Trace'
+SELECT quoi, niveau, count(*) FROM p219_trace GROUP BY 1, 2 ORDER BY 1, 2;
+
+DO $$
+DECLARE n_frac int; n_ko int;
+BEGIN
+    SELECT count(DISTINCT m.atom_id) INTO n_frac
+      FROM membership m JOIN atom a USING (atom_id)
+     WHERE a.insee_geofla = '44109' AND a.atom_id LIKE '%#%' AND m.niveau = 'canton'
+       AND m.periode @> DATE '1970-01-01';
+    SELECT count(*) INTO n_ko FROM (VALUES ('24557#4420'), ('24557#4421'), ('24557#4422'), ('24557#4423'),
+                                           ('24557#4424'), ('24557#4425'), ('24557#4426')) v(atom_id)
+     WHERE (SELECT count(DISTINCT niveau) FROM membership m
+             WHERE m.atom_id = v.atom_id AND m.periode @> DATE '1970-01-01') <> 2;
+    IF n_frac <> 7 OR n_ko <> 0 THEN
+        RAISE EXCEPTION 'RECETTE : au 1970-01-01, % fractions de Nantes avec canton (attendu 7), % fractions 24557 sans canton ou sans circo', n_frac, n_ko;
+    END IF;
+    RAISE NOTICE 'recette : Nantes au 1970-01-01, 7 fractions 24557, chacune canton et circo';
+END $$;
+\endif
+
+\endif
+-- fin du § 219
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 220 — Val-de-Marne 1976-1985 : la circonscription de 1967 des villes
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e220
+-- ============================================================================
+-- histgis — villes.sql § 220 : Vincennes, Fontenay-sous-Bois et Villejuif de
+--           1976 à 1985, fractions cantonales sans circonscription
+--
+--   psql -d histgis -v etape=220 -f sql/villes.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=220 -f sql/villes.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=220 -f sql/villes.sql
+--
+-- LE DÉFAUT. Le décret de 1976 (7 mars) redécoupe les cantons du Val-de-Marne ;
+-- les fractions nouvelles de ces trois villes n'ont pas de circonscription de
+-- 1967 sur [1976-03-07, 1985-03-10) (`sql/diag/circo_villes_coupees.sql`) :
+-- Vincennes-Fontenay-Sud (sur Vincennes 40749 et Fontenay 14286), la part de
+-- Vincennes dans Fontenay-sous-Bois-Ouest (40749#9430), et les parts de
+-- Villejuif dans L'Haÿ-les-Roses, Ivry-sur-Seine-Ouest et Le Kremlin-Bicêtre
+-- (40231#9412, #9414, #9416).
+--
+-- LA RÈGLE. Les circonscriptions de 1967 (loi 66-1022) sont faites des
+-- cantons du décret du 20 juillet 1967 et ne changent pas avec les cantons de
+-- 1976, jusqu'à la loi 86-825. Or de 1968 à 1976 chacune de ces villes est
+-- ENTIÈRE dans une seule circonscription (base, atome et fractions de la ville
+-- confondus : Vincennes et Fontenay en 7e,
+-- Villejuif en 1re), et ses autres fractions de 1976 la gardent. Chaque
+-- fraction prend donc la circonscription de sa ville : aucune ligne à tracer.
+-- Garde : on refuse si la ville n'a pas exactement cette circonscription au
+-- 1er janvier 1975, si la fraction a déjà une circonscription sur la période,
+-- ou si elle n'y a pas de canton. RÈGLE appliquée le 21 décembre 2026 (trou
+-- signalé dans RESTE_A_FAIRE), à valider par Adrien.
+--
+-- ET LES CIRCONSCRIPTIONS AVANT LE CANTON (même jour, vu à l'export : Villejuif
+-- 1976 superposé, 2,19). Dix fractions créées par le décret de 1985 (10 mars)
+-- ont une circonscription de 1967 dès le 1976-03-07 (Champigny 11051#9443,
+-- Saint-Maur 33527#9445, Villejuif 40231#9448, Villeneuve-Saint-Georges
+-- 40371#9429 et #9447, Vincennes 40749#9439, Vitry 40890#9449, Alfortville
+-- 408#9401 et #9440, Créteil 7959#9441). Elles n'existent pas avant 1985 :
+-- `99` les compte parmi les fractions de la ville sans leur trouver de morceau
+-- et refuse toute la découpe (« fractions et morceaux ne se répondent pas »),
+-- d'où Villejuif superposée à l'export en 1976-1984. Leur circonscription
+-- commence désormais avec leur canton. Villeneuve-Saint-Georges et Alfortville,
+-- entières dans un canton de 1976 à 1985, n'avaient de circonscription que par
+-- ces fractions : l'atome entier reçoit celle de 1968-1976 sur cette période.
+--
+-- ET LA PART DE VINCENNES DANS FONTENAY-SOUS-BOIS-OUEST (40749#9430, 1968-1985)
+-- n'a pas de géométrie (`atom_geom`), quand ses sœurs ont la commune du COG
+-- (`fraction_cog`) : le treillis l'ignore, `99` refuse Vincennes. Elle reçoit
+-- la géométrie de sa sœur 40749#9431, comme `175` l'a fait pour les fractions
+-- de 1976.
+--
+-- Réversible : `p220_trace` (les lignes raccourcies y sont gardées entières).
+-- Rejouable. Après `216` et `217`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p220_trace (
+    quoi text NOT NULL,              -- 'membership' (posé)
+    cle  text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+DELETE FROM atom_geom g USING p220_trace t
+ WHERE t.quoi = 'atom_geom' AND t.cle = g.atom_id;
+DELETE FROM membership m USING p220_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT cle::bigint, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p220_trace t WHERE quoi = 'retire'
+   AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.membership_id = t.cle::bigint);
+TRUNCATE p220_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p220_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t220_pose;
+CREATE TEMP TABLE t220_pose (atom_id text, ville text, unit_id text, valid_from date, valid_to date);
+INSERT INTO t220_pose VALUES
+('14286#C94-Vincennes-Fontenay-Sud', '14286', '94-07@1967', '1976-03-07', '1985-03-10'),
+('40749#C94-Vincennes-Fontenay-Sud', '40749', '94-07@1967', '1976-03-07', '1985-03-10'),
+('40749#9430',                       '40749', '94-07@1967', '1976-03-07', '1985-03-10'),
+('40231#9412',                       '40231', '94-01@1967', '1976-03-07', '1985-03-10'),
+('40231#9414',                       '40231', '94-01@1967', '1976-03-07', '1985-03-10'),
+('40231#9416',                       '40231', '94-01@1967', '1976-03-07', '1985-03-10'),
+('40371',                            '40371', '94-08@1967', '1976-03-07', '1985-03-10'),
+('408',                              '408',   '94-04@1967', '1976-03-07', '1985-03-10');
+
+DROP TABLE IF EXISTS t220_avance;
+CREATE TEMP TABLE t220_avance AS
+SELECT m.membership_id, m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to,
+       (SELECT min(c.valid_from) FROM membership c WHERE c.atom_id = m.atom_id AND c.niveau = 'canton') AS debut_canton
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.atom_id LIKE '%#%' AND m.unit_id LIKE '94-%@1967'
+   AND m.valid_from = DATE '1976-03-07'
+   AND m.valid_from < (SELECT coalesce(min(c.valid_from), DATE '9999-01-01') FROM membership c
+                        WHERE c.atom_id = m.atom_id AND c.niveau = 'canton');
+\echo '=== Circonscriptions qui précèdent le canton de leur fraction (attendu : 10, toutes au 1985-03-10)'
+SELECT atom_id, unit_id, valid_from, valid_to, debut_canton FROM t220_avance ORDER BY 1;
+
+\echo '=== Circonscriptions à poser (attendu : 8, aucune « refus »)'
+SELECT p.atom_id, p.unit_id, p.valid_from, p.valid_to,
+       CASE WHEN (SELECT string_agg(DISTINCT m.unit_id, ',') FROM membership m JOIN atom a ON a.atom_id = m.atom_id WHERE a.cassini = p.ville AND m.niveau = 'circo' AND m.periode @> DATE '1975-01-01') IS DISTINCT FROM p.unit_id
+                 THEN 'refus : la ville n''est pas entière dans cette circonscription en 1975'
+            WHEN EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'circo'
+                          AND m.periode && daterange(p.valid_from, p.valid_to))
+                 THEN 'refus : circonscription déjà posée'
+            WHEN NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'canton'
+                          AND m.periode @> daterange(p.valid_from, p.valid_to))
+                 THEN 'refus : pas de canton sur toute la période'
+            ELSE 'ok' END AS etat
+  FROM t220_pose p ORDER BY 1;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM t220_pose p
+                WHERE (SELECT string_agg(DISTINCT m.unit_id, ',') FROM membership m
+                        JOIN atom a ON a.atom_id = m.atom_id WHERE a.cassini = p.ville AND m.niveau = 'circo' AND m.periode @> DATE '1975-01-01') IS DISTINCT FROM p.unit_id
+                   OR EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'circo'
+                               AND m.periode && daterange(p.valid_from, p.valid_to))
+                   OR NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'canton'
+                               AND m.periode @> daterange(p.valid_from, p.valid_to))) THEN
+        RAISE EXCEPTION '220 : un refus (voir la table ci-dessus)';
+    END IF;
+    IF (SELECT count(*) FROM t220_avance) <> 10
+       OR EXISTS (SELECT 1 FROM t220_avance WHERE debut_canton <> DATE '1985-03-10' OR valid_to <= DATE '1985-03-10') THEN
+        RAISE EXCEPTION '220 : % circonscriptions avant canton, 10 attendues au 1985-03-10', (SELECT count(*) FROM t220_avance);
+    END IF;
+END $$;
+INSERT INTO atom_geom (atom_id, geom, source, partagee)
+SELECT '40749#9430', geom, source, partagee FROM atom_geom
+ WHERE atom_id = '40749#9431'
+   AND NOT EXISTS (SELECT 1 FROM atom_geom WHERE atom_id = '40749#9430');
+INSERT INTO p220_trace (quoi, cle, atom_id)
+SELECT 'atom_geom', '40749#9430', '40749#9430'
+ WHERE EXISTS (SELECT 1 FROM atom_geom WHERE atom_id = '40749#9430');
+INSERT INTO p220_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'retire', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM t220_avance;
+DELETE FROM membership m USING t220_avance t WHERE m.membership_id = t.membership_id;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, debut_canton, valid_to FROM t220_avance
+    RETURNING membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+INSERT INTO p220_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'membership', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM ins;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', valid_from, valid_to FROM t220_pose
+    RETURNING membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+INSERT INTO p220_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'membership', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM ins;
+\echo '=== Trace'
+SELECT quoi, unit_id, count(*) FROM p220_trace GROUP BY 1, 2 ORDER BY 1, 2;
+\endif
+
+\endif
+-- fin du § 220
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 221 — Douze villes coupées : la circonscription d'une fraction
+--         commence avec son canton
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e221
+-- ============================================================================
+-- histgis — villes.sql § 221 (21 décembre 2026)
+--
+--   psql -d histgis -v etape=221 -f sql/villes.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=221 -f sql/villes.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=221 -f sql/villes.sql
+--
+-- LE DÉFAUT. Le motif trouvé au Val-de-Marne par `220`, cherché dans toute la
+-- base : 85 circonscriptions de fractions commencent avant le premier canton
+-- de la fraction (le plus souvent au 1986-11-24 pour une fraction cantonale
+-- de 1992 ou 1998). Une fraction sans canton n'a pas de territoire à la date.
+-- Dans une ville qui a des lignes de canton, `99` la compte parmi les fractions
+-- sans lui trouver de morceau et refuse toute la découpe : les cantons de la
+-- ville sortent superposés.
+--
+-- LE REMÈDE. Pour les douze villes où c'est le cas (lignes de canton dans
+-- la fenêtre) et où la ville garde toutes ses circonscriptions, la circonscription de la fraction commence à son premier canton ;
+-- celle qui finit avant est retirée. Essai du 21 décembre (partition `99`
+-- dans une transaction annulée, avant / après) : Carcassonne, Cherbourg,
+-- Béthune, Boulogne-sur-Mer, Albi, Castres, Hyères, Auxerre (1990), Colombes,
+-- Argenteuil (1980) passent ; Lisieux et Brest passent de
+-- « fractions et morceaux ne se répondent pas » à « aire perdue ou en trop »
+-- (autre défaut, laissé). Garde : la ville garde une circonscription sur
+-- chacun de ses atomes qui ont un canton dans la fenêtre, et toutes les
+-- circonscriptions qu'elle avait. RENNES en est exclue : en 1986-1992 ses
+-- circonscriptions 35-01 et 35-05 ne tiennent que par des fractions de 1992
+-- sans canton (la base n'a que quatre morceaux cantonaux en 1990) ; les
+-- retirer effacerait deux circonscriptions de la ville. TOULON en est sortie
+-- le même jour : ses fractions VI à IX n'étaient pas sans canton à tort, c'est
+-- leur canton de 1973 qui manquait (`223`, joué avant).
+--
+-- LAISSÉS : Rennes (ci-dessus), les 22 autres villes du motif, sans ligne de canton dans la fenêtre
+-- (Perpignan 1986-1998 a des fractions en 66-01 et en 66-03 sans canton : une
+-- découpe à deux niveaux qui manque, pas une date fausse), et Sarcelles
+-- 1968-1976, dont l'atome entier perdrait sa circonscription. Liste par la
+-- requête du paragraphe ci-dessous sans le filtre des villes.
+--
+-- Réversible : `p221_trace`. Rejouable. Après `220`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p221_trace (
+    quoi text NOT NULL,              -- 'retire' (ligne d'origine), 'membership' (posé)
+    cle  text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+DELETE FROM membership m USING p221_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT cle::bigint, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p221_trace t WHERE quoi = 'retire'
+   AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.membership_id = t.cle::bigint);
+TRUNCATE p221_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p221_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t221_av;
+CREATE TEMP TABLE t221_av AS
+SELECT m.membership_id, m.atom_id, a.cassini, a.insee_geofla::text AS insee, m.unit_id, m.niveau,
+       m.valid_from, m.valid_to,
+       (SELECT min(c.valid_from) FROM membership c WHERE c.atom_id = m.atom_id AND c.niveau = 'canton') AS c0
+  FROM membership m JOIN atom a ON a.atom_id = m.atom_id
+ WHERE m.niveau = 'circo' AND m.atom_id LIKE '%#%'
+   AND a.insee_geofla::text IN ('11069', '14366', '29019', '50129', '62119', '62160',
+                                '81004', '81065', '83069', '89024', '92025', '95018');
+DELETE FROM t221_av WHERE c0 IS NULL OR c0 <= valid_from;
+
+\echo '=== Circonscriptions avant canton, par ville (attendu : 12 villes, 19 lignes)'
+SELECT insee, count(*), min(valid_from), max(least(c0, valid_to)) AS jusqu_a,
+       string_agg(atom_id || ' ' || unit_id, ', ' ORDER BY atom_id) FROM t221_av GROUP BY 1 ORDER BY 1;
+
+\echo '=== Garde : atomes de ces villes avec un canton et plus aucune circonscription (attendu : aucun)'
+DROP TABLE IF EXISTS t221_trou;
+CREATE TEMP TABLE t221_trou AS
+SELECT DISTINCT v.insee, x.atom_id
+  FROM (SELECT insee, cassini, min(valid_from) d, max(least(c0, valid_to)) f FROM t221_av GROUP BY 1, 2) v
+  JOIN atom x ON x.cassini = v.cassini
+  JOIN membership k ON k.atom_id = x.atom_id AND k.niveau = 'canton' AND k.periode && daterange(v.d, v.f)
+ WHERE NOT EXISTS (SELECT 1 FROM membership q
+                    WHERE q.atom_id = x.atom_id AND q.niveau = 'circo'
+                      AND q.periode && (k.periode * daterange(v.d, v.f))
+                      AND q.membership_id NOT IN (SELECT membership_id FROM t221_av));
+SELECT * FROM t221_trou ORDER BY 1, 2;
+
+\echo '=== Garde : circonscriptions qu''une ville perdrait (attendu : aucune)'
+DROP TABLE IF EXISTS t221_perd;
+CREATE TEMP TABLE t221_perd AS
+SELECT DISTINCT t.insee, t.unit_id
+  FROM t221_av t
+ WHERE NOT EXISTS (SELECT 1 FROM membership q JOIN atom x ON x.atom_id = q.atom_id
+                    WHERE x.cassini = t.cassini AND q.niveau = 'circo' AND q.unit_id = t.unit_id
+                      AND q.periode && daterange(t.valid_from, t.c0)
+                      AND q.membership_id NOT IN (SELECT membership_id FROM t221_av));
+SELECT * FROM t221_perd ORDER BY 1, 2;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(DISTINCT insee) FROM t221_av) <> 12 OR EXISTS (SELECT 1 FROM t221_trou)
+       OR EXISTS (SELECT 1 FROM t221_perd) THEN
+        RAISE EXCEPTION '221 : % villes (12 attendues), % atomes laissés sans circonscription, ou une circonscription perdue',
+            (SELECT count(DISTINCT insee) FROM t221_av), (SELECT count(*) FROM t221_trou);
+    END IF;
+END $$;
+INSERT INTO p221_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'retire', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM t221_av;
+DELETE FROM membership m USING t221_av t WHERE m.membership_id = t.membership_id;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, c0, valid_to FROM t221_av WHERE valid_to > c0
+    RETURNING membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+INSERT INTO p221_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'membership', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p221_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 221
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 222 — Huit villes entières dans un canton : la circonscription passe des
+--         fractions à l'atome entier
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e222
+-- ============================================================================
+-- histgis — villes.sql § 222 (21 décembre 2026)
+--
+--   psql -d histgis -v etape=222 -f sql/villes.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=222 -f sql/villes.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=222 -f sql/villes.sql
+--
+-- La suite de `221`, pour les villes qu'il laissait parce que l'atome entier y
+-- aurait perdu sa circonscription. Dans chacune, l'atome entier a un canton sur
+-- la fenêtre et AUCUNE circonscription ; deux fractions qui n'ont pas encore de
+-- canton la portent à sa place (une seule circonscription pour les deux) :
+-- Thonon-les-Bains 1986-1998 (74-05), Corbeil-Essonnes, Évry, Massy,
+-- Savigny-sur-Orge, Garges-lès-Gonesse, Cergy 1976-1985, Sarcelles 1968-1976.
+-- Comme Villeneuve-Saint-Georges et Alfortville par `220` : l'atome entier
+-- reçoit la circonscription sur la fenêtre (Cergy l'a déjà), et celle des
+-- fractions commence à leur premier canton. Garde : une seule circonscription
+-- par ville, l'atome entier a un canton sur toute la fenêtre.
+--
+-- Réversible : `p222_trace`. Rejouable. Après `221`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p222_trace (
+    quoi text NOT NULL,              -- 'retire' (ligne d'origine), 'membership' (posé)
+    cle  text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+DELETE FROM membership m USING p222_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT cle::bigint, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p222_trace t WHERE quoi = 'retire'
+   AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.membership_id = t.cle::bigint);
+TRUNCATE p222_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p222_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t222_av;
+CREATE TEMP TABLE t222_av AS
+SELECT m.membership_id, m.atom_id, a.cassini, a.insee_geofla::text AS insee, m.unit_id, m.niveau,
+       m.valid_from, m.valid_to,
+       (SELECT min(c.valid_from) FROM membership c WHERE c.atom_id = m.atom_id AND c.niveau = 'canton') AS c0
+  FROM membership m JOIN atom a ON a.atom_id = m.atom_id
+ WHERE m.niveau = 'circo' AND m.atom_id LIKE '%#%'
+   AND a.insee_geofla::text IN ('74281', '91174', '91228', '91377', '91589', '95127', '95268', '95585');
+DELETE FROM t222_av WHERE c0 IS NULL OR c0 <= valid_from;
+
+DROP TABLE IF EXISTS t222_entier;
+CREATE TEMP TABLE t222_entier AS
+SELECT cassini, insee, min(unit_id) AS unit_id, count(DISTINCT unit_id) AS n_circo,
+       min(valid_from) AS du, max(c0) AS au,
+       EXISTS (SELECT 1 FROM membership k WHERE k.atom_id = t.cassini AND k.niveau = 'canton'
+                  AND k.periode @> daterange(min(t.valid_from), max(t.c0))) AS canton_entier,
+       EXISTS (SELECT 1 FROM membership k WHERE k.atom_id = t.cassini AND k.niveau = 'circo'
+                  AND k.periode && daterange(min(t.valid_from), max(t.c0))) AS circo_deja
+  FROM t222_av t GROUP BY cassini, insee;
+
+\echo '=== Fractions (attendu : 16) et atomes entiers (attendu : 8 villes, une circonscription, canton_entier)'
+SELECT insee, atom_id, unit_id, valid_from, valid_to, c0 FROM t222_av ORDER BY 1, 2;
+SELECT * FROM t222_entier ORDER BY insee;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t222_av) <> 16 OR (SELECT count(*) FROM t222_entier) <> 8
+       OR EXISTS (SELECT 1 FROM t222_entier WHERE n_circo <> 1 OR NOT canton_entier) THEN
+        RAISE EXCEPTION '222 : état inattendu (voir les tables ci-dessus)';
+    END IF;
+END $$;
+INSERT INTO p222_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'retire', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM t222_av;
+DELETE FROM membership m USING t222_av t WHERE m.membership_id = t.membership_id;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, c0, valid_to FROM t222_av WHERE valid_to > c0
+    UNION ALL
+    SELECT cassini, unit_id, 'circo', du, au FROM t222_entier WHERE NOT circo_deja
+    RETURNING membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+INSERT INTO p222_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'membership', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p222_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 222
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 223 — Toulon 1973-1998 : les cantons I, II et VI à IX du décret 73-771
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e223
+-- ============================================================================
+-- histgis — villes.sql § 223 (21 décembre 2026)
+--
+--   psql -d histgis -v etape=223 -f sql/villes.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=223 -f sql/villes.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=223 -f sql/villes.sql
+--
+-- SOURCE. Décret n° 73-771 du 2 août 1973 (JO du 4 août 1973,
+-- jorf_txt/JORF_19730804_180_col.txt l. 3395-3480) : neuf cantons Toulon-I à
+-- IX, tous « portion de territoire de la ville de Toulon ». Les lignes
+-- `83137-1973-A` à `-R` (coupes_ville.csv) et les ancres datées 1973-09-23 →
+-- 2013-01-01 sont posées depuis décembre : I = 37812#8327, II #8328, III #8329,
+-- IV #8330, V #8331, VI #8332, VII #8333, VIII #8334, IX #8335 (note de la
+-- ligne A ; aucun changement des cantons de Toulon de 1973 à 2014).
+--
+-- LE DÉFAUT (a_inscrire n° 46, note de la ligne A). La base n'a III, IV et V
+-- qu'en 1973-1998 ; I, II et VI à IX n'ont de canton qu'au 1998-03-15 (COG).
+-- `99` refusait donc Toulon de 1973 à 1998 (cinq fractions, trois morceaux) et
+-- la ville sortait superposée ; de 1986 à 1998, ses circonscriptions aussi
+-- (2,000).
+--
+-- LE REMÈDE. Les six fractions reçoivent leur canton du 1973-09-23 (premières
+-- cantonales sous le décret) au 1998-03-15. Les unités sont celles de la base
+-- (8327 « Toulon-Est », 8328 « Toulon-Ouest » : noms de 1941, à revoir avec
+-- l'entrée n° 46). Leurs circonscriptions de 1986 sont déjà en base ; de 1973
+-- à 1986, Toulon est découpée à deux niveaux (`217`) et les fractions
+-- cantonales n'ont pas de circonscription. Garde : aucune de ces six fractions
+-- n'a de canton sur la période. Joué AVANT `221`.
+--
+-- Réversible : `p223_trace`. Rejouable.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p223_trace (
+    quoi text NOT NULL,
+    cle  text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+DELETE FROM membership m USING p223_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+TRUNCATE p223_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p223_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t223_pose;
+CREATE TEMP TABLE t223_pose (atom_id text, unit_id text, valid_from date, valid_to date);
+INSERT INTO t223_pose VALUES
+  ('37812#8327', '8327', '1973-09-23', '1998-03-15'),   -- Toulon-I
+  ('37812#8328', '8328', '1973-09-23', '1998-03-15'),   -- Toulon-II
+  ('37812#8332', '8332', '1973-09-23', '1998-03-15'),   -- Toulon-VI
+  ('37812#8333', '8333', '1973-09-23', '1998-03-15'),   -- Toulon-VII
+  ('37812#8334', '8334', '1973-09-23', '1998-03-15'),   -- Toulon-VIII
+  ('37812#8335', '8335', '1973-09-23', '1998-03-15');   -- Toulon-IX
+
+\echo '=== Cantons à poser (attendu : 6 « ok »)'
+SELECT p.*, CASE WHEN EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id AND m.niveau = 'canton'
+                                AND m.periode && daterange(p.valid_from, p.valid_to)) THEN 'refus : canton déjà posé'
+                 WHEN NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = p.unit_id AND u.niveau = 'canton') THEN 'refus : unité absente'
+                 WHEN NOT EXISTS (SELECT 1 FROM coupe_ville_ancre a WHERE a.atom_id = p.atom_id
+                                    AND coalesce(a.valid_from, DATE '0001-01-01') <= p.valid_from
+                                    AND coalesce(a.valid_to, DATE '9999-01-01') >= p.valid_to) THEN 'refus : pas d''ancre'
+                 ELSE 'ok' END AS etat
+  FROM t223_pose p ORDER BY 1;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM t223_pose p WHERE EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = p.atom_id
+                  AND m.niveau = 'canton' AND m.periode && daterange(p.valid_from, p.valid_to))) THEN
+        RAISE EXCEPTION '223 : une fraction a déjà un canton sur 1973-1998';
+    END IF;
+END $$;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'canton', valid_from, valid_to FROM t223_pose
+    RETURNING membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+INSERT INTO p223_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'membership', membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM ins;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p223_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 223
 \endif

@@ -1772,6 +1772,46 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=218 -f "$ICI/cantons.sql" > "$RACINE/build/p218.log" 2>&1 \
     || { echo "  218 refusé — voir build/p218.log" >&2; exit 1; }
 
+# Ajouté le 20 décembre 2026. `219` : Nantes de 1968 à 1973, double compte
+# 12140 / 24557 tranché pour 24557 (Adrien) ; retire les rattachements de
+# 12140#4421 à #4426 sur la fenêtre. En fin de chaîne, après tout ce qui pose
+# des fractions COG.
+etape "219 — Nantes 1968-1973 : fractions 24557 seules"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=219 -f "$ICI/villes.sql" > "$RACINE/build/p219.log" 2>&1 \
+    || { echo "  219 refusé — voir build/p219.log" >&2; exit 1; }
+
+# Ajouté le 21 décembre 2026. `220` : Vincennes, Fontenay-sous-Bois et
+# Villejuif 1976-1985, la circonscription de 1967 de la ville entière posée
+# sur ses fractions cantonales de 1976 qui n'en avaient pas.
+etape "220 — Val-de-Marne 1976-1985 : circonscriptions de 1967 des fractions"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=220 -f "$ICI/villes.sql" > "$RACINE/build/p220.log" 2>&1 \
+    || { echo "  220 refusé — voir build/p220.log" >&2; exit 1; }
+
+# Ajouté le 21 décembre 2026. `223` : Toulon 1973-1998, les cantons I, II et
+# VI à IX du décret 73-771 (joué AVANT `221`, qui sinon prendrait ces fractions
+# pour des fractions sans canton).
+etape "223 — Toulon 1973-1998 : cantons I, II, VI à IX"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=223 -f "$ICI/villes.sql" > "$RACINE/build/p223.log" 2>&1 \
+    || { echo "  223 refusé — voir build/p223.log" >&2; exit 1; }
+
+# Ajouté le 21 décembre 2026. `221` : dans douze villes coupées, la
+# circonscription d'une fraction commence avec son premier canton (sans quoi
+# `99` refuse la découpe de la ville).
+etape "221 — Circonscriptions des fractions ramenées à leur premier canton"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=221 -f "$ICI/villes.sql" > "$RACINE/build/p221.log" 2>&1 \
+    || { echo "  221 refusé — voir build/p221.log" >&2; exit 1; }
+
+# Ajouté le 21 décembre 2026. `222` : huit villes entières dans un canton,
+# dont la circonscription n'était portée que par des fractions sans canton.
+etape "222 — Circonscription de l'atome entier, huit villes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=222 -f "$ICI/villes.sql" > "$RACINE/build/p222.log" 2>&1 \
+    || { echo "  222 refusé — voir build/p222.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement

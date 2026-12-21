@@ -7446,7 +7446,12 @@ INSERT INTO t217_ville VALUES
   -- 10e, la même limite en 2012 (Wikipédia, ordonnance 2009-935).
   ('59512', '29736', 'Roubaix',          '1986-11-24', '2012-06-10'),
   ('92012', '5199',  'Boulogne-Billancourt', '1986-11-24', '2012-06-10'),
-  ('92012', '5199',  'Boulogne-Billancourt 2012', '2012-06-10', '2013-01-01');
+  ('92012', '5199',  'Boulogne-Billancourt 2012', '2012-06-10', '2013-01-01'),
+  -- 2012 (ordonnance 2009-935, tableau n° 1) : Toulouse IX partagé par le canal du
+  -- Midi (3e / 9e), Courbevoie-Sud par la rue de Bezons et la voie de Versailles
+  -- (3e / 6e). Une fraction par circonscription, sur la géométrie d'un canton.
+  ('31555', '37818', 'Toulouse 2012',    '2012-06-10', '2013-01-01'),
+  ('92026', '10602', 'Courbevoie 2012',  '2012-06-10', '2013-01-01');
 
 -- `force` : la circonscription donnée par le texte, quand ce n'est pas celle
 -- de la fraction la veille. SAINT-ÉTIENNE (décret 73-662 : les quatre cantons
@@ -7483,7 +7488,11 @@ SELECT v.insee, v.chg, v.fin,
   FROM t217_ville v
   JOIN (VALUES ('29736', '5953', '59-08@1986', DATE '1986-11-24'), ('29736', '5952', '59-07@1986', DATE '1986-11-24'),
                ('5199',  '9207', '92-09@1986', DATE '1986-11-24'), ('5199',  '9208', '92-10@1986', DATE '1986-11-24'),
-               ('5199',  '9207', '92-09@2009', DATE '2012-06-10'), ('5199',  '9208', '92-10@2009', DATE '2012-06-10')) d(cas, c, force, du)
+               ('5199',  '9207', '92-09@2009', DATE '2012-06-10'), ('5199',  '9208', '92-10@2009', DATE '2012-06-10'),
+               ('37818', '3136', '31-01@2009', DATE '2012-06-10'), ('37818', '3141', '31-02@2009', DATE '2012-06-10'),
+               ('37818', '3134', '31-03@2009', DATE '2012-06-10'), ('37818', '3133', '31-04@2009', DATE '2012-06-10'),
+               ('37818', '3145', '31-09@2009', DATE '2012-06-10'),
+               ('10602', '9216', '92-03@2009', DATE '2012-06-10'), ('10602', '9217', '92-06@2009', DATE '2012-06-10')) d(cas, c, force, du)
     ON d.cas = v.cassini AND d.du = v.chg;
 
 DROP TABLE IF EXISTS t217_pose;
