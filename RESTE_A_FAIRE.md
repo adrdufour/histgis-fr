@@ -1,233 +1,197 @@
 # Ce qui reste à faire
 
-**Arrêté au 16 novembre 2026, tenu à jour jusqu'au 19 décembre.** Réécrit en
-entier le 16 novembre (version d'avant : `git show 6a259f4:RESTE_A_FAIRE.md`).
-Le 16 décembre, les 20 tâches barrées (faites, closes ou abandonnées entre le
-16 novembre et le 9 décembre) ont été retirées, sans retouche, dans
-`docs/journal/reste_a_faire_soldes_2026-12.md`.
+**État au 23 décembre 2026**, vérifié sur la base et sur l'export. Ce qui est
+fait n'y figure pas : voir `JOURNAL.md` (le récit) et `ETAT.md` (l'état des
+couches). La version détaillée d'avant : `git show 37a210e:RESTE_A_FAIRE.md`.
 
-Les tâches sont classées par valeur, pas par facilité. **Ce qui est fait n'y
-figure plus** — c'est le rôle de `JOURNAL.md`, qui garde tout à sa date, et
-d'`ETAT.md`, qui dit où en est chaque couche. Chaque ligne dit qui la débloque :
-**seul** (faisable sans rien demander), **Adrien** (décision, photo, document,
-envoi), ou **téléchargement** (un JO ou un fascicule à aller chercher, souvent
-derrière la vérification anti-robot de Gallica).
+Qui débloque : **seul** (rien à demander), **Adrien** (décision, document,
+envoi), **téléchargement** (JO ou fascicule, souvent sur Gallica).
 
-**Avant et après chaque passage, `psql -d histgis -f sql/diag/diag_passages.sql`**
-— lecture seule. Et `histgis` se reconstruit par la chaîne et seulement par
-elle : `cd sql && ./rebuild.sh && ./rejouer_apres_rebuild.sh`, sauvegarde
-`pg_dump -Fc` d'abord. Un fichier joué à la main entre dans le script le jour
-même.
+Avant et après chaque passage : `psql -d histgis -f sql/diag/diag_passages.sql`.
+Un fichier joué à la main entre dans `rejouer_apres_rebuild.sh` le jour même.
+Rejouer `§ 123` oblige à rejouer `§ 217` ensuite.
+
+**Où on en est.** Hors trous de structure, il ne reste qu'une ville sans
+canton pendant une période, Le Havre (§ 1), quelques blancs de circonscription (§ 3), des
+villes superposées ou non découpées (§ 2), et des choix à valider (§ 0).
 
 ---
 
-## 0. La file d'attente immédiate
+## 0. À trancher par Adrien
 
-| # | tâche | état au 16 novembre | qui |
-|---|---|---|---|
-| 1 | **Les trous de canton 1941-1998 qui restent** | `p137_reste` (26 octobre) : 357 trous ; **286 encore vides** en base au 16 novembre, 71 comblés depuis (`144`, `145`). Par motif : 239 « coexistent », 28 « identité rompue », 8 « fraction en désaccord », ~45 « canton nommé introuvable » après `145` (voir § 1 a). Mesure : la requête de `137` § 5 sur `p137_reste`, **à recalculer** — la table ne se met pas à jour seule. **Remesuré le 7 décembre** : 237 des 357 encore entièrement vides (194 « coexistent », 33 « introuvable », 5 « identité rompue », 5 « fraction en désaccord ») ; tous trous intérieurs confondus, 303 sur 293 atomes entiers (2 963 atome-années) et 33 sur des fractions. `137` ne se rejoue plus seul en essai : son § 1 veut supprimer `13-06@1958`, qu'il a créée et que des passes plus récentes utilisent (dans la chaîne complète, il passe à son rang). **19 décembre** : `211` en comble 27 par les décrets des notes du volume de 1954 (atomes qui ont un canton en 1940 et pas en 1950 : 156 → 129) ; restent de cette source Arthenas, Dossenheim-sur-Zinsel, Neuwiller-lès-Saverne (date du décret illisible, à lire au JO) et Blonville-sur-Mer, Tourgéville avant 1949 (Dozulé selon le décret, Pont-l'Évêque selon la base). **20 décembre (nuit et jour)** : `214` étendu, `215` et `216` (JOURNAL) ; mesure à la commune mère, hors trous de structure : **plus aucun trou de canton ni de circonscription** (216 trous de canton sur 197 communes, 3 680 années, et 198 de circonscription au matin du 19). Lignes tracées le 20 au soir : Joué 1982, Le Mans 1967, Versailles 1968-2013, ancres de Sarcelles 1964 (`216` § 0 joué avant `98`). Restent à tracer, faute de texte : Argenteuil 1964 (plan annexé à demander), Versailles 1964-1968 et Villeurbanne 1964-1985 (plan seul), Pau, Amiens, Brest, Annecy avant 1973 ; **à valider par Adrien** : la règle du 13 octobre appliquée hors de la liste (Brest-VII → 2944, Rennes-VII 1973-1982 → 3546, Anglet → 6442, Vénissieux → 6941, Sarcelles 1968-1976 → 9523, Joué-Ville 1982-1985 → 3735), les codes du Mans en 1967 (ordre alphabétique), Mézidon à Lisieux-III selon 85-144 ou 91-210, Cappelle-la-Grande et Saint-Pol-sur-Mer à la 12e du Nord en 1986 (loi lue dans Wikipédia, JO à collationner). **Erreurs d'avant 1941 vues en passant** (la source 1815-1940) : Chis (Pouyastruc) et Camon 1815-1941 à revoir ; Le Quesnoy-Ouest réduit à son chef-lieu, ses treize communes au Quesnoy-Est (l'arrêté de l'an X, Rondonneau t. 8, les met à l'Ouest ; `216` corrige 1941-1954 seulement) ; Jeumont et Marpent à Maubeuge-Nord jusqu'en 1941 (le décret de 1958 les dit au Sud) ; Blonville et Tourgéville à Pont-l'Évêque 1872-1941 (Dozulé selon l'acte de 1949). Yves 1973-1985 à Rochefort-Nord par `95`, sans fondement depuis que son jalon de 1968 est relu. **Trous de circonscription dans les villes coupées** (20 décembre, nuit ; mesurés dans la partition des circos, que la mesure par commune mère ne voit pas) : faits, Le Mans 1967-1986 et Versailles 1968-1992 (`216`), Bordeaux, Montpellier, Clermont-Ferrand, Saint-Étienne (Saint-Victor-sur-Loire en 4e, et ses trois communes annexées de 1969-1973 : `216` famille Z), Alleyras, Forbach, Adelans (`217`), Nantes-6 1973-1985 et Angers-Trélazé 1985-1986 (`216`, par le bord), Toulon, Limoges et Nice 1958-1986, Roubaix 1986-2012, Boulogne-Billancourt 1986-2013 (`217`, plans de Gaudillère). Strasbourg 1958-1986 (`217`, p. 503). **Restent** (aucune ligne des cantons d'avant 1973 ; l'ordonnance de 1958 met Strasbourg-Nord et -Sud en 1re, -Est et -Ouest en 2e, Limoges-Est, -Nord, -Sud en 1re et -Ouest en 3e : il faut les limites de ces anciens cantons, Gaudillère) ; plus rien de ce côté depuis le 21 décembre : Vincennes, Fontenay-sous-Bois, Villejuif 1976-1985 par `villes.sql § 220` (circonscription de 1967 de la ville entière, à valider par Adrien), Toulouse IX et Courbevoie-Sud en 2012 par `217` (ordonnance 2009-935). Reste Angers 1964-1973 (superposé, question posée : unité nouvelle pour Angers-Est ou `4903`). **21 décembre** : `villes.sql § 221` (et l'élargissement de `220`) ramènent au premier canton les circonscriptions de fractions qui le précédaient ; `99` refusait pour cela la découpe de la ville. Superpositions qui restent à l'export dans les départements contrôlés (liste au JOURNAL) : Lisieux 1985-1991, Brest 1958-1967 et 1973-1991, Caen 1973-1981, Calais 1968-2012, Annecy 1958-1972, Toulon 1964-1972. Toulon 1973-1998 est réglé par `223` (cantons du décret 73-771) ; restent ses cantons de 1964-1973. `222` : huit villes entières dont la circonscription n'était portée que par des fractions sans canton. Rennes et Brest 1973-1992 : lignes tracées, codes des cantons à valider (`a_inscrire_en_base.md` n° 64 pour Rennes). Perpignan 1986-1998, Le Havre et Chamrousse : cantons ou découpe à deux niveaux manquants. Contrôle : `psql -d histgis -f sql/diag/circo_villes_coupees.sql`. **Trois défauts d'extraction**, à corriger à la source au prochain rebuild : des lignes de 1954 « sans nom » dans `noms_1954.csv` ; un « 1 » isolé qui décale 36 lignes de 1954 ; des jalons de 1954 et 1968 mal lus d'un chiffre ou pris à la ligne voisine (Ittlenheim, Seiches, Les Plantiers), contigus à une voisine, que `96` ne voit pas (une trentaine corrigés par `216`, sans recherche systématique) | seul |
-
-
----
-
-## 0 bis. La carte web
-
-| tâche | état | qui |
-|---|---|---|
-| ~~**Regarder l'outre-mer sur la carte**~~ | **fait le 18 décembre** (JOURNAL) : contours des DOM exacts, cadrages justes, message de Mayotte corrigé. ~~Restent, mineurs : six communes à géométrie invalide (987, 988), le nom « Établissements français de l'Océanie » du sélecteur à toute date~~ : **réglés le 19 décembre** — invalides à l'export et non à la source (arrondi du GeoJSON après `ST_MakeValid`), `ST_ReducePrecision` dans `export_web.py`, zéro invalide ; le sélecteur nomme chaque département à l'année affichée (vaut aussi pour la métropole) | seul |
-| **Les 15 atomes sans circonscription de 1986 à 2012** | **Remesuré le 9 décembre** : 68 atomes, pas 13. `176` en comble 53 (communes fusionnées avant 2012, absentes de la clé du ministère : canton non partagé, une seule circonscription chez les voisines). Restent, dans des cantons partagés ou à plusieurs candidats : ~~Cappelle-la-Grande (1986-2012), Saint-Pol-sur-Mer (1986-2010)~~ (12e du Nord, `215` § 4 quinquies, 20 décembre), la fraction de Dunkerque du canton 5926 (1986-1994), Roubaix-Centre (`29736#5975`), ~~Lyon 2ᵉ, 3ᵉ, 8ᵉ, 9ᵉ~~ (fait le 17 décembre, `206`) et Marseille 1ᵉʳ, 6ᵉ, 10ᵉ à 13ᵉ, 15ᵉ (1999-2012). **Blancs sur la carte.** Ensuite : une table `circo_indetermine` et un figuré « indéterminé » dans `export_web.py`, pour ce que Gaudillère ne tranchera pas | **Adrien** (Gaudillère) |
-| ~~**Réexporter les départements dont une ville a une mère sans rattachement (règle `mere_anr` de `99`, 13 décembre)**~~ | Les fractions dont l'atome-mère n'a aucun rattachement à la date reçoivent désormais le sol ANR de la mère que personne ne tient (Arles avant 1870 : 59,4 km² rendus). Seul le 13 est réexporté. Indice (ANR de la mère hors repli GEOFLA, 1860) : Avignon 22 km², Issoudun 9, Saint-Étienne 4, puis une trentaine de villes entre 1 et 3 km² (Le Havre, Nîmes, Auch, Amiens, Strasbourg, Cahors, Vienne…) ; la règle joue à toute date où la mère est sans rattachement, pas seulement avant 1870 | **fait le 19 décembre** : réexport national (91 départements, `build/export_national_2026-12-18.sh`) ; indice par `sql/diag/diag_mere_anr.sql`, 85 départements au-dessus de 1 km² ; défaut de SRID de la règle corrigé dans `99` (la Loire échouait) |
-| **Aix-en-Provence avant 1982** | Aix-Nord et Aix-Sud (1801-1982) ne sont pas découpés : les deux cantons portent la commune entière, superposés (183 km² de recouvrement déclaré sur l'export du 13, de 1815 à 1981). Texte à chercher (arrêté de l'an X des Bouches-du-Rhône, celui qui a donné Arles) | **Adrien** ou une session |
-| **Marseille en blanc sur la carte (mesuré le 12 décembre)** | Sur l'export du 13, Marseille est entièrement vide (≈ 235 km²) sur les **cantons de 1973 à 1998** (décret 73-812 du 16 août 1973, vingt cantons décrits par voies, `composition_jo.csv` l. 2427 et suivantes, jamais tracés ; le pseudo-canton `1399` est exclu de `79` avant 1999, tranché) et l'était sur les **circonscriptions de 1958 à 1985**, posées le 12 décembre par `189` (huit fractions `21387#58-*`, lignes de niveau circo : limites d'arrondissement IRIS et partages du IVᵉ et du VIᵉ chez Gaudillère). Les circonscriptions 1986-2011 sont posées le 12 décembre par `190` (huit fractions `21387#86-*`, les sept arrondissements divisés tracés d'après Gaudillère ; côtés tirés de la loi 86-1197 via Wikipédia, **à collationner sur le JO du 25 novembre 1986**). Celles de 2012 sont posées le même jour par `191` (sept fractions `21387#12-*`, cinq arrondissements divisés, texte de l'ordonnance 2009-935 lu dans le PDF de la Banque des Territoires, **à collationner sur le JO du 30 juillet 2009**). ~~S'y ajoute la fraction d'Aix du canton Nord-Est (`320#1301`, 73 km²) sans circonscription en 2012~~ : **posée le 13 décembre** par `193` (fractions `320#12-11`, `320#12-14`, lignes `13001-c12-*` : voie ferrée de la Calade à Venelles, A51, route de Sisteron, artère des Alpes). ~~Reste : les cantons de Marseille de 1973 à 2012~~ : **posés le 13 décembre de 1973 à 2004** par `194` (décret 73-812, vingt cantons, unités provisoires `C13-Marseille-*`, Allauch et Plan-de-Cuques dans `1335` dès 1973) et `195` (décret 82-119, vingt-deux cantons ; `1399` ne commence qu'en 2004), lignes `13055-73-*` et `13055-82-*`. ~~Reste 2004-2013~~ : **posé le 13 décembre** par `196` sur le texte du décret 2003-156 transmis par Adrien (vingt-cinq cantons, unités `C13-Marseille-<nom>`, fractions `21387#04-<code INSEE>`, `1399` retiré), lignes `13055-04-*` (33 limites d'arrondissement et 24 partages). Coudoux (12 km², 1973-1992), seul autre blanc du département, est comblé par `185`. **Reste** : Mazargues / Sainte-Marguerite (≈ 2 850 habitants de trop à Sainte-Marguerite au tracé ; l'IRIS Sévigné-Trioulet, au nord-ouest de l'avenue de l'Aviateur-Le-Brix, comblerait l'écart, contre la lettre du texte) et les codes officiels des unités provisoires | **Adrien** (plan du décret 2003-156, s'il existe) |
-| **Les blancs de la carte des circonscriptions (mesurés le 19 décembre)** | `build/diag/blancs_carte_2026-12-19.csv` : contour moins union des unités, par département et par année (le contour est l'union des cantons, la mesure ne vaut que pour les circonscriptions). Les années 1945-1957 sont réglées par `209`. Restent : **Paris et Lyon en 2012** (13 arrondissements de Paris, Lyon 2ᵉ, 3ᵉ, 7ᵉ, 8ᵉ, 9ᵉ, Saint-Priest partagée entre 69-13 et 69-14 : texte de l'ordonnance 2009-935 à lire et à tracer) ; **Rhône 1968-1972** (341 km²) ; **Corse 1976-1977** (la carte de la Corse s'arrête en 1975 depuis `218` ; la Corse-du-Sud et la Haute-Corse n'ont pas de circonscription avant les unités de 1978 : les trois circonscriptions de 1958, `20-0x@1958`, vivent encore deux ans sans département pour les servir — à poser sous `2A`/`2B` ou à déclarer en absence) ; les fractions de Laval et Mayenne 1815-1869, Strasbourg et Limoges 1973-1985, Limoges 1946-1957, Ajaccio 1978-1985, Nice 1982-1985, Vesly et Jullouville 1973-1981, Roubaix `#5975`, Cappelle-la-Grande, 59540 de 1986 à 2011 (beaucoup relèvent des villes sans coupe tracée, décision du 30 novembre). Remesurer après chaque réexport : `cartes/blancs_carte.py` | seul |
+| # | question |
+|---|---|
+| 2 | **Règle du 13 octobre appliquée hors de la liste validée** : Brest-VII → 2944, Rennes-VII 1973-1982 → 3546, Anglet → 6442, Vénissieux → 6941, Sarcelles 1968-1976 → 9523, Joué-Ville 1982-1985 → 3735, Échirolles 1973-1985 → 3854, Saint-Martin-d'Hères 1973-1985 → 3852 |
+| 3 | **Codes de cantons** : Le Mans 1967 (déduits de l'ordre alphabétique) ; Rennes V à X et Brest IV, VI, VII, VIII de 1973 à 1992, posés par `villes.sql § 231` selon la règle du 13 octobre : à relire |
+| 4 | **Mézidon-Canon et Lisieux-III, 1985-1992** : décret 85-144 (appliqué) ou 91-210, qui « crée » Lisieux-III comme si celui de 1985 n'existait pas |
+| 5 | **Circonscriptions posées par déduction** : Vincennes, Fontenay-sous-Bois, Villejuif 1976-1985 (celle de 1967) ; Nantes-6 1973-1985 (1re) ; Trélazé 1985-1986 (2e) ; Grenoble-IV et V (4e), VI (2e) |
+| 6 | **Saint-Étienne 1969-1973** : les communes annexées restent dans leur ancien canton |
+| 7 | **Six écarts entre la base et la chaîne de reconstruction**, venus de retouches à la main : Allauch et Plan-de-Cuques, trois communes du Var, PQ61, Lyon 1954, `40231#9448` et `40749#9439`, Manche 22265 (JOURNAL, 19 décembre, nuit) |
+| 8 | **Quartiers de Paris coupés par une rue** : Grandes-Carrières et Javel 1986, Grenelle et Javel 1928-1940, Plaine-Monceau / Épinettes 1958-1986, numéros du 7ᵉ et du 11ᵉ |
+| 9 | **Points de `144` à relire** : Issoudun 1815-1985, Montluçon 1858-1863, Saint-Herblain 1973 (code 4452), Seclin 1992, gestes « en sus » |
+| 10 | **Marseille 2004-2013** : limite Mazargues / Sainte-Marguerite (≈ 2 850 habitants d'écart) ; codes officiels des unités provisoires |
+| 11 | **Brest, an X** : garder ou non la ligne d'hypothèse `29019-1801-P` |
+| 12 | **Double trame** : acter que la carte lit la partition ANR (`84`) et que `atom_geom` est seulement gardée |
 
 ---
 
-## 1. Cantons 1941-1999 — la couverture est faite, la justesse reste
+## 1. Cantons
 
-Ce qui a changé depuis septembre : `95`, `96`, `97`, `110`/`111`, `120`, `134`
-et `137` ont comblé presque tout. Atomes ayant un canton : 38 366 (1940),
-38 209 (1950), 38 109 (1960), 37 013 (1980), 37 206 (1987), 37 374 (1999) ; ceux
-qui ont un canton en 1970 et en 1999 mais pas entre les deux : **84 en 1980, 65
-en 1987** (25 080 en septembre). Les tâches de cette section ne servent plus à
-remplir : elles servent à vérifier ou à rendre plus juste ce qui est posé.
+| tâche | qui |
+|---|---|
+| **Le Havre 1964-1981** (1982-1992 est posé et servi) : cantons de 1964 délimités par un plan non publié au JO ; au moins la liste des cantons. (Calais et Mulhouse sont posés, `cantons.sql § 230`, lignes de Calais comprises.) Une ville qui change d'atome échappe à la mesure des blancs : sondé à douze dates seulement, un trou plus court peut rester | seul, sauf la limite du Havre |
+| **Chis** (65) : à Aubarède puis Pouyastruc jusqu'à une date inconnue, à Tarbes-Nord au recensement de 1954. Aucun acte trouvé | acte à trouver |
+| **Desseling 1973-1985** : canton de Belles-Forêts supposé (Fénétrange, `§ 234`) | acte à trouver |
+| **Neuf communes de Moselle** ont dès 1815 leur canton de 1870, qui n'est pas celui de l'an X : Lubey, Giraumont, Brettnach, Remelfang, Condé-Northen, Manom, Algrange, Haute-Kontz, Malling (`cantons.sql § 228`) | acte à trouver |
+| **Défauts d'extraction** à corriger à la source avant le prochain rebuild. Faits le 23 décembre 2026 : le « 1 » isolé (44 lignes de 1954) et les noms de moins de quatre lettres (116 lignes ; `noms_1954.csv` n'était pas en cause). Restent : les jalons mal lus corrigés seulement en base (`§ 216`, 1954 et 1968 ; plus d'aller-retour inexpliqué en 1954) ; pages du JO fausses dans `cantons/transferts_tables_jo.csv`, `_trous.csv` et `dates_par_tables_jo.csv` pour cinq communes, corrigées seulement par `§ 226` (à corriger avec `§ 226`, dont les garde-fous attendent les dates fausses) | seul |
+| **Lebetain** (90) : date de son retour de Beaucourt à Delle, posée en 1985 sans acte | acte à trouver |
+| **Actes de limites cantonales** : 36 restaient à classer, 31 le sont (`cantons/actes_limites_classes.csv`). Aucune appartenance à corriger. Cinq textes manquent : Belfort n° 82-135, Yvelines 23 et 24 avril 1990, Ain 12 juin 1990 et 7 octobre 1996. Verser les actes sans effet dans `acte_sans_effet.csv` lève des verrous de report (`72`, `trous_reports.sql`) : à faire avec un rebuild d'essai | seul, avec un rebuild |
+| **Attester les absences d'acte** par les tables du JO, département par année | seul, ~½ journée |
+| Faible valeur : 177 transferts isolés à remesurer ; `pct_jamais_nommes` dans `p79_qualite` ; trois substitutions d'OCR de 1954 | seul |
+| Recensement de 1962 (contrôle de `97`), puis de 1975 | téléchargement |
 
-### a. Ce qui reste des trous
-
-| tâche | état | qui |
-|---|---|---|
-| **Les « canton nommé introuvable » de `p137_reste`** | `145` (cas C) a comblé Bernay, Lisieux-II, Hénin-Liétard, Bruay-en-Artois, Champs-sur-Marne, Villars. Restent : (i) des cantons urbains de 1973-1985 qui n'ont pas d'unité — Angers-II à VIII, Brest-I et VII, Rennes-IV, VI, VII-1, La Rochelle-VIII, Laval-Est et Sud-Est, Saint-Dizier-Est, Limoges-XII, Cholet-Ouest, Albi-Nord, Chalon-sur-Saône-périphérie ; (ii) des appariements douteux — Liévin-Nord-Ouest (sept communes qui vont à Bully-les-Mines en 1968 : même canton renommé ?), Échirolles pour Eybens, Villers-lès-Nancy pour Maxéville, Caluire (Neuville en 1973 ?) ; Châtenois-les-Forges pour Bué : **soldé le 20 décembre** (« Bue » = Buc, 90 ; `composition_jo.csv` corrigé, Bué posée par `213`) ; (iii) huit noms d'OCR isolés (Nunlron, Cliinon, Puy-UEvéque, Sainl-Scine-l'Abbaye, Haumont, Pont-Château, Trouville, Yvelot) que seul `137` reconstruit — **une table d'alias lue par `137` lui-même** les réglerait au prochain rebuild **Wikipédia lue le 16 novembre** (`docs/cantons_sans_unite_wikipedia.md`) : Angers-II à VIII, Cholet-Ouest, Brest-I, La Rochelle-VIII, Limoges-XII et Albi-Nord ont DÉJÀ une unité (noms que `137` ne reconnaissait pas) ; Rennes-IV, VI, VII-1, Laval-Sud-Est, Dreux, Montauban III-IV et Ajaccio 1973 se rangent sous une unité existante (renommage ou règle du 13 octobre) ; Vandœuvre et Villeneuve-d'Ascq demandent une unité neuve ; Brest-VII, Saint-Dizier-Est, Compiègne-Sud et Cergy restent incertains. | (i) **Adrien** : règle de nomenclature du 13 octobre (l'unité du régime suivant qui hérite de la plus grande part) à appliquer ou non ; (ii) seul, à lire ; (iii) seul, ~1 h |
-| **Les 239 « coexistent »** | les deux bords sont des cantons vivants à la date ; il faut relire les jalons 1954 et 1968. **Faits le 20 décembre** (`214`, `216`) : Caen 1967, Roncourt, Vivario, et une trentaine de jalons mal lus. Reste surtout Mézidon-Canon 1985-1992 (ci-dessous) | — |
-| **Mézidon-Canon et Lisieux-III, 1985-1992** | `177` (9 décembre) pose les six communes à Mézidon-Canon de 1973 à 1985 et de 1992 à 1998, certain dans les deux cas. Reste 1985-1992 : 85-144 les met dans Lisieux-III, mais le décret 91-210 « crée » Lisieux-III sans elles, comme si le canton de 1985 n'existait plus (annulation par le Conseil d'État ?). Légifrance ne signale aucune annulation pour 85-144 | **Adrien** |
-
-### b. Le registre des actes
-
-| tâche | état | qui |
-|---|---|---|
-| **Les 62 cantons annoncés au titre d'un décret et jamais lus** | inchangé : 45 décrets, 184 cantons annoncés, 122 lus. Reprendre la coupure dans `composition_jo.py`, décret par décret ; les JO sont sur le disque | seul, ~1 jour |
-| **Second tour sur « modification de limites cantonales »** | 102 actes de cette classe, 32 classés sans effet, 4 transferts. Les ~66 autres pèsent sur `137`, qui franchit 1 271 lignes d'actes non lus | seul |
-| **La table des changements de nom de 1985** (68-168 : **lu le 29 novembre**, il ne dit rien des circonscriptions ; Décines, Genas, Jons corrigés par `150`. Le décret du 12 avril 1969 est **lu le 6 décembre** : il crée le canton de Rillieux à cette date, la base le pose dès le 1967-12-31 ; correction décrite en `a_inscrire` n° 275, **inscrite par `171` le 7 décembre**, Crépieux-la-Pape comprise) | `cantons/wikipedia/lecture_jo.md` | seul (un SQL numéroté pour le n° 275) |
-| **Prouver l'absence d'acte par les tables** | les tables du JO retrouvent 228 des 233 décrets connus ; leur silence pour un (département, année) vaut présomption. Liste à tirer et à donner aux reports comme « rien n'a bougé » attesté | seul, ~½ journée |
-| **Les 50 communes de cantons recomposés, « place occupée »** | `111` ne traite que les transferts ; même instruction pour les recompositions : la base contredit-elle le JO, ou l'a-t-elle devancé ? | seul, ~½ journée |
-| Les 177 transferts isolés introuvables dans les tables | en partie repris le 27 octobre (`transferts_tables_trous.py`), non remesuré | seul, 1 jour |
-| Rétroporter `pct_jamais_nommes` dans `p79_qualite` | `p81_qualite` l'a ; valeur faible depuis `95`/`120`/`137` | seul, 1-2 h |
-
-### c. Le recensement de 1954, et les jalons qu'on n'a pas
-
-| tâche | état | qui |
-|---|---|---|
-| **Les notes de bas de page du volume de 1954 — les écarts de date** | **Lues le 19 décembre** : 64 transferts de canton dans `cog1954/notes_transferts_1954.csv`, confrontés dans `build/diag/notes_1954_confrontees.csv` ; 28 trous comblés par `211`. Restent sept bascules en désaccord avec le décret : Samoussy, Luxé, Saint-Aubin-Épinay (la base bascule avant le décret), Cheylard-l'Évêque (« 12 mai 1952 » à l'OCR, page de janvier au JO), Équilly et Missy-aux-Bois (des mois après), Senneville-sur-Fécamp (`164`, jalon de 1955). Relire la page OCR puis le JO avant de déplacer une borne | seul |
-| Les trois substitutions restantes (`:`, `t→1`, nom amputé) | à mesurer une par une après le séparateur | seul, faible valeur |
-| **Le recensement de 1962** (arks des fascicules) | trouvé le 6 septembre, jamais téléchargé ; il servirait de contrôle indépendant de `97` et arbitrerait les 389 cantons de l'annexe VII (57,8 % d'accord) | **téléchargement** (Gallica, anti-robot) |
-| Le recensement de 1975 | n'a plus qu'une valeur de contrôle (84 atomes vides en 1975-1980) | **téléchargement** |
-
-**Réserve permanente** : *un décret nomme les cantons qu'il crée ou modifie,
-jamais ceux qu'il vide.* Tout chaînage acte par acte hérite de ce biais.
+*Un décret nomme les cantons qu'il crée ou modifie, jamais ceux qu'il vide.*
+Et on ne referme jamais un trou d'office : il faut l'acte et l'absorbante.
 
 ---
 
 ## 2. Les villes à découper
 
-326 villes (`cartes/sorties/villes_decoupage_cantonal.xlsx`) : **259 faites, 52
-partielles, 15 à faire** au soir du 7 décembre (Toul, Dourdan, Avesnes, Le Quesnoy, Castelsarrasin écrites le soir ; au matin : 254, 20) (Hazebrouck, Bailleul, Carpentras, Saint-Maixent, Riom, Lunéville écrites ce jour-là) ; 1 378 lignes dans `cartes/coupes_ville.csv`, dont
-1 347 tirées d'un texte. Recette de `98` § 5 a : 287 villes conformes, 7 en
-défaut. Le skill `decoupe-ville` porte la méthode ; `cartes/a_inscrire_en_base.md`
-porte ce que les découpages ont révélé et qui attend un SQL numéroté (lots
-`112`, `114`, `115`, `124`, `144`, `145`).
+329 villes : **323 faites, 6 partielles, aucune à faire** (recalculé le
+23 décembre ; `cartes/tableau_villes.py` refait le tableau Excel). Méthode :
+skill `decoupe-ville`.
 
-| tâche | état | qui |
+Les 6 partielles n'attendent pas de ligne :
+- Wattrelos (avant 1892), Boulogne (avant 1869), Oloron (avant 1858) : la base a deux
+  cantons au lieu d'un (n° 281) ;
+- Nice et Chambéry : la base commence au 1er janvier 1860, les cantons en cours d'année ;
+- Chamrousse : circonscriptions de 1986 à 1989, avant la création de la commune (n° 147).
+
+Paris 1928-1940 est corrigé d'après la loi du 21 juillet 1927, sauf le 5e : il manque l'erratum du JO du 12 mars 1928,
+p. 2710 (téléchargement ; `cartes/a_inscrire_en_base.md`, Paris § 2).
+
+### Superposées sur la carte
+
+| ville | période | ce qui manque |
 |---|---|---|
-| **Les 5 défauts de recette** (7 décembre au soir) | Nice et Saint-Étienne 1857 corrigés (journal du 7 décembre). Restent, tous des inscriptions en base : aire perdue Bordeaux 1815 (rive droite à Cenon avant 1865, ANR : `a_inscrire` n° 75), Laval 1973 (Sud-Est à créer : n° 184), Brest 1973 (4 unités sur 8) ; fraction absente : Saint-Dizier, Compiègne (unités de 1973 à créer) | **Adrien** |
-| **Les villes à faire** (bilan du 6 décembre ; onze écrites le 7, voir le JOURNAL : le (a) est vide, Castelsarrasin écrite le soir, sa base 1955-1992 au § 278 de `a_inscrire`) | 15 villes hors Paris et 11 arrondissements parisiens. **Les « 17 villes sur Gallica » étaient les arrêtés de l'an X, qui sont déjà sur le disque** dans l'OCR de Rondonneau t. 8 (`cartes/sorties/decoupes/38185_grenoble/rondonneau_t8_djvu.txt`). (a) **Traçables sans rien télécharger** : Toul, Avesnes-sur-Helpe, Bailleul, Hazebrouck, Le Quesnoy, Riom, Saint-Maixent, Carpentras, Dourdan (an X, texte de rues ou de route ; aucun changement de limite trouvé ensuite, ni dans Wikipédia ni dans les 489 JO du disque) ; Castelsarrasin (décret 73-676 du 13 juillet 1973, `jorf_txt/JORF_19730717_164`, axe des voies). L'OCR est abîmé par endroits : collation possible sur le Bulletin des lois an X, 1er semestre (https://gallica.bnf.fr/ark:/12148/bpt6k6566479p/f542). (b) **Lus le 6 décembre** : Lunéville, ordonnance du 28 décembre 1825, art. 4 (Vezouze, canal du château, grande rue, rue Renaudon, rue de l'Orangerie, chemin des Fours, Champ de Mars, route de Blâmont ; `cartes/sorties/decoupes/54329_luneville/ordonnance_1825_12_28.txt`), et l'an X est dans Rondonneau (noms révolutionnaires : rues Franklin, de l'Égalité, de la Constitution, un plan ancien est nécessaire) ; Bayonne, la loi du 25 avril 1895 ne fait que détacher Biarritz du canton Nord-Ouest, sans toucher la ville, et l'an X des Basses-Pyrénées n'est pas dans Rondonneau t. 8 (Saint-Esprit, rive droite de l'Adour, n'est réuni à Bayonne qu'en 1857 : chercher l'acte de 1857) ; **à télécharger** : Maubeuge, loi de juillet 1910 (JO du 8 juillet 1910 ; le décret du 26 mars 1958 sur le disque ne touche pas la ville) ; Lyon, actes de 1843, 1852, 1854, 1862, 1867, 1914 (liens Gallica dans `cantons/wikipedia/changements_wikipedia.csv`, dép. 69) et décret du 12 août 1964, limite V/VI (JORFTEXT000000852865). (c) **Archives** : Abbeville, décret du 21 octobre 1963 (`jorf_txt/JORF_19631025_251`), limite donnée par la seule teinte du plan annexé (**an X à 1963 écrit le 16 décembre**, `80001-1801`, prolongements hors de la ville à confirmer ; reste 1963-2013) ; Lyon-XII et XIII de 1964, plan seulement (voir d'abord le plan « vers 1960 » envoyé par les archives de Lyon). Les 11 arrondissements de Paris (75106-75120) sont probablement les coupes `PQnn` de `101`, indexées par quartier : **à vérifier** avant d'y toucher | (a) seul ; (b) **téléchargement** ; (c) archives ; Paris : le plan de Gaudillère |
-| **Les 60 partielles** | Strasbourg, Belfort, Villeurbanne-Nord 1968-1985 (pas de texte)… | selon la ville |
-| **Les points de `144` à relire** | Issoudun 1815-1985 (images Rondonneau non collationnées sur Gallica) ; Montluçon 1858-1863 (Commentry, Hyds, Malicorne, Colombier laissées à Montluçon) ; Saint-Herblain 1973 (code 4452 déduit) ; Seclin coupée en 1992 et non 1994 ; les gestes « en sus » (communes rurales et noms tirés du décret) | **Adrien** |
-| **Argenteuil, Sarcelles, Corbeil-Essonnes 1964-1968 ; Versailles 1964-1994** | **Sarcelles 1964 écrite le 7 décembre** (`95585-1964`, sans ancre ; `a_inscrire` n° 52 corrigé) ; Corbeil-Essonnes (art. 8) n'est délimitée que par les tracés vert et rouge du plan annexé : sans source traçable ; Argenteuil (art. 14) : aucun bout dit, deux rues absentes de la BD TOPO, plan annexé à trouver. Sans canton (fractions à tracer sur les décrets du 28 janvier 1964, `jorf_txt/JORF_19640130_25.txt` art. 14). Leur circonscription est posée par `145`. **Versailles, 29 novembre** : la planche p. 618 est photographiée. Les circonscriptions sont justes de 1958 à 1986 (`145` D, et l'ancien Ouest passé de la 6e à la 5e pour 1968-1986). Les quatre cantons de 1964 n'ont pas de texte, seulement les plans du décret : la planche n'en donne que l'allure (Nord-Ouest et Nord au nord d'A-D, Ouest et Sud au sud) | les trois : seul (skill) ; cantons de Versailles 1964 : sans source traçable |
-| Vienne avant 1870 | `38544-1` couvre 1870-2013 sur le texte de Gaudillère | source d'avant 1870 |
-| Les fractions posées n'ont pas de circonscription | toutes les fractions de `144` | seul, à mesurer |
+| Toulon | 1964-1972 | un texte ou le plan de 1964 |
+| Pau | 1968-1973 | un texte |
+| Lille | 1815-1857 | quatre anciennes communes absentes de la base |
+| Wattrelos, Roubaix | 1815-1891 | la base a deux cantons au lieu d'un (n° 281) |
+| Boulogne | 1815-1868 | la base a deux cantons au lieu d'un (n° 281) |
+| Beauvais | avant 1943 | le contour de l'ancienne commune |
+
+Contrôle du 23 décembre sur toute la France
+(`build/diag/superpositions_2026-12-23.csv`) : 39 paires, les villes ci-dessus, Bayonne
+et des restes de moins de 1 km². À refaire après chaque réexport.
+
+### Partielles : fait le 22 décembre 2026
+
+Les 42 villes de la liste ont leurs lignes et leurs ancres (JOURNAL du 22 décembre). Restent :
+
+- **Joués le 22 décembre** (accord d'Adrien) : `villes.sql § 224`, `§ 225`, `§ 231`, `§ 237`, les lots 2 et 3 de `trous_reports.sql § 217`, `98`
+  (Lunéville, Carpentras, Calais 1941-1968, Lisieux 1992, Brest, Liévin 1964). Toutes ces villes sont contrôlées sans trou ni superposition.
+- **Villes sans source, laissées de côté** : Toulon 1964-1973, Pau 1968-1973, Le Havre 1964-1982, et les dix limites tracées par
+  hypothèse (n° 283) (archives).
+- **Circonscriptions qui changent de forme entre 1959 et 1985** (Charleville-Mézières, Tours, Metz, Dijon, Toulouse…) : n° 288 (seul).
+
+### À faire, et défauts connus
+
+| tâche | qui |
+|---|---|
+| **Bayonne** : l'acte de 1857 qui réunit Saint-Esprit | téléchargement |
+| **`cartes/a_inscrire_en_base.md`** trié le 23 décembre : 40 entrées closes sur 67 ; plus rien à y faire seul. Le reste attend une décision ou une source (lignes suivantes) | — |
+| **Bordure des villes découpées** : leurs fractions sont dessinées sur `atom_geom`, pas sur le contour ANR ; les voisines prennent ou perdent une bande (Montreuil / Bagnolet : 10 ha). Remède : découper le contour ANR, puis réexporter les départements touchés | seul, chantier à part |
+| Même liste, à trancher : Lisieux 1985-1992, bascule de Marseille en 1886, sortie de Port-Saint-Louis en 1932, Chamrousse, Mauvezin-sur-Gupie, Saint-Pair et Carolles, Beuvry | Adrien |
+| Même liste, faute de source (13 entrées) ou de contour ANR (7) : voir les lignes « Trié le 23 décembre 2026 » | selon la source |
 
 ---
 
 ## 3. Circonscriptions
 
-| tâche | état | qui |
+### Les blancs de la carte
+
+Mesurés le 23 décembre 2026, après le versement final, sur toute la métropole
+(`build/diag/blancs_carte_2026-12-23.csv`, seuil 0,5 km²). À refaire après
+chaque réexport, avec `cartes/cantons_manquants.py` pour les cantons :
+`cartes/blancs_carte.py` ne voit que les circonscriptions.
+
+| blanc | cause | qui |
 |---|---|---|
-| **Le Jura et la Haute-Saône, 1958-1986** | 576 et 577 atomes sans circonscription. **Préparé le 17 novembre d'après Wikipédia, confirmé le 29 novembre par l'atlas** (Haute-Saône p. 530 : planche 1958-1986 identique ; Jura p. 324 : « même découpage et même numérotation qu'en 1820-1831 et 1852-1869 », identique à `composition_1815_1870.csv`) (JO des 14-15 octobre 1958, cité par trois pages sur quatre) : `sql/147` à blanc, 4 unités à créer, 1 176 appartenances, recette à 0 en 1960 et 1980 (essai annulé). Note : `docs/circo_1958_jura_haute_saone.md` | **appliqué le 29 novembre** (accord d'Adrien) ; cartes 39 et 70 à réexporter |
-| **Le reste de 1958** | **Ordonnance 58-945 lue le 29 novembre** (`circo/ordonnance_58_945.py`) : `149` reclasse 17 cantons et en comble 46. Les treize unités absentes sont créées et peuplées par `151` (accord d'Adrien) ; manquent les fractions de 1958 de Lyon-1, 5, 10 et Strasbourg-Nord, -Est. **Pas-de-Calais fait le 29 novembre** (`152` cantons de Lens, Liévin, Houdain 1941-1968 ; `153` circonscriptions, 62-10, 12, 13@1958 créées avec l'accord d'Adrien) ; y restent Boulogne #6265 en 1985-1986, les cantons de 1973 absents à Avion, Méricourt, Mazingarbe, Cucq, Le Touquet (décret 73-818), Calais sans canton de 1958 à 1968, les coupes de Lens en trois et de Liévin en deux de 1964 (rues dans 62-5), et la carte 62 à réexporter. **Seine-Maritime faite le 29 novembre** (`154`, 76-03, 06, 07@1958 créées) ; y restent Le Havre sans aucun canton en base après le 1964-01-28 (Le Havre-7 et suivants à poser), les noms « Nord, Sud, Est » des cantons du Havre de 1888-1964, la carte 76 à réexporter. **Moselle faite le 29 novembre** (`155`) ; à confirmer : la répartition de Metz-Campagne entre les deux rives (géographique, Gaudillère à lire) ; y restent les cantons de 1973 absents à Saint-Avold, Desseling, Roncourt, Vergaville, et la carte 57 à réexporter. **Tous les départements traités le 29 novembre** (`156`-`160` : 44-01, 44-02, 68-04, 90-01@1958 créées ; trous de la passe `c54` ; comblement national par commune puis par canton de 1958). Puis `161` (Isère, Rhône 1973 par la loi 72-522 ; Corse 1978 par la loi de 1975 ; 8 unités créées), `162` (Paris complet), `163` (fractions de ville par recoupement avec la coupe de 1958). Restent : **Marseille** (les cantons ne tiennent pas dans les arrondissements : fractions par arrondissement et plans des bureaux de vote des 4e et 6e à trouver) ; les fractions des villes **sans coupe tracée** à la date de la fraction ou en 1965 (Nice, Strasbourg, Limoges, Le Mans, Clermont-Ferrand, Reims, Charleville, Toulon, Chalon, Sélestat, Bordeaux 1982, Jullouville, Vesly : skill `decoupe-ville`) ; Grenoble-IV, V, VI retirés de la 5e par `164` (30 novembre) et rattachés par voisinage, **à confirmer** sur Gaudillère (IV, V en 4e ; VI en 2e) ; Senneville-sur-Fécamp posée par `164` (décret du 24 août 1953) ; **décision d'Adrien du 30 novembre : ces fractions (70, sur 18 villes) restent en trou tant qu'il n'y a pas de texte, pas de rattachement par voisinage** ; Le Havre-III à VII de 1964 délimités par le seul plan annexé au décret du 28 janvier 1964, non publié au JO ; les « DOUTE » de `circo/regles_1958_1986.py` que le JO tranche se lisent dans `circo/ordonnance_58_945_ecarts.csv` | seul |
-| ~~**Les départements divisés de la IVᵉ République**~~ | **Fait le 19 décembre** par `212`, sur le tableau annexe n° 1 de la loi 46-2151 (JORF du 8 octobre 1946, `sources/JORF/JORF_19461008_235.pdf`) : sept départements divisés (art. 3), Bouches-du-Rhône, Pas-de-Calais, Rhône, Seine-et-Oise, Seine-Inférieure en deux, Nord en trois, la Seine en six (déjà en base). Table `circo/liste_1945_divisions.csv` (canton → circonscription, arrondissement de 1954). Cartes 13, 59, 62, 69, 76, 78 réexportées. Reste : l'ordonnance du 17 août 1945 (élections d'octobre 1945 et juin 1946) n'est pas lue — la base prend le découpage de 1946 dès 1945, comme pour la Seine | seul : JO du 18 août 1945 si on veut le confirmer |
-| **Contrôler la couche circo par l'annexe VI, §§ 1, 3, 4, et § 6 pour 1958 et 1986** | § 5 fait (`36`), § 6 fait pour 1870-1940 (`diag/62`). Mesure rapide du 16 novembre, villes partagées entre plusieurs circonscriptions, base contre atlas : 14/22 (1890), 35/41 (1930), 36/43 (1962), 84/81 (1988) | seul, 1 jour |
-| **Contrôle indépendant de la couche moderne** | les contours publiés sur data.gouv.fr (Licence Ouverte) joueraient le rôle de GEOFLA pour les cantons ; rien dans `sources/` | **téléchargement**, puis seul |
-| Les 8 atomes coupés entre circos sans l'être entre cantons | voir § 0 bis, même figuré | seul |
+| **Corse 1976-1977** (toute l'île) et **Rhône 1968-1972** (320 km²) | expliqués dans la page (`CIRCO_A_CHEVAL`), pas dessinés : les circonscriptions débordent du département. Pour les dessiner, l'export devrait lire celles des départements voisins | seul, facultatif |
+| **Doubs 1816-1819** (223 km²) | Montbéliard et Audincourt, dont l'atlas ne dit pas la circonscription (§ 6) | selon la source |
+| **Alpes-Maritimes 1861-1862** (1 227 km²) | l'arrondissement de Grasse vote encore dans le Var ; expliqué dans la page | — |
+| Petits restes (0,5 à 4,4 km²) | Ajaccio 1978-1981, Corse 1973-1975 ; 06, 13, 17, 29, 56, 59, 76, 83 en 1870-1940 | seul |
+| **Noms de canton d'avant 1999** | sans nom daté, la carte affiche le plus ancien nom du code : environ 260 écarts, surtout des noms allongés ; Sierentz s'affiche « Landser », Lantosque « Utelle », Mauléon « Châtillon-sur-Sèvre ». Les 53 attestés par un décret sont posés (`cantons.sql § 236`) | selon l'acte |
+
+S'y ajoute la fraction de Dunkerque `12297#5926` (13,8 km²), sans circonscription de 1986
+à 1994 : laissée exprès, faute de ligne.
+
+### Vérifications
+
+| tâche | qui |
+|---|---|
+| **Collationner sur le JO** : loi 86-1197 (JO du 25 novembre 1986 : Marseille, Lyon, Dunkerque) et ordonnance 2009-935 (JO du 30 juillet 2009), lues sur Wikipédia ou la Banque des Territoires | téléchargement |
+| **Ordonnance du 17 août 1945** (JO du 18) : la base applique le découpage de 1946 dès 1945 | téléchargement |
+| **Contrôler par l'annexe VI**, §§ 1, 3, 4, et § 6 pour 1958 et 1986. Le nombre de villes partagées s'écarte surtout en 1890 (14 contre 22) | seul, ~1 jour |
+| **Contrôle indépendant** par les contours publiés sur data.gouv.fr | téléchargement |
+| Metz-Campagne en 1958 : répartition entre les deux rives, à confirmer dans Gaudillère | Adrien |
 
 ---
 
 ## 4. Paris et la Seine
 
-| tâche | état | qui |
-|---|---|---|
-| **Les quartiers coupés par une rue** | `101` : 32 fractions `PQ`, 14 quartiers conformes. Restent Grandes-Carrières 1986, Javel 1986 (variante A ou B), Grenelle et Javel 1928-1940 (la légende contredit le plan), Plaine-Monceau / Épinettes 1958-1986, numéros du 7ᵉ et du 11ᵉ contredits par le plan | **Adrien** (arbitrages sur planche) |
-| **Les onze annexées en 1815-1820 et 1831-1848** | posées par la règle « Seine / rue de Lagny » (`seine_annexees_circo.csv`), chaque ligne notée « à confirmer sur la planche » ; Bercy surtout | **Adrien** (photo des planches 1815 et 1831) |
-| **Dater la période `?-?`** | `56` la pose sur 1898-1902, `provisoire`, par inférence | seul (législatives de 1898), 1-2 h |
-| **Confronter la transcription de 1946 et 1958 au JO** | Légifrance ne reproduit pas les tableaux annexes | **téléchargement** |
-| Stabilité cantonale de la Seine 1945-1968 | aucun acte pour la Seine entre 1945 et 1967 hors 67-590 et 67-591 ; unités `provisoire` | seul, partiellement |
-| Belleville 1857-1863 | ligne par défaut posée le 29 octobre | Archives nationales C 1344 / C 1751 |
-| ~~Renommer « Paris 1e à 3e » de 1945-1958 en « Seine »~~ | `V1945_1958#1..3` : **fait le 19 décembre** (`208`, noms seulement ; carte 75 réexportée) | seul |
-| ~~Les 14 atomes `S…` orphelins de `21`~~ | **déclarés le 19 décembre** dans `21` (commentaire, aucune donnée) : polygone identique (`ST_Equals`) à celui d'atomes rattachés, utiles à la seule correspondance de `commune_moderne` ; jamais dessinés. S29302 (Pont-de-Buis) est le quinzième, rattaché | seul |
+| tâche | qui |
+|---|---|
+| **Les onze communes annexées**, 1815-1820 et 1831-1848 (Bercy surtout) : règle « Seine / rue de Lagny » à confirmer | Adrien (photo des planches 1815 et 1831) |
+| **Dater la période `?-?`**, posée sur 1898-1902 par inférence | seul, 1-2 h |
+| Confronter la transcription de 1946 et 1958 au JO | téléchargement |
+| Belleville 1857-1863, ligne par défaut | Archives nationales C 1344 / C 1751 |
 
 ---
 
 ## 5. ANR-COMMUNES
 
-| tâche | état | qui |
-|---|---|---|
-| **Acter le sort de la double trame** | de fait : la carte lit la partition `84` (ANR, GEOFLA en repli), `atom_geom` est gardée. Une phrase d'Adrien, puis `ETAT.md` § 2.1 | **Adrien** |
-| **Signaler à l'équipe ANR** | Beauvais, Flipou/Senneville, la Corse sans édition historique, 3 `Poly_ID` à double fenêtre, 532 trous de chronologie, le territoire du Perreux (corrigé chez nous par `100`), la sémantique `1923_0/1_<IGN>` des `poly_id` | brouillon seul, **envoi Adrien** |
+**Signaler à l'équipe ANR** (brouillon : `docs/brouillon_signalement_anr.md`,
+envoi Adrien) : Beauvais, Flipou / Senneville, la Corse sans édition historique,
+3 `Poly_ID` à double fenêtre, 532 trous de chronologie, Le Perreux, le sens de
+`1923_0/1_<IGN>`.
 
 ---
 
 ## 6. Avant 1870
 
-L'essentiel est posé (`105`-`107`, `91` ; 35 942 atomes à canton en 1816,
-37 193 en 1869 ; `membership` fait la frontière : rien dans les 73, 74 et 06
-avant 1860).
-
-| tâche | état | qui |
-|---|---|---|
-| **L'arrondissement de Grasse avant 1860-1863** | 59 atomes du 06 sans rien (voulu dans `t106_absent`) ; les cantons existent | seul, 1-2 h, mais **Adrien** pour le département de l'unité |
-| Villeurbanne avant 1852 ; Lyon, Marseille, Strasbourg à reprendre à l'atome | `circo/verif_1815_1870.md` l. 180-190. **Lyon : 1815-1863 fait le 17 décembre** (`203`, `204` : Vaise, La Croix-Rousse, La Guillotière, circos 1831-1848 et 1852-1863) ; **1973-1999 et circonscriptions 1986-2012 faits le 17 décembre au soir** (`205`, `206`) ; **1863-1870 fait le 18 décembre** (`207`, cantons entiers) ; reste la collation du tableau de la loi 86-1197 (Rhône) sur le JO | selon la source |
-
----
-
-## 7. Dettes et démarches
-
-| tâche | état | qui |
-|---|---|---|
-| **Licence Cassini EHESS** — plus urgente qu'avant | 9 décembre : crédit ajouté à la description Commons de chaque carte (`CREDIT_CASSINI` dans `index.html`) ; courriel prêt en brouillon Gmail (« Réutilisation des données … : licence et crédit »), **sans destinataire** : aucune adresse du CRH trouvée (Gmail ne garde pas le courriel du 10 août, cassini.ehess.fr ne répondait pas) | **Adrien** (adresse, puis envoi) |
-| **Le rapport à Victor Gay** | `cantons/rapport_pour_victor_gay.md` n'a pas bougé depuis le 14 août ; la base a beaucoup changé. Y joindre Le Theux (08447) et Sognolles-en-Montois (77454) | mise à jour seul, **envoi Adrien** |
-| CRH-EHESS et INSEE | courriels du 10 août sans réponse | **Adrien** |
-| **Archives municipales, 80 demandes du 29 novembre** | 47 réponses au 13 décembre ; réponses des 10-12 décembre traitées le 13 (aucun tracé fourni ; tracés sur les textes : Chambéry 1973-2013, Saumur 1801-1963, Arras 1801-1982 ; Toulon : 6Fi121-122 = plans de 1854 déjà vus ; 1973-2013 tracé le 13 sur le décret 73-771 (1964-1973 sans texte ; fractions 1973-1998 à inscrire, `a_inscrire` n° 46) ; Aix 1801-1982 tracée sur l'arrêté du 17 frimaire an X (page fournie par Adrien) ; Bailleul : bureaux de vote, confirme) ; au 9 décembre (Bailleul confirme `59043-1801` ; Douai : plans 1896 et 1982-1990 sur place ; Beauvais, Niort : listes électorales sur place ; Auxerre : orientation, listes électorales 1806-1939 en ligne ; remerciements envoyés à ces cinq le 9 décembre), suivi dans `docs/demandes_archives_municipales_2026-11.md`. Découpés le 30 novembre : Clermont-Ferrand 1982-2013, Mâcon 1815-1973, Grenoble 1891-1973, Dunkerque 1801-1982 (cartes réexportées le 1er décembre). Remerciements envoyés le 4 décembre, suivi Excel `docs/suivi_archives_municipales_2026-12.xlsx`. Les 8 « orientation » ont une solution sans archives (`docs/orientation_archives_2026-12.md`) : Bordeaux 1973-2015 et Moissac 1973-2015 sur les décrets du 13 juillet 1973 au dépôt (formulaire bordelais inutile), Orange 1801-2015 et Melun 1801-1976 (la Seine ; île à trancher) sur l'an X, Nice 1860-1973 (Paillon, loi 1919, décret 1955, textes via Wikipédia à confronter au JO), Amiens 1801-1973 (rues de l'an X), Chartres 1801-1870 (prolonger 1870 en hypothèse), Oloron rien à faire ; Grenoble, la loi du 14 avril 1891 (Gallica) pour le sud de la commune ; Dunkerque 1982-2013 sur le décret 82-128 ; Saint-Omer tracé le 1er décembre (carte 62 réexportée ; Arques à inscrire de 1985 à 1992, `a_inscrire` n° 268) ; Lyon : plans de 1848, 1867 et vers 1960 reçus (aucune coupe, à tracer) ; Nancy 1973-2013 écrite le 1er décembre (populations Est / Sud à vérifier, `a_inscrire` n° 269) ; Sens et Auxerre écrites le 1er décembre (carte 89 réexportée ; Auxerre : côté de la ville déduit, le décret du 11 thermidor an XII est à demander aux Archives de l'Yonne ; `a_inscrire` n° 270) ; Villeurbanne 1Fi397 en ligne à regarder ; Sens : photos de 1Fi817 et 1Fi562 à demander ; réponses du 4 décembre après les remerciements (aucun mail encore) : **Lens** (décrets de 1962 et 1991 : 1964-2013 écrit le 5 décembre, carte 62 réexportée ; plan de 1961 à ouvrir dans Gmail ; Nord-Ouest 1968-1992 à inscrire, `a_inscrire` n° 274), **Dijon** (plans de 1860 et 1900 en ligne, tracer 1815-1907), Limoges (PDF de cotes lu : 1K527 « plans des cantons » 1936-1956 sur place, recensements par canton en ligne 1881-1901), Vannes (orientation) ; 33 villes sans réponse | seul : tracés listés dans la note ; **Adrien** : île de Melun, Gallica |
-| Houat et Hœdic | `45` § 5 cherche désormais 56085 et 56086 (corrigé le 16 novembre) ; HAC n'a aucune ligne pour eux, `11` les pose à Quiberon (5630) de 1870 à 1891 alors que Le Palais est à Belle-Île (5622) | pièces d'archives |
+| tâche | qui |
+|---|---|
+| **Avant 1870, reste sans canton** : la Savoie et Nice avant 1860 (hors de France) et 43 communes de Montbéliard et Audincourt avant 1816 (Haut-Rhin). Tout le reste est posé (`cantons.sql § 227` à `229`) | rien à faire |
+| Strasbourg à reprendre à l'atome (`circo/verif_1815_1870.md`) | selon la source |
+| Montbéliard et Audincourt 1816-1820 : circonscription non dite par l'atlas | selon la source |
+| Paris de 1860 à 1862 : la carte montre encore les douze arrondissements et les communes annexées, dont les atomes durent jusqu'au scrutin de 1863 | choix à garder ou non (Adrien) |
+| Houat et Hœdic, 1870-1891 : posées à Quiberon, alors que Le Palais est à Belle-Île | pièces d'archives |
 
 ---
 
-## 8. À mesurer avant d'écrire
+## 7. Démarches
 
-| tâche | état | qui |
-|---|---|---|
-| **Les séries closes avant 1999** | **Triées le 7 décembre** (`sql/diag/diag_series_closes.sql`, `build/diag/series_closes_2026-12-07.log`) : 205 atomes entiers dont ANR continue le dessin ; 184 sont des villes dont les fractions couvrent la suite (voulu). **19 villes sont sans canton entre la fin de l'atome entier et le début de leurs fractions** : Aix-les-Bains 1955-1985, Castelsarrasin 1955-1992, Thonon 1955-1998, Argenteuil 1964-1985, Sarcelles 1964-1976, Villeurbanne 1964-1968, Ajaccio, Anglet, Dreux 1973-1982, Échirolles, Méricourt, Saint-Avold, Vénissieux 1973-1985, Vandœuvre 1973-1998, Cergy, Fontenay-sous-Bois, Saint-Maur, Villejuif 1976-1985, Joué-lès-Tours 1982-1985 (beaucoup déjà au § 2 ; les autres demandent les fractions de la période, unités existantes : un lot `a_inscrire`). Les **2 sans relais** sont réglés le 19 décembre : l'atome 33057 (Saint-Lucien) par `210` ; Thouars n'a pas de trou (les fractions `16608#7931`, `#7932` couvrent la ville, 0,93 km² de liserés tenus par des voisines). **Doublons atome entier / fractions** (§ 3) retirés par `173` pour les 36 villes découpées. **76 communes ont des fractions sans aucune ancre** (§ 4), dont 59 créées par `c68` sur des lignes du recensement de 1968 mal rangées (Aurimont : « Canton Nord » sous son code). `174` en a retiré 321 appartenances sur 54 communes, là où la commune entière les couvrait déjà. Restent : Bagnolet et Sélestat (vraies villes, lignes à tracer), Feytiat (13837, Limoges-Est et -Sud en 1968-1973 : plausible, laissée ; 11333 et 13094 réglés par `178` le 9 décembre), et les 17 fractions sans ancre d'autres origines | seul |
-| Les absorptions anciennes | `absorption_ancienne` n'a qu'une ligne (Cherré) ; plus aucun autre trou intérieur 1870-1940 hors Alsace-Moselle. HAC pourrait la peupler | seul |
-| **Ne jamais refermer un trou intérieur d'office** | il faut l'acte et l'absorbante | — |
+| tâche | qui |
+|---|---|
+| **Licence Cassini (EHESS)** : crédit posé, courriel en brouillon, il manque l'adresse du CRH | Adrien |
+| **Rapport à Victor Gay** : `cantons/rapport_pour_victor_gay.md`, complété le 22 décembre (§§ 5.3 à 5.5) | relecture et envoi Adrien |
+| **CRH-EHESS et INSEE** : courriels du 10 août, sans réponse connue | Adrien |
+| **Archives municipales** : 50 réponses sur 80 au 22 décembre. **Limoges attend de savoir si la consultation est maintenue** ; à Caen, demander CACLM 240W225 (dossier 952, 1978-1982) et 5 Fi 1051, et reprendre les plans avant le 1er janvier (lien de transfert). Restent à exploiter les plans de Dijon (1860, 1900), le plan de Lens (1961), Villeurbanne 1Fi397 ; à demander, les photos de Sens (1Fi817, 1Fi562). Suivi : `docs/demandes_archives_municipales_2026-11.md` | seul et Adrien |
 
 ---
 
-## 9. Voies explorées et fermées — à ne pas rouvrir sans raison neuve
+## 8. Voies fermées — à ne pas rouvrir sans raison neuve
 
-| voie | verdict | date |
-|---|---|---|
-| **HAC comme source de filiation pour `11`** | essayé, mesuré, **abandonné** : 11 paris perdus sur 425 contre 4 sur 414. HAC ne nomme qu'une mère quand il y en a plusieurs | 20 août |
-| **Les transferts de communes lus dans le volume de 1954** | 311 candidats, 227 réfutés par la géométrie, les survivants indiscernables du bruit | 14 août |
-| **`ID_GEOFLA.tab`, `insee_former.do`** | l'un est la table attributaire du shapefile, l'autre de l'harmonisation de noms | — |
-| **L'appariement par nom contre le COG 2005** | abandonné au profit des mouvements INSEE, traçables ligne à ligne | — |
-| **Le pseudo-découpage appliqué à Paris 2009** | mesuré puis écarté : il relierait 17 des 18 circonscriptions parisiennes en une seule composante | — |
-| **ADMIN EXPRESS comme trame de découpe** | 26 % des coupes ; la BD TOPO et les textes ont fait le reste | 11 août |
-| **Cassini-Geopeuple** | CC BY-NC-SA, incompatible. (ALPAGE-Vasserot et l'ISPF ont été rouverts par Adrien le 21 août et le 25 octobre : une carte tirée d'une source ODbL est publiable avec le crédit — voir § 4 pour la contradiction qui reste dans `LISEZMOI.md`) | — |
-| **Le volume de 1954 comme source de transferts** | voir plus haut | — |
-| **Le recensement de 1954 comme cause du trou 1941-1953** | réfuté par `94` : la perte de lecture est générale (19 à 42 % des communes de presque tous les départements), pas quelques fascicules | 6 septembre |
-| **Le mur 1986-1989 comme cœur du trou** | réfuté le 23 septembre : le trou s'ouvrait en 1974 ; 65 atomes vides en 1987 aujourd'hui | 23 septembre |
-
-### Les 318 atomes de 1870 — deux problèmes sous un seul nombre
-
-Les 318 ne sont **pas** des atomes sans géométrie : `diag_sans_geometrie.sql`
-(5 septembre) n'en trouve aucun qui n'ait ni `atom_geom` ni polygone ANR à la
-date. Ce sont des atomes **absents du résultat de `carte_partition_atome`** : un
-atome ne ressort que si son propriétaire a gagné au moins une face, et
-l'arbitrage (`est_repli`, `aire`, `pid`) donne tout à un polygone mieux classé
-qui le recouvre — le cas d'une fille reportée en arrière par `11`, dont le
-repli GEOFLA se superpose au polygone ANR de sa mère. Les fractions perdues au
-profit de leur mère sont traitées par `99` § 2 a0 (3 octobre) ; la règle
-mosaïque de `86` en rend 13. Les non-fractions (Goutrens) sont une limite de la
-source. **La question utile est « à qui leur sol a-t-il été donné ? »** (§ 0
-point 2) : repris à presque 100 %, la carte n'a pas de trou, elle a un défaut de
-légende.
-
-**Recompté le 16 novembre** (passe complète de `diag_partition.sql` à
-1870-12-01, puis la requête du § 6 de `diag_sans_geometrie.sql`) : **61**
-absents, dont 52 fractions, contre 318 au 5 septembre. La règle mosaïque de
-`86`, le bloc « muets » de `84` et les reprises ont rendu les autres. Leur sol
-est **entièrement** repris : 834,97 km² à eux, 835,09 km² sous leurs voisins
-dans la partition. Le léger excédent vient des lisières. Aucun n'est à
-personne, aucun n'est repris à moins de 95 %. Sur les 9 non-fractions, le
-§ 8 du journal (vingt premiers seulement, par département) en nomme 6, toutes
-corses : 2A237, 2A294, 2B044, 2B076, 2B151, Venaco. ~~Les 3 autres ne sont pas
-nommées~~ : **relancé sans `LIMIT` le 19 décembre** (`build/diag/absents_1870_2026-12-19.log`).
-437 absents, dont 379 filles rendues à la mère (règle `84` § 4 ter, voulu) ;
-restent 58, dont 52 fractions et **6 non-fractions** : les cinq corses
-ci-dessus et Tancua (39524, atome 37055), jamais pourvue par ANR, au polygone
-GEOFLA identique à celui de Morbier (23948), dans le même canton (3919) et la
-même liste (L3901) en 1870. Venaco n'y est plus. Chacun voit son sol repris à
-plus de 89 % par un seul voisin, et l'emprise de la partition (548 576 km²) est
-celle d'ANR à 51 km² près : pas de trou. Rien n'est à
-corriger dans la carte. Le reste est une question de légende :
-dire que ces atomes existent à la date sans y avoir de face propre.
-
-*Une population définie par « absente du résultat d'une fonction » n'est pas
-celle définie par « absente des tables qu'elle lit ».*
+| voie | verdict |
+|---|---|
+| HAC comme source de filiation pour `11` | 11 paris perdus sur 425, contre 4 sur 414 : une seule mère nommée quand il y en a plusieurs |
+| Le volume de 1954 comme source de transferts par comparaison | 311 candidats, 227 réfutés par la géométrie, le reste indiscernable du bruit (ses notes de bas de page, elles, ont servi : `211`) |
+| `ID_GEOFLA.tab`, `insee_former.do` | table attributaire et harmonisation de noms, rien de plus |
+| Appariement par nom contre le COG 2005 | remplacé par les mouvements INSEE |
+| Pseudo-découpage appliqué à Paris 2009 | relierait 17 circonscriptions sur 18 |
+| ADMIN EXPRESS comme trame de découpe | 26 % des coupes ; la BD TOPO fait mieux |
+| Cassini-Geopeuple | CC BY-NC-SA, incompatible |
+| Villes sans texte : rattacher par voisinage | refusé (Adrien, 30 novembre) : elles restent en trou |
+| Atomes absents de la partition de 1870 | expliqués le 19 décembre : aucun trou, rien à corriger |

@@ -1,6 +1,6 @@
 # Comparaison avec TRF-GIS — rapport à Victor Gay
 
-Adrien Dufour — août 2026
+Adrien Dufour — août 2026, complété en décembre 2026
 
 Vous m'aviez écrit vouloir « le détail des comparaisons », en ajoutant avoir
 « probablement fait quelques erreurs ». Ce rapport y répond. **Il n'en trouve
@@ -154,8 +154,36 @@ Les 311 « transferts » restants sont **du bruit d'OCR** : un test de contiguï
 géométrique en réfute 227 — une commune ne peut pas rejoindre un canton dont
 elle est séparée de 100 km — et les survivants sont isolés ou situés sur la
 frontière entre deux cantons appariés, là où une erreur de chiffre tombe par
-hasard. Je ne peux donc rien affirmer sur les transferts de communes, que le
-volume dit pourtant nombreux.
+hasard. La comparaison seule ne permet donc rien d'affirmer sur les transferts
+de communes.
+
+**Complément de décembre 2026.** Les notes de bas de page du volume, elles, les
+donnent : 64 changements de canton y sont nommés, avec l'ancien canton, le
+nouveau et la date du décret. Je les ai confrontés aux tables analytiques du
+*Journal officiel*. Le relevé (`cog1954/notes_transferts_1954.csv`) est à votre
+disposition.
+
+### 5.4 Deux communes où la base Cassini de l'EHESS et vos polygones divergent
+
+Pour les communes créées après 1870, j'ai supposé qu'elles étaient, avant leur
+création, dans le canton de la commune dont elles sortent. Votre fond en
+contredit quatre sur 414. Pour deux d'entre elles, *Des villages de Cassini aux
+communes d'aujourd'hui* (EHESS) confirme pourtant la commune mère :
+
+| commune | canton que je lui donne | mère selon l'EHESS |
+|---|---|---|
+| Le Theux (08447) | Mézières (0815) | Mézières |
+| Sognolles-en-Montois (77454) | Donnemarie (7710) | Lizines |
+
+Deux sources indépendantes se contredisent ; je ne sais pas laquelle a raison.
+Avez-vous gardé trace de ce qui vous a fait les placer ailleurs ?
+
+### 5.5 Les codes 57xx désignent deux séries de cantons
+
+Une remarque pour les utilisateurs de TRF-GIS : en 1870, les codes 57xx sont ceux
+des 27 cantons de la Moselle française (5701 = Audun-le-Roman) ; à partir de
+1919, ceux de la Moselle recouvrée (5701 = Albestroff). Qui joint les noms par le
+code seul, sans la date, prend l'un pour l'autre.
 
 ## 6. Ce que j'ai fait par ailleurs, si cela vous intéresse
 

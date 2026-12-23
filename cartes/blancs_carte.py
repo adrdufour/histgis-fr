@@ -47,6 +47,9 @@ def un_dep(dep):
         for niv, k in (('canton', cfg.get('c')), ('circo', cfg.get('x'))):
             if niv == 'circo' and any(a <= an <= z for a, z, *_ in abs_circo):
                 continue
+            # Corse 1976-1977 : unités à cheval sur deux départements, déclarées.
+            if niv == 'circo' and any(e[0] <= an <= e[1] and e[3] for e in idx.get('circo_a_cheval', [])):
+                continue
             if not k:
                 out.append((dep, an, niv, round(C.area/1e6, 2), None, 'aucun fichier')); continue
             cle = (niv, k, cy)

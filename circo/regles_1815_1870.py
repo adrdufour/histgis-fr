@@ -202,18 +202,19 @@ REGLES_1815_1870 = {
 "06": {
   "nom": "Alpes-Maritimes",
   # Le département naît le 14 juin 1860 (comté de Nice + arrondissement de
-  # Grasse, détaché du Var). Avant 1860, l'arrondissement de Grasse est
-  # porté par les règles du Var (83) ; le comté de Nice, sarde, n'a rien.
+  # Grasse, détaché du Var). Avant 1863, l'arrondissement de Grasse est
+  # posé par sql/avant_1945.sql § 240. En 1860, le § 247 remplace ce qui
+  # suit par les quatre collèges sardes de mars (p. 105-106, photos 45-46).
   # Atlas : « Breil » = Breil-sur-Roya ; « Le Bar-sur-Loup » = Le Bar ;
   # « Saint-Vallier-de-Thiey » = Saint-Vallier ; « Nice-Ouest » = Nice-2
   # (nom de la nomenclature) ; « N.E. » = Nice-Est, qui n'a en 1876 qu'un
   # atome-fraction sans circonscription et suit Nice-Ouest partout.
-  # Pages 105-108, photos 41-44.
+  # Pages 107-108, photos 43-44.
   "periodes": [
     # 1860-1863 (texte, pas de carte) : le décret du 14 novembre 1860 crée
     # une circonscription des arrondissements de Nice et de Puget-Théniers ;
     # l'arrondissement de Grasse reste représenté par le député élu en 1858
-    # dans la 1re du Var — il est porté par les règles du Var.
+    # dans la 1re du Var — posé par sql/avant_1945.sql § 240.
     {"depuis": 1860, "jusqu": 1863, "base": "1876",
      "absents": ["Antibes", "Cannes", "Coursegoules", "Grasse", "Le Bar",
                  "Saint-Auban", "Saint-Vallier", "Vence"],
@@ -271,7 +272,8 @@ REGLES_1815_1870 = {
   "nom": "Ardennes",
   # La carte de 1815 dessine aussi les cantons cédés en 1815 (Philippeville,
   # Walcourt, Florennes, Couvin, Chimay, Beauraing, Gédinne, Bouillon),
-  # rattachés à Rocroi et Sedan : ils n'ont pas d'atome et sont ignorés.
+  # rattachés à Rocroi et Sedan : sans communes dans la base, ils sont posés
+  # pour 1815 par `sql/avant_1945.sql § 248`, pas par cette règle.
   # Atlas : « Raucourt » = Raucourt-et-Flaba. Pages 120-123, photos 34-37.
   "periodes": [
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "copie": True},
@@ -622,15 +624,21 @@ REGLES_1815_1870 = {
   # Atlas : « Saint-Pierre-d'O » = Saint-Pierre (d'Oléron) ; « LCO » = Le
   # Château ; « SMR » = Saint-Martin ; « Rochefort » (canton unique sur les
   # cartes) = Rochefort-Nord + Rochefort-Sud. Photos 13-15.
+  # L'île d'Oléron (Saint-Pierre et Le Château) est rattachée à La Rochelle de
+  # 1815 à 1831 : la flèche des trois cartes (p. 181-182) y mène. Elle ne va à
+  # Marennes qu'à partir de 1831 (signalé par Adrien, 23 décembre 2026).
   "periodes": [
     # Saujon est dans l'arrondissement électoral de Marennes en 1815 (relevé
     # d'Adrien, 13 décembre 2026), et non dans celui de Saintes comme en 1876.
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
         (["Saintes-1", "Saintes-2"], "Saintes")],
-     "deplacer": [(["Saujon"], "Marennes")]},
+     "deplacer": [(["Saujon"], "Marennes"),
+                  (["Saint-Pierre", "Le Château"], "La Rochelle")]},
     {"depuis": 1820, "jusqu": 1821, "base": "1876", "circos": {
-        "1": {"reprend": ["La Rochelle"]},
-        "2": {"reprend": ["Rochefort", "Marennes"], "plus": ["Saujon"]},
+        "1": {"reprend": ["La Rochelle"],
+              "plus": ["Saint-Pierre", "Le Château"]},
+        "2": {"reprend": ["Rochefort", "Marennes"], "plus": ["Saujon"],
+              "moins": ["Saint-Pierre", "Le Château"]},
         "4": {"reprend": ["Saint-Jean-d'Angély"],
               "plus": ["Saint-Porchaire", "Burie"]},
         "3": {"reste": True}}},
@@ -638,9 +646,10 @@ REGLES_1815_1870 = {
     # l'est pas de Saint-Genis : rangé dans la 4e (Jonzac), avec Pons.
     # Surgères, Loulay et Tonnay-Boutonne passent à la 2e (Rochefort).
     {"depuis": 1821, "jusqu": 1831, "base": "1876", "circos": {
-        "1": {"reprend": ["La Rochelle"], "plus": ["Aigrefeuille-d'Aunis"]},
+        "1": {"reprend": ["La Rochelle"],
+              "plus": ["Aigrefeuille-d'Aunis", "Saint-Pierre", "Le Château"]},
         "2": {"reprend": ["Rochefort", "Marennes"],
-              "moins": ["Aigrefeuille-d'Aunis"],
+              "moins": ["Aigrefeuille-d'Aunis", "Saint-Pierre", "Le Château"],
               "plus": ["Saujon", "Loulay", "Tonnay-Boutonne"]},
         "4": {"reprend": ["Jonzac"], "plus": ["Pons", "Cozes"]},
         "3": {"reste": True}}},
@@ -1101,13 +1110,14 @@ REGLES_1815_1870 = {
         "Châteaulin": {"reprend": ["Châteaulin-1", "Châteaulin-2"]},
         "Quimper": {"reprend": ["Quimper-1", "Quimper-2"]},
         "Quimperlé": {"reprend": ["Quimperlé"]}}},
+    # Briec dans la 4e : signalé par Adrien, 23 décembre 2026 (la première
+    # lecture le mettait dans la 3e).
     {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
         "1": {"reprend": ["Brest-1", "Brest-3"],
               "plus": ["Brest-Ville", "Plabennec", "Landerneau"]},
         "2": {"reprend": ["Morlaix-1", "Morlaix-2"]},
         "3": {"reprend": ["Châteaulin-1", "Châteaulin-2"],
-              "plus": ["Daoulas", "Ploudiry", "Douarnenez", "Pont-Croix",
-                       "Briec"]},
+              "plus": ["Daoulas", "Ploudiry", "Douarnenez", "Pont-Croix"]},
         "4": {"reste": True}}},
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
         "1": {"cantons": ["Brest-Ville", "Brest-2", "Brest-3"]},
@@ -1151,10 +1161,13 @@ REGLES_1815_1870 = {
         "Alès": {"reprend": ["Alais-1", "Alais-2"]},
         "Uzès": {"reprend": ["Uzès"]},
         "Le Vigan": {"reprend": ["Le Vigan"]}}},
+    # Marguerittes dans la 1re : relu sur l'atlas par Adrien, 21 décembre 2026
+    # (la première lecture le mettait dans la 3e avec Aramon).
     {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
         "1": {"cantons": ["Nimes-1", "Nimes-2", "Nimes-3", "Vauvert",
-                          "Saint-Gilles", "Aigues-Mortes", "Beaucaire"]},
-        "3": {"reprend": ["Uzès"], "plus": ["Marguerittes", "Aramon"]},
+                          "Saint-Gilles", "Aigues-Mortes", "Beaucaire",
+                          "Marguerittes"]},
+        "3": {"reprend": ["Uzès"], "plus": ["Aramon"]},
         "2": {"reste": True}}},
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
         # La 2e reprend les circos de Nîmes, dont la 1re reprend ensuite les
@@ -1231,15 +1244,15 @@ REGLES_1815_1870 = {
         "4": {"reprend": ["Muret"]},
         "5": {"reprend": ["Saint-Gaudens-1", "Saint-Gaudens-2"]},
         "6": {"reprend": ["Villefranche"]}}},
-    # SAISIE (Adrien, partition_ville_saisie, 25 octobre 2026) : Toulouse-Centre dans la 2e,
-    # Nord, Sud, Ouest dans la 1re — l'inverse de la lecture de la carte
-    # (Centre avec Fronton dans la 1re). À revoir sur l'original.
+    # Toulouse-Centre dans la 1re (avec Fronton), Nord, Ouest et Sud dans la
+    # 2e : la lecture de la carte, confirmée par Adrien le 21 décembre 2026.
+    # Sa saisie du 25 octobre 2026 disait l'inverse.
     {"depuis": 1852, "jusqu": 1863, "base": "1876", "circos": {
         "1": {"cantons": ["Fronton", "Villemur-sur-Tarn",
-                          "Montastruc-la-Conseillère", "Toulouse-Nord",
-                          "Toulouse-Ouest", "Toulouse-Sud",
+                          "Montastruc-la-Conseillère", "Toulouse-Centre",
                           "Verfeil", "Lanta", "Caraman", "Revel", "Villefranche"]},
-        "2": {"cantons": ["Cadours", "Grenade", "Léguevin", "Toulouse-Centre",
+        "2": {"cantons": ["Cadours", "Grenade", "Léguevin", "Toulouse-Nord",
+                          "Toulouse-Ouest", "Toulouse-Sud",
                           "Castanet-Tolosan", "Saint-Lys", "Muret"]},
         "4": {"reprend": ["Saint-Gaudens-1", "Saint-Gaudens-2"]},
         "3": {"reste": True}}},
@@ -1275,17 +1288,21 @@ REGLES_1815_1870 = {
   "nom": "Gers",
   # Photos 82-83.
   "periodes": [
-    # Cologne, cerné de traits épais côté Mauvezin et L'Isle-Jourdain, est
-    # désigné « Auch » par une flèche.
-    {"depuis": 1815, "jusqu": 1820, "base": "1876", "deplacer": [
-        (["Cologne"], "Auch")]},
+    # Cologne dans le collège de Lombez, comme en 1876 : relu sur l'atlas par
+    # Adrien, 21 décembre 2026 (la première lecture suivait une flèche
+    # « Auch »).
+    {"depuis": 1815, "jusqu": 1820, "base": "1876", "copie": True},
+    # Cologne suit Lombez dans la 3e : Adrien, 22 décembre 2026.
     {"depuis": 1820, "jusqu": 1831, "base": "1815", "circos": {
         "1": {"reprend": ["Auch", "Mirande"]},
         "2": {"reprend": ["Condom"]},
         "3": {"reprend": ["Lectoure", "Lombez"]}}},
+    # DOUTE : Cologne en 1831-1848. Il était dans la 1re par héritage de la
+    # lecture « Auch » de 1815, corrigée depuis. Laissé dans la 1re en
+    # attendant la relecture de cette carte ; s'il suit Lombez, il va à la 4e.
     {"depuis": 1831, "jusqu": 1848, "base": "1815", "renommer": {
         "Auch": "1", "Condom": "2", "Lectoure": "3", "Lombez": "4",
-        "Mirande": "5"}},
+        "Mirande": "5"}, "deplacer": [(["Cologne"], "1")]},
     {"depuis": 1852, "jusqu": 1870, "base": "1876", "circos": {
         "2": {"reprend": ["Condom"], "moins": ["Nogaro"],
               "plus": ["Lectoure", "Miradoux", "Fleurance", "Saint-Clar"]},
@@ -1418,13 +1435,14 @@ REGLES_1815_1870 = {
               "plus": ["Ganges", "Saint-Martin-de-Londres", "Saint-Gervais",
                        "Bédarieux"]},
         "2": {"reste": True}}},
+    # Aniane dans la 1re : Adrien, d'après l'atlas, 22 décembre 2026 (la
+    # première lecture le mettait dans la 3e).
     {"depuis": 1869, "jusqu": 1870, "base": "1815", "circos": {
         "1": {"reprend": ["Montpellier"],
-              "moins": ["Ganges", "Saint-Martin-de-Londres", "Aniane", "Mèze",
-                        "Cette"]},
+              "moins": ["Ganges", "Saint-Martin-de-Londres", "Mèze", "Cette"]},
         "3": {"reprend": ["Lodève"],
-              "plus": ["Ganges", "Saint-Martin-de-Londres", "Aniane",
-                       "Saint-Gervais", "Bédarieux"]},
+              "plus": ["Ganges", "Saint-Martin-de-Londres", "Saint-Gervais",
+                       "Bédarieux"]},
         "4": {"cantons": ["Murviel", "Roujan", "Montagnac", "Pézenas",
                           "Florensac", "Mèze", "Cette", "Agde"]},
         "2": {"reste": True}}},
@@ -1440,22 +1458,25 @@ REGLES_1815_1870 = {
         (["Rennes-1", "Rennes-2"], "Rennes"),
         (["Saint-Malo-1", "Saint-Malo-2"], "Saint-Malo")]},
     # Montauban, cerné de traits épais et marqué 2 : enclave de la 2e.
+    # Antrain et Bécherel dans la 1re : Adrien, d'après l'atlas, 22 décembre
+    # 2026 (la première lecture les mettait dans la 3e et la 4e).
     {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
-        "1": {"reprend": ["Saint-Malo-1", "Saint-Malo-2"]},
+        "1": {"reprend": ["Saint-Malo-1", "Saint-Malo-2"],
+              "plus": ["Antrain", "Bécherel"]},
         "2": {"reprend": ["Rennes-1", "Rennes-2"], "moins": ["Liffré"],
               "plus": ["Montauban"]},
-        "3": {"reprend": ["Fougères", "Vitré"], "plus": ["Liffré"]},
+        "3": {"reprend": ["Fougères", "Vitré"], "moins": ["Antrain"],
+              "plus": ["Liffré"]},
         "4": {"reste": True}}},
-    # DOUTE : partage de l'arrondissement de Rennes. La 2e paraît en deux
-    # morceaux (Hédé + Saint-Aubin-d'Aubigné au nord, et par une flèche
-    # Rennes-Nord-Ouest + Mordelles) ; la 1re prend le reste de la ville,
-    # Liffré, Châteaugiron et Janzé.
+    # Les quatre cantons de Rennes dans la 1re, les six cantons ruraux de
+    # l'arrondissement dans la 2e : Adrien, d'après l'atlas, 22 décembre 2026
+    # (Janzé, Châteaugiron et Liffré passent à la 2e, Rennes-Nord-Ouest à la
+    # 1re). Montreuil-le-Gast, enclave de Rennes-Nord-Est, reste à la 1re.
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
-        "1": {"cantons": ["Rennes-Nord-Est", "Rennes-Sud-Est",
-                          "Rennes-Sud-Ouest", "Liffré", "Châteaugiron",
-                          "Janzé"]},
-        "2": {"cantons": ["Hédé", "Saint-Aubin-d'Aubigné", "Rennes-Nord-Ouest",
-                          "Mordelles"]},
+        "1": {"cantons": ["Rennes-Nord-Est", "Rennes-Nord-Ouest",
+                          "Rennes-Sud-Est", "Rennes-Sud-Ouest"]},
+        "2": {"cantons": ["Hédé", "Saint-Aubin-d'Aubigné", "Mordelles",
+                          "Liffré", "Châteaugiron", "Janzé"]},
         "3": {"reprend": ["Saint-Malo-1", "Saint-Malo-2"]},
         "4": {"reprend": ["Vitré"]},
         "5": {"reprend": ["Fougères"]},
@@ -1673,14 +1694,14 @@ REGLES_1815_1870 = {
         "1": {"reste": True}}},
     {"depuis": 1831, "jusqu": 1848, "base": "1815", "renommer": {
         "Blois": "1", "Romorantin": "2", "Vendôme": "3"}},
-    # Le trait épais isole Mer, Blois-Est, Blois-Ouest et Contres de
-    # Marchenoir, Herbault, Montrichard et Saint-Aignan ; ils vont donc avec
-    # Bracieux dans la 1re. DOUTE : Saint-Aignan, séparé de Contres par un
-    # trait épais mais de Selles-sur-Cher par un trait fin. Rangé dans la 2e.
+    # Contres dans la 2e, Montrichard et Saint-Aignan dans la 1re : Adrien,
+    # d'après l'atlas, 22 décembre 2026. La première lecture disait l'inverse
+    # (trait épais entre Contres et ces deux cantons, trait fin entre
+    # Saint-Aignan et Selles-sur-Cher).
     {"depuis": 1852, "jusqu": 1870, "base": "1876", "circos": {
         "2": {"reprend": ["Vendôme"],
               "plus": ["Marchenoir", "Ouzouer-le-Marché", "Herbault",
-                       "Montrichard", "Saint-Aignan"]},
+                       "Contres"]},
         "1": {"reste": True}}},
   ]},
 
@@ -1756,8 +1777,9 @@ REGLES_1815_1870 = {
   "periodes": [
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
         (["Le Puy-1", "Le Puy-2"], "Le Puy")]},
-    # DOUTE : Allègre, cerné d'un trait épais côté Paulhaguet, La Chaise-Dieu
-    # et Saint-Paulien, est rangé dans la 2e avec Craponne.
+    # Allègre, cerné d'un trait épais côté Paulhaguet, La Chaise-Dieu et
+    # Saint-Paulien, dans la 2e avec Craponne : confirmé par Adrien, 22
+    # décembre 2026.
     {"depuis": 1820, "jusqu": 1821, "base": "1876", "circos": {
         "2": {"reprend": ["Yssingeaux"],
               "plus": ["Craponne-sur-Arzon", "Allègre", "Vorey",
@@ -1945,12 +1967,17 @@ REGLES_1815_1870 = {
   # 1815 = 1876. Photos 41-43.
   "periodes": [
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "copie": True},
-    # Cantons divisés (note de l'atlas) : Prayssas (13 communes, dont le
-    # chef-lieu, à la 3e, les autres à la 1re) et Lavardac (7 communes, dont
-    # le chef-lieu, à la 1re, les autres à la 2e). Chacun est posé ENTIER du
-    # côté de son chef-lieu — LIMITE, à reprendre à l'échelle de l'atome :
-    # la transcription ne nomme pas les communes (et Prayssas n'en a que 9
-    # en 1870, pas 13). Il faut relire la note sur l'original.
+    # Cantons divisés, note de l'atlas relue par Adrien le 22 décembre 2026.
+    # Prayssas : « Prayssas, Saint-Amand, Cours, Granges, Lacépède, Laugnac,
+    # Lexterne, Lusignan-Petit, Saint-Médard, Montpezat, Quissac, Rides et
+    # Saint-Sardos » à la 3e, les autres à la 1re. Lavardac : « Barbaste,
+    # Bruch, Feugarolles, Lavardac, Limon, Montesquieu, Saint-Laurent et
+    # Vianne » à la 1re, les autres à la 2e. Chaque canton suit ici son
+    # chef-lieu ; « les autres » (Madaillan ; Mongaillard, Pompiey,
+    # Thouars-sur-Garonne, Xaintrailles) vont de l'autre côté par
+    # circo/communes_partagees_1815_1870.csv. Lesterne, Quissac, Rides,
+    # Saint-Médard et Limon ont été absorbées entre 1828 et 1841 : elles
+    # n'ont pas d'atome à elles.
     {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
         "2": {"reprend": ["Marmande"], "moins": ["Castelmoron-sur-Lot"],
               "plus": ["Casteljaloux", "Damazan", "Houeillès"]},
@@ -2240,6 +2267,8 @@ REGLES_1815_1870 = {
 
 "57": {
   "nom": "Moselle",
+  # Rellingen, Sarrelouis, Sarrebrück et Saint-Jean, cédés en novembre 1815,
+  # sont posés pour cette seule année par `sql/avant_1945.sql § 255`.
   # La Moselle d'avant 1871 n'a pas de composition de 1876 : elle est lue au
   # 1er juin 1870 et toutes les périodes sont en listes de cantons.
   #
@@ -2344,7 +2373,8 @@ REGLES_1815_1870 = {
   # Maubeuge-Nord ; « Bourbourg » = Bourbourg-Ville ; « Quesnoy » =
   # Quesnoy-sur-Deûle ; « Templeuve » (1815) = Cysoing ; « Bailleul-Nord-
   # Ouest » = Bailleul-Nord-Est. Dour, Merbes-le-Château et Beaumont (1815)
-  # sont cédés à la Belgique en novembre 1815 et ne sont pas dans la base.
+  # sont cédés à la Belgique en novembre 1815 : posés pour cette seule année
+  # par `sql/avant_1945.sql § 255`, pas par cette règle.
   # Photos 12-17.
   #
   # LIMITE — agglomération de Lille. Les cinq cantons urbains (LO, LC, LNE,
@@ -2719,7 +2749,8 @@ REGLES_1815_1870 = {
   "nom": "Bas-Rhin",
   # Lu au 1er juin 1870 (le département n'a pas de circonscription en
   # 1878) : toutes les périodes sont en listes de cantons. La carte de 1815
-  # dessine aussi Landau, Candel et Bergzabern, cédés en 1815 : ignorés.
+  # dessine aussi Landau, Candel et Bergzabern, cédés en 1815 : posés pour
+  # cette année par `sql/avant_1945.sql § 250`, pas par cette règle.
   # Atlas : « Oberhausbergen » = Schiltigheim (chef-lieu transféré) ;
   # « Strasbourg » = les quatre cantons Strasbourg-Est, -Nord, -Ouest, -Sud.
   # Pages 498-500, photos 62-64.
@@ -3104,7 +3135,8 @@ REGLES_1815_1870 = {
   "nom": "Savoie",
   # Département français depuis le 14 juin 1860 ; circonscriptions fixées
   # par le décret du 14 novembre 1860 (élections partielles du 10 décembre
-  # 1860). Les découpages sardes (1848-1860) et celui du Mont-Blanc des
+  # 1860). En 1860, sql/avant_1945.sql § 254 met à leur place les collèges
+  # sardes de mars. Les découpages sardes de 1848 et celui du Mont-Blanc des
   # Cent-Jours (1815) ne sont pas posés : territoire non français.
   # DOUTE : Chamoux, que le trait épais contourne par une boucle, est rangé
   # dans la 1re. Page 547, photo 82 (photos 79-81 : Mont-Blanc 1815 et
@@ -3128,7 +3160,7 @@ REGLES_1815_1870 = {
   # 1860, mais ses cantons sont au 06 dans la base : il n'est PAS posé ici
   # pour 1815-1860 (collège de Grasse en 1815 ; 2e en 1820-1831 ; 4e en
   # 1831-1848 ; 1re en 1852-1863, dont le député représenta Grasse jusqu'en
-  # 1863). Trou connu, à traiter dans le 06.
+  # 1863). Posé par sql/avant_1945.sql § 240.
   "periodes": [
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "circos": {
         "Brignoles": {"cantons": ["Rians", "Tavernes", "Barjols",

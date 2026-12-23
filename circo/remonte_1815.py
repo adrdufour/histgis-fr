@@ -471,8 +471,9 @@ REGLES = {
   "nom": "Vendée",
   # Le redécoupage CANTONAL porté par la loi du 21 juillet 1824 (Mothe-Achard,
   # Moutiers-les-Mauxfaits, Sainte-Hermine) n'est pas traité : il suppose une
-  # trame cantonale antérieure à 1870, que la base n'a pas. La période
-  # 1820-1831 est donc posée sur les cantons de 1876 — limite connue.
+  # trame cantonale antérieure à 1870, que ce script n'a pas. Les cantons de
+  # 1815-1824 et les collèges de 1815 sont corrigés par cantons.sql § 241 ;
+  # 1820-1831, posée sur les cantons de 1876, est déjà conforme à l'atlas.
   "periodes": [
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "1": {"reprend": ["La Roche-sur-Yon-1", "La Roche-sur-Yon-2"],

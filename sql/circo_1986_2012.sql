@@ -27,11 +27,13 @@
 --          (ancien 51_circo_1986_correctif.sql)
 --   § 176  les communes sans circonscription de
 --          (ancien 176_circo_1986_trous.sql)
+--   § 243  les circonscriptions de 2012 qui partagent un canton : Metz,
+--          Strasbourg, Lyon, Saint-Priest, Paris
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'circo_1986_2012.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (27, 28, 40, 43, 47, 49, 51, 176).'
+\warn 'circo_1986_2012.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (27, 28, 40, 43, 47, 49, 51, 176, 243).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '27' AS _e27,
@@ -42,7 +44,8 @@ SELECT :'etape' = '27' AS _e27,
        :'etape' = '49' AS _e49,
        :'etape' = '51' AS _e51,
        :'etape' = '176' AS _e176,
-       :'etape' IN ('27', '28', '40', '43', '47', '49', '51', '176') AS _etape_connue \gset
+       :'etape' = '243' AS _e243,
+       :'etape' IN ('27', '28', '40', '43', '47', '49', '51', '176', '243') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans circo_1986_2012.sql :' :etape
@@ -2123,6 +2126,13 @@ SELECT count(*) AS atomes_a_double
 -- brouillé, il s'ajoute au CSV sans toucher au SQL. La colonne `source` est
 -- obligatoire et doit nommer un texte, pas un raisonnement.
 --
+-- 22 décembre 2026 : une colonne `insee`, vide pour un canton entier, remplie
+-- pour une commune d'un canton DIVISÉ. Premier cas, Thiaucourt (54), note de
+-- l'atlas donnée par Adrien : « les communes d'Arnaville, Bayonville et
+-- Vandelainville, qui en font juridiquement partie mais sont enclavées entre
+-- les cantons de Chambley et Dieulouard, sont placées comme ces dernières dans
+-- la 6e circonscription ». Le ministère les met en 5 en 1986 et en 6 en 2012.
+--
 -- Réversible : `circo_correctif_trace`, section 4.
 -- Prérequis : `28` joué. Sans `-v appliquer=1`, ne fait que mesurer.
 -- ============================================================================
@@ -2146,15 +2156,16 @@ END $$;
 
 DROP TABLE IF EXISTS circo_correctif_src;
 CREATE TABLE circo_correctif_src (
-    dep text, canton text, canton_nom text, circo text, source text
+    dep text, canton text, canton_nom text, circo text, source text,
+    insee text      -- vide : le canton entier ; sinon cette commune seule
 );
 \set cmd '\\copy circo_correctif_src FROM ' :'correctif' ' WITH (FORMAT csv, HEADER true)'
 :cmd
 
 \echo ''
 \echo '=== 1. Le correctif ==='
-SELECT dep, count(*) AS cantons, count(DISTINCT circo) AS circos,
-       min(source) AS source
+SELECT dep, count(DISTINCT canton) AS cantons, count(insee) AS communes_seules,
+       count(DISTINCT circo) AS circos, min(source) AS source
   FROM circo_correctif_src GROUP BY dep ORDER BY dep;
 
 -- ---------------------------------------------------------------------------
@@ -2169,7 +2180,9 @@ SELECT m.membership_id, m.atom_id, m.unit_id AS avant,
   JOIN unit u ON u.unit_id = m.unit_id AND u.niveau = 'circo'
   JOIN membership mc ON mc.atom_id = m.atom_id AND mc.niveau = 'canton'
                     AND mc.periode @> :'date_canton'::date
+  JOIN atom a ON a.atom_id = m.atom_id
   JOIN circo_correctif_src c ON c.canton = mc.unit_id
+                            AND (c.insee IS NULL OR c.insee = a.insee_geofla)
  WHERE m.niveau = 'circo'
    AND m.unit_id LIKE '%@1986'
    AND m.unit_id <> c.circo || '@1986';
@@ -2386,4 +2399,189 @@ FROM   pg_temp.trous() t JOIN atom a USING (atom_id) LEFT JOIN noms_geofla n ON 
 WHERE  t.atom_id NOT IN (SELECT atom_id FROM t176_pose)
 ORDER  BY a.insee_geofla, lower(t.trou);
 -- fin du § 176
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 243 — les circonscriptions de 2012 qui partagent un canton : Metz,
+--         Strasbourg, Lyon, Saint-Priest, Paris
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e243
+-- ============================================================================
+--   psql -d histgis -1 -v atomes=1    -v etape=243 -f sql/circo_1986_2012.sql   -- AVANT villes.sql § 98
+--   psql -d histgis    -v etape=243 -f sql/circo_1986_2012.sql                  -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=243 -f sql/circo_1986_2012.sql   -- après paris.sql § 101 et § 103
+--   psql -d histgis -1 -v defaire=1   -v etape=243 -f sql/circo_1986_2012.sql
+--
+-- Écrit le 22 décembre 2026. LE TROU : du 10 juin 2012 au 1er janvier 2013, une
+-- commune ou un arrondissement que l'ordonnance partage n'avait aucune
+-- circonscription (§ 27 ne pose que ce qui est entier) : 89 km² blancs à Paris,
+-- 62 à Lyon et Saint-Priest, 6,6 à Strasbourg, 12 à Metz (ce dernier caché jusqu'à la
+-- découpe de Metz en quatre cantons).
+--
+-- LA SOURCE. Ordonnance n° 2009-935 du 29 juillet 2009, tableau n° 1, PDF local
+-- `sources/outremer/textes_pacifique/ordonnance_2009-935_tableaux.pdf` ; le texte de
+-- chaque ligne est cité dans sa note (`cartes/coupes_ville.csv` pour les quartiers
+-- de Paris, `coupes_ville_circo.csv` pour les autres).
+--
+-- LE MODÈLE.
+--   * Metz, Strasbourg, Saint-Priest : fractions de circonscription `#c12-`, comme
+--     Toulouse et Courbevoie (trous_reports.sql § 217) ; les fractions cantonales
+--     perdent leur circonscription sur la fenêtre. Saint-Priest n'a qu'un canton (6945) : ses
+--     deux moitiés le portent toutes les deux, et l'atome entier s'arrête au 10 juin 2012
+--     (sinon `99` garde la mère, entière, au niveau canton) — comme Saint-Dié, § 242.
+--   * Lyon : « sans changement » pour les 1re à 4e ; les fractions `20464#86-n` de 1986
+--     sont prolongées, et les arrondissements entiers perdent la leur.
+--   * Paris : la trame des QUARTIERS, déjà celle de 1941-2012 (paris.sql § 103), est
+--     prolongée jusqu'à la fin de la série, canton et circonscription ; les quinze
+--     quartiers partagés ont deux fractions `PQnn#12…` ; les arrondissements (762xx)
+--     perdent leurs rattachements sur la fenêtre. Une seule trame à la fois.
+--     Ne pas rejouer § 101 ni § 103 sans défaire § 243 d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TEMP TABLE t243_frac (atom_id text, mere text, unit_id text, canton text);
+INSERT INTO t243_frac VALUES
+  ('11767#c12-1', '11767', '57-01@2009', NULL), ('36842#c12-1', '36842', '67-01@2009', NULL),
+  ('11767#c12-2', '11767', '57-02@2009', NULL), ('36842#c12-2', '36842', '67-02@2009', NULL),
+  ('11767#c12-3', '11767', '57-03@2009', NULL), ('36842#c12-3', '36842', '67-03@2009', NULL),
+  ('34291#c12-13', '34291', '69-13@2009', '6945'), ('34291#c12-14', '34291', '69-14@2009', '6945'),
+  ('PQ36#12S', 'PQ36', '75-01@2009', '7523'), ('PQ36#12N', 'PQ36', '75-18@2009', '7523'),
+  ('PQ69#12SE', 'PQ69', '75-18@2009', '7532'), ('PQ69#12NO', 'PQ69', '75-03@2009', '7532'),
+  ('PQ63#12N', 'PQ63', '75-04@2009', '7530'), ('PQ63#12S', 'PQ63', '75-14@2009', '7530'),
+  ('PQ41#12O', 'PQ41', '75-07@2009', '7525'), ('PQ41#12E', 'PQ41', '75-06@2009', '7525'),
+  ('PQ42#12O', 'PQ42', '75-07@2009', '7525'), ('PQ42#12E', 'PQ42', '75-06@2009', '7525'),
+  ('PQ43#12O', 'PQ43', '75-07@2009', '7525'), ('PQ43#12E', 'PQ43', '75-06@2009', '7525'),
+  ('PQ44#12O', 'PQ44', '75-07@2009', '7525'), ('PQ44#12E', 'PQ44', '75-06@2009', '7525'),
+  ('PQ77#12O', 'PQ77', '75-06@2009', '7534'), ('PQ77#12E', 'PQ77', '75-15@2009', '7534'),
+  ('PQ79#12O', 'PQ79', '75-06@2009', '7534'), ('PQ79#12E', 'PQ79', '75-15@2009', '7534'),
+  ('PQ80#12N', 'PQ80', '75-15@2009', '7534'), ('PQ80#12S', 'PQ80', '75-08@2009', '7534'),
+  ('PQ54#12S', 'PQ54', '75-10@2009', '7528'), ('PQ54#12N', 'PQ54', '75-11@2009', '7528'),
+  ('PQ55#12S', 'PQ55', '75-10@2009', '7528'), ('PQ55#12N', 'PQ55', '75-11@2009', '7528'),
+  ('PQ56#12S', 'PQ56', '75-10@2009', '7528'), ('PQ56#12N', 'PQ56', '75-11@2009', '7528'),
+  ('PQ57#12S', 'PQ57', '75-13@2009', '7529'), ('PQ57#12N', 'PQ57', '75-12@2009', '7529'),
+  ('PQ76#12S', 'PQ76', '75-16@2009', '7533'), ('PQ76#12O', 'PQ76', '75-17@2009', '7533');
+
+-- Les quartiers entiers de Paris et leur circonscription.
+CREATE TEMP TABLE t243_quartier (quartier int, circo int);
+INSERT INTO t243_quartier VALUES
+  (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 5), (10, 5),
+  (11, 5), (12, 5), (13, 7), (14, 7), (15, 7), (16, 7), (17, 2), (18, 2), (19, 2), (20, 2),
+  (21, 2), (22, 2), (23, 11), (24, 2), (25, 2), (26, 2), (27, 12), (28, 2), (29, 1), (30, 1),
+  (31, 1), (32, 1), (33, 1), (34, 1), (35, 1), (37, 5), (38, 5), (39, 5), (40, 5), (45, 8),
+  (46, 8), (47, 8), (48, 7), (49, 9), (50, 9), (51, 10), (52, 9), (53, 11), (58, 12), (59, 12),
+  (60, 13), (61, 14), (62, 14), (64, 4), (65, 4), (66, 4), (67, 3), (68, 3), (70, 18), (71, 17),
+  (72, 17), (73, 17), (74, 16), (75, 16), (78, 15);
+
+CREATE TABLE IF NOT EXISTS p243_trace (quoi text NOT NULL, cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS p243_retire (membership_id bigint PRIMARY KEY, atom_id text NOT NULL, unit_id text NOT NULL,
+                                        niveau text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL,
+                                        pose timestamptz NOT NULL DEFAULT now());
+
+CREATE TABLE IF NOT EXISTS p243_coupe (membership_id bigint PRIMARY KEY, au_avant date NOT NULL,
+                                       pose timestamptz NOT NULL DEFAULT now());
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?atomes}
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p243_trace t WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM p243_trace WHERE quoi = 'membership';
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM p243_retire;
+DELETE FROM p243_retire;
+UPDATE membership m SET valid_to = c.au_avant FROM p243_coupe c WHERE c.membership_id = m.membership_id;
+DELETE FROM p243_coupe;
+\endif
+
+\if :{?defaire}
+-- Les ancres tombent avec les fractions (clé en cascade) : rejouer 98 ensuite.
+DELETE FROM atom a USING p243_trace t WHERE t.quoi = 'atom' AND t.cle = a.atom_id;
+DELETE FROM p243_trace;
+\echo '=== 243 défait.'
+\else
+
+\if :{?atomes}
+\set creer 1
+\elif :{?appliquer}
+\set creer 1
+\endif
+\if :{?creer}
+WITH ins AS (
+    INSERT INTO atom (atom_id, cassini, fraction, insee_geofla)
+    SELECT f.atom_id, f.mere, true, a.insee_geofla
+      FROM t243_frac f JOIN atom a ON a.atom_id = f.mere
+     WHERE NOT EXISTS (SELECT 1 FROM atom x WHERE x.atom_id = f.atom_id)
+    RETURNING atom_id)
+INSERT INTO p243_trace (quoi, cle) SELECT 'atom', atom_id FROM ins;
+INSERT INTO atom_geom (atom_id, geom, source, partagee)
+SELECT f.atom_id, g.geom, CASE WHEN f.mere LIKE 'PQ%' THEN g.source ELSE 'fraction_cog' END, true
+  FROM t243_frac f JOIN atom_geom g ON g.atom_id = f.mere
+ WHERE NOT EXISTS (SELECT 1 FROM atom_geom x WHERE x.atom_id = f.atom_id);
+\endif
+
+\if :{?atomes}
+\echo '=== 243 : fractions seules, avant 98.'
+\else
+
+-- 1. Ce qui sera posé
+CREATE TEMP TABLE t243_pose AS
+SELECT atom_id, unit_id, 'circo' AS niveau FROM t243_frac
+UNION ALL SELECT atom_id, canton, 'canton' FROM t243_frac WHERE canton IS NOT NULL
+UNION ALL SELECT 'PQ' || lpad(quartier::text, 2, '0'), '75-' || lpad(circo::text, 2, '0') || '@2009', 'circo' FROM t243_quartier
+UNION ALL SELECT 'PQ' || lpad(quartier::text, 2, '0'), (7515 + (quartier - 1) / 4)::text, 'canton' FROM t243_quartier
+UNION ALL SELECT '20464#86-' || n, '69-0' || n || '@2009', 'circo' FROM generate_series(1, 4) n;
+
+-- 2. Ce qui sera retiré : l'autre trame, sur la fenêtre
+CREATE TEMP TABLE t243_touche AS
+SELECT m.*
+  FROM membership m JOIN atom a USING (atom_id)
+ WHERE m.periode && daterange('2012-06-10', '2013-01-01')
+   AND m.membership_id::text NOT IN (SELECT cle FROM p243_trace WHERE quoi = 'membership')
+   AND m.atom_id NOT IN (SELECT atom_id FROM t243_pose)
+   AND ((m.niveau = 'circo' AND (a.cassini IN ('11767', '36842', '34291') OR a.insee_geofla ~ '^6938[1-9]$'))
+     OR a.insee_geofla ~ '^751(0[1-9]|1[0-9]|20)$'
+     OR (m.niveau = 'canton' AND m.atom_id = '34291'));
+
+\echo '=== 1. À poser, par département et niveau'
+SELECT u.dep, p.niveau, count(*) AS appartenances, count(DISTINCT p.unit_id) AS unites
+  FROM t243_pose p LEFT JOIN unit u USING (unit_id) GROUP BY 1, 2 ORDER BY 1, 2;
+\echo '=== 2. À retirer sur la fenêtre'
+SELECT niveau, valid_from, valid_to, count(*), string_agg(atom_id, ' ' ORDER BY atom_id) FROM t243_touche GROUP BY 1, 2, 3 ORDER BY 1, 2;
+\echo '=== 3. Refus (attendu : 0 ligne) : unité ou atome inconnu, rattachement qui déborde, déjà posé'
+SELECT 'inconnu' AS motif, p.atom_id, p.unit_id FROM t243_pose p
+ WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = p.unit_id AND u.niveau = p.niveau)
+    OR (NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = p.atom_id) AND p.atom_id NOT IN (SELECT atom_id FROM t243_frac))
+UNION ALL SELECT 'déborde', atom_id, unit_id FROM t243_touche WHERE (valid_from < '2012-06-10' AND atom_id <> '34291') OR valid_to > '2013-01-01'
+UNION ALL SELECT 'déjà', p.atom_id, m.unit_id FROM t243_pose p JOIN membership m ON m.atom_id = p.atom_id AND m.niveau = p.niveau
+   AND m.periode && daterange('2012-06-10', '2013-01-01')
+   AND m.membership_id::text NOT IN (SELECT cle FROM p243_trace WHERE quoi = 'membership');
+
+\if :{?appliquer}
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM t243_touche WHERE (valid_from < '2012-06-10' AND atom_id <> '34291') OR valid_to > '2013-01-01') THEN RAISE EXCEPTION '243 : un rattachement déborde de la fenêtre'; END IF;
+  IF EXISTS (SELECT 1 FROM t243_pose p JOIN membership m ON m.atom_id = p.atom_id AND m.niveau = p.niveau
+              AND m.periode && daterange('2012-06-10', '2013-01-01')) THEN RAISE EXCEPTION '243 : déjà posé'; END IF;
+END $$;
+INSERT INTO p243_retire (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM t243_touche WHERE valid_from >= '2012-06-10';
+DELETE FROM membership m USING t243_touche t WHERE t.membership_id = m.membership_id AND t.valid_from >= '2012-06-10';
+INSERT INTO p243_coupe (membership_id, au_avant) SELECT membership_id, valid_to FROM t243_touche WHERE valid_from < '2012-06-10';
+UPDATE membership m SET valid_to = '2012-06-10' FROM t243_touche t WHERE t.membership_id = m.membership_id AND t.valid_from < '2012-06-10';
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, '2012-06-10', '2013-01-01' FROM t243_pose
+    RETURNING membership_id)
+INSERT INTO p243_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+ANALYZE membership;
+\echo '=== 243 appliqué'
+SELECT 'trace ' || quoi, count(*) FROM p243_trace GROUP BY 1 UNION ALL SELECT 'retirés', count(*) FROM p243_retire;
+\endif
+\endif
+\endif
+-- fin du § 243
 \endif

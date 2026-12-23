@@ -56,11 +56,26 @@
 --          des villes (231 + 55 corr. + 30 coupées, 7 fractions)
 --   § 218  la Corse de 1973 à 1976 sous le code 20 : les
 --          douze cantons de 1973, Bonifacio, Chisa
+--   § 226  Le Quesnoy-Ouest, Jeumont, Marpent, Blonville, Yves, Camon,
+--          cinq dates de 1948-1953, Laval et Mayenne avant 1870
+--   § 227  la Seine et Paris, 1815-1870 (arrêté du 24 fructidor an IX)
+--   § 228  la Moselle française, 1815-1870 : cantons et circonscriptions
+--   § 229  derniers trous de canton d'avant 1870 (Villeurbanne, Montbéliard…)
+--   § 230  Mulhouse 1941-1958 et Calais 1941-1968
+--   § 232  communes rattachées en double de leurs fractions (231 : villes.sql)
+--   § 234  communes blanches sur la carte des cantons, 1968-1992 (233 : avant_1945.sql)
+--   § 235  Saint-Hubert (Moselle), 1815-1870
+--   § 236  noms de canton donnés par un décret avant 1999
+--   § 238  communes réunies à une voisine d'un autre canton (237 : villes.sql)
+--   § 241  la Vendée avant la loi du 21 juillet 1824
+--   § 244  cinq fractions fantômes du recensement de 1968
+--   § 245  cantons d'Échirolles et de Saint-Martin-d'Hères, 1973-1985
+--   § 256  canton d'une période faux : jalons de 1968, homonymes, rectificatif de 1976
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211, 213, 214, 216, 218).'
+\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211, 213, 214, 216, 218, 226, 227, 228, 229, 230, 232, 234, 235, 236, 238, 241, 244, 245, 256).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '24' AS _e24,
@@ -85,7 +100,21 @@ SELECT :'etape' = '24' AS _e24,
        :'etape' = '214' AS _e214,
        :'etape' = '216' AS _e216,
        :'etape' = '218' AS _e218,
-       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211', '213', '214', '216', '218') AS _etape_connue \gset
+       :'etape' = '226' AS _e226,
+       :'etape' = '227' AS _e227,
+       :'etape' = '228' AS _e228,
+       :'etape' = '229' AS _e229,
+       :'etape' = '230' AS _e230,
+       :'etape' = '232' AS _e232,
+       :'etape' = '234' AS _e234,
+       :'etape' = '235' AS _e235,
+       :'etape' = '236' AS _e236,
+       :'etape' = '238' AS _e238,
+       :'etape' = '241' AS _e241,
+       :'etape' = '244' AS _e244,
+       :'etape' = '245' AS _e245,
+       :'etape' = '256' AS _e256,
+       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211', '213', '214', '216', '218', '226', '227', '228', '229', '230', '232', '234', '235', '236', '238', '241', '244', '245', '256') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans cantons.sql :' :etape
@@ -7966,4 +7995,2018 @@ SELECT m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to
 
 \endif
 -- fin du § 218
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 226 — erreurs de canton d'avant 1955 et trois restes de circonscription
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e226
+-- ============================================================================
+-- histgis — cantons.sql § 226 (22 décembre 2026)
+--
+--   cd ~/Téléchargements/projet_carte
+--   psql -d histgis -v etape=226 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=226 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=226 -f sql/cantons.sql
+--   Après `216` et `218` : il repeint des lignes que d'autres étapes ont
+--   posées. Pour rejouer l'une d'elles seule, défaire `226` d'abord.
+--
+-- Chaque ligne de `t226` dit : sur [du, au), cet atome est dans cette unité.
+-- Ce que la base portait sur la fenêtre est coupé ou remplacé ; la ligne garde
+-- son identifiant (d'autres traces le citent) et `p226_avant` garde ses
+-- valeurs d'origine. Rien n'est inscrit là où l'unité est déjà la bonne.
+--
+--   A. Le Quesnoy-Ouest, 1815-1941. Arrêté du 15 vendémiaire an X (Rondonneau
+--      t. 8, p. 402 ; a_inscrire_en_base.md n° 276) : treize communes rurales à
+--      l'Ouest. `216` (famille P) l'a fait à partir de 1941. Les deux cantons
+--      sont toujours dans la même circonscription.
+--   B. Jeumont et Marpent, 1910-1941. Loi du 7 juillet 1910 (JO du 8,
+--      p. 5870) : nommées dans Maubeuge-Sud. Date de la base pour cette loi :
+--      le 1er janvier 1910, comme les douze autres communes du Sud.
+--   C. Blonville-sur-Mer et Tourgéville, 1941-1949 : Pont-l'Évêque, et non
+--      Dozulé. Le renvoi du recensement de 1954 (p. 185) est sur DEUX COLONNES :
+--      « les communes de Blonville-sur-Mer et de Tourgéville, qui étaient
+--      rattachées au canton de | Pont-l'Évêque, et la commune de Villers-sur-Mer,
+--      qui était | rattachée au canton de Dozulé, sont désormais rattachées au
+--      canton de Trouville-sur-Mer ». `216` (famille G) avait lu Dozulé pour les
+--      trois. Il n'y a donc pas d'erreur avant 1941.
+--   D. Cinq dates de bascule. L'année et la page viennent des tables
+--      analytiques du JO ; la page avait été prise à la ligne d'à côté (mise en
+--      colonnes) ou mal lue. Relu sur l'image de la table ou dans son texte :
+--        Samoussy          p. 12039 (et non 4154)   décret du 6 décembre 1948
+--        Luxé              p. 1459  (et non 100)    décret du 7 février 1949
+--        Équilly           p. 4951  (et non 10066)  décret du 14 mai 1949
+--        Cheylard-l'Évêque p. 4894  (et non 12)     décret du 12 mai 1952
+--        Senneville        p. 7716                  décret du 24 août 1953
+--      Date d'effet : lendemain de la parution, estimée par la page
+--      (`cantons/transferts_tables.py`, comme `110`) ; pour Samoussy, la table de
+--      1949 donne le JO du 10 décembre 1948 pour cette même page 12039.
+--      INCHANGÉS, la base a raison : Saint-Aubin-Épinay (p. 3602, 12 avril
+--      1951 ; le renvoi dit « 10 avril », l'OCR avait lu 20) et Missy-aux-Bois
+--      (p. 10456, lue à l'image, donc octobre 1950 ; le « 4 août » du
+--      recensement ne va pas avec cette page).
+--   E. Yves, 1973-1985 : Rochefort-Sud. Loi du 29 juin 1852, aucun acte avant le
+--      décret 85-128 ; Fouras, Vergeroux et Saint-Laurent y sont déjà. `95`
+--      l'avait mise au Nord d'après un jalon de 1968 mal lu, corrigé depuis.
+--   F. Camon, 1941-1954 : 8008, comme Cagny, Longueau et Rivery, avec qui
+--      l'arrêté de l'an X la range (Amiens, 2e arrondissement, Sud-Est). Le
+--      même canton est 8008 jusqu'en 1954 et 8009 ensuite : `216` (famille T)
+--      avait pris le code de 1954 et isolé la commune de ses voisines. Il n'y a
+--      donc pas d'erreur avant 1941.
+--   G. Congerville et Maincourt-sur-Yvette, 1968 à leur fusion : elles
+--      gardaient le code d'avant 1968, donné depuis à un autre canton (7825,
+--      Méréville puis Triel ; 7806, Chevreuse puis Conflans). Le canton et la
+--      circonscription de la commune qui les absorbe en 1974
+--      (Congerville-Thionville 91613, Dampierre 78193).
+--   H. Laval et Mayenne, 1815-1870 : les quatre fractions n'avaient pas de
+--      circonscription. Celle de leur canton entier dans `c15_composition`,
+--      que portent toutes ses communes rurales.
+--   I. Saint-Fons, 1881-1885 : la circonscription de Vénissieux, dont elle
+--      n'est détachée qu'en 1888.
+--
+-- PAS CORRIGÉ : Chis (65146). L'an X la met à Aubarède, devenu Pouyastruc : la
+-- base a raison jusqu'à une date inconnue avant le recensement de 1954, qui la
+-- met à Tarbes-Nord. Aucun acte trouvé.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p226_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p226_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t226;
+CREATE TEMP TABLE t226 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t226
+SELECT 'A', a.atom_id, v.nom, 'canton', '5950', DATE '1815-01-01', DATE '1941-01-01'
+FROM (VALUES ('59116','Bry'),('59217','Eth'),('59251','Frasnoy'),('59265','Gommegnies'),
+             ('59323','Jenlain'),('59381','Maresches'),('59451','Orsinval'),
+             ('59473','Preux-au-Sart'),('59565','Sepmeries'),('59619','Villereau'),
+             ('59626','Villers-Pol'),('59639','Wargnies-le-Grand'),
+             ('59640','Wargnies-le-Petit')) v(insee, nom)
+JOIN atom a ON a.insee_geofla = v.insee AND NOT a.fraction;
+INSERT INTO t226
+SELECT 'B', a.atom_id, v.nom, 'canton', '5945', DATE '1910-01-01', DATE '1941-01-01'
+FROM (VALUES ('59324','Jeumont'),('59385','Marpent')) v(insee, nom)
+JOIN atom a ON a.insee_geofla = v.insee AND NOT a.fraction;
+INSERT INTO t226 VALUES
+ ('C', '4556',  'Blonville-sur-Mer', 'canton', '1427', '1941-01-01', '1949-04-22'),
+ ('C', '37853', 'Tourgéville',       'canton', '1427', '1941-01-01', '1949-04-22'),
+ -- D : la fenêtre va de l'ancienne bascule à la nouvelle
+ ('D', '35234', 'Samoussy',              'canton', '0230', '1948-04-30', '1948-12-11'),
+ ('D', '20435', 'Luxé',                  'canton', '1601', '1949-01-17', '1949-02-10'),
+ ('D', '12811', 'Équilly',               'canton', '5017', '1949-05-21', '1949-10-08'),
+ ('D', '9327',  'Cheylard-l''Évêque',    'canton', '4806', '1952-01-02', '1952-05-15'),
+ ('D', '35999', 'Senneville-sur-Fécamp', 'canton', '7621', '1953-08-28', '1955-01-01'),
+ ('E', '41416', 'Yves',                  'canton', '1722', '1973-09-23', '1985-03-10'),
+ ('F', '6687',  'Camon',                 'canton', '8008', '1941-01-01', '1954-01-01'),
+ ('G', '10150', 'Congerville',           'canton', '9117', '1968-01-01', '1973-01-01'),
+ ('G', '10150', 'Congerville',           'circo',  '91-02@1967', '1968-01-01', '1973-01-01'),
+ ('G', '20658', 'Maincourt-sur-Yvette',  'canton', '7805', '1968-01-01', '1974-01-01'),
+ ('G', '20658', 'Maincourt-sur-Yvette',  'circo',  '78-08@1967', '1968-01-01', '1974-01-01'),
+ ('I', '31785', 'Saint-Fons',            'circo',  'U6906@1881', '1881-01-01', '1885-01-01');
+INSERT INTO t226
+SELECT 'H', f.atom_id, f.nom, 'circo', p.u, p.du, p.au
+FROM (VALUES ('18964#5317','Laval-Est','L'),('18964#5318','Laval-Ouest','L'),
+             ('21721#5320','Mayenne-Est','M'),('21721#5321','Mayenne-Ouest','M')) f(atom_id, nom, v)
+JOIN (VALUES ('L','53-Laval@1815',  DATE '1815-01-01', DATE '1820-01-01'),
+             ('L','53-01@1820',     DATE '1820-01-01', DATE '1831-01-01'),
+             ('L','53-01@1831',     DATE '1831-01-01', DATE '1848-01-01'),
+             ('L','L5301@1848',     DATE '1848-01-01', DATE '1852-01-01'),
+             ('L','53-01@1852',     DATE '1852-01-01', DATE '1870-01-01'),
+             ('M','53-Mayenne@1815',DATE '1815-01-01', DATE '1820-01-01'),
+             ('M','53-03@1820',     DATE '1820-01-01', DATE '1831-01-01'),
+             ('M','53-03@1831',     DATE '1831-01-01', DATE '1848-01-01'),
+             ('M','L5301@1848',     DATE '1848-01-01', DATE '1852-01-01'),
+             ('M','53-02@1852',     DATE '1852-01-01', DATE '1870-01-01')) p(v, u, du, au) USING (v);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p226_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p226_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p226_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p226_trace;
+DELETE FROM p226_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT count(*) INTO n FROM t226 WHERE famille = 'A';
+    IF n <> 13 THEN RAISE EXCEPTION 'REFUS : % commune(s) du Quesnoy-Ouest, 13 attendues', n; END IF;
+    SELECT count(*) INTO n FROM t226 WHERE famille = 'B';
+    IF n <> 2 THEN RAISE EXCEPTION 'REFUS : % commune(s) de Maubeuge-Sud, 2 attendues', n; END IF;
+    -- un code INSEE pris pour un autre se voit ici (Preux-au-Bois, à Landrecies)
+    SELECT string_agg(DISTINCT t.commune || ' : ' || m.unit_id, ', ') INTO l FROM t226 t JOIN membership m
+        ON m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.periode && daterange(t.du, t.au)
+     WHERE (t.famille = 'A' AND m.unit_id NOT IN ('5949', '5950'))
+        OR (t.famille = 'B' AND m.unit_id NOT IN ('5944', '5945'));
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : canton de départ inattendu : %', l; END IF;
+    SELECT string_agg(commune || ' ' || unit_id, ', ') INTO l FROM t226 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce que la base porte sur chaque fenêtre, et ce qui y est posé'
+SELECT t.famille, t.commune, t.niveau, t.du, t.au, t.unit_id AS juste,
+       string_agg(m.unit_id || ' ' || m.periode, ' + ' ORDER BY m.valid_from) AS en_base
+  FROM t226 t LEFT JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = t.niveau
+       AND m.periode && daterange(t.du, t.au)
+ GROUP BY 1, 2, 3, 4, 5, 6 ORDER BY 1, 2, 3, 4;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t226 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p226_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p226_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p226_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p226_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p226_trace) AS creees, (SELECT count(*) FROM p226_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t226 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 226
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 227 — les cantons de la Seine et de Paris, 1815-1870
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e227
+-- ============================================================================
+-- histgis — cantons.sql § 227 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=227 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=227 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=227 -f sql/cantons.sql
+--   Après les étapes qui posent les circonscriptions 1815-1870 de la Seine et
+--   les fractions de Belleville : la vie de chaque atome est lue sur elles.
+--
+-- La Seine n'avait aucun canton avant 1870, sauf dans ses circonscriptions.
+--
+-- SOURCE. Arrêté du 24 fructidor an IX (11 septembre 1801), Bulletin des lois
+-- III, B. 101, n° 851 ; Rondonneau t. 8 : vingt justices de paix, huit en
+-- banlieue, une par arrondissement de Paris (douze).
+--
+--   BANLIEUE. Les huit cantons de 1801 ont exactement les communes des huit
+--   cantons de 1870 en base, une fois ôtées les communes nées entre-temps
+--   (Levallois-Perret, Les Lilas) et remises les onze que Paris a annexées. Un
+--   seul acte de la Seine entre les deux dans la chronologie cantonale
+--   (`cantons/annexe_vii.csv`) : le 1er mars 1829, le chef-lieu de Nanterre
+--   passe à Courbevoie, sans changement de composition. Le report est donc sûr.
+--   Batignolles-Monceau (née de Clichy) et Grenelle (née de Vaugirard) en 1830
+--   gardent le canton de leur commune mère ; déduit, aucun acte ne le dit ici.
+--
+--   PARIS JUSQU'EN 1863. Douze cantons, créés ici : un par ancien
+--   arrondissement, d'après `paris_quartier_1815.arrondissement`.
+--   PARIS DE 1863 À 1870. Un juge de paix par arrondissement nouveau : le canton
+--   que chaque quartier a en 1876 (de 1870 à 1876 la base dessine l'arrondissement
+--   entier, dans le même canton).
+--
+-- ÉCART DÉCLARÉ : la loi du 16 juin 1859 prend effet le 1er janvier 1860, mais
+-- les atomes d'avant l'annexion vivent en base jusqu'au 1er janvier 1863 (date
+-- du scrutin). De 1860 à 1862 la carte montre donc encore les anciens cantons,
+-- comme elle montre déjà les anciennes circonscriptions.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p227_trace (
+    genre text NOT NULL, id text NOT NULL,   -- membership, unit_version, unit
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (genre, id)
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership   m USING p227_trace t WHERE t.genre = 'membership'   AND t.id = m.membership_id::text;
+DELETE FROM unit_version v USING p227_trace t WHERE t.genre = 'unit_version' AND t.id = v.unit_version_id::text;
+DELETE FROM unit         u USING p227_trace t WHERE t.genre = 'unit'         AND t.id = u.unit_id;
+DELETE FROM p227_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS u227;
+CREATE TEMP TABLE u227 (unit_id text, nom text, du date, au date, nouvelle boolean);
+INSERT INTO u227 VALUES
+ ('7504', 'Charenton',         '1815-01-01', '1870-01-01', false),
+ ('7507', 'Nanterre',          '1815-01-01', '1829-03-01', false),
+ ('7507', 'Courbevoie',        '1829-03-01', '1870-01-01', false),
+ ('7511', 'Neuilly-sur-Seine', '1815-01-01', '1870-01-01', false),
+ ('7514', 'Pantin',            '1815-01-01', '1870-01-01', false),
+ ('7536', 'Saint-Denis',       '1815-01-01', '1870-01-01', false),
+ ('7539', 'Sceaux',            '1815-01-01', '1870-01-01', false),
+ ('7541', 'Villejuif',         '1815-01-01', '1870-01-01', false),
+ ('7542', 'Vincennes',         '1815-01-01', '1870-01-01', false);
+INSERT INTO u227
+SELECT 'C75-' || lpad(n::text, 2, '0') || '@1815',
+       'Paris ' || n || CASE n WHEN 1 THEN 'er' ELSE 'e' END || ' arrondissement (ancien)',
+       '1815-01-01', '1863-01-01', true
+  FROM generate_series(1, 12) n;
+INSERT INTO u227
+SELECT (7514 + n)::text, 'Paris-' || lpad(n::text, 2, '0'), '1863-01-01', '1870-01-01', false
+  FROM generate_series(1, 20) n;
+
+-- la vie de chaque atome de la Seine avant 1870, lue sur ses circonscriptions
+DROP TABLE IF EXISTS v227;
+CREATE TEMP TABLE v227 AS
+SELECT m.atom_id, min(m.valid_from) AS du, LEAST(max(m.valid_to), DATE '1870-01-01') AS au
+  FROM membership m JOIN unit u USING (unit_id)
+ WHERE m.niveau = 'circo' AND u.dep = '75' AND m.valid_from < '1870-01-01'
+ GROUP BY 1;
+
+DROP TABLE IF EXISTS t227;
+CREATE TEMP TABLE t227 (famille text, atom_id text, unit_id text, du date, au date);
+INSERT INTO t227
+SELECT 'annexée', v.atom_id, x.u, v.du, v.au
+  FROM (VALUES ('1960','7511'),    -- Auteuil
+               ('2924','7511'),    -- Batignolles-Monceau
+               ('3564','7514'),    -- Belleville, et ses deux fractions de 1857
+               ('3564#5','7514'), ('3564#9','7514'),
+               ('3719','7504'),    -- Bercy
+               ('8509','7514'),    -- Charonne
+               ('16141','7539'),   -- Grenelle
+               ('8165','7536'),    -- La Chapelle
+               ('40600','7514'),   -- La Villette
+               ('23671','7511'),   -- Montmartre
+               ('26284','7511'),   -- Passy
+               ('39042','7539')) x(a, u)  -- Vaugirard
+  JOIN v227 v ON v.atom_id = x.a;
+INSERT INTO t227
+SELECT 'Paris ancien', v.atom_id, 'C75-' || lpad(q.arrondissement::text, 2, '0') || '@1815', v.du, v.au
+  FROM v227 v JOIN paris_quartier_1815 q ON v.atom_id = 'PV' || lpad(q.quartier::text, 2, '0');
+INSERT INTO t227
+SELECT CASE WHEN v.atom_id LIKE 'PQ%' THEN 'Paris nouveau' ELSE 'banlieue' END,
+       v.atom_id, m.unit_id, v.du, v.au
+  FROM v227 v JOIN membership m ON m.atom_id = v.atom_id AND m.niveau = 'canton'
+       AND m.periode @> CASE WHEN v.atom_id LIKE 'PQ%' THEN DATE '1876-01-01' ELSE DATE '1870-01-01' END
+ WHERE v.au = '1870-01-01';
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT string_agg(atom_id, ' ') INTO l FROM v227 v
+     WHERE (SELECT count(*) FROM t227 t WHERE t.atom_id = v.atom_id) <> 1;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome sans canton ou à deux cantons : %', l; END IF;
+    SELECT string_agg(t.atom_id || ' ' || t.unit_id, ', ') INTO l FROM t227 t
+     WHERE NOT EXISTS (SELECT 1 FROM u227 u WHERE u.unit_id = t.unit_id AND u.du <= t.du AND t.du < u.au);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : canton hors de la liste : %', l; END IF;
+    SELECT count(DISTINCT unit_id) INTO n FROM t227;
+    IF n <> 40 THEN RAISE EXCEPTION 'REFUS : % cantons, 40 attendus (8 + 12 + 20)', n; END IF;
+    SELECT string_agg(DISTINCT t.atom_id, ' ') INTO l FROM t227 t JOIN membership m
+        ON m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.periode && daterange(t.du, t.au);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : déjà un canton : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT famille, unit_id, min(du) AS du, max(au) AS au, count(*) AS atomes FROM t227 GROUP BY 1, 2 ORDER BY 1, 2;
+
+\if :{?appliquer}
+WITH i AS (INSERT INTO unit (unit_id, niveau, dep, code, nom, provisoire)
+           SELECT unit_id, 'canton', '75', unit_id, nom, true FROM u227 WHERE nouvelle RETURNING unit_id)
+INSERT INTO p227_trace SELECT 'unit', unit_id FROM i;
+WITH i AS (INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+           SELECT unit_id, nom, du, au FROM u227 RETURNING unit_version_id)
+INSERT INTO p227_trace SELECT 'unit_version', unit_version_id::text FROM i;
+WITH i AS (INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+           SELECT atom_id, unit_id, 'canton', du, au FROM t227 RETURNING membership_id)
+INSERT INTO p227_trace SELECT 'membership', membership_id::text FROM i;
+\echo '=== Trace'
+SELECT genre, count(*) FROM p227_trace GROUP BY 1 ORDER BY 1;
+\echo '=== Recette : jours avec circonscription et sans canton (attendu : aucune ligne)'
+SELECT v.* FROM v227 v
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = v.atom_id AND m.niveau = 'canton') @> daterange(v.du, v.au);
+\endif
+\endif
+-- fin du § 227
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 228 — la Moselle française, 1815-1870 : cantons et circonscriptions
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e228
+-- ============================================================================
+-- histgis — cantons.sql § 228 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=228 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=228 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=228 -f sql/cantons.sql
+--   Prérequis : `64` (c15_composition), `82` (atom_geom_anr), `15`.
+--
+-- `106` et `107` refusaient le 57 : « pas de trame de 1870, le code 57 porte
+-- déjà le Bezirk Lothringen, l'arrondissement de Briey n'a aucun atome avant
+-- 1871 ». C'EST FAUX. `unit.nom` donne le nom TARDIF d'un code réutilisé
+-- (5701 = « Albestroff ») ; `unit_version` donne celui de 1870 (5701 =
+-- Audun-le-Roman). Au 1er janvier 1870 les codes 57xx sont les 27 cantons de la
+-- Moselle française, Briey compris, avec leurs communes. Les noms sont donc lus
+-- ici dans `unit_version`, jamais dans `unit`.
+--
+-- COMPOSITION : celle de 1870, remontée à 1815 comme dans `107`. La chronologie
+-- cantonale (`cantons/annexe_vii.csv`) n'a aucune création ni suppression entre
+-- le traité du 20 novembre 1815 et 1871. Confrontée commune par commune à
+-- l'arrêté du 29 vendémiaire an X (Rondonneau t. 8, p. 464-468) et à ses quatre
+-- rectificatifs (9 pluviôse, 3 ventôse, 25 ventôse, 12 floréal an X), elle
+-- concorde, sauf :
+--   * neuf communes dont le canton de l'an X n'est pas celui de 1870, sans acte
+--     connu. Elles ont ICI LEUR CANTON DE 1870, à partir d'une date inconnue :
+--       Lubey (Conflans → Briey), Giraumont (Briey → Conflans), Brettnach et
+--       Remelfang (Boulay → Bouzonville), Condé-Northen (Vigy → Boulay), Manom
+--       et Algrange (Cattenom → Thionville), Haute-Kontz (Cattenom → Sierck),
+--       Malling (Metzervisse → Sierck).
+--     La circonscription n'en dépend que pour Brettnach, Remelfang et
+--     Condé-Northen ; les six autres restent dans le même arrondissement ;
+--   * les communes françaises des cantons de Sarrelouis et de Rellingen, cédés à
+--     la Prusse en novembre 1815 (Merten, Falck, Creutzwald, Varsberg, Bisten,
+--     Porcelette, Schwerdorff…) : leur canton de 1870 dès le 1er janvier 1815,
+--     onze mois trop tôt.
+--
+-- CIRCONSCRIPTIONS : `c15_composition` (planches Gaudillère), et le scrutin de
+-- liste de 1848. Mêmes identifiants, régimes et noms que `106`.
+--
+-- NAISSANCES, comme `106` : première période ANR ; une fraction naît avec sa
+-- commune, un atome « N » avec sa mère. Un atome né en 1870 ou après, ou sans
+-- naissance connue (Saint-Hubert), n'est pas posé : son territoire est dans sa
+-- commune mère, que l'ANR dessine entière.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p228_trace (
+    genre text NOT NULL, id text NOT NULL,   -- membership, unit_version, unit
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (genre, id)
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership   m USING p228_trace t WHERE t.genre = 'membership'   AND t.id = m.membership_id::text;
+DELETE FROM unit_version v USING p228_trace t WHERE t.genre = 'unit_version' AND t.id = v.unit_version_id::text;
+DELETE FROM unit         u USING p228_trace t WHERE t.genre = 'unit'         AND t.id = u.unit_id;
+DELETE FROM p228_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS a228;
+CREATE TEMP TABLE a228 AS
+SELECT m.atom_id, m.unit_id AS canton_id, v.nom AS canton_1870,
+       CASE v.nom WHEN 'Sierck' THEN 'Sierck-les-Bains' WHEN 'Rohrbach' THEN 'Rohrbach-lès-Bitche'
+                  ELSE v.nom END AS canton,          -- le nom de c15_composition
+       (SELECT min(lower(g.periode)) FROM atom_geom_anr g
+         WHERE g.atom_id = CASE WHEN a.atom_id LIKE 'N%'
+                                THEN (SELECT split_part(t.meres, ';', 1) FROM creation_trace t WHERE t.atom_id = a.atom_id)
+                                WHEN a.fraction THEN a.cassini ELSE a.atom_id END) AS ne_le
+  FROM membership m JOIN atom a USING (atom_id)
+  JOIN unit_version v ON v.unit_id = m.unit_id AND v.periode @> DATE '1870-01-01'
+ WHERE m.niveau = 'canton' AND m.unit_id ~ '^57' AND m.periode @> DATE '1870-01-01';
+
+DROP TABLE IF EXISTS d228;
+CREATE TEMP TABLE d228 AS
+SELECT DISTINCT canton, make_date(depuis, 1, 1) AS du, make_date(jusqu, 1, 1) AS au, depuis::int AS depuis,
+       '57-' || CASE WHEN circonscription ~ '^[0-9]+$' THEN lpad(circonscription, 2, '0')
+                     ELSE circonscription END || '@' || depuis AS unit_id,
+       CASE WHEN circonscription ~ '^[0-9]+$'
+            THEN 'Moselle ' || circonscription || CASE circonscription WHEN '1' THEN 're' ELSE 'e' END || ' circonscription'
+            ELSE 'Moselle — collège de ' || circonscription END AS nom,
+       depuis < 1848 AS provisoire, 'uninominal'::text AS regime
+  FROM c15_composition WHERE dep = '57';
+INSERT INTO d228
+SELECT DISTINCT canton, DATE '1848-01-01', DATE '1852-01-01', 1848, 'L5701@1848',
+       'Moselle — scrutin de liste départemental', false, 'liste' FROM a228;
+
+DROP TABLE IF EXISTS t228;
+CREATE TEMP TABLE t228 AS
+SELECT 'canton'::text AS niveau, atom_id, canton_id AS unit_id,
+       GREATEST(ne_le, DATE '1815-01-01') AS du, DATE '1870-01-01' AS au
+  FROM a228 WHERE ne_le < '1870-01-01'
+UNION ALL
+SELECT 'circo', a.atom_id, d.unit_id, GREATEST(a.ne_le, d.du), d.au
+  FROM a228 a JOIN d228 d USING (canton) WHERE a.ne_le < d.au;
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT count(DISTINCT canton_id) INTO n FROM a228;
+    IF n <> 27 THEN RAISE EXCEPTION 'REFUS : % cantons en 1870, 27 attendus', n; END IF;
+    SELECT string_agg(k.canton || ' ' || x.depuis, ', ') INTO l
+      FROM (SELECT DISTINCT canton FROM a228) k CROSS JOIN (SELECT DISTINCT depuis FROM d228) x
+     WHERE (SELECT count(*) FROM d228 d WHERE d.canton = k.canton AND d.depuis = x.depuis) <> 1;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : canton sans circonscription ou à deux : %', l; END IF;
+    SELECT string_agg(DISTINCT d.canton, ', ') INTO l FROM d228 d WHERE d.canton NOT IN (SELECT canton FROM a228);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : canton de l''atlas sans atome : %', l; END IF;
+    SELECT count(*) INTO n FROM a228 WHERE ne_le IS NULL;
+    IF n > 1 THEN RAISE EXCEPTION 'REFUS : % atomes sans naissance, 1 attendu (Saint-Hubert)', n; END IF;
+    SELECT count(*) INTO n FROM t228 t JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = t.niveau
+       AND m.periode && daterange(t.du, t.au);
+    IF n > 0 THEN RAISE EXCEPTION 'REFUS : % période(s) déjà occupée(s)', n; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT niveau, unit_id, min(du) AS du, max(au) AS au, count(*) AS atomes FROM t228 GROUP BY 1, 2 ORDER BY 1, 3, 2;
+\echo '=== Non posés : nés en 1870 ou après, ou sans naissance connue'
+SELECT count(*) AS atomes, count(*) FILTER (WHERE ne_le IS NULL) AS sans_naissance
+  FROM a228 WHERE ne_le IS NULL OR ne_le >= '1870-01-01';
+
+\if :{?appliquer}
+WITH i AS (INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+           SELECT DISTINCT unit_id, 'circo', '57', split_part(unit_id, '@', 1), regime, depuis, nom, provisoire
+             FROM d228 RETURNING unit_id)
+INSERT INTO p228_trace SELECT 'unit', unit_id FROM i;
+WITH i AS (INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+           SELECT DISTINCT unit_id, nom, du, au FROM d228
+           UNION ALL
+           SELECT DISTINCT canton_id, canton_1870, DATE '1815-01-01', DATE '1870-01-01' FROM a228
+           RETURNING unit_version_id)
+INSERT INTO p228_trace SELECT 'unit_version', unit_version_id::text FROM i;
+WITH i AS (INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+           SELECT atom_id, unit_id, niveau, du, au FROM t228 RETURNING membership_id)
+INSERT INTO p228_trace SELECT 'membership', membership_id::text FROM i;
+\echo '=== Trace'
+SELECT genre, count(*) FROM p228_trace GROUP BY 1 ORDER BY 1;
+\echo '=== Recette : surface de l''union et chevauchements, avant et après (attendu : près de 5 370 km², sous 10 km²)'
+SELECT d AS a_la_date, count(*) AS atomes, round((ST_Area(ST_Union(geom)) / 1e6)::numeric, 1) AS union_km2,
+       round(((sum(ST_Area(geom)) - ST_Area(ST_Union(geom))) / 1e6)::numeric, 1) AS recouvrement_km2
+  FROM (VALUES (DATE '1816-06-01'), ('1850-06-01'), ('1869-06-01')) v(d),
+       LATERAL (SELECT g.geom FROM membership m JOIN atom_geom_anr g ON g.atom_id = m.atom_id AND g.periode @> v.d
+                 WHERE m.niveau = 'canton' AND m.unit_id ~ '^57' AND m.periode @> v.d) x
+ GROUP BY 1 ORDER BY 1;
+\echo '=== Recette : jours avec canton et sans circonscription (attendu : aucune ligne)'
+SELECT t.atom_id FROM t228 t WHERE t.niveau = 'canton'
+   AND NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = 'circo') @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 228
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 229 — derniers trous de canton d'avant 1870
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e229
+-- ============================================================================
+-- histgis — cantons.sql § 229 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=229 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=229 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=229 -f sql/cantons.sql
+--   Après `106` et `107`. Même mécanique que `226`.
+--
+--   A. Villeurbanne, Bron et Vaulx-en-Velin (canton de Meyzieu), Vénissieux
+--      (canton de Saint-Symphorien-d'Ozon) : iséroises jusqu'au décret du
+--      24 mars 1852 (`cantons/annexe_vii.csv` ; arrêté de l'an X, Rondonneau
+--      t. 8, pour Vaulx, Villeurbanne et Vénissieux). La base les fait
+--      rhodaniennes au 1er janvier 1852 : on s'arrête à cette date. Elles
+--      étaient dans la liste du RHÔNE en 1848-1852 : elles passent à celle de
+--      l'Isère.
+--   B. Montbéliard et Audincourt, 1816-1820 : au Doubs depuis la loi du
+--      9 janvier 1816. Avant, ils sont au Haut-Rhin : trou voulu. Leur
+--      circonscription de 1816-1820 n'est pas dite par l'atlas : non posée.
+--   C. L'Aubépin (Jura) et Belmontet (Tarn-et-Garonne), 1815-1870 : leur
+--      territoire est porté en 1870 par les atomes 40602 et 3612, sans polygone
+--      ANR, que `107` sautait faute de naissance. Le même canton, remonté.
+--   D. Les Roches-Prémarie et Andillé (Vienne), 1815-1819 : deux communes
+--      jusqu'à leur réunion en 1819, dans le canton de la commune réunie.
+--
+-- La circonscription est celle des autres communes du canton quand elles sont
+-- unanimes ; rien n'est posé sinon.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p229_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p229_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t229;
+CREATE TEMP TABLE t229 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t229 VALUES
+ ('A', '40608', 'Villeurbanne',         'canton', '3817', '1815-01-01', '1852-01-01'),
+ ('A', '6036',  'Bron',                 'canton', '3817', '1815-01-01', '1852-01-01'),
+ ('A', '39055', 'Vaulx-en-Velin',       'canton', '3817', '1815-01-01', '1852-01-01'),
+ ('A', '39301', 'Vénissieux',           'canton', '3831', '1815-01-01', '1852-01-01'),
+ ('C', '40602', 'L''Aubépin',           'canton', '3925', '1815-01-01', '1870-01-01'),
+ ('C', '3612',  'Belmontet',            'canton', '8213', '1815-01-01', '1870-01-01'),
+ ('D', '29382', 'Les Roches-Prémarie',  'canton', '8628', '1815-01-01', '1819-01-01'),
+ ('D', '758',   'Andillé',              'canton', '8628', '1815-01-01', '1819-01-01');
+-- la circonscription des voisines de canton, division par division
+INSERT INTO t229
+SELECT t.famille, t.atom_id, t.commune, 'circo', x.unit_id, GREATEST(x.du, t.du), LEAST(x.au, t.au)
+  FROM t229 t CROSS JOIN LATERAL (
+       SELECT min(c.unit_id) AS unit_id, v.valid_from AS du, v.valid_to AS au
+         FROM (SELECT DISTINCT o.valid_from, o.valid_to
+                 FROM membership k JOIN membership o ON o.atom_id = k.atom_id AND o.niveau = 'circo'
+                WHERE k.niveau = 'canton' AND k.unit_id = t.unit_id AND k.periode && daterange(t.du, t.au)
+                  AND k.atom_id NOT IN (SELECT atom_id FROM t229) AND o.periode && daterange(t.du, t.au)
+                  AND EXISTS (SELECT 1 FROM unit_version w WHERE w.unit_id = o.unit_id
+                                 AND w.valid_from = o.valid_from AND w.valid_to = o.valid_to)) v
+         JOIN membership k ON k.niveau = 'canton' AND k.unit_id = t.unit_id AND k.periode && daterange(t.du, t.au)
+              AND k.atom_id NOT IN (SELECT atom_id FROM t229)
+         JOIN membership c ON c.atom_id = k.atom_id AND c.niveau = 'circo'
+              AND c.periode && daterange(v.valid_from, v.valid_to)
+        GROUP BY v.valid_from, v.valid_to HAVING count(DISTINCT c.unit_id) = 1) x
+ WHERE t.niveau = 'canton';
+INSERT INTO t229
+SELECT 'B', m.atom_id, u.nom, 'canton', m.unit_id, DATE '1816-01-10', DATE '1820-01-01'
+  FROM membership m JOIN unit u USING (unit_id)
+ WHERE m.unit_id IN ('2503', '2514') AND m.valid_from = '1820-01-01';
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p229_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p229_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p229_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p229_trace;
+DELETE FROM p229_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE n int; l text;
+BEGIN
+    SELECT count(*) INTO n FROM t229 WHERE famille = 'B';
+    IF n <> 43 THEN RAISE EXCEPTION 'REFUS : % communes de Montbéliard et Audincourt, 43 attendues', n; END IF;
+    -- la circonscription doit couvrir toute la fenêtre du canton
+    SELECT string_agg(t.commune, ', ') INTO l FROM t229 t WHERE t.niveau = 'canton' AND t.famille <> 'B'
+       AND NOT (SELECT coalesce(range_agg(daterange(c.du, c.au)), '{}') FROM t229 c
+                 WHERE c.atom_id = t.atom_id AND c.niveau = 'circo') @> daterange(t.du, t.au);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : circonscription incomplète : %', l; END IF;
+    SELECT string_agg(commune || ' ' || unit_id, ', ') INTO l FROM t229 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce que la base porte sur chaque fenêtre, et ce qui y est posé'
+SELECT t.famille, t.commune, t.niveau, t.du, t.au, t.unit_id AS juste,
+       string_agg(DISTINCT m.unit_id || ' ' || m.periode, ' + ') AS en_base, count(DISTINCT t.atom_id) AS atomes
+  FROM t229 t LEFT JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = t.niveau
+       AND m.periode && daterange(t.du, t.au)
+ GROUP BY 1, 2, 3, 4, 5, 6 ORDER BY 1, 2, 3, 4;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t229 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p229_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p229_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p229_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p229_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p229_trace) AS creees, (SELECT count(*) FROM p229_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t229 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 229
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 230 — Mulhouse 1941-1958 et Calais 1941-1968
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e230
+-- ============================================================================
+-- histgis — cantons.sql § 230 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=230 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=230 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=230 -f sql/cantons.sql
+--   Même mécanique que `226`. Après `98` (les fractions existent).
+--
+-- Les deux villes changent d'atome en cours de route (24395 → 12088, 6584 →
+-- 34088) et restaient sans canton entre les deux. Leurs communes voisines, dans
+-- les mêmes cantons, sont continues.
+--
+--   MULHOUSE, Nord et Sud : loi du 3 juillet 1861 jusqu'au décret du 26 février
+--   1958 (JO du 27, p. 2118 ; en base au 20 avril 1958). Fractions 24395#6816 et
+--   #6817, dont les lignes de coupe couvrent déjà 1861-1958.
+--   CALAIS, Nord-Ouest et Sud-Est : loi du 19 mars 1887 jusqu'au décret 73-818
+--   du 16 août 1973. Fractions 34088#6215 et #6216, qui portent déjà la
+--   circonscription à partir de 1958 et le canton à partir de 1968.
+--   Aucun autre acte dans `cantons/annexe_vii.csv`.
+--
+--   CIRCONSCRIPTIONS : listes de 1945 (Haut-Rhin ; Pas-de-Calais 1re), comme
+--   toutes les voisines ; Mulhouse, du 1er janvier au 20 avril 1958, en 4e
+--   comme ensuite. Rien de 1941 à 1945 : pas d'assemblée élue.
+--
+-- Les lignes 62193-1968-* et les deux ancres de Calais doivent partir du
+-- 1941-01-01 pour que la carte sépare les deux cantons avant 1968.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p230_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p230_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t230;
+CREATE TEMP TABLE t230 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t230 VALUES
+ ('M', '24395#6816', 'Mulhouse-Nord',     'canton', '6816',       '1941-01-01', '1958-04-20'),
+ ('M', '24395#6817', 'Mulhouse-Sud',      'canton', '6817',       '1941-01-01', '1958-04-20'),
+ ('M', '24395#6816', 'Mulhouse-Nord',     'circo',  'L6801@1945', '1945-01-01', '1958-01-01'),
+ ('M', '24395#6817', 'Mulhouse-Sud',      'circo',  'L6801@1945', '1945-01-01', '1958-01-01'),
+ ('M', '24395#6816', 'Mulhouse-Nord',     'circo',  '68-04@1958', '1958-01-01', '1958-04-20'),
+ ('M', '24395#6817', 'Mulhouse-Sud',      'circo',  '68-04@1958', '1958-01-01', '1958-04-20'),
+ ('C', '34088#6215', 'Calais-Nord-Ouest', 'canton', '6215',       '1941-01-01', '1968-01-01'),
+ ('C', '34088#6216', 'Calais-Sud-Est',    'canton', '6216',       '1941-01-01', '1968-01-01'),
+ ('C', '34088#6215', 'Calais-Nord-Ouest', 'circo',  'L6201@1945', '1945-01-01', '1958-01-01'),
+ ('C', '34088#6216', 'Calais-Sud-Est',    'circo',  'L6201@1945', '1945-01-01', '1958-01-01');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p230_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p230_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p230_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p230_trace;
+DELETE FROM p230_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    SELECT string_agg(t.commune || ' : ' || m.unit_id || ' ' || m.periode, ', ') INTO l
+      FROM t230 t JOIN membership m ON m.niveau = t.niveau AND m.periode && daterange(t.du, t.au)
+           AND split_part(m.atom_id, '#', 1) IN ('24395', '12088', '6584', '34088')
+           AND CASE t.famille WHEN 'M' THEN m.atom_id ~ '^(24395|12088)' ELSE m.atom_id ~ '^(6584|34088)' END;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : la ville a déjà un rattachement : %', l; END IF;
+    SELECT string_agg(atom_id || ' ' || unit_id, ', ') INTO l FROM t230 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT * FROM t230 ORDER BY 1, 4, 6, 2;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t230 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p230_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p230_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p230_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p230_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p230_trace) AS creees, (SELECT count(*) FROM p230_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t230 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 230
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 232 — communes entières rattachées en double de leurs fractions
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e232
+-- ============================================================================
+-- histgis — cantons.sql § 232 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=232 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=232 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=232 -f sql/cantons.sql
+--
+-- Trouvé par `cartes/superpositions_carte.py`. Trois causes :
+--
+--   A. FAUSSES FRACTIONS, retirées. Elles n'ont pas de géométrie ; la commune
+--      entière a son canton sans interruption.
+--      1954 : le volume du recensement donne en tête de département la liste des
+--      cantons, que l'OCR a prise pour des communes (« Durban-Corbières 3 15 |
+--      Peyriac-Minervois 1 25 » : Peyriac-Minervois « à Durban »). Peyriac-
+--      Minervois, Saint-Pierre-d'Oléron, Saint-Bonnet-le-Château, Port-sur-Saône.
+--      1968 : Sélestat « à Seltz » et « à Strasbourg-5 », Bagnolet « à Aulnay-
+--      sous-Bois-Sud ». `174` les avait gardées comme de vraies villes à tracer :
+--      elles n'ont chacune qu'un canton, avant comme après.
+--   B. LENS 1954 : la commune entière à Lens-Est, en plus de la fraction qui
+--      porte la ville de 1941 à 1968. Retirée.
+--   C. FRACTIONS DE 1986 TROP TÔT : la circonscription de six communes est portée
+--      par la commune entière jusqu'à sa division en cantons, et aussi par ses
+--      fractions depuis le 24 novembre 1986. Les fractions commencent désormais
+--      avec leur canton. À Adelans, l'une d'elles couvrait Bithaine (7 km²),
+--      commune distincte jusqu'en 1993.
+--
+-- Rien ne change de canton ni de circonscription. Idron, même cas : villes.sql § 231.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p232_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes retirées ou raccourcies : valeurs d'origine
+    geste text NOT NULL, atom_id text NOT NULL, unit_id text NOT NULL, niveau text NOT NULL,
+    valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+UPDATE membership m SET valid_from = t.valid_from
+  FROM p232_trace t WHERE t.membership_id = m.membership_id AND t.geste = 'raccourcie';
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to) OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM p232_trace t
+ WHERE geste = 'retirée' AND NOT EXISTS (SELECT 1 FROM membership m WHERE m.membership_id = t.membership_id);
+DELETE FROM p232_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS g232;
+CREATE TEMP TABLE g232 AS
+SELECT m.*, 'retirée' AS geste, NULL::date AS debut
+  FROM membership m
+ WHERE (split_part(m.atom_id, '#', 1) IN ('26651', '34086', '30760', '27688')
+        AND m.atom_id LIKE '%#%' AND m.valid_from = '1954-01-01' AND m.valid_to = '1955-01-01')
+    OR (split_part(m.atom_id, '#', 1) IN ('35751', '2378')
+        AND m.atom_id LIKE '%#%' AND m.valid_from >= '1968-01-01' AND m.valid_to <= '1976-03-07')
+    OR (m.atom_id = '19196' AND m.valid_from = '1954-01-01' AND m.valid_to = '1955-01-01')
+UNION ALL
+SELECT m.*, 'raccourcie', c.debut
+  FROM membership m
+  JOIN (SELECT atom_id, min(valid_from) AS debut FROM membership WHERE niveau = 'canton' GROUP BY 1) c USING (atom_id)
+ WHERE m.niveau = 'circo' AND m.atom_id LIKE '%#%'
+   AND split_part(m.atom_id, '#', 1) IN ('38822', '696', '35807', '6106', '16935', '125')
+   AND m.valid_from = '1986-11-24' AND c.debut > m.valid_from AND c.debut < m.valid_to;
+
+\echo '=== Les gestes'
+SELECT geste, atom_id, niveau, unit_id, periode, debut FROM g232 ORDER BY 1, 2, 3, 5;
+
+DO $$
+DECLARE l text;
+BEGIN
+    IF (SELECT count(*) FROM g232 WHERE geste = 'raccourcie') <> 11 OR (SELECT count(*) FROM g232 WHERE geste = 'retirée') <> 32 THEN
+        RAISE EXCEPTION 'REFUS : % gestes au lieu de 32 + 11', (SELECT count(*) FROM g232);
+    END IF;
+    -- ce qu'on enlève doit rester porté par un autre atome de la même commune
+    SELECT string_agg(g.atom_id || ' ' || g.niveau || ' ' || g.periode, ', ') INTO l FROM g232 g
+     WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+                 WHERE m.niveau = g.niveau AND m.membership_id NOT IN (SELECT membership_id FROM g232)
+                   AND CASE WHEN g.atom_id LIKE '%#%' THEN m.atom_id = split_part(g.atom_id, '#', 1)
+                            ELSE split_part(m.atom_id, '#', 1) = g.atom_id END)
+               @> daterange(g.valid_from, coalesce(g.debut, g.valid_to));
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : un trou s''ouvrirait : %', l; END IF;
+END $$;
+
+\if :{?appliquer}
+INSERT INTO p232_trace SELECT membership_id, geste, atom_id, unit_id, niveau, valid_from, valid_to FROM g232;
+DELETE FROM membership m USING g232 g WHERE g.membership_id = m.membership_id AND g.geste = 'retirée';
+UPDATE membership m SET valid_from = g.debut FROM g232 g WHERE g.membership_id = m.membership_id AND g.geste = 'raccourcie';
+\echo '=== Trace'
+SELECT geste, count(*) FROM p232_trace GROUP BY 1;
+\echo '=== Recette : commune entière et fraction en même temps (attendu : Idron seul, puis rien après villes.sql § 231)'
+SELECT DISTINCT f.niveau, e.atom_id FROM membership f
+  JOIN membership e ON e.atom_id = split_part(f.atom_id, '#', 1) AND e.niveau = f.niveau AND e.periode && f.periode
+ WHERE f.atom_id LIKE '%#%';
+\endif
+\endif
+-- fin du § 232
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 234 — communes blanches sur la carte des cantons, 1968-1992
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e234
+-- ============================================================================
+-- histgis — cantons.sql § 234 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=234 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=234 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=234 -f sql/cantons.sql
+--
+-- Signalé par Adrien : Pont-Péan n'a pas de canton en 1988. Recherche étendue à
+-- toute la France depuis 1946 (territoire des circonscriptions que les cantons
+-- ne couvrent pas) : treize communes, et Sérézin dessinée hors de son département.
+--
+--   COMMUNES CRÉÉES, dans le canton de leur commune mère :
+--     Pont-Péan, 1er janvier 1986, détachée de Saint-Erblon (Bruz) ;
+--     Les Ulis, 19 février 1977, détachée d'Orsay et de Bures (canton d'Orsay).
+--   COMMUNES ASSOCIÉES à une voisine pendant le trou (COG, mouvements 33 et 21) :
+--     leur sol suit le canton de l'absorbante.
+--     Haute-Marne : le décret du 10 juin 1976 (table analytique du JO, p. 3653 ;
+--     en base au 23 juin) rattache chaque commune fusionnée à un canton : Val-de-
+--     Gris (Andilly, Chatenay-Vaudin) et Rolampont (Beauchemin) à Val-de-Gris
+--     (5220), Chassigny-Aisey (Grandchamp) à Prauthoy, Hauts-de-Vingeanne
+--     (Leuchey) au Vallinot (5217), Foulain (Luzy) à Chaumont-Sud, Marcilly-
+--     Plesnoy à Terre-Natale. Avant lui, l'ancien canton.
+--     Rosoy (Sens) : décret 73-774, Sens-Sud-Est a toute la partie de Sens que
+--     Sens-Nord-Est n'a pas.
+--     Aschbach (Stundwiller) : comme l'absorbante en base, Soultz au 1er juillet 1974.
+--     Sa circonscription manquait aussi, du 1er janvier 1974 au 24 novembre 1986.
+--     Le Mesnil-Ozenne (Saint-Ovin) : Ducey avant, pendant et après.
+--     Desseling (Belles-Forêts) : HYPOTHÈSE, canton de l'absorbante ; aucun acte lu.
+--   SÉRÉZIN-DU-RHÔNE : passée au Rhône le 31 décembre 1967 (COG), restée au canton
+--     isérois 3831 jusqu'en 1982 ; à 6938 au 1er janvier 1968 comme ses voisines.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p234_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p234_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t234;
+CREATE TEMP TABLE t234 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t234 VALUES
+ ('35', 'N35363', 'Pont-Péan',         'canton', '3547',       '1986-01-01', '1992-03-22'),
+ ('35', 'N35363', 'Pont-Péan',         'circo',  '35-02@1958', '1986-01-01', '1986-11-24'),
+ ('91', 'N91692', 'Les Ulis',          'canton', '9121',       '1977-02-19', '1985-03-10'),
+ ('52', '762',    'Andilly',           'canton', '5226',       '1973-09-23', '1976-06-23'),
+ ('52', '762',    'Andilly',           'canton', '5220',       '1976-06-23', '1982-03-14'),
+ ('52', '8787',   'Chatenay-Vaudin',   'canton', '5216',       '1973-09-23', '1976-06-23'),
+ ('52', '8787',   'Chatenay-Vaudin',   'canton', '5220',       '1976-06-23', '1982-03-14'),
+ ('52', '3133',   'Beauchemin',        'canton', '5216',       '1973-09-23', '1976-06-23'),
+ ('52', '3133',   'Beauchemin',        'canton', '5220',       '1976-06-23', '1982-03-14'),
+ ('52', '15952',  'Grandchamp',        'canton', '5217',       '1974-01-01', '1976-06-23'),
+ ('52', '15952',  'Grandchamp',        'canton', '5223',       '1976-06-23', '1982-03-14'),
+ ('52', '19339',  'Leuchey',           'canton', '5223',       '1973-09-23', '1976-06-23'),
+ ('52', '19339',  'Leuchey',           'canton', '5217',       '1976-06-23', '1982-03-14'),
+ ('52', '20456',  'Luzy-sur-Marne',    'canton', '5207',       '1973-09-23', '1976-06-23'),
+ ('52', '20456',  'Luzy-sur-Marne',    'canton', '5229',       '1976-06-23', '1979-01-01'),
+ ('52', '27093',  'Plesnoy',           'canton', '5226',       '1976-06-23', '1982-03-14'),
+ ('89', '29703',  'Rosoy',             'canton', '8940',       '1973-09-23', '1992-03-22'),
+ ('89', '29703',  'Rosoy',             'circo',  '89-03@1958', '1973-09-23', '1986-11-24'),
+ ('67', '1473',   'Aschbach',          'canton', '6725',       '1974-01-01', '1974-07-01'),
+ ('67', '1473',   'Aschbach',          'canton', '6726',       '1974-07-01', '1988-01-01'),
+ ('67', '1473',   'Aschbach',          'circo',  '67-07@1958', '1974-01-01', '1986-11-24'),
+ ('57', '11743',  'Desseling',         'canton', '5710',       '1973-09-23', '1985-01-01'),
+ ('50', '22265',  'Le Mesnil-Ozenne',  'canton', '5013',       '1973-01-01', '1984-01-01'),
+ ('69', '36095',  'Sérézin-du-Rhône',  'canton', '6938',       '1968-01-01', '1982-03-14');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p234_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p234_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p234_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p234_trace;
+DELETE FROM p234_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    -- hors Sérézin (canton de l'Isère à remplacer), la place doit être vide
+    SELECT string_agg(t.commune || ' : ' || m.unit_id || ' ' || m.periode, ', ') INTO l
+      FROM t234 t JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.periode && daterange(t.du, t.au)
+     WHERE NOT (t.atom_id = '36095' AND m.unit_id = '3831');
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : période déjà occupée : %', l; END IF;
+    SELECT string_agg(atom_id || ' ' || unit_id, ', ') INTO l FROM t234 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT * FROM t234 ORDER BY 1, 4, 6, 2;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t234 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p234_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p234_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p234_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p234_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p234_trace) AS creees, (SELECT count(*) FROM p234_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t234 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 234
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 235 — Saint-Hubert (Moselle), 1815-1870
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e235
+-- ============================================================================
+-- histgis — cantons.sql § 235 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=235 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=235 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=235 -f sql/cantons.sql
+--
+-- 15,5 km² absents de la carte avant 1870. Même cas que L'Aubépin (§ 229) : deux
+-- atomes pour une commune, 40447 en 1870 et 32355 depuis 1919 ; `228` avait pris
+-- 40447 pour un doublon sans territoire. C'est lui que la partition dessine.
+-- Canton de 1870 (Vigy) et circonscriptions de Vigy, comme les autres communes du § 228.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p235_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p235_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t235;
+CREATE TEMP TABLE t235 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t235 VALUES
+ ('57', '40447', 'Saint-Hubert', 'canton', '5735', '1815-01-01', '1870-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', '57-Metz@1815', '1815-01-01', '1820-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', '57-03@1820', '1820-01-01', '1831-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', '57-02@1831', '1831-01-01', '1848-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', 'L5701@1848', '1848-01-01', '1852-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', '57-01@1852', '1852-01-01', '1869-01-01'),
+ ('57', '40447', 'Saint-Hubert', 'circo', '57-01@1869', '1869-01-01', '1870-01-01');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p235_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p235_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p235_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p235_trace;
+DELETE FROM p235_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    -- la place doit être vide
+    SELECT string_agg(t.commune || ' : ' || m.unit_id || ' ' || m.periode, ', ') INTO l
+      FROM t235 t JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.periode && daterange(t.du, t.au);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : période déjà occupée : %', l; END IF;
+    SELECT string_agg(atom_id || ' ' || unit_id, ', ') INTO l FROM t235 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT * FROM t235 ORDER BY 1, 4, 6, 2;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t235 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p235_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p235_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p235_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p235_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p235_trace) AS creees, (SELECT count(*) FROM p235_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t235 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 235
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 236 — noms de canton donnés par un décret avant 1999
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e236
+-- ============================================================================
+-- histgis — cantons.sql § 236 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=236 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=236 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=236 -f sql/cantons.sql
+--
+-- Sans ligne dans `unit_version`, la carte affiche `unit.nom`, le plus ancien :
+-- Wittenheim s'affichait « Belfort » de 1958 à 1998 (code repris après 1919),
+-- Herserange « Gorze », Oyonnax-Nord « Oyonnax ». On pose le nom de 1999, tel
+-- que la base l'écrit déjà, à partir de l'élection qui suit le décret qui le
+-- donne ; la composition de l'acte et celle de la base ont été confrontées.
+-- N'écrit que des noms : aucune appartenance n'est touchée.
+-- Laissés : Angers, Perpignan, Villeurbanne, Le Havre (correspondance non établie).
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p236_trace (
+    unit_version_id bigint PRIMARY KEY,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+DROP TABLE IF EXISTS t236;
+CREATE TEMP TABLE t236 (unit_id text PRIMARY KEY, nom text, du date, acte text);
+INSERT INTO t236 VALUES
+ ('0701', 'Annonay-Nord', '1973-09-23', 'n° 73-761'),
+ ('0805', 'Charleville-Centre', '1973-09-23', 'n° 73-715'),
+ ('0815', 'Mézières-Centre-Ouest', '1973-09-23', 'n° 73-715'),
+ ('8106', 'Carmaux-Nord', '1973-09-23', 'n° 73-675'),
+ ('0329', 'Vichy-Nord', '1973-09-23', 'n° 73-713'),
+ ('7931', 'Thouars  1er Canton', '1973-09-23', 'n° 73-673'),
+ ('8204', 'Castelsarrasin  1er Canton', '1973-09-23', 'n° 73-676'),
+ ('6521', 'Aureilhan', '1973-09-23', 'n° 73-729'),
+ ('6522', 'Séméac', '1973-09-23', 'n° 73-729'),
+ ('6408', 'Biarritz-Est', '1973-09-23', 'n° 73-669'),
+ ('6406', 'Bayonne-Est', '1973-09-23', 'n° 73-669'),
+ ('4734', 'Villeneuve-sur-Lot-Nord', '1973-09-23', 'n° 73-663'),
+ ('4719', 'Marmande-Est', '1973-09-23', 'n° 73-663'),
+ ('1408', 'Caen  1er Canton', '1973-09-23', 'n° 73-763'),
+ ('1409', 'Caen  2e  Canton', '1973-09-23', 'n° 73-763'),
+ ('8327', 'Toulon  1er Canton', '1973-09-23', 'n° 73-771'),
+ ('8328', 'Toulon  2e  Canton', '1973-09-23', 'n° 73-771'),
+ ('5430', 'Herserange', '1973-09-23', 'n° 73-768'),
+ ('5431', 'Homécourt', '1973-09-23', 'n° 73-768'),
+ ('5432', 'Mont-Saint-Martin', '1973-09-23', 'n° 73-768'),
+ ('5111', 'Épernay  1er Canton', '1973-09-23', 'n° 73-665'),
+ ('3915', 'Lons-le-Saunier-Nord', '1973-09-23', 'n° 73-659'),
+ ('3913', 'Dole-Nord-Est', '1973-09-23', 'n° 73-659'),
+ ('0506', 'Briançon-Nord', '1973-09-23', 'n° 73-651'),
+ ('7714', 'Lagny-sur-Marne', '1976-03-07', 'n° 75-1033'),
+ ('0306', 'Cusset-Nord', '1985-03-10', 'n° 85-82'),
+ ('7303', 'Aix-les-Bains-Centre', '1985-03-10', 'n° 85-86'),
+ ('1424', 'Mézidon-Canon', '1985-03-10', 'n° 85-144'),
+ ('1723', 'Rochelle  1er Canton', '1985-03-10', 'n° 85-128'),
+ ('1724', 'Rochelle  2e  Canton', '1985-03-10', 'n° 85-128'),
+ ('7106', 'Chalon-sur-Saône-Centre', '1985-03-10', 'n° 84-1237'),
+ ('5727', 'Saint-Avold  1er Canton', '1985-03-10', 'n° 84-1235'),
+ ('3335', 'Pessac  1er Canton', '1982-03-14', 'n° 82-29'),
+ ('4523', 'Orléans-Bannier', '1982-03-14', 'n° 82-81'),
+ ('4524', 'Orléans-Saint-Marc-Argonne', '1982-03-14', 'n° 82-81'),
+ ('4525', 'Orléans-Saint-Marceau', '1982-03-14', 'n° 82-81'),
+ ('8621', 'Poitiers  1er Canton', '1982-03-14', 'n° 82-94'),
+ ('8622', 'Poitiers  2e  Canton', '1982-03-14', 'n° 82-94'),
+ ('6407', 'Bayonne-Nord', '1982-03-14', 'n° 82-95'),
+ ('7660', 'Bois-Guillaume', '1982-03-14', 'n° 82-97'),
+ ('7220', 'Mans-Ville-Est', '1982-03-14', 'n° 82-123'),
+ ('7221', 'Mans-Nord-Ville', '1982-03-14', 'n° 82-123'),
+ ('6118', 'Aigle-Est', '1982-03-14', 'n° 82-64'),
+ ('6101', 'Alençon  2e  Canton', '1982-03-14', 'n° 82-64'),
+ ('6102', 'Alençon  1er Canton', '1982-03-14', 'n° 82-64'),
+ ('6103', 'Argentan-Est', '1982-03-14', 'n° 82-64'),
+ ('2244', 'Saint-Brieuc-Nord', '1982-03-14', 'n° 82-54'),
+ ('2245', 'Saint-Brieuc-Sud', '1982-03-14', 'n° 82-54'),
+ ('0614', 'Nice  1er Canton', '1982-03-14', 'n° 82-79'),
+ ('0123', 'Oyonnax-Nord', '1982-03-14', 'n° 82-77'),
+ ('7219', 'Mans-Centre', '1967-08-08', 'n° 67-669'),
+ ('5720', 'Montigny-lès-Metz', '1967-09-24', 'n° 67-670'),
+ ('6827', 'Wittenheim', '1958-04-20', 'décret du 26 février 1958');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM unit_version v USING p236_trace t WHERE t.unit_version_id = v.unit_version_id;
+DELETE FROM p236_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+DO $$
+DECLARE l text;
+BEGIN
+    SELECT string_agg(t.unit_id || ' ' || v.nom || ' ' || v.periode, ', ') INTO l
+      FROM t236 t JOIN unit_version v ON v.unit_id = t.unit_id AND v.periode && daterange(t.du, '1999-01-01');
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : un nom est déjà daté : %', l; END IF;
+    SELECT string_agg(t.unit_id, ', ') INTO l FROM t236 t
+     WHERE NOT EXISTS (SELECT 1 FROM unit_version v WHERE v.unit_id = t.unit_id AND v.nom = t.nom AND v.valid_from = '1999-01-01')
+        OR NOT EXISTS (SELECT 1 FROM membership m WHERE m.unit_id = t.unit_id AND m.niveau = 'canton' AND m.periode @> t.du);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : nom de 1999 différent, ou canton vide à la date : %', l; END IF;
+END $$;
+\echo '=== Ce qui est posé'
+SELECT t.*, u.nom AS affiche_avant FROM t236 t JOIN unit u USING (unit_id) ORDER BY 1;
+\if :{?appliquer}
+WITH ins AS (INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+             SELECT unit_id, nom, du, '1999-01-01' FROM t236 RETURNING unit_version_id)
+INSERT INTO p236_trace SELECT unit_version_id FROM ins;
+\echo '=== Trace'
+SELECT count(*) AS noms_poses FROM p236_trace;
+\endif
+\endif
+-- fin du § 236
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 238 — communes réunies à une voisine d'un autre canton
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e238
+-- ============================================================================
+-- histgis — cantons.sql § 238 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=238 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=238 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=238 -f sql/cantons.sql
+--
+-- Montaïn réunie à Bourret (1813-1823) et Torcy-en-Valois à Belleau (1822-1832) ;
+-- Houat et Hœdic au Palais jusqu'en 1891, L'Horme à Saint-Paul-en-Jarez jusqu'en
+-- 1905, Les Quatre-Routes à Cazillac jusqu'en 1912, avant leur création. Ces dates
+-- sont celles des contours de l'ANR ; TRF-GIS ne connaît pas ces communes avant leur
+-- création. La base leur donnait déjà leur canton d'après. Leur sol suit ici, sur la
+-- période, le canton et les circonscriptions de la commune qui les contient.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p238_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p238_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t238;
+CREATE TEMP TABLE t238 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t238
+SELECT v.dep, v.atom_id, v.commune, m.niveau, m.unit_id, GREATEST(m.valid_from, v.du), LEAST(m.valid_to, v.au)
+  FROM (VALUES
+ ('82', '24301', 'Montaïn',               '5375',  '1815-01-01'::date, '1823-01-01'::date),
+ ('02', '37748', 'Torcy-en-Valois',       '3495',  '1822-01-01', '1832-01-01'),
+ ('56', '17501', 'Houat',                 '19069', '1815-01-01', '1891-01-01'),
+ ('56', '17191', 'Hœdic',                 '19069', '1815-01-01', '1891-01-01'),
+ ('42', '17265', 'L''Horme',              '34008', '1870-01-01', '1905-01-01'),
+ ('46', '28373', 'Les Quatre-Routes-du-Lot', '7366', '1870-01-01', '1912-01-01')
+  ) v (dep, atom_id, commune, mere, du, au)
+  JOIN membership m ON m.atom_id = v.mere AND m.periode && daterange(v.du, v.au);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p238_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p238_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p238_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p238_trace;
+DELETE FROM p238_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    IF (SELECT count(DISTINCT atom_id) FROM t238) <> 6 THEN RAISE EXCEPTION 'REFUS : une commune mère sans rattachement'; END IF;
+    SELECT string_agg(atom_id || ' ' || unit_id, ', ') INTO l FROM t238 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT * FROM t238 ORDER BY 1, 4, 6, 2;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t238 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p238_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p238_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p238_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p238_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p238_trace) AS creees, (SELECT count(*) FROM p238_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t238 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 238
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 241 — la Vendée avant la loi du 21 juillet 1824
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e241
+-- ============================================================================
+-- histgis — cantons.sql § 241 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=241 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=241 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=241 -f sql/cantons.sql
+--
+-- L'article 2 de la loi du 21 juillet 1824 (Bulletin des lois, 1824, 2e semestre,
+-- p. 41) change dix-neuf communes de canton ; la base leur donnait dès 1815 celui
+-- d'après. Seize ont leur atome (Sainte-Gemme-des-Bruyères et Les Redoux n'en ont
+-- pas ; Puymaufrais porte aussi Saint-Vincent-Fort-du-Lay, réunie en 1833) :
+--   Bournezeau, Puymaufrais                      Sainte-Hermine -> Chantonnay
+--   Tallud, Chavagnes-les-Redoux, Monsireigne    Chantonnay -> Pouzauges
+--   Saint-Paul-en-Pareds, Saint-Mars, Les Épesses Pouzauges -> Les Herbiers
+--   Mallièvre, Treize-Vents                      Pouzauges -> Mortagne
+--   Aubigny                                      La Mothe-Achard -> Bourbon
+--   Nesmy, Chaillé, Saint-Florent, Le Tablier    Les Moutiers -> Bourbon
+--   Château-Guibert                              Les Moutiers -> Mareuil
+-- Le canton de 1801 des six dernières : arrêté du 9 brumaire an X. Loi et arrêté
+-- lus par les articles de Wikipédia qui les citent, non sur Gallica.
+--
+-- La même loi fait passer d'un arrondissement à l'autre Mareuil (Fontenay ->
+-- Bourbon) et les communes ci-dessus ; or les collèges de 1815 sont les
+-- arrondissements. Ils sont donc remis à ceux d'avant 1824.
+--
+-- 1820-1831 : RIEN À CHANGER. L'atlas met en 1re circonscription les communes que
+-- la loi donnera à Bourbon et à Chantonnay, et la base le fait déjà. Château-Guibert
+-- reste en 2e avec Mareuil, où l'atlas la dessine ; sa note n'en parle pas.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p241_trace (
+    membership_id bigint PRIMARY KEY,        -- lignes créées ici
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p241_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL
+);
+
+DROP TABLE IF EXISTS t241;
+CREATE TEMP TABLE t241 (famille text, atom_id text, commune text, niveau text,
+                        unit_id text, du date, au date);
+INSERT INTO t241
+SELECT '85', * FROM (VALUES
+ ('5360', 'Bournezeau', 'canton', '8527', DATE '1815-01-01', DATE '1824-07-21'),
+ ('34978', 'Puymaufrais', 'canton', '8527', DATE '1815-01-01', DATE '1824-07-21'),
+ ('37038', 'Tallud', 'canton', '8504', DATE '1815-01-01', DATE '1824-07-21'),
+ ('8998', 'Chavagnes-les-Redoux', 'canton', '8504', DATE '1815-01-01', DATE '1824-07-21'),
+ ('23020', 'Monsireigne', 'canton', '8504', DATE '1815-01-01', DATE '1824-07-21'),
+ ('34009', 'Saint-Paul-en-Pareds', 'canton', '8521', DATE '1815-01-01', DATE '1824-07-21'),
+ ('33189', 'Saint-Mars-la-Réorthe', 'canton', '8521', DATE '1815-01-01', DATE '1824-07-21'),
+ ('12723', 'Les Épesses', 'canton', '8521', DATE '1815-01-01', DATE '1824-07-21'),
+ ('20814', 'Mallièvre', 'canton', '8521', DATE '1815-01-01', DATE '1824-07-21'),
+ ('38085', 'Treize-Vents', 'canton', '8521', DATE '1815-01-01', DATE '1824-07-21'),
+ ('1671', 'Aubigny', 'canton', '8516', DATE '1815-01-01', DATE '1824-07-21'),
+ ('24719', 'Nesmy', 'canton', '8517', DATE '1815-01-01', DATE '1824-07-21'),
+ ('7643', 'Chaillé-sous-les-Ormeaux', 'canton', '8517', DATE '1815-01-01', DATE '1824-07-21'),
+ ('31774', 'Saint-Florent-des-Bois', 'canton', '8517', DATE '1815-01-01', DATE '1824-07-21'),
+ ('36961', 'Le Tablier', 'canton', '8517', DATE '1815-01-01', DATE '1824-07-21'),
+ ('8653', 'Château-Guibert', 'canton', '8517', DATE '1815-01-01', DATE '1824-07-21'),
+ ('34009', 'Saint-Paul-en-Pareds', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('33189', 'Saint-Mars-la-Réorthe', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('12723', 'Les Épesses', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('20814', 'Mallièvre', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('38085', 'Treize-Vents', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('1671', 'Aubigny', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('24719', 'Nesmy', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('7643', 'Chaillé-sous-les-Ormeaux', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('31774', 'Saint-Florent-des-Bois', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('36961', 'Le Tablier', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('8653', 'Château-Guibert', 'circo', '85-Les Sables-d''Olonne@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('3955', 'Bessay', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('10378', 'Corpe', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('11875', 'Dissais', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('5792', 'La Bretonnière', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('9641', 'La Claye', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('10863', 'La Couture', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('26901', 'Les Pineaux', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('21145', 'Mareuil-sur-Lay', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('24330', 'Moutiers-sur-le-Lay', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('26349', 'Péault', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('29696', 'Rosnay', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01'),
+ ('34052', 'Sainte-Pexine', 'circo', '85-Fontenay-le-Comte@1815', DATE '1815-01-01', DATE '1820-01-01')
+  ) v (atom_id, commune, niveau, unit_id, du, au);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p241_trace t WHERE t.membership_id = m.membership_id;
+-- deux temps : rétrécir d'abord, la contrainte de non-chevauchement est immédiate
+UPDATE membership m SET valid_to = LEAST(m.valid_to, a.valid_to), valid_from = GREATEST(m.valid_from, a.valid_from)
+  FROM p241_avant a WHERE a.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_from = a.valid_from, valid_to = a.valid_to
+  FROM p241_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p241_trace;
+DELETE FROM p241_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    IF (SELECT count(*) FROM t241) <> 39 THEN RAISE EXCEPTION 'REFUS : liste incomplète'; END IF;
+    SELECT string_agg(atom_id || ' ' || unit_id, ', ') INTO l FROM t241 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id)
+        OR NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.unit_id AND u.niveau = t.niveau);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome ou unité introuvable : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est posé'
+SELECT * FROM t241 ORDER BY 1, 4, 6, 2;
+
+\if :{?appliquer}
+DO $$
+DECLARE t record; m record; id bigint;
+BEGIN
+    FOR t IN SELECT * FROM t241 ORDER BY atom_id, niveau, du LOOP
+        FOR m IN SELECT * FROM membership x WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau
+                    AND x.periode && daterange(t.du, t.au) AND x.unit_id <> t.unit_id
+                  ORDER BY x.valid_from LOOP
+            -- une ligne créée par ce passage n'a pas de valeurs d'origine à garder
+            IF NOT EXISTS (SELECT 1 FROM p241_trace p WHERE p.membership_id = m.membership_id) THEN
+                INSERT INTO p241_avant VALUES (m.membership_id, m.unit_id, m.valid_from, m.valid_to)
+                ON CONFLICT DO NOTHING;
+            END IF;
+            IF m.valid_from < t.du THEN
+                UPDATE membership SET valid_to = t.du WHERE membership_id = m.membership_id;
+                IF m.valid_to > t.au THEN
+                    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+                    VALUES (m.atom_id, m.unit_id, m.niveau, t.au, m.valid_to) RETURNING membership_id INTO id;
+                    INSERT INTO p241_trace VALUES (id);
+                END IF;
+            ELSIF m.valid_to > t.au THEN
+                UPDATE membership SET valid_from = t.au WHERE membership_id = m.membership_id;
+            ELSE
+                UPDATE membership SET unit_id = t.unit_id WHERE membership_id = m.membership_id;
+            END IF;
+        END LOOP;
+        WITH ins AS (
+            INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+            SELECT t.atom_id, t.unit_id, t.niveau, lower(g), upper(g)
+              FROM unnest(datemultirange(daterange(t.du, t.au))
+                          - coalesce((SELECT range_agg(x.periode) FROM membership x
+                                       WHERE x.atom_id = t.atom_id AND x.niveau = t.niveau), '{}')) g
+            RETURNING membership_id)
+        INSERT INTO p241_trace SELECT membership_id FROM ins;
+    END LOOP;
+END $$;
+\echo '=== Trace'
+SELECT (SELECT count(*) FROM p241_trace) AS creees, (SELECT count(*) FROM p241_avant) AS modifiees;
+\echo '=== Recette : jours de chaque fenêtre hors de l''unité voulue (attendu : aucune ligne)'
+SELECT t.* FROM t241 t
+ WHERE NOT (SELECT coalesce(range_agg(m.periode), '{}') FROM membership m
+             WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.unit_id)
+           @> daterange(t.du, t.au);
+\endif
+\endif
+-- fin du § 241
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 244 — cinq fractions fantômes du recensement de 1968
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e244
+-- ============================================================================
+-- histgis — cantons.sql § 244 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=244 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=244 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=244 -f sql/cantons.sql
+--
+-- Le numéro de canton d'une ville, mal lu dans le fascicule de 1968, a mis une
+-- part de la ville dans un canton rural. Relu sur les pages (sources/rp1968) :
+--   Fougères, Canton Sud     13, lu 15 (La Guerche)          p. 11
+--   Lille, Canton Nord       36, lu 46 (Merville)            p. 18
+--   Arras, Canton Nord       03, lu 08 (Avesnes-le-Comte)    p. 9
+--   Montauban, Canton Ouest  16, lu 18 (Montpezat)           p. 10
+--   Belfort, Canton Nord     08, lu 06 (Valdoie)             p. 8
+-- Le bon canton existe déjà en base, sur toute la période : on retire donc les
+-- lignes de la fraction, sans rien poser. Elle n'a pas de contour, la carte ne
+-- change pas. Les atomes restent, sans rattachement.
+-- Même erreur à Toulon (2e canton, 28, lu 26) : c'est `villes.sql § 224`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p244_retire (
+    membership_id bigint PRIMARY KEY, atom_id text NOT NULL, unit_id text NOT NULL,
+    niveau text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+
+DROP TABLE IF EXISTS t244;
+CREATE TEMP TABLE t244 (ville text, faux text, canton_faux text, bon text, canton_bon text);
+INSERT INTO t244 VALUES
+ ('Fougères',  '14453#3515', '3515', '14453#3513', '3513'),
+ ('Lille',     '19581#5946', '5946', '19581#5936', '5936'),
+ ('Arras',     '1348#6208',  '6208', '1348#6203',  '6203'),
+ ('Montauban', '23155#8218', '8218', '23155#8216', '8216'),
+ ('Belfort',   '3469#9006',  '9006', '3469#9008',  '9008');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM p244_retire;
+DELETE FROM p244_retire;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    -- la bonne fraction doit couvrir, à chaque niveau, tout ce que porte la fausse
+    SELECT string_agg(t.ville || ' ' || m.niveau || ' ' || m.periode, ', ') INTO l
+      FROM t244 t JOIN membership m ON m.atom_id = t.faux
+     WHERE NOT coalesce((SELECT range_agg(b.periode) FROM membership b
+                          WHERE b.atom_id = t.bon AND b.niveau = m.niveau
+                            AND (b.niveau = 'circo' OR b.unit_id = t.canton_bon)), '{}') @> m.periode;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : la bonne fraction ne couvre pas : %', l; END IF;
+    -- rien d'autre que le canton fautif, ni contour
+    SELECT string_agg(m.atom_id || ' ' || m.unit_id, ', ') INTO l
+      FROM t244 t JOIN membership m ON m.atom_id = t.faux
+     WHERE m.niveau = 'canton' AND m.unit_id <> t.canton_faux;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : canton inattendu : %', l; END IF;
+    SELECT string_agg(g.atom_id, ', ') INTO l FROM t244 t JOIN atom_geom g ON g.atom_id = t.faux;
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : la fraction a un contour : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui est retiré'
+SELECT t.ville, m.atom_id, m.niveau, m.unit_id, m.periode
+  FROM t244 t JOIN membership m ON m.atom_id = t.faux ORDER BY 1, 3, 5;
+
+\if :{?appliquer}
+WITH d AS (DELETE FROM membership m USING t244 t WHERE m.atom_id = t.faux
+           RETURNING m.membership_id, m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to)
+INSERT INTO p244_retire SELECT * FROM d;
+\echo '=== Trace'
+SELECT count(*) AS retirees FROM p244_retire;
+\endif
+\endif
+-- fin du § 244
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 245 — cantons d'Échirolles et de Saint-Martin-d'Hères, 1973-1985
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e245
+-- ============================================================================
+-- histgis — cantons.sql § 245 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=245 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=245 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=245 -f sql/cantons.sql
+--
+-- Décret 73-766 du 2 août 1973 (JO du 4, JORF_19730804_180_col.txt) :
+--   canton d'Échirolles : Bresson, Échirolles, Eybens ;
+--   canton de Saint-Martin-d'Hères : Gières, Herbeys, Poisat,
+--   Saint-Martin-d'Hères, Venon.
+-- Le décret 85-92 du 24 janvier 1985 les remplace. La base rangeait les trois
+-- premières à Grenoble-III (3814) et les cinq autres à Eybens (3855), canton
+-- créé en 1985 seulement.
+-- Codes : règle de nomenclature du 13 octobre 2026, la plus grande part de la
+-- ville. Échirolles-Ouest 3854 (526 ha contre 287) ; Saint-Martin-d'Hères-Nord
+-- 3852 (675 ha contre 274). Application hors de la liste validée : à relire.
+-- Noms posés aussi de 1985 à 1999 pour 3852, 3859 et 3855 : sans eux la carte
+-- afficherait à 3852 le nom de 1973.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p245_avant (
+    membership_id bigint PRIMARY KEY,        -- lignes modifiées : valeurs d'origine
+    unit_id text NOT NULL, valid_to date NOT NULL
+);
+CREATE TABLE IF NOT EXISTS p245_trace (
+    quoi text NOT NULL, id bigint NOT NULL,  -- lignes créées : membership ou unit_version
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, id)
+);
+
+DROP TABLE IF EXISTS t245, t245_nom;
+CREATE TEMP TABLE t245 (atom_id text, insee text, commune text, avant text, unit_id text);
+INSERT INTO t245 VALUES
+ ('12421', '38151', 'Échirolles',           '3814', '3854'),
+ ('5758',  '38057', 'Bresson',              '3814', '3854'),
+ ('13370', '38158', 'Eybens',               '3814', '3854'),
+ ('21449', '38421', 'Saint-Martin-d''Hères', '3855', '3852'),
+ ('15460', '38179', 'Gières',               '3855', '3852'),
+ ('16970', '38188', 'Herbeys',              '3855', '3852'),
+ ('27341', '38309', 'Poisat',               '3855', '3852'),
+ ('39308', '38533', 'Venon',                '3855', '3852');
+CREATE TEMP TABLE t245_nom (unit_id text, nom text, du date, au date);
+INSERT INTO t245_nom VALUES
+ ('3854', 'Échirolles',                '1973-09-23', '1985-03-10'),
+ ('3852', 'Saint-Martin-d''Hères',      '1973-09-23', '1985-03-10'),
+ ('3852', 'Saint-Martin-d''Hères-Nord', '1985-03-10', '1999-01-01'),
+ ('3859', 'Saint-Martin-d''Hères-Sud',  '1985-03-10', '1999-01-01'),
+ ('3855', 'Eybens',                    '1985-03-10', '1999-01-01');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM unit_version v USING p245_trace t WHERE t.quoi = 'unit_version' AND t.id = v.unit_version_id;
+DELETE FROM membership m USING p245_trace t WHERE t.quoi = 'membership' AND t.id = m.membership_id;
+UPDATE membership m SET unit_id = a.unit_id, valid_to = a.valid_to
+  FROM p245_avant a WHERE a.membership_id = m.membership_id;
+DELETE FROM p245_trace;
+DELETE FROM p245_avant;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    SELECT string_agg(t.commune, ', ') INTO l FROM t245 t
+     WHERE NOT EXISTS (SELECT 1 FROM atom a WHERE a.atom_id = t.atom_id AND a.insee_geofla = t.insee);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : atome inattendu : %', l; END IF;
+    -- chaque commune doit être dans le canton fautif, sur toute la période
+    SELECT string_agg(t.commune, ', ') INTO l FROM t245 t
+     WHERE NOT coalesce((SELECT range_agg(m.periode) FROM membership m
+                          WHERE m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.unit_id = t.avant), '{}')
+               @> daterange('1973-09-23', '1985-03-10');
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : autre canton que prévu : %', l; END IF;
+    -- une seule ligne sur la période, close au scrutin de 1985
+    IF (SELECT count(*) FROM t245 t JOIN membership m ON m.atom_id = t.atom_id AND m.niveau = 'canton'
+           AND m.periode && daterange('1973-09-23', '1985-03-10')
+         WHERE m.valid_to = '1985-03-10') <> 8 THEN RAISE EXCEPTION 'REFUS : découpage des lignes inattendu'; END IF;
+    SELECT string_agg(n.unit_id || ' ' || v.nom, ', ') INTO l FROM t245_nom n
+      JOIN unit_version v ON v.unit_id = n.unit_id AND v.periode && daterange(n.du, n.au);
+    IF l IS NOT NULL THEN RAISE EXCEPTION 'REFUS : nom déjà posé : %', l; END IF;
+END $$;
+
+\echo '=== Ce qui change'
+SELECT * FROM t245 ORDER BY 5, 3;
+
+\if :{?appliquer}
+INSERT INTO p245_avant
+SELECT m.membership_id, m.unit_id, m.valid_to FROM t245 t JOIN membership m
+    ON m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.periode && daterange('1973-09-23', '1985-03-10');
+-- une ligne commencée avant 1973 (Eybens) est coupée au scrutin
+CREATE TEMP TABLE t245_cut ON COMMIT DROP AS
+SELECT m.membership_id, t.atom_id, t.unit_id FROM t245 t JOIN membership m ON m.atom_id = t.atom_id
+  JOIN p245_avant a USING (membership_id) WHERE m.valid_from < '1973-09-23';
+UPDATE membership m SET valid_to = '1973-09-23' FROM t245_cut c WHERE c.membership_id = m.membership_id;
+UPDATE membership m SET unit_id = t.unit_id FROM p245_avant a, t245 t
+ WHERE a.membership_id = m.membership_id AND t.atom_id = m.atom_id AND m.valid_from >= '1973-09-23';
+WITH ins AS (INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'canton', '1973-09-23', '1985-03-10' FROM t245_cut RETURNING membership_id)
+INSERT INTO p245_trace (quoi, id) SELECT 'membership', membership_id FROM ins;
+WITH ins AS (INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT unit_id, nom, du, au FROM t245_nom RETURNING unit_version_id)
+INSERT INTO p245_trace (quoi, id) SELECT 'unit_version', unit_version_id FROM ins;
+\echo '=== Trace (attendu : 8 modifiées, 1 rattachement et 5 noms créés)'
+SELECT (SELECT count(*) FROM p245_avant) AS modifiees, quoi, count(*) FROM p245_trace GROUP BY 2 ORDER BY 2;
+\echo '=== Recette : hors du canton voulu de 1973 à 1985 (attendu : aucune ligne)'
+SELECT t.* FROM t245 t
+ WHERE NOT coalesce((SELECT range_agg(m.periode) FROM membership m
+                      WHERE m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.unit_id = t.unit_id), '{}')
+           @> daterange('1973-09-23', '1985-03-10');
+\endif
+\endif
+-- fin du § 245
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 256 — canton d'une période faux : jalons de 1968, homonymes, rectificatif de 1976
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e256
+-- ============================================================================
+-- histgis — cantons.sql § 256 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=256 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=256 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=256 -f sql/cantons.sql
+--
+-- Trouvés en cherchant les allers-retours A → B → A de canton (1930-1985) et les
+-- communes qui rejoignent un canton qu'elles ne touchent pas.
+--   Rivière (37201) : au canton de Chinon, décret du 11 octobre 1968 (table
+--     analytique du JO, p. 9757). Brouennes (55083) : au canton de Stenay,
+--     décret du 13 juin 1968 (p. 5807). La base bascule bien en 1968, mais
+--     le report de `81` (1969-1973) a repris le jalon du recensement, donc
+--     l'ancien canton. Ce sont les deux seuls cas.
+--   Brindas (69028) : « 1 51 » au recensement de 1968, « 1 31 » (Vaugneray)
+--     en 1954 et Vaugneray encore en 1973. Elle serait seule dans 6951
+--     (Tassin-la-Demi-Lune, sans nom avant 1999) : un 3 lu 5. Pas relu sur
+--     l'image, le fascicule n'est plus sur le disque.
+--   La Vaivre (70512) : le décret 73-672 du 13 juillet 1973 met « La Vaivre »
+--     au canton de Vesoul-Ouest. C'est Vaivre-et-Montoille (70513), voisine de
+--     Vesoul, que la base y range déjà ; 70512 est près de Saint-Loup-sur-
+--     Semouse, son canton avant 1973 et après 1985. Homonymie de lecture.
+--   Notre-Dame-du-Pé (72232) : le décret 82-123 du 2 février 1982 met au canton
+--     d'Allonnes « Chaufour, Notre-Dame » : une seule commune, Chaufour-Notre-
+--     Dame (72073), que la base y range déjà. 72232 reste à Sablé (7227).
+--   Saint-Rémy-lès-Chevreuse (78575) et Saint-Rémy-l'Honoré (78576) : le décret
+--     76-57 rattache la première à Montfort-l'Amaury, mais son rectificatif
+--     (JO du 29 janvier 1976) dit de lire Saint-Rémy-l'Honoré. `seine_idf.sql
+--     § 133` a suivi le décret non rectifié. La ligne de 78576 est coupée au
+--     1976-03-07.
+-- Corrigé en place, réversible : `p256_trace` garde l'unité d'avant, `p256_coupe`
+-- la fin d'avant et la ligne créée.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p256_trace (
+    membership_id bigint PRIMARY KEY, unit_avant text NOT NULL,
+    unit_apres text NOT NULL, pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p256_coupe (
+    membership_id bigint PRIMARY KEY, au_avant date NOT NULL,
+    cree bigint NOT NULL, pose timestamptz NOT NULL DEFAULT now()
+);
+DROP TABLE IF EXISTS t256;
+CREATE TEMP TABLE t256 (atom_id text, commune text, du date, au date, avant text, apres text);
+INSERT INTO t256 VALUES
+ ('29257', 'Rivière',   '1969-01-01', '1973-09-23', '3710', '3707'),
+ ('6070',  'Brouennes', '1969-01-01', '1973-09-23', '5514', '5520'),
+ ('5955',  'Brindas',   '1968-01-01', '1969-01-01', '6951', '6931'),
+ ('5955',  'Brindas',   '1969-01-01', '1973-09-23', '6951', '6931'),
+ ('38594', 'La Vaivre', '1973-09-23', '1985-03-10', '7029', '7022'),
+ ('26344', 'Notre-Dame-du-Pé', '1982-03-14', '1999-01-01', '7240', '7227'),
+ ('34434', 'Saint-Rémy-lès-Chevreuse', '1976-03-07', '1994-03-20', '7815', '7805');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+UPDATE membership m SET unit_id = t.unit_avant FROM p256_trace t
+ WHERE t.membership_id = m.membership_id AND m.unit_id = t.unit_apres;
+DELETE FROM p256_trace;
+DELETE FROM membership m USING p256_coupe c WHERE m.membership_id = c.cree;
+UPDATE membership m SET valid_to = c.au_avant FROM p256_coupe c WHERE c.membership_id = m.membership_id;
+DELETE FROM p256_coupe;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+\echo '=== À corriger (attendu : 7 lignes, chacune avec membership_id, ou rien si déjà appliqué)'
+SELECT t.*, m.membership_id FROM t256 t LEFT JOIN membership m
+    ON m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.unit_id = t.avant
+   AND m.valid_from = t.du AND m.valid_to = t.au ORDER BY t.commune, t.du;
+\if :{?appliquer}
+WITH c AS (
+    UPDATE membership m SET unit_id = t.apres FROM t256 t
+     WHERE m.atom_id = t.atom_id AND m.niveau = 'canton' AND m.unit_id = t.avant
+       AND m.valid_from = t.du AND m.valid_to = t.au
+    RETURNING m.membership_id, t.avant, t.apres)
+INSERT INTO p256_trace (membership_id, unit_avant, unit_apres) SELECT * FROM c;
+DO $$ BEGIN
+    IF (SELECT count(*) FROM p256_trace) <> 7 THEN
+        RAISE EXCEPTION 'REFUS : % ligne(s) corrigée(s), 7 attendues.', (SELECT count(*) FROM p256_trace);
+    END IF;
+END $$;
+-- Saint-Rémy-l'Honoré : une ligne 1968-1994 à Chevreuse, coupée en 1976.
+WITH c AS (
+    UPDATE membership SET valid_to = '1976-03-07'
+     WHERE atom_id = '34435' AND niveau = 'canton' AND unit_id = '7805'
+       AND valid_from = '1968-01-01' AND valid_to = '1994-03-20'
+    RETURNING membership_id),
+n AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT '34435', '7815', 'canton', '1976-03-07', '1994-03-20' FROM c RETURNING membership_id)
+INSERT INTO p256_coupe (membership_id, au_avant, cree)
+SELECT c.membership_id, '1994-03-20', n.membership_id FROM c, n;
+DO $$ BEGIN
+    IF (SELECT count(*) FROM p256_coupe) <> 1 THEN
+        RAISE EXCEPTION 'REFUS : Saint-Rémy-l''Honoré 1968-1994 introuvable.';
+    END IF;
+END $$;
+\echo '=== 7 lignes corrigées, 1 coupée.'
+\endif
+\endif
+-- fin du § 256
 \endif

@@ -130,6 +130,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 5. Le 3e canton : 1985, 1991 ou 1998 ?
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : `1449` de 1985 à 1992, selon que le décret 85-144 a été annulé ou non (RESTE_A_FAIRE § 0, n° 4).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : `19690#1449` posé du 1992-03-22 au 1998-03-15 (décret 91-210, sûr dans les deux hypothèses) ; 1985-1992 attend la réponse sur l'annulation de 85-144 (Conseil d'État, à vérifier sur ArianeWeb). La base range déjà les communes rurales de 1449 dès le 1985-03-10.
 
 - **Sources** :
@@ -181,6 +182,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 10. L'échange de territoire de 1997 avec Athies-sous-Laon n'est pas dans l'ANR
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : échange de 1997, l'ANR n'a qu'un état.
 - **Non inscrit par `144` (15 novembre 2026)** : état ANR à créer (échange de 1997), hors des gestes ; la source ANR n'a qu'un état.
 
 - **Source** : décret du 13 février 1997 (JO du 16 février 1997). 21 ha 75 a 75 ca de Laon
@@ -427,6 +429,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 23. Lille de 1858 à 1941 : ce que la base a, ce qui reste à tracer
 
+- **Trié le 23 décembre 2026 — clos** : la base a les cantons de 1858 à 1941 ; la limite avant 1857 est au n° 285.
 - **Non inscrit par `144` (15 novembre 2026)** : question ouverte (fin du découpage de 1889 ; 1994 identique ou non) ; rien à inscrire pour 1858-1941.
 
 - **Sources** : Gaudillère, extraits donnés par Adrien le 27 septembre 2026. Ils couvrent
@@ -537,6 +540,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 26. Chalon-Ville et Chalon-Périphérie (1973-1985) n'existent pas
 
+- **Trié le 23 décembre 2026 — clos** : 7153 posé de 1973 à 1985 (`§ 224`).
 - **Non inscrit par `144` (15 novembre 2026)** : Ville et Périphérie (1973-1985) : unités à créer, ou application de la règle de nomenclature, que seul Adrien peut étendre ; limite rive droite non tracée. Nord/Sud jusqu'en 1973 déjà en base.
 
 - **Sources** :
@@ -853,6 +857,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 39. Perpignan de 1973 à 1998 : sept puis neuf cantons absents
 
+- **Trié le 23 décembre 2026 — clos** : sept cantons dès 1973, huit en 1982, neuf en 1985 (`§ 224`).
 - **Non inscrit par `144` (15 novembre 2026)** : la correspondance numéros/décrets reste « à vérifier » ; `#6620`-`#6623` posés en 1973-1982 ne toucheraient rien (rien avant 1998), le régime de 1982 n'est pas tracé ; 6608/6609 portent déjà la ville de 1973 à 1998.
 
 - **Sources** :
@@ -891,6 +896,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 40. Chambéry de 1941 à 1985, et les terres annexées en 1961
 
+- **Complété le 22 décembre 2026** : le régime de 1973-1985 est inscrit par `villes.sql § 231`, et les circonscriptions par `trous_reports.sql § 217`. Rien ne reste.
 - **Inscrit par `sql/villes.sql § 115` (13 octobre 2026)** : Nord et Sud de 1941 au 1973-09-23 ; les terres annexées en 1961 ancrées à Chambéry-Nord (arbitrage d'Adrien), plus de morceau vide. Reste : le régime de 1973-1985.
   Règle de nomenclature du 13 octobre 2026 (Adrien) : pas d'unité nouvelle, le canton disparu est porté par l'unité du régime suivant qui hérite de la plus grande part de son territoire dans la ville.
 
@@ -975,6 +981,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 42. Le Mans : les trois cantons avant 1870 et de 1941 à 1967
 
+- **Trié le 23 décembre 2026 — clos** : six cantons dès 1967 ; codes à relire (RESTE_A_FAIRE § 0, n° 3).
 - **Non inscrit par `144` (15 novembre 2026)** : 1815-1870 et 1941-1967 déjà en base ; reste les six cantons de 1967-1982 : ni lignes ni correspondance d'unités.
 
 - **Inscrit par `sql/cantons.sql § 216` et tracé le 20 décembre 2026** : les six fractions de 1967-1982 (`20932#7219` Centre, `#7220` Est, `#7221` Nord, `#7234` Nord-Ouest, `#7235` Sud, `#7236` Sud-Ouest ; codes déduits de l'ordre alphabétique, à valider), les 23 communes rurales du décret 67-669 (JO du 9 août 1967) ; lignes `72181-1967-*` (7) et ancres datées 1967-1982.
@@ -1002,6 +1009,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 43. Le Havre : les six cantons de 1888, leurs noms, et 1941-1964
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : cantons de 1964 à 1981, plan non publié ; 1982-1992 posé (`§ 224`).
 - **Non inscrit par `144` (15 novembre 2026)** : 1941-1964 déjà en base ; renommage 7627-7629 en Le Havre-1 à 3 « à confirmer » ; Graville : rien à poser (ANR close en 1919, son sol est dans la fraction `16833#7630`).
 
 - **Sources** :
@@ -1067,6 +1075,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 46. Toulon : les quatre cantons de 1901, leurs noms, et 1941-1964
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : cantons de 1964 à 1973.
 - **Non inscrit par `144` (15 novembre 2026)** : 1941-1964 déjà en base ; renommage 8327/8328 « à confirmer » ; Le Revest « à vérifier ».
 
 - **Sources** :
@@ -1234,6 +1243,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 63. Tours : 1941-1968, et l'ANR de 1964-1970
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : contour de 1964-1970 ; limite Est / Ouest de 1956 sans plan.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Est et Ouest (`#3725`, `#3726`) posés du 1958-04-20 (premier tour qui suit le décret du 4 août 1956, date de leurs communes rurales en base) au 1968-01-01 ; l'ANR de 1964-1970 (948 ha) n'est pas un geste ; aucune ligne 1956-1968 (plan absent).
 
 - **Sources** : Gaudillère, Tours 1801-1956 (extrait donné par Adrien le 3 octobre 2026) ;
@@ -1288,6 +1298,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 47. Avignon : Est et Ouest de 1933 à 1941, et le régime de 1933
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : limite de 1933 ; les deux cantons sont en base.
 - **Non inscrit par `144` (15 novembre 2026)** : limites de 1933 inconnues ; de plus l'entrée 228 dit Est/Ouest créés en 1973, ce qui contredit la chronologie (27 avril 1933).
 - **Réglé le 3 décembre 2026 : rien à inscrire pour 1933.** Archives municipales d'Avignon
   (`sources/archives_municipales/avignon/`) : l'affiche des cantonales d'octobre 1934 (1K213)
@@ -1404,6 +1415,8 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 69. Chartres : 1941-1968, et le régime de 1973-1998
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `§ 231`.
+- **Complété le 22 décembre 2026** : Chartres-Nord-Ouest 1973-1982 (vers 2830) et ses sept communes, `villes.sql § 231`.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : `#2825`, `#2826` 1973-1998, `#2830` Mainvilliers 1982-1998, nom « Chartres-Nord-Est » pour 2807 de 1973 à 1999 ; Chartres-Nord-Ouest 1973-1982 (unité, sept communes rurales, fraction) non fait : unité à créer ou règle de nomenclature (vers 2830) à faire trancher par Adrien.
 
 - **Sources** : Gaudillère, Chartres 1928-1940 (extrait donné par Adrien le 4 octobre 2026) ;
@@ -1461,6 +1474,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 68. Marseille : avant 1870, et la bascule de 1886
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : date de la bascule de 1886 (loi du 13 juillet ou scrutin d'août).
 - **Non inscrit par `144` (15 novembre 2026)** : avant 1870 et 1886-1973 déjà en base ; la date du 13 juillet 1886 est un arbitrage (loi, ou premier tour d'août 1886) et entraînerait le redatage des lignes `13055-6`, `-9` à `-11` et des ancres, toutes au 1886-01-01.
 
 - **Sources** : Gaudillère, Marseille 1801-1886 (extrait donné par Adrien le 3 octobre 2026) ;
@@ -1536,6 +1550,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 54. Metz : 1941-1973, et les fractions de 1968-1973 sous l'atome de Plantières-Queuleu
 
+- **Trié le 23 décembre 2026 — clos** : cantons sans trou de 1941 à 2013 ; le changement d'atome en 1968 est sans effet sur la carte.
 - **Non inscrit par `144` (15 novembre 2026)** : 1941-1968 déjà en base sur 22347 ; les fractions de 1968 à 2013 sont sur l'atome 11767 (Plantières-Queuleu) : question de structure, pas un geste.
 
 - **Sources** : Gaudillère (extrait donné par Adrien le 3 octobre 2026, sans date) ; chronologie
@@ -1577,6 +1592,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 56. Reims : 1941-1968 et 1973-1985
 
+- **Trié le 23 décembre 2026 — clos** : huit cantons dès 1973, neuf en 1982, dix en 1985 (`§ 224`).
 - **Non inscrit par `144` (15 novembre 2026)** : 1941-1968 déjà en base ; 1973-1985 : régime du décret 73-665 (huit cantons au moins) sans lignes ni correspondance ; la base y prolonge les quatre fractions de 1889.
 
 - **Sources** : Gaudillère, Reims 1889-1973 (extrait donné par Adrien le 3 octobre 2026).
@@ -1597,6 +1613,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 58. Nantes : 1941-1973, et les fractions de 1968-1973 sous l'atome de Doulon
 
+- **Trié le 23 décembre 2026 — clos** : tranché pour 24557 (`§ 219`), sans trou.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Nantes-I, VIII, IX, X (`12140#4420`, `#4448`, `#4449`, `#4450`) de 1973 à 1985, sur l'atome 12140 comme leurs sœurs et leurs ancres ; le choix 12140 / 24557 reste à trancher (voir surprises : double compte 1968-1973). **Tranché pour 24557 par Adrien le 20 décembre 2026** : `sql/villes.sql § 219` retire les rattachements de `12140#4421` à `#4426` sur [1968-01-01, 1973-09-23) ; après 1973, rien ne change (fractions et ancres sur 12140).
 
 - **Sources** : Gaudillère, Nantes 1801-1908 (extrait donné par Adrien le 3 octobre 2026) ;
@@ -1664,6 +1681,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 62. Saint-Étienne : avant 1870, 1941-1968, et le double compte de 1969-1973
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : contour de 1969-1973 ; avant 1860, fractions sans ancre.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : les quatre cantons ramenés au 9 mai 1860 (au lieu du 1863-01-01) pour les six atomes de `C42-…-Est/-Ouest` (borne + pose + noms + nomborne) ; non : l'ANR de 1969-1973 (géométrie), et la recette avant 1860 (quatre fractions dans deux cantons, aucune ancre : demande l'atome entier ou deux fractions).
 
 - **Sources** : Gaudillère (extraits donnés par Adrien le 3 octobre 2026) ; chronologie : limite
@@ -1725,6 +1743,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 64. Rennes : communes rurales de 1870-1941 rangées sous le mauvais code
 
+- **Complété le 22 décembre 2026** : Rennes V à X de 1973 à 1992, `villes.sql § 231`.
 - **Inscrit par `sql/villes.sql § 114` (13 octobre 2026)** : les communes rurales de 1815-1941 remises sous le bon canton (30 lignes : 3530 → 3531 → 3532 → 3530) ; `28930#3529` de 1968 à 1973. Reste : 1941-1968.
   Ce qui suit est l'entrée d'avant l'inscription.
 
@@ -1937,6 +1956,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 75. Bordeaux : La Bastide avant 1865, Caudéran après 1965, 1941-1968, et les 2ᵉ et 6ᵉ de 1968 à 1973
 
+- **Complété le 22 décembre 2026** : la rive droite est au canton de Cenon de 1815 à 1865, fraction `4923#3319`, `villes.sql § 237`.
 - **Inscrit par `sql/villes.sql § 114` (13 octobre 2026)** : les 2ᵉ et 6ᵉ de 1968 à 1973. Reste : la rive droite avant 1865, 1941-1968, Caudéran 1955-1965, les huit cantons de 1982.
   Ce qui suit est l'entrée d'avant l'inscription.
 
@@ -2100,6 +2120,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 152. Montluçon-Est et Montluçon-Ouest datent du 17 mars 1858, pas du 1er janvier 1863
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : ville entière avant 1858 ; 1858-1863 à relire (RESTE_A_FAIRE § 0, n° 9).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : les 17 atomes de la loi du 17 mars 1858 (2 fractions, 15 communes) bornés au 1858-03-17 dans `C03-Montluçon` et posés à 0320/0321 jusqu'au 1863-01-01 ; noms 0320/0321 sur 1858-1863. Non : l'atome entier avant 1858 (règle des fractions) ; pas de `nomborne` de C03 (voir surprises : Commentry).
 - **Inscrit par `sql/avant_1945.sql § 165` (1er décembre 2026)** : avant le 1858-03-17, l'atome entier `23649` remplace les deux fractions, au canton (`C03-Montluçon`) et aux six circonscriptions de 1815 à 1858 ; `03-03@1857` coupé au 1858-03-17 (entier avant, fractions après). 14 périodes retirées, 9 posées. Reste : le `nomborne` de C03.
 
@@ -2212,6 +2233,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 93. Port-Saint-Louis-du-Rhône et Saint-Martin-de-Crau ont un canton avant d'exister
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : sortie de Port-Saint-Louis au 1er janvier ou au 15 novembre 1932.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : retrait des appartenances d'avant la création : Port-Saint-Louis (1304, 1870-1904, 1 ligne) et Saint-Martin-de-Crau (1303, 1870-1925, 1 ligne) ; la date de sortie de Port-Saint-Louis (1932-01-01 ou 1932-11-15) reste à décider.
 
 - **Source** : ANR (`atom_geom_anr`) : 27686 Port-Saint-Louis à partir du 1904-01-01, 33313
@@ -2299,6 +2321,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 100. Beaune-Nord est à l'ouest, Beaune-Sud à l'est ; ligne écrite sur une hypothèse
 
+- **Trié le 23 décembre 2026 — clos** : rien à inscrire ; la ligne reste une hypothèse.
 - **Non inscrit par `144` (15 novembre 2026)** : rien à inscrire en base ; reste à confirmer le texte de l'an X et la ligne.
 
 - **Source** : arrêté du 17 vendémiaire an X (Bulletin des lois, 3e série, n° 113, acte n° 919,
@@ -2325,6 +2348,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 101. Caen de 1967 à 2013 : trois régimes tracés, un seul en base à ses dates
 
+- **Complété le 22 décembre 2026** : Caen-IV relu par `villes.sql § 231` : rien de la ville n'y entre.
 - **Inscrit par `sql/villes.sql § 117` (13 octobre 2026, accord d'Adrien)** : fraction `6530#1441` créée pour Caen-V de 1973 (unité 1441, nommée « Caen-V » de 1973 à 1982), ancre datée POINT(456000 6902400) ; `#1408`, `#1409`, `#1439`, `#1442` de 1973 à 1982 ; les neuf fractions de 1982 à 1998. Par `sql/116` : Est / Ouest de 1941 au 1967-09-24, puis les quatre cantons de 1967. Reste : les onze communes de banlieue de 1973 à 1998, Saint-Germain et Ifs avant 1973, le décret de 1998 dans la chronologie, Est / Ouest de 1815 à 1967 à tracer (texte).
 
 - **Inscrit par `sql/villes.sql § 115` (13 octobre 2026)** : Caen-Nord de 1967 : `6530#1439` de 1968 à 1973, ancre datée. Reste : tout le reste de l'entrée (1973-1998, Caen-V, communes de banlieue).
@@ -3457,6 +3481,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 107. Rochefort : fractions trop tôt (1815-1852), absentes de 1941 à 1985, atome entier au Nord en 1968-1973, Sud vidé de ses communes en 1973
 
+- **(d) inscrit par `sql/cantons.sql § 226` (22 décembre 2026)** : Yves à 1722 de 1973 à 1985. Reste : (e) les noms.
 - **Inscrit par `sql/villes.sql § 117` (13 octobre 2026, accord d'Adrien)** : point (a) : unité `C17-Rochefort` créée, la ville entière et ses sept communes y sont de 1815 au 1852-06-29 ; les fractions et les communes ne commencent dans Rochefort-Nord et -Sud qu'à cette date. Reste : (d) Yves, (e) les noms.
 
 - **Inscrit par `sql/villes.sql § 114` (13 octobre 2026)** : points (b) et (c) : les deux fractions de 1941 à 1985 (l'atome entier retiré), Fouras, Saint-Laurent-de-la-Prée, Vergeroux et l'Île-d'Aix dans 1722 jusqu'en 1985. Reste : (a) avant 1852, (d) Yves, (e) les noms.
@@ -4104,6 +4129,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 127. Dreux : régime de 1973 (Nord-Est / Sud-Ouest) absent ; fractions de 1982 seulement depuis 1998
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)**, règle du 13 octobre : Nord-Est = 2813, Sud-Ouest = 2828, fractions et douze communes du Sud-Ouest de 1973 à 1982 ; ancres datées posées ; circonscription 28-02@1958 (`183`).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : les trois fractions de 1982 (#2813, #2827, #2828) du 1982-03-14 au 1998-03-15, et le nom Dreux-Est (2813) de 1982 à 1999. Reste : le régime de 1973 (Nord-Est / Sud-Ouest), dont il faut créer les deux unités, ainsi que leurs ancres.
@@ -4139,6 +4165,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 129. Ajaccio : régime de 1973 (Ajaccio-I à V) absent ; Alata, Villanova, Appietto, Afa, Bastelicaccia sans canton de 1973 à 1982
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)** : I à V = 2A01, 2A63-2A66 dès 1973 (décision d'Adrien) ; Alata et Villanova au IV, Appietto, Afa, Bastelicaccia au V.
 
 - **Non inscrit par `144` (15 novembre 2026)** : les unités de 1973-1976 (codes 20xx) n'existent pas. Les codes 2A01 et 2A63-2A66 sont seulement « sans doute » ceux de 1973. C'est à Adrien de trancher : réutiliser les 2Axx dès 1973, comme 2A55 et 2A70 le font déjà, ou créer les unités 20xx. Le constat de la base a aussi changé (voir les surprises).
@@ -4196,6 +4223,8 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 131. Brest : rien de 1973 à 1992 ; cantons IV, VI, VII, VIII sans unité ; noms de 1991 ; atome entier sous Brest-3 de 1968 à 1973
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : limites de 1945 à 1973 ; Bohars, Gouesnou et Guilers sont en base de 1955 à 2013.
+- **Complété le 22 décembre 2026** : Brest IV, VI, VII et VIII = 2953, 2947, 2944, 2950 de 1973 à 1992, `villes.sql § 231`.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : I, II, III et V (2903, 2904, 2905, 2945) de 1973 à 1992, Plouzané et Guilers à I, les noms de 91-211 au 1992-03-22 et, en complément, les noms I, II, III et V de 1973 à 1992. Reste : IV, VI, VII et VIII, unités à créer (avec leurs ancres) ; Guilers de 1985 à 1992 ; Bohars et Gouesnou ; le régime de 1945-1973, sans texte.
 
 - **Sources** : arrêté du 7 brumaire an X (Rondonneau t. 8 p. 512, feuillet n570) ; décret 73-720
@@ -4228,6 +4257,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 132. Bastia : rien de 1941 à 1982 ; régime de 1973 (Bastia-I à V) absent ; Furiani sous Terravecchia de 1954 à 1973
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : Furiani de 1941 à 1973.
 - **Inscrit par `sql/179` (9 décembre 2026)** : I à V = 2B03, 2B04, 2B67-2B69 de 1973 à 1982, Furiani au V. Reste Furiani 1941-1973 (« à vérifier »).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : #2003 et #2004 de 1941 à 1973, sur le régime de 1815 (ligne HYPOTHESE déjà acceptée pour 1815-1941). Reste : Furiani (« à vérifier ») ; Bastia-I à V de 1973 à 1982 : unités 20xx à créer, même arbitrage qu'Ajaccio.
@@ -4286,6 +4316,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 134. Mérignac sans canton de 1955 à 1968 et de 1973 à 1982 (à vérifier)
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : Mérignac de 1955 à 1968, décret de 1957 non lu.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : la commune entière à 3351 de 1973 à 1982. Le décret 73-657 ne cite Mérignac que comme limite de Bordeaux-IV et VIII. Reste : 1955-1968, où la base met désormais Mérignac à 3335 (Pessac), et le décret de 1957, non lu.
 
 - **Source** : canton de Mérignac détaché de celui de Pessac par le décret du 24 septembre 1957
@@ -4353,6 +4384,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 137. Saint-Malo de 1967 à 1992 : atome entier au Nord, puis rien ; noms Nord / Sud absents ; Paramé et Saint-Servan sans canton de 1955 à 1967
 
+- **Trié le 23 décembre 2026 — clos** : ville, Paramé et Saint-Servan sans trou dès 1941.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : borne de l'atome entier au 1967-10-26 et retrait de 1968-1973 ; les fractions de 1967-10-26 à 1992 ; les noms Nord et Sud.
 
 - **Source** : décret du 26 octobre 1967 (JO du 29 octobre 1967, p. 10644,
@@ -4379,6 +4411,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 138. Fougères : transfert de 1,46 ha à Lécousse en 2000 absent des ANR
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : transfert de 1,46 ha en 2000.
 - **Non inscrit par `144` (15 novembre 2026)** : c'est la trame ANR (transfert de 2000), pas une appartenance.
 
 - **Source** : décret du 28 février 2000 (JO n° 51 du 1er mars 2000, JORFTEXT000000763643) :
@@ -4394,6 +4427,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 139. Vitré : atome entier dans Vitré-Ouest de 1968 à 1973 ; noms Nord / Sud absents avant 1845
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : compositions avant la loi de 1845.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : retiré : l'atome entier de 1968 à 1973. Reste : les compositions Nord / Sud d'avant 1845 et leurs noms. Sources : Rondonneau en OCR seul, loi de 1845 non collationnée. Il faudrait aussi une date de régime nouvelle. Le changement toucherait 7 communes : Balazé et Saint-M'Hervé iraient à 3543 ; Cornillé, Montreuil-des-Landes, Pocé, Saint-Aubin-des-Landes et Saint-Christophe-des-Bois iraient à 3542.
 
 - **Sources** : arrêté du 27 brumaire an X (Rondonneau, t. 8, p. 580 ; archive.org
@@ -4418,6 +4452,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 140. Issoudun : communes rurales de Nord et Sud interverties de 1815 à 1941, trous de 1941 à 1985 ; Les Bordes
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : Les Bordes, comptées deux fois de 1870 à 1912.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : 38 `unite` de 1815 à 1941 : 11 communes de 3612 à 3613 et 8 de 3613 à 3612. Avec elles, la base de 1815-1941 rejoint celle d'après 1954 et la géographie : Ambrault, Bommiers et Saint-Aubin sont au sud-ouest, Reuilly et Sainte-Lizaigne au nord. Elles comblent aussi 19 trous de 1941 à 1985, par l'unité qui suit chaque trou. Reste : Les Bordes, comptées deux fois de 1870 à 1912 (ANR).
 
 - **Sources** : arrêté rectificatif du 26 floréal an X (III, B. 228 bis, n° 11 ; Rondonneau, t. 8,
@@ -4470,6 +4505,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 142. Joué-lès-Tours de 1976 à 1985 : la commune sans canton ; le canton de 1973-1982 sous le nom de Ballan-Miré
 
+- **Trié le 23 décembre 2026 — clos** : Joué-Ville 1982-1985 sous 3735 ; code à relire (RESTE_A_FAIRE § 0, n° 2).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : la ville à 3731 de 1976 à 1982 (même composition qu'en 1973-1976 : la coupure du 1976-03-07 n'est qu'un artefact) et le nom « Joué-lès-Tours » de 3731 de 1973 à 1982. Reste : 1982-1985, Joué seule. La base garde 3731 pour Ballan-Miré, et aucune unité ne porte le canton de Joué de 1982 ; c'est à Adrien de trancher (3728 ?).
 
 - **Sources** : décret 84-1227 du 24 décembre 1984 (JO du 30 décembre 1984,
@@ -4493,6 +4529,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 143. Échirolles de 1973 à 1998 : la ville sans canton, puis sans fractions ; Bresson, Eybens et Poisat mal placés
 
+- **Trié le 23 décembre 2026 — clos** : canton d'Échirolles de 1973 à 1985 sous 3854, avec Bresson et Eybens (`cantons.sql § 245`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : #3847 et #3854 de 1985 à 1998, et les noms Est / Ouest. Reste : 1973-1985 (Échirolles, Bresson, Eybens ; Poisat). L'annexe VII dit que les cantons d'Échirolles et de Saint-Martin-d'Hères de 1973 « disparaissent » en 1985 : 3847 n'est pas leur code, et l'unité est à créer ou à choisir.
 
 - **Sources** : décret n° 73-766 du 2 août 1973 (JO du 4 août 1973,
@@ -4590,6 +4627,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 146. Saint-Martin-d'Hères de 1973 à 1998 : au canton d'Eybens au lieu du sien, puis sans fractions
 
+- **Trié le 23 décembre 2026 — clos** : canton de Saint-Martin-d'Hères de 1973 à 1985 sous 3852, avec Gières, Herbeys, Poisat et Venon (`cantons.sql § 245`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : #3852 et #3859 de 1985 à 1998. Reste : le canton de 1973-1985, même arbitrage que n° 143 (la base y met 3855, Eybens).
 
 - **Sources** : décret 73-766 du 2 août 1973 (JO du 4 août 1973, `jorf_txt/JORF_19730804_180_col.txt`
@@ -4613,6 +4651,7 @@ Ce qui suit est l'entrée telle qu'elle était avant l'inscription.
 
 ### 147. Chamrousse : un canton avant d'exister, et sans fractions de 1989 à 1998
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : double compte avec les communes mères avant 1989.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : posé : les deux fractions de 1989-02-15 à 1998. L'appartenance de 1815-1941 n'est pas retirée : c'est le pari de `socle.sql § 15` (le territoire suit le canton de la mère). Son double compte avec les ANR des mères (1790-1989) reste une question pour Adrien.
 
 - **Sources** : `insee_mvt` (mod 20, 1989-02-15 : création avec des parties de Saint-Martin-d'Uriage,
@@ -4904,26 +4943,45 @@ extrait par quartier `75PQnn_*.geojson`.
   21 lignes et 32 ancres dans `cartes/coupes_ville.csv` et `coupes_ville_ancres.csv`.
 - **Recette** : 14 quartiers conformes dans `98` ; `check_coupe_partition('1970-06-01', '75')`
   rend 7 quartiers découpés, recouvrement nul.
-- **Reste hors base**, faute d'attribution ou de texte : Grandes-Carrières 1986 (ligne `PQ69-1`
-  rangée sans fraction), Javel 1986 (deux variantes dans
-  `cartes/sorties/decoupes/75056_paris/paris_coupes_quartiers.csv`), Grenelle et Javel 1928-1940 (§ 2), Épinettes
-  1958-1986 (§ 3). Tant qu'ils n'ont pas de rattachement, le treillis de `84` donne leur sol
+- **Grandes-Carrières et Javel, 1986-2012 : tranchés le 23 décembre 2026** par la loi 86-1197, tableau annexe (texte définitif du
+  Sénat, `sources/outremer/textes_pacifique/senat_1986-1987_TA6_loi_86-1197_definitif.pdf`, p. 38-39). Nord de la rue Marcadet
+  (101 ha) à la 17e, sud (89 ha) à la 18e ; Javel au nord de Convention, Lourmel, Javel et du quai André-Citroën (40 ha) à la 12e, le reste
+  (221 ha) à la 13e. La ligne de la Muette (`PQ62-2`) est refaite sur le même texte, qui va jusqu'à la place Clément-Ader.
+- **Reste hors base**, faute d'attribution ou de texte : Épinettes 1958-1986 (§ 3). Tant qu'ils n'ont pas de rattachement, le treillis de `84` donne leur sol
   aux quartiers voisins (motif `comblement`).
 
-### 2. Le 15ᵉ en 1928-1940 : la légende divise Grenelle et Javel, le plan non
+### 2. Paris 1928-1940 : la loi du 21 juillet 1927 contredit la base (trouvée le 23 décembre 2026)
 
-- **Non inscrit par `144` (15 novembre 2026)** : quartiers du 15e (1928-1940) : la lecture de la legende et du plan reste a trancher, rien a inscrire en base des cantons.
-
-- **Source** : légende du plan 1928-1940 (« le quartier de Javel était divisé suivant les rues de
-  la Rosière et de Lourmel et l'avenue Félix Faure », « le quartier de Grenelle était divisé par
-  les rues Dupleix et Violet ») ; plan photographié par Adrien le 3 octobre 2026.
-- **Constat** : le plan trace XV1 = Grenelle + Necker et XV2 = Javel + Saint-Lambert par les
-  limites de quartier, sans coupe intérieure — comme la transcription. La légende et son plan se
-  contredisent. Les deux lignes sont tracées (Grenelle 100,5 + 46,6 ha ; Javel 214,9 + 45,2 ha)
-  et **non appliquées**.
+- **FAIT le 23 décembre 2026** (accord d'Adrien) : posé en base par `cartes/sorties/decoupes/75056_paris/1927/pose_1927.sql`, état d'avant dans
+  `1927/avant/`. La chaîne le refait par `circo/paris_loi_1927.csv` (lu par `paris_circo.py`, par-dessus la transcription de l'atlas, qui
+  reste telle quelle) et `circo/paris_fractions_quartier.csv`.
+- **Source** : tableau annexé à la loi, JO du 22 juillet 1927, p. 7572-7573 (`sources/circo_1927/`). Un erratum (JO du 12 mars 1928,
+  p. 2710) n'a pas été trouvé en ligne : on n'en connaît que la référence.
+- **La base** suivait la transcription de l'atlas de Gaudillère. **La loi** dit autre chose dans six arrondissements :
+  - **15ᵉ, trois circonscriptions et non deux** : 1re = Saint-Lambert + Javel, côté impair des rues de la Rosière, de Lourmel et de la
+    fin de l'avenue Félix-Faure ; 2e = Necker + Grenelle, côté impair des rues Dupleix, Violet et des Entrepreneurs ; 3e = les côtés pairs ;
+  - **6ᵉ, deux et non une** : 1re = Monnaie, Odéon ; 2e = Notre-Dame-des-Champs, Saint-Germain-des-Prés ;
+  - **13ᵉ** : 1re = Croulebarbe, Maison-Blanche ; 2e = Gare, Salpêtrière ;
+  - **14ᵉ** : 1re = Montparnasse, Petit-Montrouge, Santé ; 2e = Plaisance ;
+  - **7ᵉ et 11ᵉ** : mêmes limites, autres numéros, ceux du plan (§ 4).
+- La liste des députés de la Seine (Wikipédia) a bien trois élus dans le 15ᵉ et deux dans le 6ᵉ en 1928, 1932 et 1936.
+- **5ᵉ, laissé tel quel** : la loi réunit Sorbonne et Jardin-des-Plantes, Saint-Victor et Val-de-Grâce, des quartiers opposés qui ne se
+  touchent que par un angle ; l'atlas donne Saint-Victor + Sorbonne et Jardin-des-Plantes + Val-de-Grâce. Coquille possible, que l'erratum
+  corrigerait. Les totaux imprimés sont justes et ne tranchent pas.
+  Cherché sans succès le 23 décembre 2026 : Wikimedia Commons et Wikisource (aucun JO de 1928), Archive.org (Lachapelle 1914 et 1919 seulement),
+  « Tableau des élections à la Chambre » de 1936 (Assemblée nationale : résultats sans les quartiers), biographies de Brandon et de Rollin.
+  Restent Gallica (JO du 12 mars 1928, p. 2710 ; Lachapelle 1936, bpt6k320440p) : à ouvrir à la main.
+- **Lignes** : `PQ59-1927` (Grenelle, 46,6 ha à la 2e et 100,5 à la 3e), `PQ60-1927` (Javel, 45,2 ha à la 1re et 214,9 à la 3e).
+  APPROCHE : le côté impair est pris du côté du quartier auquel la loi le joint, pas lu sur les numéros des immeubles ; la ligne de Javel
+  s'arrête place Balard, raccord droit de 218 m jusqu'au bord du quartier.
+- **Contrôle** : à neuf dates de 1905 à 1990, ni trou ni superposition ; les 39 circonscriptions de Paris (37 avant) d'un seul tenant ; la
+  chaîne et la base donnent les mêmes 86 rattachements.
+- **Unités** : 1/6, 2/6 et 3/15 créées, `Q1928_1940#6` retirée.
+- **Pas touché** : les numéros du 7ᵉ et du 11ᵉ de 1889 à 1919, que la loi de 1927 ne dit pas (§ 4).
 
 ### 3. 1958-1986, 17ᵉ : ce que le plan corrige dans la transcription
 
+- **Vérifié le 23 décembre 2026 — clos** : la base est juste (Plaine-Monceau et Batignolles coupés entre la 22e, la 23e et la 24e, Épinettes entier à la 24e, `paris.sql § 101` et `§ 162`). `circo/paris_decoupage.csv` n'est pas corrigé, exprès : c'est la transcription de l'atlas, et `extrait_paris.py` la réécrit depuis le tableur.
 - **Non inscrit par `144` (15 novembre 2026)** : corrections de `circo/paris_decoupage.csv` (un fichier, pas la base).
 
 - **Plaine-Monceau** : la transcription lui donnait la remarque des Batignolles. La légende du
@@ -4935,11 +4993,13 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 4. Numéros de circonscription que le plan 1928-1940 contredit
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : numéros de 1889 à 1919 ; 1928-1940 corrigé le 23 décembre.
 - **Non inscrit par `144` (15 novembre 2026)** : numeros de circonscription contredits par le plan : arbitrage d'Adrien.
 
 - **11ᵉ** : XI1 = Folie-Méricourt, XI2 = sud-ouest du boulevard Voltaire, XI3 = nord-est. La
   transcription nomme `3/11` la Folie-Méricourt et `1/11`, `2/11` les deux moitiés, à l'identique.
   Sans doute vrai aussi de 1889 à 1919 (la remarque dit « la 2eme et la 3eme »), sans plan vu.
+- **Confirmé pour 1928-1940** par la loi du 21 juillet 1927, au 7ᵉ comme au 11ᵉ (§ 2) ; corrigé en base le 23 décembre 2026. Reste 1889-1919, sans texte.
 - **7ᵉ** : VII1 = Invalides, Saint-Thomas-d'Aquin et l'est de l'École-Militaire ; VII2 =
   Gros-Caillou et l'ouest. La transcription de 1928-1940 porte l'inverse (`1/7` = Gros-Caillou).
 - **12ᵉ, 1958-1986** : le nord de Picpus (127,4 ha) est à la 11ᵉ avec Bel-Air, le sud et le bois
@@ -4947,6 +5007,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 5. `ecole-militaire` deux fois dans la même circonscription (1958-1986 circo 5, 1986 circo 3)
 
+- **Trié le 23 décembre 2026 — clos** : doublon de saisie sans effet.
 - **Non inscrit par `144` (15 novembre 2026)** : doublon de saisie, rien a inscrire.
 
 - Doublon de saisie déjà noté dans `circo/note_paris.md` : pas une coupe, rien de tracé.
@@ -5030,6 +5091,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 164. Orléans : La Source dans le contour d'avant 1959 ; Nord-Est, Nord-Ouest et Sud absents de 1941 à 1973 ; Orléans-III, IV et V absents de 1973 à 1982
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : contour d'avant 1959 (La Source).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fractions 4523/4524/4525 de 1941 à 1982, retrait de l'atome entier du 4524 (1968-1973), noms Bourgogne et Carmes. Reste à faire : le contour d'Orléans avant 1959 (La Source), qui demande une géométrie ANR.
 
 - **Sources** : décret n° 73-726 du 23 juillet 1973, art. 2 à 5 (JO du 25 juillet 1973,
@@ -5050,13 +5112,25 @@ extrait par quartier `75PQnn_*.geojson`.
   4524 en 1968-1973) ; Orléans-III sous 4524, IV sous 4523, V sous 4525 du 1973-09-23 au 1982-03-14
   (règle du 13 octobre 2026 : l'unité du régime suivant qui hérite le plus) ; les noms Bourgogne et
   Carmes pour 4521 et 4522 dès le 1973-09-23 ; le contour d'Orléans avant 1959.
-- **Déjà écrit** (4 novembre 2026) : `45234-1806-*` (1815-01-01 → 1973-09-23, source `main`,
-  HYPOTHESE : le décret du 21 août 1806 n'a pas été lu, limites prises au texte de 1973),
+- **Déjà écrit** (4 novembre 2026) : `45234-1806-*` (1815-01-01 → 1973-09-23 ; décret du
+  21 août 1806 lu le 22 décembre 2026, voir ci-dessous),
   `45234-1973-*` (→ 1982-03-14 ; la limite I / II, que le décret ne redécrit pas, en `main`),
   `45234-1982-*` (→ 2013-01-01), ancres datées par régime : Est / Bourgogne `POINT(618600 6756300)`,
   Ouest / Carmes `POINT(617700 6756300)`, Nord-Ouest / III `POINT(617200 6757500)`, Nord-Est / IV
   `POINT(619500 6757500)`, Sud / V / Saint-Marceau `POINT(618000 6754500)`, Bannier 1982
   `POINT(617500 6757600)`, La Source `POINT(620000 6748500)`. Fichiers : `cartes/sorties/decoupes/45234_orleans/`.
+- **Décret du 21 août 1806, lu le 22 décembre 2026** (*Bulletin des lois*, IV, B. 115, n° 1878 ;
+  Rondonneau, t. 10, p. 485-486). Aucun tracé n'est modifié, seules les notes le sont :
+  - `C` (Est / Ouest) passe en `texte` : « une ligne tirée de la porte Bannier, passant par la rue
+    Bannier et la rue Impériale, et aboutissant à la culée du pont » (rue Impériale tenue pour la rue Royale) ;
+  - `W1`, `E1` et le boulevard de Verdun dans `D` (ville / faubourgs) restent en `main` : Est et Ouest
+    sont la ville « située entre les faubourgs », sans voie nommée ; les boulevards suivent les remparts ;
+  - `loire` reste en `main` : le Sud reçoit le faubourg Saint-Marceau, le fleuve n'est pas nommé ;
+  - `F` et la rue Émile-Zola dans `D` (Nord-Ouest / Nord-Est) restent une hypothèse entière : le décret
+    sépare le faubourg Bannier du faubourg Saint-Vincent sans décrire la limite.
+  - Communes : Nord-Ouest et Nord-Est de la base au 1er janvier 1816 sont conformes au décret.
+    **Boulay-les-Barres est nommée au Nord-Ouest**, distraite du canton d'Ingré supprimé : son enclave
+    dans le canton de Patay (1806-1973) est réelle.
 
 ---
 
@@ -5132,6 +5206,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 168. Marmande sans fractions de 1973 à 1988 ; Mauvezin-sur-Gupie, associée de 1972 à 2003, dans le canton de Seyches jusqu'en 1988
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : Mauvezin-sur-Gupie, associée : Seyches ou Marmande de 1973 à 1988.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fractions 4719/4738 de 1973 à 1988. Beaupuy, Sainte-Bazeille et Saint-Martin-Petit passent en 4738 : Saint-Martin-Petit est bien nommée au décret 73-663 (`communes_coupees` l. 62). Non fait : Mauvezin-sur-Gupie, commune associée laissée en 4731 de 1973 à 1988. C'est l'arbitrage demandé par l'entrée.
 
 - **Sources** : décret 73-663 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
@@ -5199,6 +5274,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 171. Angers de 1964 à 1985 : trois fractions pour quatre, sept puis huit cantons
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `§ 237` et `§ 217`.
+- **Complété le 22 décembre 2026** : les quatre cantons de 1964 à 1973 (Est = 4903, Sud = 4937), `villes.sql § 237` ; circonscriptions à deux niveaux jusqu'en 1986, `trous_reports.sql § 217`. Rien ne reste.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fait pour 1973-1985 : fractions IV à VII (4936-4939) et VIII (4941, dès 1982) ; communes de II (Le Plessis-Grammoire, Saint-Barthélemy) et de VI (Beaucouzé, Bouchemaine) ; trous de VII et VIII comblés (voir surprises) ; noms Angers-I à VIII. Non fait pour 1964-1973 : l'Est n'a pas d'unité, et le choix entre créer une unité ou reprendre 4903 reste une question ouverte dans l'entrée. Les noms Nord/Ouest/Sud de 1964 ne sont donc pas posés non plus.
 
 - **Sources** : décret du 28 janvier 1964 (JO du 30 janvier 1964, `jorf_txt/JORF_19640130_25_col.txt`
@@ -5238,6 +5315,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 172. Cholet de 1961 à 1985 : la ville entière dans un seul canton, puis dans aucun
 
+- **Trié le 23 décembre 2026 — reste, contour ANR à refaire** : Le Puy-Saint-Bonnet dans le contour.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : gestes faits : l'atome entier est borné au 1961-08-10 et retiré du 4935 (1968-1973). Fractions Ouest/Est de 1961 à 1973, puis I/II/III de 1973 à 1985. La Séguinière et Saint-Christophe passent à l'Ouest dès 1961. Saint-Christophe et La Tessoualle passent en III dès 1973. Noms de 1961-1973, de 1973-1985 et de 1985-1999. Non fait : Le Puy-Saint-Bonnet dans la cible, qui demande une géométrie.
 
 - **Sources** : décret du 10 août 1961 portant création d'un nouveau canton à Cholet (JO du 15 août 1961,
@@ -5269,6 +5347,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 173. Jullouville de 1973 à 1982 : aucune fraction, et les communes associées comptées deux fois
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : Saint-Pair et Carolles, associées : comptées à part ou avec Jullouville.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fait : l'atome entier est borné au 1973-01-01 ; fractions 5015/5042 de 1973 à 1982 ; Saint-Michel-des-Loups borné au 1973-01-01. Non fait : les appartenances propres de Saint-Pair (1973-1978) et de Carolles (1973-2000). L'entrée laisse le choix (« ou cible de Jullouville réduite d'autant »), c'est donc un arbitrage. Si l'on suit le traitement des n° 176 et 177, l'ANR tranche presque : 33892 n'a pas de géométrie de 1972 à 1977, ni 6971 de 1972 à 1999. Les gestes seraient alors : borne 33892/5015 au 1973-01-01 ; retire de 33892/5015 de 1973-09-23 à 1999-01-01 (2 lignes) ; pose 33892→5015 de 1977-01-01 à 1999-01-01 ; même schéma pour 6971/5042 (borne au 1973-01-01, retire de 1973-09-23 à 2000-01-01 en 3 lignes, pose de 1999-01-01 à 2000-01-01).
 
 - **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (mod 33) de Bouillon (50066, canton
@@ -5383,6 +5462,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 178. Châlons sans canton de 1973 à 1985, Saint-Memmie sans canton de 1982 à 1985, et Châlons-IV daté de 1982 dans la chronologie
 
+- **Trié le 23 décembre 2026 — clos** : rien en base ; `cantons/chronologie_cantonale.csv` date encore Châlons-4 de 1982, au lieu du 31 janvier 1985.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fractions 5106/5135/5136 de 1973 à 1985, Saint-Memmie en 5135 de 1982 à 1985. Non fait : la date de Châlons-4 dans `cantons/chronologie_cantonale.csv`, qui est une correction de fichier et non de la base.
 
 - **Sources** : décret 73-665 du 13 juillet 1973 (JO du 17 juillet 1973, `jorf_txt/JORF_19730717_164`,
@@ -5475,6 +5555,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 182. Saint-Dizier sans canton de 1973 à 1982 ; Est (1973-1982) absent ; Centre nommé « Saint-Dizier » jusqu'en 1999
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)** : unité `C52-Saint-Dizier-Est` créée (`181`), fraction et quatre communes de 1973 à 1982 ; ancre datée.
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Centre (5225) et Ouest (5231) posés de 1973 à 1982, plus les noms. **Non** pour Saint-Dizier-Est (1973-1982) : l'unité est à créer, et sa fraction de ville avec elle.
@@ -5527,6 +5608,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 184. Laval : régimes de 1973, 1982 et 1985 absents de la base ; limite de 1872 lue et tracée (16 décembre 2026)
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179` ; limite de 1872 tracée le 16 décembre.
 - **Écrit le 16 décembre 2026 (rien à inscrire)** : ligne `53130-1801-mayenne` (arrêté du 13 brumaire an X, la Mayenne,
   Est rive gauche) de 1801-11-04 à 1863-01-01, ancres datées 5317 `POINT(420555.19 6781564.2)`, 5318
   `POINT(418716.73 6781514.39)`. L'ANR passe de 1 056 à 3 416 ha en 1863 : de 1863 au 31 mai 1872 la ville n'est
@@ -5562,6 +5644,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 185. Vandœuvre-lès-Nancy sans canton de 1941 à 1998
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)** : unité `C54-Vandoeuvre-les-Nancy` créée, commune entière 1973-1998, Villers-lès-Nancy 1973-1982 (décret du 2 août 1973, JO du 4 août, l. 3000).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : commune entière à Nancy-Ouest (5421) du 1941-01-01 au 1973-09-23, faute de texte contraire. **Non** pour 1973-1998 : il n'existe aucune unité « canton de Vandœuvre-lès-Nancy » en base (unité à créer).
@@ -5687,6 +5770,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 193. Villeneuve-d'Ascq sans canton de 1982 à 1994
 
+- **Trié le 23 décembre 2026 — clos** : unité `C59-Villeneuve-d-Ascq` de 1982 à 1994.
 - **Non inscrit par `144` (15 novembre 2026)** : aucune unité « canton de Villeneuve-d'Ascq » (1982-1992/1994) en base : unité à créer.
 
 - **Sources** : création du canton de Villeneuve-d'Ascq (division de Lannoy, 4 février 1982, `cantons/chronologie_cantonale.csv`) ;
@@ -5727,6 +5811,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 196. Compiègne sans canton de 1973 à 1998
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)** : Sud = 6037 (règle du 13 octobre) ; ses neuf communes (73-668) de 1973 à 1982.
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Nord (6009) posé de 1973 à 1998, Sud-Est et Sud-Ouest de 1982 à 1998, plus les noms. **Non** pour Compiègne-Sud de 1973 à 1982 (unité à créer). Ses communes rurales sont restées à 6009 de 1973 à 1982.
@@ -5815,6 +5900,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 202. Béthune sans canton de 1973 à 1992 ; Verquigneul et Beuvry associées
 
+- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : Beuvry, associée de 1993 à 1997.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : fractions Nord et Sud posées de 1973 à 1992, plus les noms. 8 communes passent de 6212 à Béthune-Sud (6253) pour 1973-1992, conformément au décret 73-818 art. 1er, Verquigneul comprise. Verquigneul passe aussi à Béthune-Est (6270) de 1992 à 2009 (3 lignes), comme l'entrée le demande « d'après les textes » ; la base l'y met déjà dès 2009. **Non** pour Beuvry et la cible 1993-1997 : arbitrage d'Adrien.
 
 - **Sources** : décret 73-818 du 16 août 1973, art. 1er (JO du 17 août 1973, `jorf_txt/JORF_19730817_190_col.txt`) : Béthune-Nord
@@ -5851,6 +5937,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 204. Calais : cantons de 1973 et de 1985 absents de la base
 
+- **Trié le 23 décembre 2026 — clos** : cantons et lignes sans trou dès 1941.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Calais-Est (6254) posé de 1973 à 1992, Sud-Est (6266) de 1985 à 1992, avec 2 ancres datées 1985-1992, plus les noms (6216 = Calais-Centre dès 1973). Marck passe de 6216 à 6254 pour 1973-1985 (décret 73-818 art. 2). **Non** pour les lignes du régime 1973-1985 et la limite d'avant 1973 : la question de l'entrée reste ouverte.
 
 - **Sources** : décret 73-818 du 16 août 1973, art. 2 (JO du 17 août 1973) : Calais-Sud-Est divisé en Calais-Est et
@@ -5861,8 +5948,8 @@ extrait par quartier `75PQnn_*.geojson`.
 - **À inscrire** : 1973-1985 : Nord-Ouest, Est, Centre (l'unité 6216 vaut Centre) ; 1985-1992 : les quatre cantons du décret
   84-1236, avec les ancres déjà prêtes : Est `34088#6254=POINT(621696 7096954)`, Sud-Est `34088#6266=POINT(622416 7094226)`.
 - **Déjà écrit** (12 novembre 2026) : lignes `62193-1985-*` (1985-1992, morceaux Est et Sud-Est sans ancre, AIRE PERDUE à la
-  recette) et `62193-1992-*` (1992-2013). **Question** : pas de texte pour la limite Nord-Ouest / Sud-Est de 1887-1941 et 1968-1973,
-  ni pour Nord-Ouest / Centre en 1973-1985 (le décret 73-818 ne décrit que Calais-Est). Fichiers : `cartes/sorties/decoupes/62193_calais/`.
+  recette) et `62193-1992-*` (1992-2013). La limite Nord-Ouest / Sud-Est de 1887, puis
+  Nord-Ouest / Centre de 1973, est tracée depuis le 22 décembre 2026 sur la loi du 19 mars 1887. Fichiers : `cartes/sorties/decoupes/62193_calais/`.
 
 ## Hénin-Beaumont (62427)
 
@@ -5903,6 +5990,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 206. Liévin-Sud dès 1982 ; « Lens-Ouest » de 1973 à 1992
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `§ 237`.
+- **Complété le 22 décembre 2026** : le régime de 1964-1975 (décret 62-5 : Nord 6232, Nord-Ouest 6251), `cantons.sql § 211` et `villes.sql § 237`.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Liévin-Sud (6260) posé de 1982 à 1992, avec son ancre, plus les noms Nord et Sud. Mazingarbe (sans canton de 1973 à 1992) posée à Liévin-Nord (6232) de 1982 à 1992 (décret 82-35 art. 2). **Non** pour « le canton de Liévin avant 1982, depuis quand » : texte à trouver.
 
 - **Sources** : décret 82-35 du 15 janvier 1982, art. 2 (JO du 16 janvier 1982, `jorf_txt/JORF_19820116_13_col.txt`) : le canton de
@@ -5920,6 +6009,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 207. Idron-(Lée-)Ousse-Sendets : fractions jusqu'en 2002, cible jusqu'en 2000
 
+- **Vérifié le 23 décembre 2026 — clos** : aucune ligne à ajouter. De 1973 à 1982, la carte dessine déjà Idron, Lée, Ousse et Sendets séparément, sans recouvrement, Sendets à Morlaàs (6423) et les trois autres à Pau-Est (6431) : la partition rend son territoire à chaque commune fusionnée. Idron y a 794 ha au lieu de 776 (Sendets 767 au lieu de 784), à cause du contour ANR de la commune fusionnée.
+- **Complété le 22 décembre 2026** : la fraction du canton de Morlaàs, qui doublait Sendets, est retirée par `villes.sql § 231`.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : les deux fractions sont bornées au 2001-03-11, et Idron entière est posée à Pau-Est (6431) du 2001-03-11 au 2002-01-01, comme les atomes Ousse et Sendets, déjà coupés à cette date. **Non** pour la commune fusionnée de 1973 à 1982 : il faut des lignes (étendre `64269-1982-sendets` au 1973), et l'atome entier y est encore à 6431 de 1973 à 1976.
 
 - **Sources** : `insee_mvt` : fusion-association du 1er janvier 1973 (Idron, Lée, Ousse, Sendets), Lée rétablie le 1er janvier
@@ -5948,6 +6039,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 209. Nay coupée depuis 1863 (ancienne Clarac), pas seulement de 1982 à 2013
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : coupure de 1863 à 1941, connue par Wikipédia seulement.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : retrait de Nay entière à Nay-Est (2 lignes, 1968-1973) et pose des fractions 6425 et 6426 du 1941-01-01 au 1982-03-14. **Non** pour 1863-1941 : il faudrait remplacer les lignes existantes (Nay entière à Nay-Ouest de 1815 à 1941, ANR 356 ha avant 1863, sans atome Clarac), et la seule source est Wikipédia.
 
 - **Sources** : décret du 11 février 1863 (Bulletin des lois, 1863, 1er semestre, p. 248, d'après Wikipédia) : Clarac réunie à
@@ -5962,6 +6054,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 210. Oloron-Sainte-Marie : fractions avant la réunion de 1858
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : deux cantons au lieu d'un avant 1858 (n° 281).
 - **Non inscrit par `144` (15 novembre 2026)** : il n'existe pas d'atome Sainte-Marie avant 1858, il faudrait le créer. De plus, Oloron entière de 1815 à 1858 serait une pose isolée (l'atome `25530` n'a aucune appartenance propre).
 
 - **Sources** : loi du 18 mai 1858 (Bulletin des lois, 1858, 1er semestre, p. 1032, d'après Wikipédia) : Oloron et Sainte-Marie
@@ -6020,6 +6113,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 214. Villeurbanne-Nord absent avant 1985
 
+- **Trié le 23 décembre 2026 — reste, faute de source** : limite de 1964 à 1982 ; les deux cantons sont en base.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : `40608#6953` retiré : c'est une fraction fantôme de 1968-1973 dans 6953 (Gleizé, unité de 2002), seul membre de l'unité. `40608#6933` est posé 1968→1985. Restent sans réponse : la ligne Nord/Sud d'avant 1982 (sans texte) et la question de population. En sus : ville entière à 6933 de 1941 à 1964-03-08.
 
 - **Sources** : décret 82-66 du 20 janvier 1982, art. 6 (JO du 22 janvier 1982) : Villeurbanne-Nord, -Centre, -Sud « en
@@ -6176,6 +6270,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 226. Montauban : régime 1973-1992 absent, noms 1992-1999 faux, Ouest perdu en 1941
 
+- **Trié le 23 décembre 2026 — clos** : quatre cantons dès 1973 (`§ 224`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : Fait : `23155#8218` retiré. C'est un fantôme dans Montpezat de 1968 à 1973 (2 lignes) ; l'entrée ne l'a pas vu. Fait : `23155#8216` posé 1941→1992. Léojac est dans 8216 sur toute la période, donc 8216 est bien le II de 73-676. Fait : noms Montauban-I et -II de 1973 à 1999. **Non fait** : III et IV de 1973 à 1992. Rien ne fixe leurs unités (8227/8228 supposés, comme Valence au lot 3), et le régime de 1973 n'est pas tracé.
 
 - **Sources** : décret 73-676 du 13 juillet 1973 (JO du 17 juillet 1973 p. 7717, `jorf_txt/JORF_19730717_164_col.txt`) :
@@ -6451,6 +6546,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 244. Montreuil : trois cantons dès 1968, rien en base de 1976 à 1998
 
+- **Trié le 23 décembre 2026 — clos** : Ouest, Est et la part de Romainville de 1968 à 1976 (`villes.sql § 246`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : les trois fractions 9316/9317/9336 de 1976 à 1998. Pour 1968-1976, non : la part du canton de Romainville (unité 9325) demande la fraction 23806#9325, qui n'existe pas.
 
 - **Sources** : décret 67-591 (n° 14-16) : Montreuil-Ouest, Montreuil-Est et une partie au canton de Romainville ; décret 76-76 (art. 4-5) : Montreuil-Nord, -Ouest, -Est (Romainville réduit à sa commune).
@@ -6489,6 +6585,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 248. Fontenay-sous-Bois sans appartenance de 1976 à 1994
 
+- **Trié le 23 décembre 2026 — clos** : trois parts de 1976 à 1985.
 - **Écrit par `sql/villes.sql § 175` (8 décembre 2026, appliqué le même jour)** : `14286#9411`, `#9430`, `#C94-Vincennes-Fontenay-Sud` (fraction et unité créées) de 1976 à 1985. Ancres ajoutées au CSV après l'application : `14286#C94-Vincennes-Fontenay-Sud` POINT(660800 6860670).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #9411/#9430 de 1985 à 1994. Pour 1976-1985, non : il faudrait les fractions Vincennes-Fontenay-Nord et -Sud (unités non identifiées), et le régime n'est pas tracé.
@@ -6510,6 +6607,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 250. Saint-Maur-des-Fossés entière au canton de Bonneuil de 1968 à 1976
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `180`.
 - **Inscrit par `sql/180` (9 décembre 2026)** : fraction `33527#9403` créée (`181`), trois fractions de 1968 à 1985, ancre datée.
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #9423/#9424/#9445 de 1985 à 1994. Pour 1968-1985, non : la fraction 33527#9403 (Bonneuil) n'existe pas. Ouest et Centre ne sont pas posés seuls, sinon ils doubleraient l'atome entier à 9403.
@@ -6521,6 +6619,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 251. Villejuif sans appartenance de 1976 à 1994
 
+- **Trié le 23 décembre 2026 — clos** : quatre parts de 1976 à 1985.
 - **Écrit par `sql/villes.sql § 175` (8 décembre 2026, appliqué le même jour)** : `40231#9427`, `#9412`, `#9416`, `#9414` (trois fractions créées) de 1976 à 1985 ; l'ancre `40231#9427` sans date tombe déjà dans la bonne part en 1980. Ancres ajoutées au CSV après l'application : `40231#9412` POINT(652311 6854172), `40231#9416` POINT(653197 6855937), `40231#9414` POINT(653607 6855970).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #9427/#9448 de 1985 à 1994. Pour 1976-1985, non : quatre parts, dont trois fractions absentes (#9416, #9412, #9414), et le régime n'est pas tracé.
@@ -6541,6 +6640,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 253. Vincennes-Est absent de 1976 à 1994
 
+- **Trié le 23 décembre 2026 — clos** : trois parts de 1976 à 1985.
 - **Écrit par `sql/villes.sql § 175` (8 décembre 2026, appliqué le même jour)** : `40749#9430`, `#C94-Vincennes-Fontenay-Sud` (fraction créée) de 1976 à 1985 ; noms de `9430` : Vincennes-Est 1968-1976, Vincennes-Fontenay-Nord 1976-1985. Ancres ajoutées au CSV après l'application : `40749#C94-Vincennes-Fontenay-Sud` POINT(659421 6860966).
 
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #9439 de 1985 à 1994. Pour 1976-1985, non : les fractions Vincennes-Fontenay-Nord et -Sud n'existent pas.
@@ -6562,6 +6662,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 255. Argenteuil sans appartenance de 1964 à 1985
 
+- **Trié le 23 décembre 2026 — clos** : deux cantons de 1964 à 1968, trois ensuite.
 - **Inscrit par `sql/182` (9 décembre 2026)** pour 1968-1985 : Nord 1968 / Est 1976 = 9502, Centre = 9501, part de Bezons = 9504 (`1196#9504` créée par `181`), par mesure des morceaux ; ancres de 1985 datées. Reste 1964-1968 (non tracé).
 
 - **Non inscrit par `144` (15 novembre 2026)** : 1964-1968 demande des fractions vers C78-Argenteuil-Nord/-Sud, qui n'existent pas. 1968-1985 demande 1196#9504 (part du canton de Bezons / Argenteuil-Bezons), qui n'existe pas non plus. Voir la correspondance probable des codes plus bas.
@@ -6573,6 +6674,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 256. Cergy sans appartenance de 1976 à 1985
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `179`.
 - **Inscrit par `sql/179` (9 décembre 2026)** : canton de Cergy = 9539 (l'Hautil), Cergy et six communes de 1976 à 1985.
 
 - **Non inscrit par `144` (15 novembre 2026)** : arbitrage, voir les surprises : l'unité « à créer » existe probablement déjà (9529).
@@ -6631,6 +6733,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 262. Strasbourg : huit cantons dès 1962, dix dès 1973, la base ne les a qu'en 1992
 
+- **Trié le 23 décembre 2026 — clos** : quatre cantons dès 1941, huit en 1962, dix en 1973 (`§ 224`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : 1973-1992 posé : 6727, 6728, 6736, 6737, 6738, 6740, 6741. Les fractions 6729, 6730 et 6739 y sont déjà. Noms « Strasbourg 1er…4e Canton » pour 6727-6730 sur [1973-09-23, 1999-01-01). Non pour 1962-1973 : date de départ incertaine (1964 ?), les lignes 6721, 6731 et 6736 de 1968-1973 sont à expliquer, et l'absence d'Est et de Nord de 1941 à 1962 reste à vérifier. L'« écart à expliquer » (un décret modificatif possible) reste ouvert.
 
 - **Sources** : décret du 22 janvier 1962 (JO du 27 janvier 1962 p. 918, `jorf_txt/JORF_19620127_22_col.txt` l. 898-990) : les
@@ -6655,6 +6758,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 263. Amiens : rien de 1941 à 1985
 
+- **Trié le 23 décembre 2026 — clos** : quatre cantons de 1941 à 1973, sept ensuite, huit en 1985 (`§ 224`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : de 1973 à 1985 : les sept fractions I-VII sont posées : 8007, 8008, 8009, 8010, 8042, 8043, 8044 ; Dreuil-lès-Amiens et Saveuse sont posées à 8007 ; 6 unite selon le décret : Allonville et Poulainville vers 8008, Cagny vers 8042, Camon et Longueau vers 8010, Pont-de-Metz vers 8044 ; une ancre datée pour #8044 ; 1941-1973 : non, texte non cherché.
 
 - **Sources** : décret 73-674 du 13 juillet 1973, art. 1er (JO du 17 juillet 1973 p. 7715-7716,
@@ -6674,6 +6778,8 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 264. Belfort : quatre cantons dès 1967, cinq dès 1982, la base ne les a qu'en 1985
 
+- **Trié le 23 décembre 2026 — clos** : complet depuis `§ 231`.
+- **Complété le 22 décembre 2026** : Nord et Ouest de 1967 à 1982, `villes.sql § 231`.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #9008/#9009/#9014 du 1982-03-14 au 1985-03-10 ; nom « Belfort-Centre » pour 9001 sur [1967-09-24, 1999-01-01). Non pour Nord et Ouest de 1967 à 1982 : la ligne n'est pas tracée, et la base contredit l'entrée (voir les surprises).
 
 - **Sources** : décret du 10 août 1967 (JO du 10 août 1967, `jorf_txt/JORF_19670810_185_col.txt`) : Centre, Est, Ouest, Nord ;
@@ -6697,6 +6803,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 265. Saint-Avold : sans canton de 1973 à 1992, deux fractions dès 1985
 
+- **Trié le 23 décembre 2026 — clos** : ville entière à 5727 de 1973 à 1985, puis deux fractions.
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : #5727/#5749 de 1985 à 1992, plus en complément les 5 communes de Saint-Avold-II. Non pour 1973-1985 : texte de 1973 à chercher. Le décret 84-1235 art. 3 remplace « les cantons de Freyming-Merlebach et de Saint-Avold », ce qui suggère la ville entière à 5727, sans le prouver.
 
 - **Source** : décret 84-1235 du 24 décembre 1984, art. 3 (JO du 30 décembre 1984, `jorf_txt/JORF_19841230_305_col.txt`
@@ -6726,6 +6833,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 267. Dunkerque : l'atome entier en double de 1968 à 1982 ; Petite-Synthe ; 1982-2013 non tracé
 
+- **Trié le 23 décembre 2026 — clos** : quatre cantons dès 1982 ; `12297#5926` sans circonscription de 1986 à 1994, laissé exprès.
 - **Inscrit en partie par `sql/villes.sql § 167` (1er décembre 2026)** : l'atome entier `12297` retiré de 5925 et de 59-11@1958 de 1968 au 1982-03-14 (doublon des fractions). Petite-Synthe garde son appartenance (règle de l'entrée 78). Reste : 1982-2013 non tracé.
 
 - **Sources** : arrêté du 15 vendémiaire an X (Bulletin des lois III, B. 111, n° 898 ; Rondonneau t. 8, p. 398, image
@@ -6808,6 +6916,7 @@ extrait par quartier `75PQnn_*.geojson`.
 
 ### 276. Les communes rurales de Le Quesnoy-Ouest rangées à l'Est avant 1954, et sept d'entre elles sans canton de 1941 à 1968
 
+- **Inscrit par `sql/cantons.sql § 226` (22 décembre 2026)** pour 1815-1941, après `§ 216` pour la suite : les treize communes rurales sont à 5950 dès 1815.
 - **Source** : arrêté du 15 vendémiaire an X (7 octobre 1801), Bulletin des lois, 3e série,
   B. 111, n° 898 ; Rondonneau, *Collection générale des lois*, t. 8, p. 402, relu sur l'image
   (archive.org `bub_gb_A25OAAAAYAAJ`, feuillet n460). Quesnoy (Ouest) = « Bry, Eth, Frasnoy,
@@ -7119,7 +7228,227 @@ originaux.
     neuf fractions), Chamrousse 1986-1989 (`N38567`, 38-02 / 38-05) ;
   - **sans effet sur la carte** (une seule circonscription, aucune ligne de canton dans la fenêtre) :
     Vandœuvre-lès-Nancy, Metz, Villeneuve-d'Ascq, Douai, Lille, Seclin, Bruay-la-Buissière, Calais (1958-1968),
-    Hénin-Beaumont, Adelans-et-le-Val-de-Bithaine, Rouen, Montauban ;
+    Hénin-Beaumont, Adelans-et-le-Val-de-Bithaine, Rouen, Montauban. **Plus vrai à Douai et à Lille** depuis les lignes de
+    décembre 2026 : voir n° 286 ;
   - **fait par `villes.sql § 222` le 21 décembre** — l'atome entier perdait sa circonscription (posée sur lui, comme Villeneuve-Saint-Georges et
     Alfortville par `220`) : Thonon-les-Bains (1986-1998), Corbeil-Essonnes, Évry, Massy, Savigny-sur-Orge,
     Garges-lès-Gonesse (1976-1985), Sarcelles (1968-1976) ; Cergy (1976-1985) sans perte.
+
+---
+
+## Fin des découpes de villes (22 décembre 2026) : 42 villes, un seul lot
+
+### 280. Les cantons qui manquent aux fractions découpées — INSCRIT (`sql/villes.sql § 224`, 22 décembre 2026)
+
+**Fait le 22 décembre 2026** (accord d'Adrien) : 44 cantons et 7 circonscriptions posés, 9 lignes retirées. **Laissés de côté, faute de
+source** : Toulon 1964-1973 et Pau 1968-1973 (`-v sans_source=1` les poserait) ; Bayonne-Nord 1973-1982. Ce qui suit est l'état d'avant.
+
+Les lignes et les ancres datées sont posées ; la ville restera entière ou partielle sur la carte tant que ces
+appartenances n'y sont pas. Sources ligne à ligne dans l'en-tête du § 224. Essai à blanc :
+`psql -d histgis -v etape=224 -f sql/villes.sql`.
+
+| ville | période | fractions à rattacher à leur canton |
+|---|---|---|
+| Poitiers (86194) | 1973-09-23 → 1982-03-14 | `27358#8633`, `27358#8634`, `27358#8635` |
+| Montauban (82121) | 1973-09-23 → 1992-03-22 | `23155#8227`, `23155#8228` |
+| Perpignan (66136) | 1973-09-23 → 1998-03-15 | `26522#6620`, `26522#6621`, `26522#6622`, `26522#6623` |
+| Perpignan (66136) | 1982-03-14 → 1998-03-15 | `26522#6625`, `26522#6626` |
+| Perpignan (66136) | 1985-03-10 → 1998-03-15 | `26522#6624` |
+| Rouen (76540) | 1982-03-14 → 1992-03-22 | `29752#7668` |
+| Le Havre (76351) | 1982-03-14 → 1992-03-22 | `16104#7627`, `16104#7629`, `16104#7630`, `16104#7631`, `16104#7632`, `16104#7656`, `16104#7657`, `16104#7658`, `16104#7659` |
+| Bayonne (64102) | 1973-09-23 → 1982-03-14 | `(à créer) 2448#6452` |
+| Reims (51454) | 1973-09-23 → 1985-03-10 | `28831#5138`, `28831#5139`, `28831#5140`, `28831#5141` |
+| Reims (51454) | 1982-03-14 → 1985-03-10 | `28831#5142` |
+| Metz (57463) | 1982-03-14 → 1992-03-22 | `11767#5746` |
+| Chalon-sur-Saône (71076) | 1973-09-23 → 1985-03-10 | `7729#7153` |
+| Strasbourg (67482) | 1941-01-01 → 1973-09-23 | `36842#6727`, `36842#6728` |
+| Strasbourg (67482) | 1962-01-27 → 1973-09-23 | `36842#6736`, `36842#6737`, `36842#6738` |
+| Strasbourg (67482) | 1962-01-27 → 1968-01-01 | `36842#6739` |
+| Nice (06088) | 1955-01-21 → 1973-09-23 | `24984#0632`, `24984#0633` |
+| Brest (29019) | 1968-01-01 → 1973-09-23 | `5761#2903`, `5761#2904`, `5761#2905` |
+| Amiens (80021) | 1968-01-01 → 1973-09-23 | `659#8007`, `659#8008`, `659#8009`, `659#8010` |
+| Toulon (83137) | 1964-01-28 → 1973-09-23 | `37812#8327`, `37812#8328` |
+| Toulon (83137) | 1964-01-28 → 1968-01-01 | `37812#8331` |
+| Pau (64445) | 1968-01-01 → 1973-09-23 | `26299#6430`, `26299#6431` |
+
+**À retirer de 1968 à 1973** (codes erronés, douze lignes, comprises dans le § 224) : la commune entière sous un seul de
+ses cantons à Brest (`5761` → 2905), Amiens (`659` → 8007) et Pau (`26299` → 6431) ; Toulon `37812#8326` sous Tavernes ;
+Strasbourg `36842#6721` sous Saverne et `36842#6731` sous Truchtersheim.
+
+**Hors du § 224** : Bayonne-Nord (6452, 1973-1982), dont la fraction n'existe pas (point 340086 6277176) ; les communes de
+Falicon, La Trinité et Saint-André au canton Nice 5e de 1955 à 1973 ; Merville `19581#5946` 1968-1982, sous un code de Lille.
+
+### 281. Des fractions en base là où il n'y avait qu'un canton
+
+Rien à tracer ; la base est à corriger ou à laisser telle quelle :
+
+- **Wattrelos** 1815-1892 (`41221#5952`, `#5954`) : l'arrêté de l'an X n'a qu'un canton de Roubaix.
+- **Boulogne-sur-Mer** 1815-1869 (`5200#6213`, `#6214`) : la division date de la loi du 15 avril 1869.
+- **Oloron-Sainte-Marie** 1815-1858 : Oloron et Sainte-Marie étaient deux communes.
+- **Mulhouse** 1815-1861 et **Alès** 1815-1858 : les deux fractions portent le même canton.
+- **Le Havre** 1815-1852 : le canton du Havre est la commune, celui d'Ingouville commence hors les murs ; Le Havre-Est
+  (`16833#7629`) n'existe que depuis la loi du 21 mai 1864, la base l'avait dès 1815 : corrigé par `villes.sql § 225`.
+- **Idron** (réglé par `villes.sql § 231` : `17449#6423` retirée, Sendets garde son atome) 2000-2001 (`17449#6423`, Morlaàs) : d'après l'ANR, Idron n'a plus Sendets depuis le 1er
+  janvier 2000 (2 013 ha, puis 776).
+- **Dates arrondies au 1er janvier** : Nice (annexion du 14 juin 1860), Chambéry (24 novembre 1860), Angers (décret du
+  28 janvier 1964).
+- **Beauvais** : pas de contour ANR de l'ancienne commune avant 1943 ; la cible est la commune moderne.
+
+### 282. Lisieux : le décret 85-144 est annulé
+
+Complète l'entrée 5. D'après Wikipédia (« Canton de Lisieux-2 »), le Conseil d'État l'a annulé le 23 octobre 1985
+(n° 66608, JO du 6 décembre 1985, p. 14175) ; le JO n'a pas été relu. Lisieux-3 ne vaudrait donc que depuis le décret 91-210,
+et les lignes `14366-3` et `-4`, datées du 1985-03-10, seraient à dater de 1992.
+**Fait le 22 décembre 2026** : les deux lignes partent du 1992-03-22 ; la base n'a que deux cantons avant cette date.
+
+### 283. Hypothèses à remplacer quand un plan sera trouvé
+
+| ville | période | ce qui est tracé | où chercher |
+|---|---|---|---|
+| Toulon | 1801-1901 | rue d'Alger, puis entre Saint-Roch et Sainte-Anne | sections de l'an X, AD du Var |
+| Toulon | 1964-1973 | trois limites supposées | plan annexé au décret du 28 janvier 1964 |
+| Tourcoing | 1801-1895 | ligne B-C de 1895, appuyée par la loi du 20 juillet 1895 (le Nord et le Nord-Est viennent du « canton nord actuel » et gardent une seule justice de paix) | listes nominatives par section, pour l'an X |
+| Mulhouse | 1861-1958 | lignes de 1958 | plan annexé à la loi du 3 juillet 1861 (le texte, lu le 22 décembre 2026, ne donne que « la partie nord de la ville » et les communes, conformes à la base) ; le recensement de 1866 (6 M 202, en ligne) reste à dépouiller : 4 vues sur 944 seulement ont été ouvertes |
+| Le Havre | 1864-1888 | lignes de 1888 | plan de la loi du 21 mai 1864 |
+| Lisieux | 1801-1960 | îlot du 1er canton de Gaudillère | sections de l'an X, AD du Calvados |
+| Boulogne-sur-Mer | 1869-1958 | ligne de Gaudillère | plan de la loi du 15 avril 1869 |
+| Bayonne | 1801-1973 | la Nive et l'Adour | acte de 1857 |
+| Pau | 1801-1973 | cantons de 1973 | plans de 1847 et 1874 |
+| Villeurbanne | 1964-1985 | cours Émile-Zola | plan du décret de 1964 |
+
+Sorties de cette liste le 22 décembre 2026 :
+- **Versailles 1964-1967** : d'après Gaudillère, les limites de 1967 sont celles du 28 janvier 1964 (indiqué par Adrien ; page à compléter).
+- **Calais 1887-1985** : la loi du 19 mars 1887 (Bulletin des lois, p. 506-507) décrit la limite : celle des deux anciennes villes, puis la
+  Grande-Rue et la rue des Fontinettes. L'ancienne hypothèse suivait les bassins du port ; 76 ha du port passent au Nord-Ouest de 1887 à 1973.
+
+### 284. Circonscriptions de 1958 dans les villes redécoupées — INSCRIT (`sql/trous_reports.sql § 217`, 22 décembre 2026)
+
+**Fait le 22 décembre 2026** pour les dix villes du lot 2, plus Rennes et Chambéry : contrôlées sans trou ni superposition. Le lot 2 fait
+maintenant partie du § 217 (plus d'option `lot2`). Reste Angers (n° 287). Ce qui suit est l'état d'avant.
+
+
+Les circonscriptions de 1958 gardent les cantons de 1958 jusqu'au 24 novembre 1986. Les cantons nés après et à cheval sur
+deux circonscriptions n'ont pas de rattachement `circo` en base. Une fois la ville découpée, leur sol n'est à personne.
+Contrôle du 22 décembre 2026 (`carte_partition(date, 'circo', dep)`, surface sans circonscription, en hectares) :
+
+| ville | période | avant les lignes | aujourd'hui | avec le § 224 seul | veille à reprendre |
+|---|---|---|---|---|---|
+| Reims (51454) | 1973-1985 | superposées | superposées | 2 787 | 1973-09-22 |
+| Reims (51454) | 1985-1986 | superposées | **1 272** | 1 272 | 1973-09-22 |
+| Chalon-sur-Saône (71076) | 1973-1985 | superposées | superposées | 704 | 1973-09-22 |
+| Chalon-sur-Saône (71076) | 1985-1986 | superposées | **897** | 897 | 1973-09-22 |
+| Versailles (78646) | 1964-1968 (vu en 1966) | superposées | **110** | 110 | 1964-01-27 |
+| Metz (57463) | vu en 1983 et 1986 | superposées | superposées | 1 436 | à dater |
+| Perpignan (66136) | 1973-1986 | superposées | superposées | 3 891 à 5 211 | 1973-09-22 |
+| Rouen (76540) | vu en 1983 et 1986 | superposées | superposées | 337 | 1982 |
+| Montauban (82121) | 1973-1986 | entière | entière | 6 449 | 1973-09-22 |
+| Poitiers (86194) | vu en 1975 | entière | entière | 2 914 | 1973-09-22 |
+
+« Superposées » : chaque circonscription porte la commune entière, sans trou mais sans découpe. C'est aussi le cas, avec ou
+sans le § 224, du Havre (vu en 1960, 1983 et 1986) et de Lisieux (vu en 1986).
+
+**Préparé le 22 décembre 2026, non joué** : `sql/trous_reports.sql § 217`, lot 2 (`-v lot2=1`), pour ces huit villes, plus Lisieux
+et Le Havre. Lignes et ancres dans `cartes/sorties/decoupes/lot_circo_veille/lot2_lignes.csv` et `lot2_ancres.csv`. Essai dans une
+transaction annulée, avec le § 224 : les dix villes se referment aux deux niveaux, sans trou ni superposition de 1958 à 1986.
+Ordre pour jouer : § 217 `atomes=1` avec `lot2=1` ; verser les deux CSV dans `cartes/coupes_ville_circo.csv` et
+`coupes_ville_ancres.csv` ; `98` ; § 217 `appliquer=1` avec `lot2=1` ; § 224. **Ne pas jouer le § 224 sans le lot 2.**
+
+### 285. Villes que la carte servie (`99`) laisse entières — INSCRIT EN PARTIE (`villes.sql § 225` et `§ 231`, 22 décembre 2026)
+
+- **Trié le 23 décembre 2026 — reste, faute de source** : Lille avant 1857, Beauvais avant 1943, Bayonne-Nord de 1973 à 1982.
+
+**Fait** : Le Havre 1815-1864, Lille 1986-2000 (Lomme entre en 2000), Brest, Rennes, Chambéry, Belfort, Chartres, Caen, Idron ; Montauban.
+Codes de Rennes V à X et de Brest IV, VI, VII, VIII : règle du 13 octobre, noms datés dans `unit_version` (sources dans l'en-tête du § 231).
+**Reste** : Lille 1815-1857 (quatre anciennes communes absentes de la base), Beauvais avant 1943, Angers (n° 287), Bayonne 1973-1982.
+Bobigny et Bondy 1972 sont justes : un seul canton, la ville entière. Ce qui suit est l'état d'avant.
+
+
+`98` dit « conforme » sur le contour ANR ; `99` découpe un autre contour (ports compris) et refuse toute la ville si une fraction
+n'a pas de morceau. Contrôle du 22 décembre 2026 : une date par régime de lignes, sur toutes les villes. Refus qui viennent de la base :
+
+| ville | période vue | ce qui manque ou gêne |
+|---|---|---|
+| Le Havre | 1815-1864 | `16833#7629` (Le Havre-Est) existe dès 1815 : le faire commencer le 21 mai 1864 |
+| Lille | 1986-2001 | `19581#5974` (Lomme) a une circonscription (`59-11@1986`) avant d'être dans Lille : la faire commencer le 1er janvier 2001 |
+| Lille | 1815-1858 | Esquermes (12803), Fives (13895), Moulins-Lille (24216) et Wazemmes (41234) absents de la base : leurs 1 697 ha sont donnés à Lille |
+| Beauvais | avant 1943 | le sol de la ville est porté par l'atome 12335, sans fractions ; `3332` n'a d'ANR que depuis 1943 |
+| Brest | vu en 1979 et 1988 | des cantons nouveaux n'ont d'appartenance qu'à partir de 1992 (2 210 à 2 634 ha) |
+| Rennes | vu en 1977 | 3 033 ha sans canton ; en 1990, sept fractions sans ancre |
+| Angers | 1967-1968 | 507 ha sans canton |
+| Chambéry | vu en 1979 | 750 ha sans canton |
+| Belfort | vu en 1974 | 940 ha sans canton |
+| Chartres | vu en 1977 | 195 ha sans canton |
+| Bayonne | 1973-1982 | Bayonne-Nord (n° 280) |
+| Caen | vu en 1977 | `6530#1440` sans morceau : fraction ou ligne à revoir |
+| Idron | 1985-1999 | `17449#6423` sans morceau |
+| Bobigny, Bondy | vu en 1972 | une seule fraction en base pour deux morceaux |
+
+Les deux premières corrections ont été essayées dans la même transaction annulée : Le Havre 1830 et Lille 1988 se referment.
+
+### 286. Superpositions vues dans l'export du 22 décembre 2026 : Douai et Lyon — INSCRIT (`villes.sql § 225`)
+
+Contrôle des 1 377 fichiers de cantons et de circonscriptions des 19 départements exportés (paires d'unités qui se recouvrent sur
+plus de 60 ha). Restent, outre les villes déjà notées (Lille et Beauvais n° 285, Wattrelos et Boulogne avant 1869 n° 281) :
+
+- **Douai 1986-1993** : les trois cantons portent chacun la ville entière. `12105#5977` (Douai-Nord-Est) a sa circonscription
+  (`59-17@1986`) dès le 1986-11-24, mais son canton seulement depuis le 1994-03-20 : `99` compte quatre fractions pour trois morceaux et
+  laisse la ville entière. **À inscrire** : faire commencer cette circonscription au 1994-03-20. Même défaut et même remède que
+  `19581#5974` à Lille ;
+- **Lyon 1954** : la commune-mère `20464` est rattachée à `6999` « Lyon (cantons réunis) » du 1954-01-01 au 1955-01-01, en plus de ses
+  douze fractions. **À inscrire** : retirer ce rattachement.
+
+C'est le défaut décrit plus haut (« Circonscriptions de fractions qui commencent avant leur canton »), réglé dans douze villes par
+`villes.sql § 221`. Douai et Lille y étaient classées « sans effet » parce qu'elles n'avaient pas de ligne dans la fenêtre ; elles en ont
+maintenant. Metz, Rouen et Montauban, classées de même, sont à revoir après le § 224.
+
+### 287. Angers 1964-1973, Feytiat 1968-1973, Liévin 1973-1975, Bordeaux 1815-1864 — INSCRIT (`sql/villes.sql § 237`, 22 décembre 2026, accord d'Adrien)
+
+Ce qui suit est l'entrée d'avant l'inscription.
+
+- **Angers (49007)** : le décret du 28 janvier 1964 fait quatre cantons (Nord, Est, Ouest, Sud), la base en a trois. L'Est n'a pas d'unité :
+  517 ha sans canton, et `99` laisse la ville entière. Avec la règle du 13 octobre : Est = 4903 (le décret 73-727, art. 2, en fait Angers-III,
+  même limite) ; Sud = 4937 (Angers-V a 616 ha de ses 881, Angers-IV 265), avec Andard, Brain-sur-l'Authion et Trélazé. Ancres à poser de
+  1964-01-28 à 1973-09-23 : `804#4903` au POINT(432950 6713350), `804#4937` au POINT(431692 6711609).
+  **Circonscriptions** : de 1964 à 1986 elles suivent les cantons nouveaux, alors qu'elles sont restées faites des trois cantons de 1958
+  (1re Nord-Est, 6e Nord-Ouest, 2e Sud-Est). À mettre à deux niveaux par `trous_reports.sql § 217` (1964-01-28 → 1986-11-24), avec les
+  lignes `49007-1` et `-2`, à prolonger du 1er au 28 janvier 1964.
+- **Feytiat (87065)** : deux fractions en 1968-1973, Limoges-Est et Limoges-Sud. La ligne « Canton Est, 22 157 habitants » du recensement de
+  1968 est la part de Limoges (code 085 lu 065) ; Feytiat a 1 590 habitants, à Limoges-Sud. Rien à tracer.
+- **Liévin (62510)** : la limite de 1964 est tracée (`62510-1964-nord-no`, décret 62-5). `19510#6251` s'arrête au 1973-09-23, alors que la
+  part de Liévin dans Liévin-Nord-Ouest dure jusqu'au décret du 29 septembre 1975 (JO du 8 octobre 1975).
+- **Bordeaux (33063)**, 1815-1864 : la rive droite (La Bastide) est à Cenon jusqu'en 1865 (n° 75), et la base n'a pas de fraction pour elle : `99`
+  laisse la ville entière, ses six cantons superposés. Fraction `4923#3319` au canton et aux circonscriptions de Cenon, de 1815 à 1865 ;
+  ancre POINT(419333 6422541), même période. La fraction se crée avant `98` (`-v atomes=1`).
+
+### 288. Circonscriptions qui changent de forme entre 1959 et 1985
+
+Les circonscriptions de 1958 gardent leurs cantons jusqu'en 1986 : leur contour ne devrait bouger qu'aux changements de limites de communes.
+Contrôle du 22 décembre 2026 sur les fichiers exportés (une année contre la suivante, plus de 40 ha). À examiner, dans les villes découpées
+(ha déplacés) : **Charleville-Mézières 1966 et 1973** (1 890, la fusion), **Tours 1964** (1 616) et 1970 (314), **Metz 1961** (1 425), **Dijon 1973** (950),
+**Toulouse 1973** (550), **Saint-Étienne 1985** (587), **Orléans 1982** (440), **Le Havre 1973** (522, sans doute Rouelles), Hyères 1973 (397),
+Grenoble 1985 (156), Nantes 1973 et 1985 (170), Quimper 1973 (100). Angers : n° 287. Hors villes découpées, des communes entières changent
+de circonscription avec leur canton en 1973 (01, 14, 23, 24, 25, 29, 32, 34, 42, 57, 89…).
+
+### 289. Montaïn (82118) avant 1835 — INSCRIT (`sql/cantons.sql § 238`)
+
+- **Inscrit par `sql/cantons.sql § 238` (22 décembre 2026)** : Montaïn suit Bourret (canton de Verdun) de 1815 à 1823 ; de 1823 à 1835 elle est
+  réunie à Labourgade, du même canton qu'elle : rien à changer. Même défaut, trouvé par un contrôle à quatorze dates, corrigé pour
+  Torcy-en-Valois, Houat, Hœdic, L'Horme et Les Quatre-Routes.
+
+L'ANR n'a pas de contour pour l'atome `24301` de 1813 à 1835 : la commune est alors réunie à Bourret (`5375`), puis à `5265` de 1823 à 1835. La
+base lui donne un canton (8221) et des circonscriptions dès 1815 : son sol est servi deux fois, 390 ha en double entre Saint-Nicolas et
+Verdun de 1815 à 1822. À inscrire : faire commencer ses rattachements au 1835-01-01.
+
+### 290. Fractions sans contour : ce qui reste (Arras 1968-1973, et quatre villes)
+
+Une fraction absente de `atom_geom` n'est pas vue par la découpe servie (`99`). Neuf étaient dans ce cas le 22 décembre 2026.
+- **Réglées par `sql/villes.sql § 237`** : Liévin-Nord-Ouest (`19510#6251`), Pantin au Pré-Saint-Gervais (`26134#9323`), Bondy aux
+  Pavillons-sous-Bois (`4798#9322`), qui avaient leur ligne et leur ancre.
+- **Arras, `1348#6208`, 1968-1973** : la fraction met une part d'Arras dans le canton rural d'Avesnes-le-Comte. Les textes ne donnent qu'Arras-Nord et
+  Arras-Sud jusqu'au décret 82-35, et la ville est couverte par ces deux cantons : sans doute une erreur de lecture du recensement de 1968,
+  comme Feytiat (n° 287). Rien n'est dessiné ; ses rattachements de canton et de circonscription sont à retirer.
+- **Sans effet visible, sans ligne** : Fougères `14453#3515`, Lille `19581#5946`, Belfort `3469#9006`, Montauban `23155#8218`. À vérifier de même.
+- **Toulon `37812#8326`, 1968-1973** : laissée de côté avec Toulon 1964-1973 (le plan manque).
+- **Inscrit le 23 décembre 2026 (`sql/cantons.sql § 244`)** : les cinq fractions fantômes (Arras, Fougères, Lille, Belfort, Montauban) sont
+  retirées. Relu sur les pages du recensement : le numéro de canton imprimé est le bon (03, 13, 36, 08, 16), la lecture automatique l'avait
+  changé (08, 15, 46, 06, 18). À Toulon, de même, le 2e canton porte 28 et non 26 : reste au § 224.

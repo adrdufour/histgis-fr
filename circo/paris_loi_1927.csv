@@ -1,0 +1,31 @@
+periode,arrondissement,circo,circo_label,quartier,statut,remarque
+1928-1940,6,1,1/6,monnaie,ok,
+1928-1940,6,1,1/6,odéon,ok,
+1928-1940,6,2,2/6,notre dame des champs,ok,
+1928-1940,6,2,2/6,saint germain des pres,ok,
+1928-1940,7,1,1/7,ecole-militaire,ok,à l'est de l'avenue de Breteuil
+1928-1940,7,1,1/7,invalides,ok,
+1928-1940,7,1,1/7,saint thomas d'acquin,ok,
+1928-1940,7,2,2/7,ecole-militaire,ok,à l'ouest de l'avenue de Breteuil
+1928-1940,7,2,2/7,gros-caillou,ok,
+1928-1940,11,1,1/11,la folie-mericourt,ok,
+1928-1940,11,2,2/11,saint ambroise,ok,côté pair du boulevard Voltaire
+1928-1940,11,2,2/11,saint-marguerite,ok,côté pair du boulevard Voltaire
+1928-1940,11,2,2/11,la roquette,ok,côté pair du boulevard Voltaire
+1928-1940,11,3,3/11,saint ambroise,ok,côté impair du boulevard Voltaire
+1928-1940,11,3,3/11,saint-marguerite,ok,côté impair du boulevard Voltaire
+1928-1940,11,3,3/11,la roquette,ok,côté impair du boulevard Voltaire
+1928-1940,13,1,1/13,croulebarbe,ok,
+1928-1940,13,1,1/13,maison-blanche,ok,
+1928-1940,13,2,2/13,la gare,ok,
+1928-1940,13,2,2/13,salpetriere,ok,
+1928-1940,14,1,1/14,montparnasse,ok,
+1928-1940,14,1,1/14,petit-montrouge,ok,
+1928-1940,14,1,1/14,santé,ok,
+1928-1940,14,2,2/14,plaisance,ok,
+1928-1940,15,1,1/15,saint-lambert,ok,
+1928-1940,15,1,1/15,javel,ok,"côté impair des rues de la Rosière, de Lourmel et de la fin de l'avenue Félix-Faure"
+1928-1940,15,2,2/15,necker,ok,
+1928-1940,15,2,2/15,grenelle,ok,"côté impair des rues Dupleix, Violet et des Entrepreneurs"
+1928-1940,15,3,3/15,grenelle,ok,"côté pair des rues Dupleix, Violet et des Entrepreneurs"
+1928-1940,15,3,3/15,javel,ok,"côté pair des rues de la Rosière, de Lourmel et de la fin de l'avenue Félix-Faure"

@@ -109,6 +109,11 @@ def main():
             continue
         vs = variantes(nom)
         hit = next((ref[dep][v] for v in vs if v in ref[dep]), None)
+        # `variantes()` écarte les formes de moins de quatre lettres : utile pour
+        # le flou, mais « Bry », « Eth », « Ay » n'étaient jamais appariés
+        # (118 lignes). Le nom entier, tel quel, est toujours essayé en EXACT.
+        if not hit and 2 <= len(cle(nom)) < 4 and cle(nom) in ref[dep]:
+            hit = ref[dep][cle(nom)]
         if hit:
             propositions.append((r, hit, "exact"))
             continue

@@ -63,10 +63,10 @@ rattachements depuis le chargement initial. Ce qui suit est **ce que chaque
 | reports par les deux bouts | 1941-1953 : 29 841 lignes ; 1941-1967 : 30 453 ; 1969-1998 : 24 041 | `93`, `97`, `95`, sur des jalons jugés par `96` | 23 sept. |
 | Seine 1815-1967, compléments | sol du Perreux rendu à Nogent, annexées et lambeaux prolongés jusqu'en 1863, cantons de Paris portés par les quartiers, banlieue prolongée de 1954 à 1968 (hypothèse) | `100` à `104` | 3 oct. — non chiffré ici |
 | bois de Boulogne et de Vincennes hors de Paris, 1863-1925/1929 | 18,12 km² rendus à 8 communes, 27 fenêtres datées | `118` | 18 oct. — `build/p118.log` |
-| circonscriptions 1815-1870 | un département par appel, 84 journaux dans `build/p106_NN.log` ; hors 75 (`87`-`91`), 89 (`105`), 57 (pas de trame de 1870) ; l'Aveyron posé le 26 oct. | `64`, `105`, `106` | 4-6 oct. — effectifs dans les journaux |
+| circonscriptions 1815-1870 | un département par appel, 84 journaux dans `build/p106_NN.log` ; hors 75 (`87`-`91`), 89 (`105`), 57 (`228`) ; l'Aveyron posé le 26 oct. | `64`, `105`, `106`, `228` | 4-6 oct., Moselle le 22 déc. — effectifs dans les journaux |
 | villes partagées entre circonscriptions | 15 villes de `circo/partition_ville.csv` (en cours) : 1876-1940, la circonscription portée par les fractions de 9 villes au lieu de l'unité fusionnée de la mère (11 unités « Ville (1-2) » vidées) ; Nice 5e et 6e en 1973-1986 ; 1986, 1820 et 1863 déjà en base. Nice n'a pas de lignes : ses fractions se superposent, hachurées | `123` | 21 oct. — `build/p123.log` |
 | circonscriptions 1958-1986 | 74 départements depuis le 21 oct. (06 posé : alias Nice-1 → Nice-Est, 277 unités, 30 683 rattachements) ; avant, 73 départements sur les cartes de l'atlas (19 oct., après `120` ; le Var sorti, Toulon-Est/Ouest à ranger) : 271 unités, 30 788 rattachements (1 082 par repli sur le premier canton connu) ; lecture de carte sur photo, 31 « DOUTE », non confrontée au JO ; 23 divisions en attente (`circo/composition_1958_etat.csv`) | `113` | 13 oct. — `build/p113.log` |
-| cantons 1815-1870 | le canton de 1870 remonté à 1815, sauf les exceptions de l'atlas ; France entière | `107` | 6 oct. — `build/p107.log` |
+| cantons 1815-1870 | le canton de 1870 remonté à 1815, sauf les exceptions de l'atlas ; France entière. Seine et Paris d'après l'arrêté du 24 fructidor an IX (212 rattachements), Moselle française (27 cantons, 635 atomes), Villeurbanne et ses voisines en Isère. Sans canton exprès : Savoie et Nice avant 1860, arrondissement de Grasse, Montbéliard avant 1816. Ardennes, Bas-Rhin, Nord et Moselle 1815 : les cantons cédés en novembre, d'après l'atlas (croquis) | `107`, `227`, `228`, `229`, `248`, `250`, `255` | 6 oct., 22 déc. — `build/p107.log`, `build/p22[789]_2026-12-22.log` |
 | villes multicantonales découpées | 412 lignes de coupe pour 124 clés (communes et quartiers de Paris) dans `cartes/coupes_ville.csv` ; la carte les lit depuis `99` | `98`, `99`, `101_paris_fractions_quartier`, `108`, `109` | 11 oct., compté dans le CSV |
 | trous 1941-1998, par le JO | 691 périodes | `110` | 11 oct. |
 | périodes démenties par un transfert | 20 modifiées, 20 insérées | `111` | 11 oct., `p111_trace` |
@@ -387,17 +387,16 @@ relevant des deux découpages, bascule nette au 23 février 2010, 1870-1940
 intact. La somme des maxima départementaux de 2009 retrouve **539 sièges
 métropolitains**, le compte officiel, sans correction.
 
-**Le résidu de 1986 est légitime et déclaré** : 113 communes n'ont aucune
+**Le résidu de 1986, tel qu'il était en août** : 113 communes n'ont aucune
 circonscription de 1986 à 2013 parce que **le tableau officiel écrit
 « circonscriptions 13 et 16 » sans répartir les communes**. Toutes recensées
 dans `circo/circo_1986_indetermine.csv` (135 lignes), concentrées sur 18 cantons
 du Nord (67 communes), du Rhône, des Bouches-du-Rhône, du Bas-Rhin, de
 Charente-Maritime et de la Drôme, dont sept entièrement.
 
-**Défaut d'affichage à corriger** : ces 113 communes ne sont pas *marquées*
-indéterminées sur la carte, elles en sont **absentes**, ce qui contredit la
-règle du projet — *ce qui n'a de nom nulle part est signalé comme tel, pas
-maquillé*. Voir `RESTE_A_FAIRE.md`.
+**Levé depuis** (contrôlé le 22 décembre 2026) : 121 des 125 codes ont une
+circonscription en 1990, et la carte n'a plus de blanc de 1986 à 2011. Voir
+`METHODE.md` § 6.6.
 
 ### 2.6 Paris — la couche la plus fine, et la seule qui remonte à 1815
 
@@ -648,8 +647,7 @@ Renvois vers `METHODE.md` § 6, où chacune est détaillée et mesurée.
 * **§ 6.5 — Paris n'est couvert qu'à 4 circonscriptions sur 18 en 2009**, le
   découpage coupant à l'intérieur des arrondissements ; 45 atomes n'ont aucune
   circonscription en 2012, 8 atomes relèvent de deux circonscriptions en 1986.
-* **§ 6.6 — 113 communes indéterminées de 1986**, déclarées telles par la
-  source, qui écrit « circonscriptions 13 et 16 » sans répartir les communes.
+* **§ 6.6 — 113 communes indéterminées de 1986** : levé, voir `METHODE.md`.
 * **§ 6.7 — Poids mort géométrique** : sept communes rétablies après 2011 dont
   l'atome porte le polygone de leur absorbante, sans trou de couverture mais
   sans territoire propre.
@@ -681,11 +679,9 @@ ont été comblés par `95`, `120` et `137`. La file détaillée est dans
    base ne connaît pas (Angers-II à VIII, Brest-I et VII, Rennes, Laval,
    Saint-Dizier-Est, Compiègne-Sud, Ajaccio 1973…) : les créer est une
    décision d'Adrien, comme pour `117`.
-3. **Ce qui est blanc sur la carte faute de pouvoir être tranché** : treize
-   communes sans circonscription de 1986 à 2012 (sept arrondissements de
-   Marseille, Lyon 2ᵉ, 8ᵉ, 9ᵉ, Cappelle-la-Grande, Saint-Pol-sur-Mer), que la
-   source laisse indéterminées et que la carte ne marque pas encore comme
-   telles.
+3. **Ce qui est blanc sur la carte** : Paris et Lyon en 2012 (arrondissements
+   partagés par l'ordonnance 2009-935, à tracer). Les treize communes de
+   1986-2012 qui figuraient ici ont leur circonscription.
 
 ---
 
@@ -729,7 +725,11 @@ Restent ouverts :
 * **Le doublon 99/57 sur neuf noms de cantons** — Albestroff, Château-Salins,
   Delme, Dieuze, Fénétrange, Lorquin, Phalsbourg, Sarrebourg, Vic-sur-Seille,
   exactement les cantons annexés. Communes distinctes de part et d'autre, aucun
-  double rattachement. Question sur la source, à porter à Victor Gay.
+  double rattachement. **Expliqué le 22 décembre 2026** : les codes 57xx sont
+  réutilisés. En 1870 ils désignent les 27 cantons de la Moselle française
+  (5701 = Audun-le-Roman), à partir de 1919 ceux de la Moselle recouvrée (5701 =
+  Albestroff). `unit.nom` donne le second nom, `unit_version` les deux. Lire
+  toujours un nom de canton daté dans `unit_version`.
 * **Oyonnax** : l'annexe VII dit « dédoublement », donc canton source disparu ;
   l'Insee garde le code `0123` renommé Oyonnax-Nord.
 * **Le fond cantonal de Gaudillère est-il datable ?** Si une nomenclature

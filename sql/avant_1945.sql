@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — avant_1945.sql : cantons et circonscriptions avant 1945 : Meurthe, découpages 1815-1870, Yonne, Montluçon, Marennes
 --
--- 10 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 11 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=39 -f sql/avant_1945.sql
@@ -31,11 +31,13 @@
 --          (ancien 192_saujon_marennes_1815.sql)
 --   § 198  le canton de Saint-Pierre
 --          (ancien 198_saint_pierre_marennes_1928.sql)
+--   § 233  Rennes 1928-1940 : les communes rurales des cantons
+--          Sud-Est et Nord-Ouest dans la circonscription de leur canton
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'avant_1945.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (39, 64, 92, 105, 106, 107, 165, 168, 192, 198).'
+\warn 'avant_1945.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (39, 64, 92, 105, 106, 107, 165, 168, 192, 198, 233).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '39' AS _e39,
@@ -48,7 +50,20 @@ SELECT :'etape' = '39' AS _e39,
        :'etape' = '168' AS _e168,
        :'etape' = '192' AS _e192,
        :'etape' = '198' AS _e198,
-       :'etape' IN ('39', '64', '92', '105', '106', '107', '165', '168', '192', '198') AS _etape_connue \gset
+       :'etape' = '233' AS _e233,
+       :'etape' = '239' AS _e239,
+       :'etape' = '240' AS _e240,
+       :'etape' = '242' AS _e242,
+       :'etape' = '247' AS _e247,
+       :'etape' = '248' AS _e248,
+       :'etape' = '249' AS _e249,
+       :'etape' = '250' AS _e250,
+       :'etape' = '251' AS _e251,
+       :'etape' = '252' AS _e252,
+       :'etape' = '253' AS _e253,
+       :'etape' = '254' AS _e254,
+       :'etape' = '255' AS _e255,
+       :'etape' IN ('39', '64', '92', '105', '106', '107', '165', '168', '192', '198', '233', '239', '240', '242', '247', '248', '249', '250', '251', '252', '253', '254', '255') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans avant_1945.sql :' :etape
@@ -1207,7 +1222,7 @@ SELECT DATE '1870-06-01' AS a_la_date, count(*) AS atomes_dessines,
 --     du canton dont ils sont issus — c'est une approximation, notée dans
 --     `circo/regles_1815_1870.py` ;
 --   * cantons PARTAGÉS entre deux circonscriptions dont l'atlas ne dit pas
---     les communes (Bordeaux 1831-1848, Prayssas et Lavardac 1820-1831) :
+--     les communes (Bordeaux 1831-1848) :
 --     posés entiers d'un seul côté. Ceux qu'il nomme sont lus commune par
 --     commune (ci-dessous).
 -- Voir `circo/verif_1815_1870.md`.
@@ -1218,7 +1233,8 @@ SELECT DATE '1870-06-01' AS a_la_date, count(*) AS atomes_dessines,
 -- jusqu) et un canton, les communes (cassini) qui ne suivent PAS la
 -- circonscription du canton dans `c15_composition`, et celle où elles vont.
 -- 26 octobre 2026 : La Fère (02) 1820-1831, Tulle-Sud (19) 1820-1831,
--- Bordeaux-1, 2, 4, 6 (33) 1820-1831, Orléans-Sud (45) 1857-1870, Thouarcé
+-- Bordeaux-1, 2, 4, 6 (33) 1820-1831, Orléans-Sud (45) 1857-1870, Prayssas
+-- et Lavardac (47) 1820-1831 depuis le 22 décembre 2026, Thouarcé
 -- (49) 1820-1831, Tarbes-Sud (65) 1834-1848, Draguignan (83) 1820-1831 et
 -- Fréjus (83) 1820-1821.
 --
@@ -1265,9 +1281,9 @@ SELECT DATE '1870-06-01' AS a_la_date, count(*) AS atomes_dessines,
 -- =======
 --   75  la Seine : `87` à `91`.
 --   89  l'Yonne : `105`.
---   57  la Moselle : la base n'a pas sa trame de 1870 (le code 57 porte déjà
---       le Bezirk Lothringen au 1er janvier 1870, et l'arrondissement de Briey
---       n'a aucun atome avant 1871). Les règles sont écrites, elles attendent.
+--   57  la Moselle : `cantons.sql § 228`. (Ce qui était écrit ici — « pas de
+--       trame de 1870 » — était faux : `unit.nom` donne le nom tardif des codes
+--       57xx, `unit_version` celui de 1870.)
 --
 -- TROUS VOULUS — « absents » de `remonte_1815.py`
 -- ==============================================
@@ -1323,7 +1339,7 @@ END $$;
 SELECT :'dep' IN ('75', '89', '57') AS refuse \gset
 \if :refuse
     \echo ''
-    \echo 'REFUSÉ : 75 (voir 87-91), 89 (voir 105), 57 (pas de trame 1870 — voir l''en-tête).'
+    \echo 'REFUSÉ : 75 (voir 87-91), 89 (voir 105), 57 (voir cantons.sql 228).'
     \quit
 \endif
 
@@ -1937,7 +1953,7 @@ SELECT niveau, count(*) AS atomes_a_double
 --     longtemps rangé ici, est créé en 1868 : voir le CSV ci-dessus.)
 --   * Caen-Nord/-Sud (1815) = Caen-Est/-Ouest : idem.
 --   * L'arrondissement de Grasse (varois jusqu'en 1860, au 06 dans la base) :
---     ses cantons commencent en 1863 comme ses circos. Trou connu.
+--     ses cantons commencent ici en 1863 comme ses circos ; `§ 240` pose avant.
 --   * Les communes qui ont changé de canton SANS que l'atlas le montre : non
 --     mesuré hors de l'Yonne.
 --   * 75 (la Seine : arrondissements de Paris avant 1860, annexion — à faire à
@@ -2019,9 +2035,9 @@ $f$;
 DROP TABLE IF EXISTS t107_exclu;
 CREATE TEMP TABLE t107_exclu (dep text PRIMARY KEY, raison text);
 INSERT INTO t107_exclu VALUES
-    ('75', 'la Seine : à faire à part (Paris avant 1860, annexion)'),
+    ('75', 'la Seine : cantons posés par cantons.sql § 227'),
     ('89', 'l''Yonne : cantons posés par 105'),
-    ('57', 'la Moselle : pas de trame de 1870');
+    ('57', 'la Moselle : cantons posés par cantons.sql § 228');
 
 DROP TABLE IF EXISTS t107_suit;
 CREATE TEMP TABLE t107_suit (
@@ -3177,4 +3193,1624 @@ GROUP  BY 1 ORDER BY 1;
 
 \endif
 -- fin du § 198
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 233 — Rennes 1928-1940 : Sud-Est dans la 2e, Nord-Ouest dans la 1re
+-- ═══════════════════════════════════════════════════════════
+\if :_e233
+-- ============================================================================
+-- histgis — avant_1945.sql § 233 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=233 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=233 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=233 -f sql/avant_1945.sql
+--
+-- Signalé par Adrien : « Rennes-Sud-Est dans Rennes 2 en 1928-1940 ».
+--
+-- LE DÉFAUT. Jusqu'à `villes.sql § 114` (n° 64), la base permutait les cantons
+-- Nord-Ouest, Sud-Est et Sud-Ouest pour les communes rurales. `114` a corrigé
+-- les cantons, pas les circonscriptions de 1928, posées sur les anciens
+-- numéros. `123` n'a rangé que les fractions de la ville. D'où quatre communes
+-- de Rennes-Sud-Est dans Rennes-1 et deux de Rennes-Nord-Ouest dans Rennes-2.
+--
+-- LA SOURCE. `circo/partition_ville.csv` (Adrien) : Nord-Est et Nord-Ouest à
+-- la 1re, Sud-Est et Sud-Ouest à la 2e. Même liste de cantons sur Wikipédia
+-- (« Première / Deuxième circonscription de Rennes », découpage de 1927).
+--
+-- Réversible : `p233_trace` garde l'unité d'avant. Rejouable. Après `114` et `123`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p233_trace (
+    membership_id bigint PRIMARY KEY, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p233_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+TRUNCATE p233_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t233_pose;
+CREATE TEMP TABLE t233_pose AS
+SELECT m.membership_id, m.atom_id, c.unit_id AS canton, m.unit_id AS ancien, v.nouveau
+FROM   (VALUES ('3529', 'U3504@1876'), ('3530', 'U3504@1876'),
+               ('3531', 'U3505@1876'), ('3532', 'U3505@1876')) v(canton, nouveau)
+JOIN   membership c ON c.niveau = 'canton' AND c.unit_id = v.canton
+                   AND c.periode @> DATE '1934-01-01'
+JOIN   membership m ON m.atom_id = c.atom_id AND m.niveau = 'circo'
+                   AND m.periode <@ daterange('1928-01-01', '1941-01-01')
+WHERE  m.unit_id <> v.nouveau;
+
+\echo '=== Ce qui sera reclassé (attendu : 6 ; 0 à blanc si c''est déjà fait)'
+SELECT p.atom_id, a.insee_geofla, p.canton, p.ancien, p.nouveau
+FROM   t233_pose p JOIN atom a USING (atom_id) ORDER BY p.canton, p.atom_id;
+
+\if :{?appliquer}
+DO $$
+DECLARE n int;
+BEGIN
+    SELECT count(*) INTO n FROM t233_pose;
+    IF n <> 6 OR EXISTS (SELECT 1 FROM t233_pose
+                          WHERE ancien NOT IN ('U3504@1876', 'U3505@1876')) THEN
+        RAISE EXCEPTION '233 : % rattachements (6 attendus), ou hors de Rennes-1 et Rennes-2', n;
+    END IF;
+END $$;
+INSERT INTO p233_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM t233_pose;
+UPDATE membership m SET unit_id = p.nouveau
+  FROM t233_pose p WHERE m.membership_id = p.membership_id;
+\echo '=== Trace'
+SELECT ancien, nouveau, count(*) FROM p233_trace GROUP BY 1, 2 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 233
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 239 — Lens 1902-1910 : le canton et la ville divisés
+-- ═══════════════════════════════════════════════════════════
+\if :_e239
+-- ============================================================================
+-- histgis — avant_1945.sql § 239 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=239 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=239 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=239 -f sql/avant_1945.sql
+--
+-- LA SOURCE. Gaudillère, note donnée par Adrien, 1902-1910 : « le canton de
+-- Lens était divisé : la partie du canton située à l'ouest de la limite
+-- occidentale d'Hulluch et Loos et la partie de la ville de Lens à l'ouest de
+-- la route d'Arras à la Bassée appartenaient à la circonscription de Béthune-3 ;
+-- les parties à l'est à la circonscription de Béthune-2 ».
+--
+-- LES DÉFAUTS.
+--   1. La ville entière était en 1902-1904 dans « Lens () » (U6280@1902), que
+--      `123` laisse : ses deux fractions n'ont un canton qu'en 1904. Elles
+--      reçoivent ici leur circonscription dès 1902 (ligne `62498-c02-1` de
+--      `cartes/coupes_ville_circo.csv`, le tracé de `62498-1`). Elles portent
+--      aussi le canton 6231, seul canton de Lens, à la place de la commune :
+--      si la mère garde un canton, `anr.sql § 99` ne sort pas ses fractions et
+--      la ville disparaît des circonscriptions (vu le 22 décembre, en 1903).
+--   2. Loos-en-Gohelle passait en Béthune-3 en 1904 avec le canton de
+--      Lens-Ouest. La note vaut pour 1902-1910 et le met à l'est : Béthune-2.
+-- L'inversion de la ville (Lens-Est en 3, Lens-Ouest en 2) est corrigée à sa
+-- source, `circo/partition_ville.csv`, que lit `123`.
+--
+-- Réversible : `p239_trace`. Rejouable. Après `123`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p239_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'retire', 'change', 'borne')),
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    niveau text NOT NULL, ancien text, nouveau text,
+    valid_from date NOT NULL, valid_to date NOT NULL,   -- pour « borne », la fin d'avant
+    pose timestamptz NOT NULL DEFAULT now()
+);
+DELETE FROM membership m USING p239_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.membership_id;
+UPDATE membership m SET unit_id = t.ancien FROM p239_trace t
+ WHERE t.quoi = 'change' AND m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+UPDATE membership m SET valid_to = t.valid_to FROM p239_trace t
+ WHERE t.quoi = 'borne' AND m.membership_id = t.membership_id
+   AND m.valid_to = DATE '1902-01-01';
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, ancien, niveau, valid_from, valid_to
+  FROM p239_trace WHERE quoi = 'retire';
+DELETE FROM p239_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t239;
+CREATE TEMP TABLE t239 AS
+SELECT 'retire'::text AS quoi, membership_id, atom_id, niveau, unit_id AS ancien,
+       NULL::text AS nouveau, valid_from, valid_to
+  FROM membership
+ WHERE atom_id = '19196' AND unit_id = 'U6280@1902'
+UNION ALL
+SELECT 'change', membership_id, atom_id, niveau, unit_id, 'U6204@1902', valid_from, valid_to
+  FROM membership
+ WHERE atom_id = '20002' AND unit_id = 'U6205@1902'
+UNION ALL
+SELECT 'borne', membership_id, atom_id, niveau, unit_id, unit_id, valid_from, valid_to
+  FROM membership
+ WHERE atom_id = '19196' AND niveau = 'canton' AND unit_id = '6231'
+   AND valid_from < DATE '1902-01-01' AND valid_to = DATE '1904-01-01'
+UNION ALL
+SELECT 'pose', NULL, v.atom_id, v.niveau, NULL, v.unit_id, DATE '1902-01-01', DATE '1904-01-01'
+  FROM (VALUES ('19196#6231', 'circo', 'U6204@1902'), ('19196#6232', 'circo', 'U6205@1902'),
+               ('19196#6231', 'canton', '6231'), ('19196#6232', 'canton', '6231'))
+       v(atom_id, niveau, unit_id)
+ WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.atom_id = v.atom_id
+                      AND m.niveau = v.niveau AND m.periode @> DATE '1902-01-01');
+
+\echo '=== Ce qui change (attendu : 7 lignes ; 0 à blanc si c''est déjà fait)'
+SELECT quoi, atom_id, niveau, ancien, nouveau, valid_from, valid_to FROM t239 ORDER BY 1, 2, 3;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t239) <> 7 THEN
+        RAISE EXCEPTION '239 : % lignes, 7 attendues', (SELECT count(*) FROM t239);
+    END IF;
+    IF EXISTS (SELECT 1 FROM t239 WHERE quoi = 'retire'
+                  AND (valid_from, valid_to) <> (DATE '1902-01-01', DATE '1904-01-01')) THEN
+        RAISE EXCEPTION '239 : « Lens () » ne va pas de 1902 à 1904 — `123` a-t-il été joué ?';
+    END IF;
+END $$;
+DELETE FROM membership m USING t239 t
+ WHERE t.quoi = 'retire' AND m.membership_id = t.membership_id;
+UPDATE membership m SET unit_id = t.nouveau FROM t239 t
+ WHERE t.quoi = 'change' AND m.membership_id = t.membership_id;
+UPDATE membership m SET valid_to = DATE '1902-01-01' FROM t239 t
+ WHERE t.quoi = 'borne' AND m.membership_id = t.membership_id;
+INSERT INTO p239_trace (quoi, membership_id, atom_id, niveau, ancien, nouveau, valid_from, valid_to)
+SELECT quoi, membership_id, atom_id, niveau, ancien, nouveau, valid_from, valid_to
+  FROM t239 WHERE quoi <> 'pose';
+WITH n AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, nouveau, niveau, valid_from, valid_to FROM t239 WHERE quoi = 'pose'
+    RETURNING membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+INSERT INTO p239_trace (quoi, membership_id, atom_id, niveau, nouveau, valid_from, valid_to)
+SELECT 'pose', membership_id, atom_id, niveau, unit_id, valid_from, valid_to FROM n;
+\echo '=== Trace'
+SELECT quoi, atom_id, niveau, ancien, nouveau, valid_from, valid_to FROM p239_trace ORDER BY 1, 2, 3;
+\endif
+
+\endif
+-- fin du § 239
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 240 — l'arrondissement de Grasse dans le Var, 1815-1863
+-- ═══════════════════════════════════════════════════════════
+\if :_e240
+-- ============================================================================
+-- histgis — avant_1945.sql § 240 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=240 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=240 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=240 -f sql/avant_1945.sql
+--
+-- Signalé par Adrien : « il manque les communes du Var cédées aux Alpes-
+-- Maritimes sur la carte du Var avant 1863 ».
+--
+-- LE DÉFAUT. Les huit cantons de l'arrondissement de Grasse sont au 06 dans la
+-- base et ne commençaient qu'en 1863. `106` et `107` les laissaient de côté :
+-- 59 communes n'avaient ni canton ni circonscription de 1815 à 1863.
+--
+-- CE QUI EST POSÉ.
+--   * CANTONS. Huit unités du Var, `C83-…`, de 1815 à 1860, comme Belfort est
+--     au 68 et Villeurbanne au 38 avant leur transfert. De 1860 à 1863, les
+--     cantons du 06 (le département naît en juin 1860 ; la base compte en
+--     années pleines, comme pour le comté de Nice).
+--     Hypothèse de `107` : une commune était dans son canton de 1870.
+--   * CIRCONSCRIPTIONS, lues sur l'atlas (`regles_1815_1870.py`, « 83 ») :
+--     collège de Grasse 1815-1820 ; 2e du Var 1820-1831 ; 4e 1831-1848 ; liste
+--     1848-1852 ; 1re 1852-1863 — jusqu'en 1863, et non 1860 : le député de la
+--     1re du Var représente Grasse jusqu'au bout de la législature.
+--     Le collège de Grasse et la 4e de 1831 sont des unités nouvelles : elles
+--     ne contiennent que l'arrondissement de Grasse.
+-- Peymeinade, née en 1868 de Cabris, n'est pas concernée.
+--
+-- Réversible : `p240_trace`. Rejouable. Après `106` (83 et 06) et `107`. Pour
+-- rejouer `106` (83) ou `107` seuls, défaire `240` d'abord : `106` supprime et
+-- recrée les unités du Var, et `107` s'arrête au premier canton déjà posé.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p240_trace (
+    quoi text NOT NULL CHECK (quoi IN ('membership', 'unit', 'unit_version')),
+    cle text NOT NULL, atom_id text,
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+DELETE FROM membership m USING p240_trace t
+ WHERE t.quoi = 'membership' AND m.membership_id = t.cle::bigint;
+DELETE FROM unit_version v USING p240_trace t
+ WHERE t.quoi = 'unit_version' AND v.unit_version_id = t.cle::bigint;
+DELETE FROM unit u USING p240_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+DELETE FROM p240_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+-- Les communes : celles des huit cantons à leur premier jour en base (1863).
+DROP TABLE IF EXISTS t240_com;
+CREATE TEMP TABLE t240_com AS
+SELECT m.atom_id, m.unit_id AS canton06, v.nom AS canton,
+       'C83-' || replace(v.nom, ' ', '-') AS canton83,
+       (SELECT min(lower(g.periode)) FROM atom_geom_anr g WHERE g.atom_id = m.atom_id) AS ne_le
+  FROM membership m
+  JOIN unit_version v ON v.unit_id = m.unit_id AND v.periode @> DATE '1863-01-01'
+ WHERE m.niveau = 'canton' AND m.valid_from = DATE '1863-01-01'
+   AND m.unit_id IN ('0601', '0602', '0606', '0608', '0610', '0621', '0625', '0628');
+
+DROP TABLE IF EXISTS t240_unit;
+CREATE TEMP TABLE t240_unit AS
+SELECT DISTINCT canton83 AS unit_id, 'canton' AS niveau, canton83 AS code,
+       NULL::text AS regime, NULL::smallint AS segment_depuis, canton AS nom,
+       DATE '1815-01-01' AS du, DATE '1860-01-01' AS au
+  FROM t240_com
+UNION ALL VALUES
+    ('83-Grasse@1815', 'circo', '83-Grasse', 'uninominal', 1815::smallint,
+     'Var — collège de Grasse', DATE '1815-01-01', DATE '1820-01-01'),
+    ('83-04@1831', 'circo', '83-04', 'uninominal', 1831::smallint,
+     'Var 4e circonscription', DATE '1831-01-01', DATE '1848-01-01');
+
+DROP TABLE IF EXISTS t240_pose;
+CREATE TEMP TABLE t240_pose AS
+SELECT atom_id, 'canton' AS niveau, canton83 AS unit_id, DATE '1815-01-01' AS du, DATE '1860-01-01' AS au
+  FROM t240_com
+UNION ALL
+SELECT atom_id, 'canton', canton06, DATE '1860-01-01', DATE '1863-01-01' FROM t240_com
+UNION ALL
+SELECT c.atom_id, 'circo', d.unit_id, d.du, d.au
+  FROM t240_com c
+ CROSS JOIN (VALUES ('83-Grasse@1815', DATE '1815-01-01', DATE '1820-01-01'),
+                    ('83-02@1820',     DATE '1820-01-01', DATE '1821-01-01'),
+                    ('83-02@1821',     DATE '1821-01-01', DATE '1831-01-01'),
+                    ('83-04@1831',     DATE '1831-01-01', DATE '1848-01-01'),
+                    ('L8301@1848',     DATE '1848-01-01', DATE '1852-01-01'),
+                    ('83-01@1852',     DATE '1852-01-01', DATE '1863-01-01')) d(unit_id, du, au);
+
+\echo '=== 1. Les communes (attendu : 59, en 8 cantons, toutes nées avant 1815)'
+SELECT count(*) AS communes, count(DISTINCT canton06) AS cantons,
+       count(*) FILTER (WHERE ne_le <= DATE '1815-01-01') AS nees_avant_1815 FROM t240_com;
+\echo '=== 2. Ce qui sera posé'
+SELECT niveau, unit_id, du, au, count(*) FROM t240_pose GROUP BY 1, 2, 3, 4 ORDER BY 1, 3, 2;
+\echo '=== 3. Périodes déjà prises (attendu : 0 ; 472 à blanc si c''est déjà fait)'
+SELECT count(*) FROM t240_pose p JOIN membership m ON m.atom_id = p.atom_id
+   AND m.niveau = p.niveau AND m.periode && daterange(p.du, p.au);
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t240_com WHERE ne_le <= DATE '1815-01-01') <> 59
+       OR (SELECT count(*) FROM t240_com) <> 59 THEN
+        RAISE EXCEPTION '240 : 59 communes nées avant 1815 attendues.';
+    END IF;
+    IF EXISTS (SELECT 1 FROM t240_pose p WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = p.unit_id)
+                  AND NOT EXISTS (SELECT 1 FROM t240_unit n WHERE n.unit_id = p.unit_id)) THEN
+        RAISE EXCEPTION '240 : une unité du Var manque — `106` a-t-il été joué pour le 83 ?';
+    END IF;
+END $$;
+WITH i AS (
+    INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+    SELECT unit_id, niveau, '83', code, regime, segment_depuis, nom, true FROM t240_unit
+    RETURNING unit_id)
+INSERT INTO p240_trace (quoi, cle) SELECT 'unit', unit_id FROM i;
+WITH i AS (
+    INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT unit_id, nom, du, au FROM t240_unit
+    UNION ALL
+    SELECT DISTINCT canton06, canton, DATE '1860-01-01', DATE '1863-01-01' FROM t240_com
+    RETURNING unit_version_id)
+INSERT INTO p240_trace (quoi, cle) SELECT 'unit_version', unit_version_id FROM i;
+WITH i AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, du, au FROM t240_pose
+    RETURNING membership_id, atom_id)
+INSERT INTO p240_trace (quoi, cle, atom_id) SELECT 'membership', membership_id, atom_id FROM i;
+\echo '=== Trace (attendu : 472 rattachements, 10 unités, 18 versions)'
+SELECT quoi, count(*) FROM p240_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 240
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 242 — Saint-Dié divisée par la Meurthe, 1881-1885 et 1889-1919
+-- ═══════════════════════════════════════════════════════════
+\if :_e242
+-- ============================================================================
+-- histgis — avant_1945.sql § 242 (22 décembre 2026)
+--
+--   psql -d histgis -v etape=242 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=242 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=242 -f sql/avant_1945.sql
+--
+-- LA SOURCE. Adrien, d'après l'atlas (Gaudillère) : de 1881 à 1885 et de 1889 à
+-- 1919, Saint-Dié est divisée par la Meurthe entre deux circonscriptions.
+-- L'annexe VI du même atlas la compte parmi les villes divisées (1881, 1889).
+--
+-- LE DÉFAUT. La commune entière était dans une circonscription sans nom
+-- (U8880@1881), ni Saint-Dié-1 ni Saint-Dié-2.
+--
+-- CE QUI EST POSÉ. La ligne `88413-c81-meurthe` / `88413-c89-meurthe` de
+-- `cartes/coupes_ville_circo.csv`, et deux fractions de la commune :
+--   31211#8824  rive droite (nord-est)  -> Saint-Dié-1 (U8806@1881)
+--   31211#8831  rive gauche (sud-ouest) -> Saint-Dié-2 (U8807@1881)
+-- Le côté se DÉDUIT des communes rurales voisines : Hurbache, La Voivre et
+-- Nayemont sont en Saint-Dié-1, Taintrux et Saint-Michel en Saint-Dié-2.
+-- Ce sont les fractions des cantons de 1982, reprises avec d'autres limites
+-- (ancres datées) : la ville n'a qu'un canton, 8824, avant 1982. Elles portent
+-- donc toutes deux ce canton, à la place de la commune (même modèle que `239`).
+-- De 1885 à 1889 (scrutin de liste) et dès 1919, la commune est entière.
+--
+-- Réversible : `p242_trace`. Rejouable.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p242_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'retire')),
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    niveau text NOT NULL, unit_id text NOT NULL,
+    valid_from date NOT NULL, valid_to date NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+DELETE FROM membership m USING p242_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.membership_id;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p242_trace WHERE quoi = 'retire';
+DELETE FROM p242_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t242;
+CREATE TEMP TABLE t242 AS
+SELECT 'retire'::text AS quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to
+  FROM membership
+ WHERE atom_id = '31211'
+   AND (unit_id = 'U8880@1881'
+        OR (unit_id = '8824' AND valid_from = DATE '1870-01-01' AND valid_to = DATE '1941-01-01'));
+INSERT INTO t242
+SELECT 'pose', NULL, v.atom_id, v.niveau, v.unit_id, v.du::date, v.au::date
+  FROM (VALUES
+    ('31211',      'canton', '8824',       '1870-01-01', '1881-01-01'),
+    ('31211',      'canton', '8824',       '1885-01-01', '1889-01-01'),
+    ('31211',      'canton', '8824',       '1919-01-01', '1941-01-01'),
+    ('31211#8824', 'canton', '8824',       '1881-01-01', '1885-01-01'),
+    ('31211#8831', 'canton', '8824',       '1881-01-01', '1885-01-01'),
+    ('31211#8824', 'canton', '8824',       '1889-01-01', '1919-01-01'),
+    ('31211#8831', 'canton', '8824',       '1889-01-01', '1919-01-01'),
+    ('31211#8824', 'circo',  'U8806@1881', '1881-01-01', '1885-01-01'),
+    ('31211#8831', 'circo',  'U8807@1881', '1881-01-01', '1885-01-01'),
+    ('31211#8824', 'circo',  'U8806@1881', '1889-01-01', '1919-01-01'),
+    ('31211#8831', 'circo',  'U8807@1881', '1889-01-01', '1919-01-01')
+  ) v(atom_id, niveau, unit_id, du, au)
+ WHERE EXISTS (SELECT 1 FROM t242);
+
+\echo '=== Ce qui change (attendu : 3 retraits, 11 poses ; rien à blanc si c''est déjà fait)'
+SELECT quoi, atom_id, niveau, unit_id, valid_from, valid_to FROM t242 ORDER BY 1 DESC, 3, 5, 2;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t242 WHERE quoi = 'retire') <> 3
+       OR (SELECT count(*) FROM t242 WHERE quoi = 'pose') <> 11 THEN
+        RAISE EXCEPTION '242 : 3 retraits et 11 poses attendus';
+    END IF;
+END $$;
+DELETE FROM membership m USING t242 t
+ WHERE t.quoi = 'retire' AND m.membership_id = t.membership_id;
+INSERT INTO p242_trace (quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+SELECT quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to
+  FROM t242 WHERE quoi = 'retire';
+WITH n AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, valid_from, valid_to FROM t242 WHERE quoi = 'pose'
+    RETURNING membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+INSERT INTO p242_trace (quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+SELECT 'pose', membership_id, atom_id, niveau, unit_id, valid_from, valid_to FROM n;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p242_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 242
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 247 — le comté de Nice en 1860 : les quatre collèges sardes
+-- ═══════════════════════════════════════════════════════════
+\if :_e247
+-- ============================================================================
+-- histgis — avant_1945.sql § 247 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=247 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=247 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=247 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : en 1860, la carte des Alpes-Maritimes ne doit montrer
+-- que le comté de Nice, et ses quatre circonscriptions.
+--
+-- LA SOURCE. Gaudillère, p. 105 et 106 (photos 46 et 45), carte « mars 1860 » :
+-- la loi sarde du 20 novembre 1859 donne quatre députés à la province de Nice,
+-- élus en mars 1860. Le comté est remis à la France le 14 juin 1860 et réuni à
+-- l'arrondissement de Grasse ; le décret du 14 novembre 1860 en fait UNE
+-- circonscription, dont le député est élu le 9 décembre (p. 107).
+--
+-- LE CHOIX. La base compte en années pleines. 1860 montre désormais l'état
+-- sarde de mars ; l'état français (Grasse, circonscription unique) part de
+-- 1861. Grasse reste donc dans le Var en 1860.
+--
+-- LES COLLÈGES suivent les mandements sardes, pas les cantons français : le
+-- trait de l'atlas a été superposé à la trame communale.
+--   * Utelle : cantons de Guillaumes, Puget-Théniers, Saint-Étienne,
+--     Saint-Sauveur, Saint-Martin-Lantosque, Utelle, Villars.
+--   * Sospel : cantons de Breil, Sospel, L'Escarène, Contes, plus Castellar,
+--     Gorbio, Sainte-Agnès, Falicon et Saint-André. (Tende et La Brigue en
+--     étaient aussi : italiennes jusqu'en 1947, absentes de la trame.)
+--   * Nice-2 : cantons de Levens, Roquesteron, Villefranche, plus Menton,
+--     Roquebrune et La Trinité — et une partie de la ville de Nice.
+--   * Nice-1 : l'autre partie de la ville. Le partage « n'a pas laissé de
+--     traces » (note de l'atlas, qui le dessine arbitrairement) : la ville
+--     entière va dans « Nice (1-2) », comme les autres villes partagées
+--     dont la limite est inconnue.
+-- LIMITE : les CANTONS dessinés en 1860 restent les cantons français.
+--
+-- Réversible : `p247_trace`. Rejouable. Après `240` ; pour rejouer `106` (06)
+-- ou `240`, défaire `247` d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+-- `borne_*` garde les anciennes dates d'une ligne déplacée.
+CREATE TABLE IF NOT EXISTS p247_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'unit', 'borne_membership', 'borne_version')),
+    cle text NOT NULL, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+DELETE FROM membership m USING p247_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.cle::bigint;
+DELETE FROM unit u USING p247_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+-- Les lignes qui avaient reculé (06) d'abord raccourcissent côté Var.
+UPDATE membership m SET valid_from = t.valid_from, valid_to = t.valid_to FROM p247_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle::bigint AND t.valid_to = DATE '1860-01-01';
+UPDATE membership m SET valid_from = t.valid_from, valid_to = t.valid_to FROM p247_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle::bigint AND t.valid_to <> DATE '1860-01-01';
+UPDATE unit_version v SET valid_from = t.valid_from, valid_to = t.valid_to FROM p247_trace t
+ WHERE t.quoi = 'borne_version' AND v.unit_version_id = t.cle::bigint;
+DELETE FROM p247_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t247_unit;
+CREATE TEMP TABLE t247_unit (unit_id text, code text, nom text);
+INSERT INTO t247_unit VALUES
+    ('06-Utelle@1860', '06-Utelle', 'Province de Nice — collège d''Utelle'),
+    ('06-Sospel@1860', '06-Sospel', 'Province de Nice — collège de Sospel'),
+    ('06-Nice-2@1860', '06-Nice-2', 'Province de Nice — collège de Nice-2'),
+    ('06-Nice@1860',   '06-Nice',   'Province de Nice — Nice (1-2)');
+
+-- Les communes du comté : celles de la circonscription unique de 1860-1863.
+DROP TABLE IF EXISTS t247_com;
+CREATE TEMP TABLE t247_com AS
+SELECT m.membership_id, m.atom_id, a.insee_geofla AS insee, k.unit_id AS canton,
+       CASE
+         WHEN a.insee_geofla = '06088' THEN '06-Nice@1860'
+         WHEN a.insee_geofla IN ('06035', '06067', '06113', '06060', '06114') THEN '06-Sospel@1860'
+         WHEN a.insee_geofla IN ('06083', '06104', '06149') THEN '06-Nice-2@1860'
+         WHEN k.unit_id IN ('0611', '0618', '0622', '0623', '0624', '0627', '0629') THEN '06-Utelle@1860'
+         WHEN k.unit_id IN ('0604', '0607', '0609', '0626') THEN '06-Sospel@1860'
+         WHEN k.unit_id IN ('0612', '0620', '0630') THEN '06-Nice-2@1860'
+       END AS college
+  FROM membership m
+  JOIN atom a ON a.atom_id = m.atom_id
+  LEFT JOIN membership k ON k.atom_id = m.atom_id AND k.niveau = 'canton'
+                        AND k.periode @> DATE '1860-06-01'
+ WHERE m.unit_id = '06-01@1860' AND m.valid_from = DATE '1860-01-01';
+
+-- Les bornes qui passent de 1860 à 1861. Les cantons de Grasse : `240`.
+DROP TABLE IF EXISTS t247_borne;
+CREATE TEMP TABLE t247_borne AS
+SELECT 'borne_membership'::text AS quoi, membership_id AS id, valid_from, valid_to
+  FROM membership
+ WHERE (unit_id = '06-01@1860' AND valid_from = DATE '1860-01-01')
+    OR (unit_id LIKE 'C83-%' AND valid_to = DATE '1860-01-01')
+    OR (niveau = 'canton' AND valid_from = DATE '1860-01-01' AND valid_to = DATE '1863-01-01'
+        AND unit_id IN ('0601', '0602', '0606', '0608', '0610', '0621', '0625', '0628'))
+UNION ALL
+SELECT 'borne_version', unit_version_id, valid_from, valid_to
+  FROM unit_version
+ WHERE (unit_id = '06-01@1860' AND valid_from = DATE '1860-01-01')
+    OR (unit_id LIKE 'C83-%' AND valid_to = DATE '1860-01-01')
+    OR (valid_from = DATE '1860-01-01' AND valid_to = DATE '1863-01-01'
+        AND unit_id IN ('0601', '0602', '0606', '0608', '0610', '0621', '0625', '0628'));
+
+\echo '=== 1. Les collèges (attendu : 88 lignes, aucune sans collège ; vide à blanc si c''est déjà fait)'
+SELECT college, count(*) FROM t247_com GROUP BY 1 ORDER BY 1;
+\echo '=== 2. Bornes déplacées de 1860 à 1861 (attendu : 206 rattachements, 17 versions)'
+SELECT quoi, valid_from, valid_to, count(*) FROM t247_borne GROUP BY 1, 2, 3 ORDER BY 1, 2;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t247_com) <> 88 OR EXISTS (SELECT 1 FROM t247_com WHERE college IS NULL) THEN
+        RAISE EXCEPTION '247 : 88 communes et fractions attendues, toutes dans un collège.';
+    END IF;
+    IF (SELECT count(*) FROM t247_borne WHERE quoi = 'borne_membership') <> 206
+       OR (SELECT count(*) FROM t247_borne WHERE quoi = 'borne_version') <> 17 THEN
+        RAISE EXCEPTION '247 : 206 rattachements et 17 versions attendus — `240` a-t-il été joué ?';
+    END IF;
+END $$;
+INSERT INTO p247_trace (quoi, cle, valid_from, valid_to)
+SELECT quoi, id::text, valid_from, valid_to FROM t247_borne;
+-- Le 06 recule d'abord, le Var s'allonge ensuite : jamais de chevauchement.
+UPDATE membership m SET valid_from = DATE '1861-01-01' FROM t247_borne b
+ WHERE b.quoi = 'borne_membership' AND m.membership_id = b.id AND b.valid_from = DATE '1860-01-01';
+UPDATE membership m SET valid_to = DATE '1861-01-01' FROM t247_borne b
+ WHERE b.quoi = 'borne_membership' AND m.membership_id = b.id AND b.valid_to = DATE '1860-01-01';
+UPDATE unit_version v SET valid_from = DATE '1861-01-01' FROM t247_borne b
+ WHERE b.quoi = 'borne_version' AND v.unit_version_id = b.id AND b.valid_from = DATE '1860-01-01';
+UPDATE unit_version v SET valid_to = DATE '1861-01-01' FROM t247_borne b
+ WHERE b.quoi = 'borne_version' AND v.unit_version_id = b.id AND b.valid_to = DATE '1860-01-01';
+INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+SELECT unit_id, 'circo', '06', code, 'uninominal', 1860, nom, false FROM t247_unit;
+INSERT INTO p247_trace (quoi, cle) SELECT 'unit', unit_id FROM t247_unit;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT unit_id, nom, DATE '1860-01-01', DATE '1861-01-01' FROM t247_unit;
+WITH i AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, college, 'circo', DATE '1860-01-01', DATE '1861-01-01' FROM t247_com
+    RETURNING membership_id)
+INSERT INTO p247_trace (quoi, cle) SELECT 'pose', membership_id::text FROM i;
+\echo '=== Trace (attendu : 88 poses, 4 unités, 206 et 17 bornes)'
+SELECT quoi, count(*) FROM p247_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 247
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 248 — les cantons des Ardennes cédés en novembre 1815
+-- ═══════════════════════════════════════════════════════════
+\if :_e248
+-- ============================================================================
+-- histgis — avant_1945.sql § 248 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=248 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=248 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=248 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : la carte des Ardennes de 1815 n'est pas celle des
+-- autres années.
+--
+-- LA SOURCE. Gaudillère, p. 120 (photo 37), carte « 1815 » : le département
+-- compte huit cantons de plus, perdus au traité du 20 novembre 1815. Walcourt,
+-- Florennes, Philippeville, Chimay, Couvin, Beauraing et Gédinne votent au
+-- collège de Rocroi, Bouillon à celui de Sedan. Les cantons de Givet et de
+-- Fumay débordaient aussi à l'ouest de la frontière actuelle.
+--
+-- LE CHOIX. La base compte en années pleines : 1815 montre l'état des
+-- élections de mai et d'août, 1816 et la suite ne changent pas.
+--
+-- LES FORMES sont numérisées sur la photo : le dépôt n'a aucune géométrie
+-- belge. Une homographie cale la carte sur les limites des cantons français
+-- (écart médian 123 m, 9 sur 10 sous 323 m) ; les huit chefs-lieux tombent
+-- chacun dans leur canton. Mais l'atlas dessine ces cantons à grands traits :
+-- c'est un croquis, à remplacer si l'on obtient les communes belges. Les
+-- polygones ci-dessous débordent exprès sur la France : la vraie frontière
+-- les recoupe à la pose.
+--
+-- LES ATOMES. Un par canton, non par commune : `C1815-…`, sans code INSEE.
+--
+-- MÊME CAS dans l'atlas : Bas-Rhin (`§ 250`). Pas traités, faute de photos :
+-- Nord (Dour, Merbes-le-Château, Beaumont), Moselle (Rellingen, Sarrelouis,
+-- Sarrebrück, Saint-Jean).
+--
+-- Réversible : `p248_trace`. Rejouable. Après `106` et `107` ; pour rejouer
+-- l'un d'eux sur le 08, défaire `248` d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p248_trace (
+    quoi text NOT NULL CHECK (quoi IN ('atome', 'unit', 'source')),
+    cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+-- Rattachements et formes partent avec l'atome, les versions avec l'unité.
+DELETE FROM atom a USING p248_trace t WHERE t.quoi = 'atome' AND a.atom_id = t.cle;
+DELETE FROM unit u USING p248_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+DELETE FROM atom_geom_source s USING p248_trace t WHERE t.quoi = 'source' AND s.source = t.cle
+   AND NOT EXISTS (SELECT 1 FROM atom_geom g WHERE g.source = s.source);     -- partagée avec `250`
+DELETE FROM p248_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t248;
+CREATE TEMP TABLE t248 (atom_id text, nom text, canton text, college text, wkt text);
+INSERT INTO t248 VALUES
+    ('C1815-Walcourt', 'Walcourt', 'C08-Walcourt', '08-Rocroi@1815',
+     'POLYGON((812012 7028231,812057 7027909,812597 7027074,812780 7026655,812822 7025346,812455 7022614,811280 7016878,810938 7016876,810222 7017086,808122 7017143,805277 7016566,805028 7016455,803648 7016215,801963 7015801,801715 7015690,800336 7015450,800088 7015339,798116 7015154,796822 7015341,794501 7015472,794221 7015537,792896 7016131,792439 7016083,791898 7016200,791214 7016089,791099 7016396,790882 7017642,790532 7018553,790597 7018827,790702 7018960,790997 7019143,791590 7019328,792513 7019959,793720 7021258,794444 7021848,797103 7023023,799720 7024539,800843 7025510,800899 7026167,800978 7026387,801128 7026536,801512 7026633,802275 7026492,803616 7026578,803852 7026642,804124 7026616,806986 7027536,808576 7028343,808772 7028337,809265 7028501,809715 7028533,810023 7028646,811117 7028680,811420 7028576,812012 7028231))'),
+    ('C1815-Florennes', 'Florennes', 'C08-Florennes', '08-Rocroi@1815',
+     'POLYGON((812012 7028231,812242 7028480,812947 7028797,813349 7028877,815327 7029010,817488 7029857,818243 7029750,818761 7029571,820122 7028763,820724 7028181,821256 7027523,822535 7025207,823637 7024303,827021 7022483,827713 7021630,828000 7021201,828100 7020939,828268 7019581,828961 7017437,829303 7016576,829249 7016390,829276 7015931,829811 7014419,830527 7012733,830661 7012018,830334 7011865,829156 7010945,828147 7010514,827585 7010356,827300 7010395,825946 7010011,825379 7009917,823608 7009169,822881 7008996,819724 7008014,819441 7007997,819056 7008748,817772 7010678,816132 7012778,815679 7013456,815177 7013958,814458 7014841,812733 7016174,811616 7016626,811280 7016878,812455 7022614,812822 7025346,812780 7026655,812597 7027074,812057 7027909,812012 7028231))'),
+    ('C1815-Philippeville', 'Philippeville', 'C08-Philippeville', '08-Rocroi@1815',
+     'POLYGON((811280 7016878,811616 7016626,812733 7016174,814458 7014841,815177 7013958,815679 7013456,816132 7012778,817772 7010678,819056 7008748,819441 7007997,819269 7007811,816494 7006159,815172 7006158,812509 7004814,810447 7003591,808889 7002760,806238 7001825,805542 7001624,804861 7001526,803193 7001043,800553 6999805,800110 6999710,799954 7000646,799101 7002486,797899 7004441,796903 7005759,797111 7006618,797160 7007084,796884 7007770,796523 7009040,795698 7009929,793650 7011769,793526 7012004,792784 7012861,791705 7014278,791261 7014906,791198 7015083,791163 7015725,791214 7016089,791898 7016200,792439 7016083,792896 7016131,794221 7015537,794501 7015472,796822 7015341,798116 7015154,800088 7015339,800336 7015450,801715 7015690,801963 7015801,803648 7016215,805028 7016455,805277 7016566,808122 7017143,810222 7017086,810938 7016876,811280 7016878))'),
+    ('C1815-Chimay', 'Chimay', 'C08-Chimay', '08-Rocroi@1815',
+     'POLYGON((795479 6984024,794965 6984018,793897 6984330,793615 6984330,792804 6984130,791354 6984129,790553 6983995,790046 6983847,789528 6983536,789143 6983386,788642 6983293,788006 6983330,786267 6983163,785752 6983217,785358 6983341,785028 6983534,784613 6983941,784410 6984272,784191 6984892,783487 6985231,782454 6985213,782008 6985341,781301 6985739,780945 6986088,780723 6986459,780566 6986903,780543 6987670,780724 6988313,780981 6988764,781012 6988925,780809 6989251,780426 6989634,780102 6990141,779838 6990958,779755 6991785,779928 6992670,780447 6993569,780596 6993950,781006 6994546,781515 6995513,782195 6996313,782516 6996526,782905 6996673,784212 6996685,784433 6996817,784845 6997352,785167 6997565,786259 6998003,785723 6998711,785459 6999530,785441 7000354,785587 7000799,786053 7000853,786482 7000525,787344 7000597,787742 7000521,787906 7000579,788120 7000780,788810 7001220,789515 7001587,789729 7001789,792035 7002761,792354 7002801,793455 7003133,794018 7003464,794765 7003791,795187 7004083,795882 7005465,796134 7005749,796492 7005865,796903 7005759,797899 7004441,799101 7002486,799954 7000646,800110 6999710,800061 6999287,800151 6994541,800050 6993463,799957 6993143,799743 6991292,799573 6990400,798683 6988394,798234 6987601,797146 6985967,796649 6985046,796150 6984715,795479 6984024))'),
+    ('C1815-Couvin', 'Couvin', 'C08-Couvin', '08-Rocroi@1815',
+     'POLYGON((816494 7006159,816895 7005364,817162 7004179,817989 7000225,818145 6998432,817446 6997523,815202 6995004,814956 6994833,812924 6992760,811920 6991801,811666 6991638,811519 6991429,809083 6989524,808057 6988353,807671 6986731,806931 6984340,806936 6984058,807306 6982502,806623 6982392,805321 6981750,804412 6981410,803963 6981339,803557 6981386,802341 6981844,801693 6982183,801021 6982435,800680 6982490,800455 6982438,799701 6982475,798807 6982791,798236 6982786,797649 6982885,797190 6982816,796334 6982991,795889 6983243,795474 6983651,795384 6983841,795479 6984024,796150 6984715,796649 6985046,797146 6985967,798234 6987601,798683 6988394,799573 6990400,799743 6991292,799957 6993143,800050 6993463,800151 6994541,800061 6999287,800110 6999710,800553 6999805,803193 7001043,804861 7001526,805542 7001624,806238 7001825,808889 7002760,810447 7003591,812509 7004814,815172 7006158,816494 7006159))'),
+    ('C1815-Beauraing', 'Beauraing', 'C08-Beauraing', '08-Rocroi@1815',
+     'POLYGON((830661 7012018,830527 7012733,829811 7014419,829276 7015931,829249 7016390,829303 7016576,831494 7017391,832699 7017989,834842 7018794,835893 7019068,836462 7019103,836881 7019226,837346 7019240,839512 7018996,842958 7017920,843693 7017790,845077 7017377,846034 7017181,847507 7016617,848016 7016306,848254 7016071,849002 7014544,849507 7012816,849474 7010774,848673 7008165,844217 6997203,843288 6997306,841746 6997605,838174 6998043,837248 6997965,836543 6998063,836137 6997993,835558 6998025,834104 6997684,832681 6997131,832143 6997009,831544 6996592,831119 6996122,830424 6995740,830154 6995710,829726 6996106,829399 6996794,829190 6997850,829258 6998373,829371 6998736,829563 6999080,830257 6999700,830317 7000111,830142 7000945,830317 7001777,830623 7002306,830880 7002587,831521 7003142,832166 7003515,832255 7004853,832368 7005217,832803 7005857,833172 7005969,833462 7006278,834541 7006877,835420 7007794,835440 7008088,835332 7008217,834829 7008183,834570 7008255,834469 7008513,834379 7009460,834243 7009682,834041 7009691,833625 7009567,832630 7009598,831870 7009515,831428 7009651,831062 7010177,830940 7010476,830773 7011831,830661 7012018))'),
+    ('C1815-Gédinne', 'Gédinne', 'C08-Gédinne', '08-Rocroi@1815',
+     'POLYGON((830154 6995710,830424 6995740,831119 6996122,831544 6996592,832143 6997009,832681 6997131,834104 6997684,835558 6998025,836137 6997993,836543 6998063,837248 6997965,838174 6998043,841746 6997605,843288 6997306,844217 6997203,845207 6995945,845399 6995068,845386 6994548,845934 6993000,846557 6991837,847042 6991503,847534 6991298,848206 6991287,848757 6991024,849256 6990521,849566 6989757,850388 6988869,850807 6988099,851290 6986910,851443 6985556,851167 6983752,851018 6983365,848630 6980744,847850 6980152,847781 6979983,847778 6979454,847629 6979068,846904 6978363,845927 6977729,845500 6976789,844956 6976203,844091 6975460,843782 6975115,843705 6974895,843647 6974893,843648 6974833,843589 6974832,843590 6974772,843532 6974770,843533 6974710,843360 6974586,843361 6974466,843246 6974403,843247 6974283,843189 6974281,843191 6974162,842984 6973775,842967 6973497,842968 6973377,842858 6973072,842929 6971999,842933 6971700,842710 6970975,842652 6970974,842654 6970854,842595 6970852,842597 6970733,842539 6970731,842540 6970671,842424 6970608,842369 6970367,842178 6970143,842087 6969702,841900 6969060,841502 6968750,841925 6968800,841834 6967004,841508 6966971,840981 6966429,840583 6966173,839501 6965766,838470 6965608,838250 6965640,837897 6965584,837603 6965633,837320 6965577,836622 6965675,835676 6965937,835099 6965921,834337 6965734,833840 6965791,833316 6965958,832986 6966151,832455 6966674,832252 6967004,832108 6967457,832104 6968163,832396 6969053,832579 6969402,832726 6970140,832975 6970820,832800 6971721,832839 6972249,832454 6972748,832154 6973278,831958 6973858,831875 6975043,831933 6975517,832111 6976108,832791 6977207,832888 6977820,833177 6978774,833812 6980096,833884 6980616,833867 6981324,833651 6981580,832505 6982422,831941 6982974,831687 6983372,831474 6983875,829656 6984116,828953 6984336,827626 6984984,827330 6985276,827084 6985682,826930 6986127,826858 6986598,826908 6987490,827114 6988114,827179 6988759,827304 6989168,827496 6989511,827840 6989882,828164 6990095,828640 6990276,828828 6990505,828941 6991044,828918 6992665,828967 6992968,828909 6993325,828978 6993849,829091 6994211,829374 6994703,830154 6995710),(833173 6985335,833168 6985635,832911 6985846,831943 6985838,831693 6985752,832679 6985779,832920 6985673,833173 6985335),(833173 6985335,833177 6985095,833235 6985096,833232 6985336,833173 6985335),(835435 6982338,835269 6982586,833532 6983891,833295 6984124,833150 6984390,833153 6984216,833280 6983986,835435 6982338),(835435 6982338,835435 6982278,835494 6982279,835493 6982339,835435 6982338),(835494 6982279,835495 6982159,835554 6982161,835552 6982281,835494 6982279),(835554 6982161,835577 6982003,835654 6981848,835651 6982022,835554 6982161),(834966 6978546,835025 6978548,835024 6978608,834965 6978606,834966 6978546),(834797 6978182,834855 6978183,834853 6978303,834912 6978305,834966 6978546,834851 6978483,834852 6978363,834794 6978361,834797 6978182),(834740 6978060,834799 6978062,834797 6978182,834739 6978180,834740 6978060),(834685 6977879,834743 6977880,834740 6978060,834682 6978059,834685 6977879),(834629 6977697,834688 6977699,834685 6977879,834627 6977877,834629 6977697),(834629 6977697,834554 6977595,834541 6977495,834608 6977541,834629 6977697),(834300 6976370,834450 6976576,834503 6976931,834473 6976903,834300 6976370),(834242 6976309,834301 6976310,834300 6976370,834241 6976368,834242 6976309),(834186 6976187,834244 6976189,834242 6976309,834184 6976307,834186 6976187),(834186 6976187,834059 6976077,834046 6975977,834128 6976008,834186 6976187),(833787 6975577,833845 6975579,833845 6975639,833786 6975637,833787 6975577),(833787 6975577,833637 6975489,833638 6975257,833669 6975286,833787 6975577),(834669 6971172,834666 6971352,834608 6971350,834611 6971171,834669 6971172),(834669 6971172,834671 6971053,834729 6971054,834727 6971174,834669 6971172),(840646 6968645,840796 6968673,840839 6968744,840742 6968727,840646 6968645),(840473 6968521,840589 6968524,840646 6968645,840529 6968642,840473 6968521),(840473 6968521,840414 6968519,840415 6968460,840474 6968461,840473 6968521),(835884 6967737,835884 6967797,835651 6967791,835652 6967731,835884 6967737),(835884 6967737,836375 6967474,836706 6967403,836894 6967428,836096 6967721,835884 6967737),(834548 6967581,834723 6967586,834722 6967646,834547 6967641,834548 6967581),(834375 6967517,834549 6967522,834548 6967581,834374 6967577,834375 6967517),(834375 6967517,834047 6967591,833814 6967761,834044 6967242,834375 6967517),(828666 6986408,828693 6986210,828999 6986155,829394 6985970,830552 6985689,830909 6985713,830708 6985796,830037 6985868,828666 6986408),(833119 6985033,833125 6984796,833161 6984718,833177 6984912,833119 6985033),(835623 6981443,835485 6981064,835528 6980993,835676 6981213,835623 6981443),(835077 6978969,835078 6978849,835137 6978850,835135 6978970,835077 6978969),(835021 6978787,835023 6978667,835081 6978669,835079 6978789,835021 6978787),(834521 6977155,834522 6977095,834580 6977097,834579 6977157,834521 6977155),(833572 6974433,833548 6974208,833837 6973684,834487 6972922,834631 6972292,834702 6972549,834603 6972985,833834 6973864,833572 6974433),(840186 6968214,840142 6968080,839827 6967748,840086 6967841,840235 6968102,840186 6968214),(839263 6967591,839264 6967531,839439 6967536,839438 6967596,839263 6967591),(838682 6967515,838551 6967414,838792 6967407,838933 6967482,838682 6967515),(839089 6967526,839090 6967467,839207 6967470,839206 6967530,839089 6967526),(837112 6967412,837112 6967353,837229 6967356,837228 6967416,837112 6967412),(837403 6967420,837330 6967321,837943 6967337,837685 6967420,837403 6967420),(838159 6967441,838160 6967381,838276 6967385,838275 6967444,838159 6967441))'),
+    ('C1815-Bouillon', 'Bouillon', 'C08-Bouillon', '08-Sedan@1815',
+     'POLYGON((842540 6970671,842598 6970673,842597 6970733,842655 6970734,842654 6970854,842712 6970856,842710 6970975,842874 6971168,842933 6971700,842929 6971999,842985 6972180,842933 6972957,842968 6973377,842967 6973497,843191 6974162,843249 6974163,843247 6974283,843363 6974346,843361 6974466,843534 6974590,843533 6974710,843591 6974712,843590 6974772,843649 6974773,843648 6974833,843706 6974835,843705 6974895,845418 6976516,845696 6976952,845851 6977390,846161 6977793,846964 6978244,847988 6979187,848428 6979281,849580 6978994,850566 6978467,853335 6977477,853984 6977078,854549 6976589,854702 6976327,856353 6974326,857207 6972992,857902 6971550,858038 6971150,858302 6969309,858310 6968414,858209 6968042,858198 6967520,857868 6966545,856478 6963840,855121 6962403,854458 6961169,854279 6960697,854013 6960428,853817 6960370,853652 6960419,853473 6960591,853153 6961158,853177 6960941,853323 6960678,853230 6960315,853237 6959796,853443 6959415,853421 6959084,853582 6958773,853526 6958614,852957 6958771,852620 6958956,852114 6959445,851316 6960833,851148 6961319,850614 6962202,850117 6962818,849360 6962698,849006 6962726,848433 6962903,847081 6963701,844778 6964634,844178 6965023,843320 6965864,842722 6966862,841834 6967004,841925 6968800,842031 6968931,842087 6969702,842369 6970367,842485 6970431,842540 6970671),(848797 6964684,848796 6964743,848738 6964742,848738 6964682,848797 6964684),(848797 6964684,848865 6964575,849106 6964535,848972 6964629,848797 6964684),(852915 6961569,852914 6961629,852856 6961627,852857 6961568,852915 6961569),(852915 6961569,852917 6961450,853034 6961393,853032 6961513,852915 6961569),(853034 6961393,853035 6961334,853093 6961335,853092 6961395,853034 6961393),(853153 6961158,853152 6961277,853094 6961276,853095 6961156,853153 6961158))'),
+    ('C1815-Givet', 'Givet', NULL, '08-Rocroi@1815',
+     'POLYGON((819441 7007997,819724 7008014,822881 7008996,823608 7009169,825379 7009917,825946 7010011,827300 7010395,827585 7010356,828147 7010514,829156 7010945,830334 7011865,830661 7012018,830773 7011831,830940 7010476,831062 7010177,831428 7009651,831870 7009515,832630 7009598,833625 7009567,834041 7009691,834243 7009682,834379 7009460,834469 7008513,834570 7008255,834829 7008183,835332 7008217,835440 7008088,835420 7007794,834541 7006877,833462 7006278,833172 7005969,832803 7005857,832518 7005799,831748 7005944,831291 7005882,830881 7005930,830291 7006134,828528 7004908,827701 7004477,827381 7003546,827196 7003195,827171 7002863,826991 7002270,826798 7001926,826339 7001430,826016 7001214,824126 7000233,823760 6999883,823191 6999556,822656 6998602,822585 6998079,821637 6997712,821368 6997685,820286 6997864,820105 6998465,820001 6998537,818726 6998569,818145 6998432,817989 7000225,817162 7004179,816895 7005364,816494 7006159,819269 7007811,819441 7007997))'),
+    ('C1815-Fumay', 'Fumay', NULL, '08-Rocroi@1815',
+     'POLYGON((807306 6982502,806936 6984058,806931 6984340,807671 6986731,808057 6988353,809083 6989524,811519 6991429,811666 6991638,811920 6991801,812924 6992760,814956 6994833,815202 6995004,817446 6997523,818145 6998432,818726 6998569,820001 6998537,820105 6998465,820286 6997864,821368 6997685,821637 6997712,822585 6998079,822954 6997742,823337 6997114,823475 6996712,823545 6996241,823274 6994737,822911 6993794,822681 6992838,822683 6992307,822804 6991647,822713 6991037,822827 6990384,822772 6989852,822593 6989319,822399 6988978,822143 6988699,821789 6988457,821270 6988260,820251 6988138,819557 6987940,817689 6987184,816534 6986964,815547 6986874,814913 6986905,814523 6986763,814229 6986521,814058 6986218,813460 6985570,813107 6985328,812543 6985117,811496 6984851,811125 6984275,810415 6983384,809338 6982679,808868 6982495,808464 6982425,807827 6982514,807306 6982502))');
+-- Givet et Fumay existent déjà : leur part cédée rejoint le canton de la base.
+UPDATE t248 t SET canton = u.unit_id FROM unit u
+ WHERE t.canton IS NULL AND u.niveau = 'canton' AND u.dep = '08' AND u.nom = t.nom;
+
+DROP TABLE IF EXISTS t248_geom;
+CREATE TEMP TABLE t248_geom AS
+WITH france AS (
+    SELECT ST_Union(geom) AS g FROM snapshot_geom_anr('1815-06-01', 'canton')
+     WHERE dep IN ('02', '08', '55', '59') AND unit_id NOT LIKE 'C08-%'),
+morceau AS (
+    SELECT t.atom_id, (ST_Dump(ST_Difference(ST_GeomFromText(t.wkt, 2154), f.g))).geom AS g
+      FROM t248 t, france f)
+SELECT atom_id, ST_Multi(ST_Union(g)) AS geom FROM morceau
+ WHERE ST_Area(g) > 200000 GROUP BY atom_id;     -- sous 20 ha : miettes de lisière
+
+\echo '=== Les parts cédées (attendu : 10 lignes, 2 367 km² en tout ; 9 à Rocroi, 1 à Sedan)'
+SELECT t.nom, t.canton, t.college, round((ST_Area(g.geom) / 1e6)::numeric, 1) AS km2
+  FROM t248 t LEFT JOIN t248_geom g USING (atom_id) ORDER BY t.college, t.nom;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t248_geom) <> 10 OR EXISTS (SELECT 1 FROM t248 WHERE canton IS NULL)
+       OR (SELECT sum(ST_Area(geom)) / 1e6 FROM t248_geom) NOT BETWEEN 2340 AND 2390 THEN
+        RAISE EXCEPTION '248 : 10 parts et 2 367 km² attendus.';
+    END IF;
+    IF (SELECT count(*) FROM unit WHERE unit_id IN ('08-Rocroi@1815', '08-Sedan@1815')) <> 2 THEN
+        RAISE EXCEPTION '248 : collèges de 1815 absents — `106` a-t-il été joué ?';
+    END IF;
+END $$;
+INSERT INTO atom_geom_source (source, pose_par, note) VALUES
+    ('atlas_1815', 'avant_1945.sql § 248', 'croquis de l''atlas Gaudillère (p. 120) numérisé : cantons cédés en 1815')
+ON CONFLICT (source) DO NOTHING;
+-- Tracée même déjà posée : le dernier retiré de `248` et `250` l'enlève.
+INSERT INTO p248_trace (quoi, cle) VALUES ('source', 'atlas_1815');
+WITH i AS (
+    INSERT INTO atom (atom_id, cassini, fraction) SELECT atom_id, atom_id, false FROM t248 RETURNING atom_id)
+INSERT INTO p248_trace (quoi, cle) SELECT 'atome', atom_id FROM i;
+INSERT INTO atom_geom (atom_id, geom, source) SELECT atom_id, geom, 'atlas_1815' FROM t248_geom;
+WITH i AS (
+    INSERT INTO unit (unit_id, niveau, dep, nom)
+    SELECT canton, 'canton', '08', nom FROM t248 WHERE canton LIKE 'C08-%' RETURNING unit_id)
+INSERT INTO p248_trace (quoi, cle) SELECT 'unit', unit_id FROM i;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT canton, nom, DATE '1815-01-01', DATE '1816-01-01' FROM t248 WHERE canton LIKE 'C08-%';
+INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT atom_id, canton, 'canton', DATE '1815-01-01', DATE '1816-01-01' FROM t248
+UNION ALL
+SELECT atom_id, college, 'circo', DATE '1815-01-01', DATE '1816-01-01' FROM t248;
+\echo '=== Trace (attendu : 10 atomes, 8 unités, 1 source)'
+SELECT quoi, count(*) FROM p248_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 248
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 249 — Lisieux partagée entre les deux circonscriptions de 1919-1924
+-- ═══════════════════════════════════════════════════════════
+\if :_e249
+-- ============================================================================
+-- histgis — avant_1945.sql § 249 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=249 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=249 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=249 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : de 1919 à 1924, Lisieux-1 est dans la 1re
+-- circonscription du Calvados et Lisieux-2 dans la 2e.
+--
+-- LE DÉFAUT. La ville entière était dans « Lisieux () » (L1480@1919), unité
+-- fictive qui ne contient qu'elle. Les communes rurales confirment le partage :
+-- celles du canton 1421 sont en Calvados-1, celles du 1422 en Calvados-2.
+--
+-- CE QUI EST POSÉ. Les fractions des deux cantons, déjà en base et déjà
+-- coupées à ces dates (ligne `14366-1875-ilot`, une hypothèse), reçoivent la
+-- circonscription à la place de la commune. L'unité L1480@1919 reste, vide.
+-- Dès 1924, la liste est départementale : la commune redevient entière.
+--
+-- Réversible : `p249_trace`. Rejouable.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p249_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'retire')),
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    niveau text NOT NULL, unit_id text NOT NULL,
+    valid_from date NOT NULL, valid_to date NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+DELETE FROM membership m USING p249_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.membership_id;
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to
+  FROM p249_trace WHERE quoi = 'retire';
+DELETE FROM p249_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t249;
+CREATE TEMP TABLE t249 AS
+SELECT 'retire'::text AS quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to
+  FROM membership
+ WHERE atom_id = '19690' AND niveau = 'circo' AND unit_id = 'L1480@1919';
+INSERT INTO t249
+SELECT 'pose', NULL, v.atom_id, 'circo', v.unit_id, DATE '1919-01-01', DATE '1924-01-01'
+  FROM (VALUES
+    ('19690#1421', 'L1401@1919'),
+    ('19690#1422', 'L1402@1919')
+  ) v(atom_id, unit_id)
+ WHERE EXISTS (SELECT 1 FROM t249);
+
+\echo '=== Ce qui change (attendu : 1 retrait, 2 poses ; rien à blanc si c''est déjà fait)'
+SELECT quoi, atom_id, niveau, unit_id, valid_from, valid_to FROM t249 ORDER BY 1 DESC, 2;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t249 WHERE quoi = 'retire'
+           AND valid_from = DATE '1919-01-01' AND valid_to = DATE '1924-01-01') <> 1
+       OR (SELECT count(*) FROM t249) <> 3 THEN
+        RAISE EXCEPTION '249 : 1 retrait (1919-1924) et 2 poses attendus';
+    END IF;
+END $$;
+DELETE FROM membership m USING t249 t
+ WHERE t.quoi = 'retire' AND m.membership_id = t.membership_id;
+INSERT INTO p249_trace (quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+SELECT quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to
+  FROM t249 WHERE quoi = 'retire';
+WITH n AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, valid_from, valid_to FROM t249 WHERE quoi = 'pose'
+    RETURNING membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+INSERT INTO p249_trace (quoi, membership_id, atom_id, niveau, unit_id, valid_from, valid_to)
+SELECT 'pose', membership_id, atom_id, niveau, unit_id, valid_from, valid_to FROM n;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p249_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 249
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 250 — les cantons du Bas-Rhin cédés en novembre 1815
+-- ═══════════════════════════════════════════════════════════
+\if :_e250
+-- ============================================================================
+-- histgis — avant_1945.sql § 250 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=250 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=250 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=250 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : même correction que pour les Ardennes (`§ 248`).
+--
+-- LA SOURCE. Gaudillère, p. 498 (photo 62), carte « 1815 » : Landau, Candel et
+-- Bergzabern, cédés par le traité du 20 novembre 1815, votent au collège de
+-- Wissembourg. Les cantons de Lauterbourg et de Wissembourg débordaient aussi
+-- au nord de la Lauter.
+--
+-- LE CHOIX, LES FORMES, LES ATOMES : voir `§ 248`. Écart médian du calage sur
+-- les cantons français : 181 m, 9 sur 10 sous 582 m ; les chefs-lieux tombent
+-- dans leur canton. Croquis à remplacer si l'on obtient les communes.
+--
+-- Nord et Moselle : même cas, voir `§ 255`.
+--
+-- Réversible : `p250_trace`. Rejouable. Après `106` et `107` ; pour rejouer
+-- l'un d'eux sur le 67, défaire `250` d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p250_trace (
+    quoi text NOT NULL CHECK (quoi IN ('atome', 'unit', 'source')),
+    cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+-- Rattachements et formes partent avec l'atome, les versions avec l'unité.
+DELETE FROM atom a USING p250_trace t WHERE t.quoi = 'atome' AND a.atom_id = t.cle;
+DELETE FROM unit u USING p250_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+DELETE FROM atom_geom_source s USING p250_trace t WHERE t.quoi = 'source' AND s.source = t.cle
+   AND NOT EXISTS (SELECT 1 FROM atom_geom g WHERE g.source = s.source);     -- partagée avec `248`
+DELETE FROM p250_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t250;
+CREATE TEMP TABLE t250 (atom_id text, nom text, canton text, college text, wkt text);
+INSERT INTO t250 VALUES
+    ('C1815-Landau', 'Landau', 'C67-Landau', '67-Wissembourg@1815',
+     'POLYGON((1067162 6911091,1067297 6911589,1067504 6911832,1067810 6911984,1068010 6912546,1068355 6912974,1069369 6913338,1069608 6913347,1070003 6913250,1070267 6913293,1069925 6914337,1069892 6914661,1069974 6915023,1070236 6915340,1071425 6915976,1072126 6915767,1072615 6915931,1073295 6916045,1073610 6916005,1073915 6916087,1074919 6915794,1075159 6915578,1075266 6915343,1075303 6915041,1075208 6914442,1074859 6913893,1074806 6913711,1075138 6912525,1075277 6912257,1075353 6912204,1075838 6912223,1076134 6912151,1076541 6911851,1077166 6911235,1077941 6911027,1078738 6911070,1079498 6910992,1080425 6910998,1080862 6911396,1081210 6911569,1081701 6911565,1082371 6911668,1082986 6912028,1083781 6912015,1084208 6911962,1084663 6911798,1084817 6911623,1085019 6911143,1085288 6910820,1085392 6910584,1083393 6906592,1082134 6905092,1081391 6904542,1081052 6904504,1080587 6904654,1079456 6904777,1076083 6904956,1074814 6904710,1073786 6903990,1073590 6904186,1072897 6906105,1072719 6908484,1072524 6909103,1072459 6909537,1071978 6910556,1071822 6910656,1071135 6910754,1069716 6910457,1068979 6910413,1068360 6910523,1067162 6911091))'),
+    ('C1815-Candel', 'Candel', 'C67-Candel', '67-Wissembourg@1815',
+     'POLYGON((1073786 6903990,1074814 6904710,1076083 6904956,1079456 6904777,1080587 6904654,1081052 6904504,1081391 6904542,1082134 6905092,1083393 6906592,1085392 6910584,1085808 6910518,1086446 6910144,1087088 6910067,1087355 6909816,1087441 6909579,1087350 6909058,1087012 6908457,1087414 6907113,1087841 6906698,1088611 6906345,1088938 6906024,1089084 6905701,1088995 6905206,1088751 6904750,1088752 6903753,1088868 6903315,1089201 6902567,1089400 6901652,1089327 6900975,1089354 6900453,1089202 6899788,1088858 6899364,1088450 6899187,1088112 6898201,1087679 6897798,1087462 6897258,1087325 6897076,1086791 6896768,1086561 6895992,1086091 6895441,1086143 6895273,1086538 6895113,1086772 6894898,1086926 6894582,1086923 6893927,1087106 6893068,1087161 6892218,1087081 6891922,1086783 6891582,1086373 6891795,1085821 6891904,1085346 6891870,1085119 6891759,1084391 6892585,1083743 6892575,1083361 6892679,1082438 6893051,1082125 6893242,1081492 6893397,1080824 6893436,1080361 6893584,1078931 6893836,1076453 6894451,1075864 6894318,1071250 6890637,1069667 6889700,1069790 6890385,1069814 6891102,1069898 6891394,1069874 6892093,1070299 6893241,1070452 6893839,1070583 6896248,1070450 6897033,1070241 6897430,1071262 6898525,1072084 6899557,1072384 6901136,1072757 6901782,1073645 6903065,1073786 6903990))'),
+    ('C1815-Bergzabern', 'Bergzabern', 'C67-Bergzabern', '67-Wissembourg@1815',
+     'POLYGON((1060271 6896396,1060380 6896480,1060574 6897165,1060545 6897328,1060365 6897544,1060242 6897825,1060272 6898184,1060368 6898467,1060815 6898919,1061161 6900330,1061388 6900615,1062403 6901280,1062379 6901396,1061882 6901953,1061744 6902390,1061882 6903006,1062059 6903461,1062802 6904199,1062993 6905076,1063198 6905321,1063486 6905488,1063676 6905933,1063882 6906176,1064107 6906274,1064356 6906238,1064606 6906308,1065216 6906305,1065295 6906356,1065431 6906664,1065701 6906911,1065984 6907020,1066414 6906995,1066919 6907333,1067836 6907657,1067505 6908321,1065867 6907564,1065644 6907506,1065462 6907551,1065122 6907790,1064717 6908243,1064505 6908569,1064328 6909013,1064392 6909495,1064563 6909710,1064779 6909821,1065812 6909914,1066236 6909839,1066721 6910505,1066884 6910852,1067162 6911091,1068360 6910523,1068979 6910413,1069716 6910457,1071135 6910754,1071822 6910656,1071978 6910556,1072459 6909537,1072524 6909103,1072719 6908484,1072897 6906105,1073590 6904186,1073786 6903990,1073645 6903065,1072757 6901782,1072384 6901136,1072084 6899557,1071262 6898525,1070241 6897430,1068916 6897603,1067865 6897530,1064483 6896828,1062816 6896639,1061890 6896444,1061578 6896468,1061239 6896305,1060889 6895888,1060755 6895831,1060662 6895856,1060521 6896120,1060271 6896396))'),
+    ('C1815-Lauterbourg', 'Lauterbourg', NULL, '67-Wissembourg@1815',
+     'POLYGON((1086783 6891582,1086714 6891337,1086442 6890973,1086415 6890831,1086803 6890018,1087569 6889815,1087768 6889629,1087864 6889337,1087760 6888884,1087626 6888701,1087192 6888553,1085779 6888687,1085500 6888150,1084821 6887795,1084635 6887106,1084444 6886853,1083465 6886531,1083226 6886260,1082965 6886133,1082749 6886132,1082407 6886263,1081255 6886057,1081028 6885960,1080703 6885708,1080080 6884890,1079871 6885078,1079368 6885319,1078774 6885877,1078173 6885732,1077368 6885722,1077064 6885638,1075824 6885754,1075144 6885921,1074570 6886293,1074136 6886478,1073401 6886578,1072876 6886721,1072586 6886655,1072151 6886688,1071720 6886805,1071087 6887178,1070496 6887386,1069806 6887762,1069471 6888071,1069232 6888428,1069039 6888988,1069667 6889700,1071250 6890637,1075864 6894318,1076453 6894451,1078931 6893836,1080361 6893584,1080824 6893436,1081492 6893397,1082125 6893242,1082438 6893051,1083361 6892679,1083743 6892575,1084391 6892585,1085119 6891759,1085346 6891870,1085821 6891904,1086373 6891795,1086783 6891582))'),
+    ('C1815-Wissembourg', 'Wissembourg', NULL, '67-Wissembourg@1815',
+     'POLYGON((1070241 6897430,1070450 6897033,1070583 6896248,1070452 6893839,1070299 6893241,1069874 6892093,1069898 6891394,1069814 6891102,1069790 6890385,1069667 6889700,1069039 6888988,1068239 6889374,1066578 6889707,1065479 6890377,1065162 6890488,1064269 6890253,1063774 6890292,1063344 6890412,1062977 6890612,1062168 6891357,1061662 6892188,1061044 6892583,1060944 6892568,1060630 6892185,1060225 6891881,1059775 6891680,1059401 6891611,1058986 6891624,1058554 6891744,1058187 6891945,1057781 6892296,1057303 6891924,1056896 6891744,1056522 6891675,1056106 6891688,1055674 6891808,1055306 6892009,1054493 6892756,1054251 6893115,1054073 6893555,1053997 6893994,1054032 6894233,1054181 6894132,1054629 6893368,1055252 6893119,1055404 6893115,1055872 6894223,1056310 6894682,1056948 6894878,1058908 6894526,1059179 6894937,1059626 6896065,1059863 6896340,1060142 6896449,1060271 6896396,1060521 6896120,1060662 6895856,1060755 6895831,1060889 6895888,1061239 6896305,1061578 6896468,1061890 6896444,1062816 6896639,1064483 6896828,1067865 6897530,1068916 6897603,1070241 6897430))');
+-- Lauterbourg et Wissembourg existent déjà : leur part cédée rejoint le canton de la base.
+UPDATE t250 t SET canton = u.unit_id FROM unit u
+ WHERE t.canton IS NULL AND u.niveau = 'canton' AND u.dep = '67' AND u.nom = t.nom;
+
+DROP TABLE IF EXISTS t250_geom;
+CREATE TEMP TABLE t250_geom AS
+WITH france AS (
+    SELECT ST_Union(geom) AS g FROM snapshot_geom_anr('1815-06-01', 'canton')
+     WHERE dep IN ('57', '67') AND unit_id NOT LIKE 'C67-%'),
+morceau AS (
+    SELECT t.atom_id, (ST_Dump(ST_Difference(ST_GeomFromText(t.wkt, 2154), f.g))).geom AS g
+      FROM t250 t, france f)
+SELECT atom_id, ST_Multi(ST_Union(g)) AS geom FROM morceau
+ WHERE ST_Area(g) > 200000 GROUP BY atom_id;     -- sous 20 ha : miettes de lisière
+
+\echo '=== Les parts cédées (attendu : 5 lignes, 589 km² en tout, toutes à Wissembourg)'
+SELECT t.nom, t.canton, t.college, round((ST_Area(g.geom) / 1e6)::numeric, 1) AS km2
+  FROM t250 t LEFT JOIN t250_geom g USING (atom_id) ORDER BY t.college, t.nom;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t250_geom) <> 5 OR EXISTS (SELECT 1 FROM t250 WHERE canton IS NULL)
+       OR (SELECT sum(ST_Area(geom)) / 1e6 FROM t250_geom) NOT BETWEEN 589 - 15 AND 589 + 15 THEN
+        RAISE EXCEPTION '250 : 5 parts et 589 km² attendus.';
+    END IF;
+    IF (SELECT count(*) FROM unit WHERE unit_id = '67-Wissembourg@1815') <> 1 THEN
+        RAISE EXCEPTION '250 : collège de 1815 absent — `106` a-t-il été joué ?';
+    END IF;
+END $$;
+INSERT INTO atom_geom_source (source, pose_par, note) VALUES
+    ('atlas_1815', 'avant_1945.sql § 250', 'croquis de l''atlas Gaudillère (p. 498) numérisé : cantons cédés en 1815')
+ON CONFLICT (source) DO NOTHING;
+-- Tracée même déjà posée : le dernier retiré de `248` et `250` l'enlève.
+INSERT INTO p250_trace (quoi, cle) VALUES ('source', 'atlas_1815');
+WITH i AS (
+    INSERT INTO atom (atom_id, cassini, fraction) SELECT atom_id, atom_id, false FROM t250 RETURNING atom_id)
+INSERT INTO p250_trace (quoi, cle) SELECT 'atome', atom_id FROM i;
+INSERT INTO atom_geom (atom_id, geom, source) SELECT atom_id, geom, 'atlas_1815' FROM t250_geom;
+WITH i AS (
+    INSERT INTO unit (unit_id, niveau, dep, nom)
+    SELECT canton, 'canton', '67', nom FROM t250 WHERE canton LIKE 'C67-%' RETURNING unit_id)
+INSERT INTO p250_trace (quoi, cle) SELECT 'unit', unit_id FROM i;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT canton, nom, DATE '1815-01-01', DATE '1816-01-01' FROM t250 WHERE canton LIKE 'C67-%';
+INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT atom_id, canton, 'canton', DATE '1815-01-01', DATE '1816-01-01' FROM t250
+UNION ALL
+SELECT atom_id, college, 'circo', DATE '1815-01-01', DATE '1816-01-01' FROM t250;
+\echo '=== Trace (attendu : 5 atomes, 3 unités , 1 source)'
+SELECT quoi, count(*) FROM p250_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 250
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 251 — l'île d'Oléron dans la circonscription de La Rochelle, 1815-1831
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e251
+-- ============================================================================
+-- histgis — avant_1945.sql § 251 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=251 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=251 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=251 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : l'île d'Oléron est rattachée à la circonscription de
+-- La Rochelle (1815-1820), puis à la 1re (1820-1831).
+--
+-- LE DÉFAUT. La règle du 17 reprenait l'arrondissement de Marennes de 1876,
+-- île comprise. Atlas p. 181-182 : sur les cartes de 1815, 1820-1821 et
+-- 1821-1831, la flèche d'Oléron mène à La Rochelle ; elle ne va à Marennes
+-- qu'à partir de 1831.
+--
+-- CE QUI EST POSÉ. Cantons du Château (1706) et de Saint-Pierre (1731), huit
+-- atomes, trois périodes : 24 rattachements changent d'unité, sur place (pas
+-- `106`, voir § 192). Après un rebuild, `106` lit la composition corrigée et
+-- il n'y a rien à reclasser.
+--
+-- Réversible : `p251_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p251_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p251_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p251_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t251;
+CREATE TEMP TABLE t251 AS
+SELECT m.membership_id, m.atom_id, v.ancien, v.nouveau, m.unit_id AS actuel,
+       m.valid_from, m.valid_to
+FROM  (VALUES
+    ('17-Marennes@1815', '17-La Rochelle@1815'),
+    ('17-02@1820',       '17-01@1820'),
+    ('17-02@1821',       '17-01@1821')
+  ) v(ancien, nouveau)
+JOIN   membership m ON m.niveau = 'circo' AND m.unit_id IN (v.ancien, v.nouveau)
+WHERE  EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id IN ('1706', '1731') AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t251) <> 24
+       OR (SELECT count(DISTINCT atom_id) FROM t251) <> 8 THEN
+        RAISE EXCEPTION '251 : 24 rattachements sur 8 atomes attendus (à reclasser ou déjà à La Rochelle), trouvé %',
+            (SELECT count(*) FROM t251);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (24, ou 0 si c''est déjà fait)'
+SELECT atom_id, ancien, nouveau, valid_from, valid_to
+  FROM t251 WHERE actuel = ancien ORDER BY valid_from, atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t251 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p251_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p251_trace;
+\endif
+
+\echo '=== Recette : circonscriptions de l''île, 1815-1848 (8 par période ; 17-05@1831 dès 1831)'
+SELECT m.valid_from, m.unit_id, count(*)
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.valid_from < DATE '1848-01-01'
+   AND m.atom_id IN (SELECT atom_id FROM t251)
+ GROUP BY 1, 2 ORDER BY 1, 2;
+
+\endif
+-- fin du § 251
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 252 — le canton de Briec dans la 4e circonscription du Finistère, 1820-1831
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e252
+-- ============================================================================
+-- histgis — avant_1945.sql § 252 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=252 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=252 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=252 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : en 1820-1831, Briec est dans la 4e.
+--
+-- LE DÉFAUT. La règle du 29 mettait le canton de Briec dans la 3e
+-- (Châteaulin), avec Douarnenez et Pont-Croix.
+--
+-- CE QUI EST POSÉ. Canton 2906, deux atomes (Briec 5909, Langolen 18613) :
+-- deux rattachements changent d'unité, sur place (pas `106`, voir § 192).
+-- Edern est alors du canton de Pleyben et reste dans la 3e. Après un rebuild,
+-- `106` lit la composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p252_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p252_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p252_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p252_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t252;
+CREATE TEMP TABLE t252 AS
+SELECT m.membership_id, m.atom_id, '29-03@1820'::text AS ancien,
+       '29-04@1820'::text AS nouveau, m.unit_id AS actuel,
+       m.valid_from, m.valid_to
+FROM   membership m
+WHERE  m.niveau = 'circo' AND m.unit_id IN ('29-03@1820', '29-04@1820')
+  AND  EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = '2906' AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t252) <> 2
+       OR (SELECT count(DISTINCT atom_id) FROM t252) <> 2 THEN
+        RAISE EXCEPTION '252 : 2 rattachements sur 2 atomes attendus (à reclasser ou déjà dans la 4e), trouvé %',
+            (SELECT count(*) FROM t252);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (2, ou 0 si c''est déjà fait)'
+SELECT atom_id, ancien, nouveau, valid_from, valid_to
+  FROM t252 WHERE actuel = ancien ORDER BY atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t252 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p252_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p252_trace;
+\endif
+
+\echo '=== Recette : atomes par circonscription en 1825 (68, 58, 93, 65 une fois posé)'
+SELECT unit_id, count(*) FROM membership
+ WHERE niveau = 'circo' AND unit_id LIKE '29-0_@1820' GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 252
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 254 — la Savoie en 1860 : les dix-huit collèges sardes
+-- ═══════════════════════════════════════════════════════════
+\if :_e254
+-- ============================================================================
+-- histgis — avant_1945.sql § 254 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=254 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=254 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=254 -f sql/avant_1945.sql
+--
+-- La même correction que `247` (comté de Nice), demandée par Adrien pour la
+-- Savoie et la Haute-Savoie.
+--
+-- LA SOURCE. Gaudillère, p. 545 et 546, carte « mars 1860 » : la loi sarde de
+-- 1859 donne dix-huit députés au territoire des deux départements ; elle ne
+-- sert qu'aux élections de mars 1860. (La p. 545 la date du 20 avril, la p. 105
+-- du 20 novembre 1859.) Les circonscriptions françaises viennent du décret du
+-- 14 novembre 1860, élections en décembre : elles partent maintenant de 1861.
+--
+-- LA LECTURE. La photo a été calée sur la trame communale (écart moyen de
+-- 1,6 pixel) ; chaque commune prend le collège que le trait épais enferme. Les
+-- collèges suivent les mandements sardes : `t254_exc` liste les communes qui
+-- ne suivent pas leur canton français.
+--
+-- DEUX COLLÈGES À CHEVAL sur les deux départements : Ugine (Faverges est en
+-- Haute-Savoie) et Aix (cinq communes d'Alby). La base range une unité par
+-- département : deux unités chacun, « (partie) ».
+-- LIMITE : les CANTONS dessinés en 1860 restent les cantons français.
+--
+-- Réversible : `p254_trace`. Rejouable. Après `106` (73 et 74) ; pour rejouer
+-- `106` sur eux, défaire `254` d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p254_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'unit', 'borne_membership', 'borne_version')),
+    cle text NOT NULL, valid_from date, valid_to date,
+    pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+DELETE FROM membership m USING p254_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.cle::bigint;
+DELETE FROM unit u USING p254_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+UPDATE membership m SET valid_from = t.valid_from, valid_to = t.valid_to FROM p254_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle::bigint;
+UPDATE unit_version v SET valid_from = t.valid_from, valid_to = t.valid_to FROM p254_trace t
+ WHERE t.quoi = 'borne_version' AND v.unit_version_id = t.cle::bigint;
+DELETE FROM p254_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t254_unit, t254_canton, t254_exc, t254_com;
+CREATE TEMP TABLE t254_unit (unit_id text, dep text, college text, nom text);
+INSERT INTO t254_unit VALUES
+    ('73-Aiguebelle@1860', '73', 'Aiguebelle', 'Savoie sarde — collège d''Aiguebelle'),
+    ('73-Aix@1860', '73', 'Aix', 'Savoie sarde — collège d''Aix (partie)'),
+    ('73-Albertville@1860', '73', 'Albertville', 'Savoie sarde — collège d''Albertville'),
+    ('73-Chambery@1860', '73', 'Chambery', 'Savoie sarde — collège de Chambéry'),
+    ('73-Moutiers@1860', '73', 'Moutiers', 'Savoie sarde — collège de Moûtiers'),
+    ('73-Pont-de-Beauvoisin@1860', '73', 'Pont-de-Beauvoisin', 'Savoie sarde — collège du Pont-de-Beauvoisin'),
+    ('73-Saint-Jean-de-Maurienne@1860', '73', 'Saint-Jean-de-Maurienne', 'Savoie sarde — collège de Saint-Jean-de-Maurienne'),
+    ('73-Saint-Pierre-d''Albigny@1860', '73', 'Saint-Pierre-d''Albigny', 'Savoie sarde — collège de Saint-Pierre-d''Albigny'),
+    ('73-Ugine@1860', '73', 'Ugine', 'Savoie sarde — collège d''Ugine (partie)'),
+    ('73-Yenne@1860', '73', 'Yenne', 'Savoie sarde — collège de Yenne'),
+    ('74-Aix@1860', '74', 'Aix', 'Savoie sarde — collège d''Aix (partie)'),
+    ('74-Annecy@1860', '74', 'Annecy', 'Savoie sarde — collège d''Annecy'),
+    ('74-Bonneville@1860', '74', 'Bonneville', 'Savoie sarde — collège de Bonneville'),
+    ('74-Cluses@1860', '74', 'Cluses', 'Savoie sarde — collège de Cluses'),
+    ('74-Evian@1860', '74', 'Evian', 'Savoie sarde — collège d''Évian'),
+    ('74-Rumilly@1860', '74', 'Rumilly', 'Savoie sarde — collège de Rumilly'),
+    ('74-Saint-Jeoire@1860', '74', 'Saint-Jeoire', 'Savoie sarde — collège de Saint-Jeoire'),
+    ('74-Saint-Julien@1860', '74', 'Saint-Julien', 'Savoie sarde — collège de Saint-Julien'),
+    ('74-Thonon@1860', '74', 'Thonon', 'Savoie sarde — collège de Thonon'),
+    ('74-Ugine@1860', '74', 'Ugine', 'Savoie sarde — collège d''Ugine (partie)');
+-- Le collège de chaque canton français…
+CREATE TEMP TABLE t254_canton (canton text, college text);
+INSERT INTO t254_canton VALUES
+    ('7301', 'Aiguebelle'), ('7302', 'Moutiers'), ('7303', 'Aix'),
+    ('7304', 'Aix'), ('7305', 'Albertville'), ('7306', 'Ugine'),
+    ('7307', 'Moutiers'), ('7308', 'Moutiers'), ('7309', 'Chambery'),
+    ('7310', 'Chambery'), ('7311', 'Aiguebelle'), ('7312', 'Aiguebelle'),
+    ('7313', 'Saint-Pierre-d''Albigny'), ('7314', 'Pont-de-Beauvoisin'), ('7315', 'Albertville'),
+    ('7316', 'Saint-Jean-de-Maurienne'), ('7317', 'Saint-Jean-de-Maurienne'), ('7318', 'Saint-Pierre-d''Albigny'),
+    ('7319', 'Yenne'), ('7320', 'Moutiers'), ('7321', 'Pont-de-Beauvoisin'),
+    ('7322', 'Saint-Pierre-d''Albigny'), ('7323', 'Yenne'), ('7324', 'Pont-de-Beauvoisin'),
+    ('7325', 'Saint-Jean-de-Maurienne'), ('7326', 'Saint-Jean-de-Maurienne'), ('7327', 'Saint-Pierre-d''Albigny'),
+    ('7328', 'Ugine'), ('7329', 'Yenne'), ('7401', 'Evian'),
+    ('7402', 'Rumilly'), ('7403', 'Annecy'), ('7404', 'Rumilly'),
+    ('7405', 'Saint-Jeoire'), ('7406', 'Evian'), ('7407', 'Saint-Jeoire'),
+    ('7408', 'Bonneville'), ('7409', 'Cluses'), ('7410', 'Cluses'),
+    ('7411', 'Saint-Julien'), ('7412', 'Thonon'), ('7413', 'Evian'),
+    ('7414', 'Ugine'), ('7415', 'Saint-Julien'), ('7416', 'Bonneville'),
+    ('7417', 'Bonneville'), ('7418', 'Rumilly'), ('7419', 'Cluses'),
+    ('7420', 'Saint-Jeoire'), ('7421', 'Saint-Julien'), ('7422', 'Cluses'),
+    ('7423', 'Cluses'), ('7424', 'Rumilly'), ('7425', 'Saint-Jeoire'),
+    ('7426', 'Annecy'), ('7427', 'Thonon'), ('7428', 'Saint-Julien');
+-- … et les communes qui ne le suivent pas.
+CREATE TEMP TABLE t254_exc (insee text, college text);
+INSERT INTO t254_exc VALUES
+    ('74002', 'Aix'),
+    ('74006', 'Annecy'),
+    ('74010', 'Annecy'),
+    ('74017', 'Rumilly'),
+    ('74051', 'Annecy'),
+    ('74054', 'Aix'),
+    ('74071', 'Rumilly'),
+    ('74075', 'Rumilly'),
+    ('74077', 'Rumilly'),
+    ('74097', 'Aix'),
+    ('74109', 'Rumilly'),
+    ('74139', 'Thonon'),
+    ('74140', 'Thonon'),
+    ('74142', 'Aix'),
+    ('74233', 'Aix'),
+    ('74259', 'Bonneville'),
+    ('74261', 'Thonon'),
+    ('74291', 'Rumilly'),
+    ('74293', 'Saint-Jeoire');
+
+CREATE TEMP TABLE t254_com AS
+SELECT m.membership_id, m.atom_id, left(m.unit_id, 2) AS dep, m.valid_from, m.valid_to,
+       (SELECT u.unit_id FROM t254_unit u
+         WHERE u.dep = left(m.unit_id, 2) AND u.college = coalesce(x.college, c.college)) AS unit_id
+  FROM membership m
+  JOIN atom a ON a.atom_id = m.atom_id
+  LEFT JOIN membership k ON k.atom_id = m.atom_id AND k.niveau = 'canton'
+                        AND k.periode @> DATE '1860-06-01'
+  LEFT JOIN t254_canton c ON c.canton = k.unit_id
+  LEFT JOIN t254_exc x ON x.insee = a.insee_geofla
+ WHERE m.unit_id IN ('73-01@1860', '73-02@1860', '74-01@1860', '74-02@1860')
+   AND m.valid_from = DATE '1860-01-01';
+
+\echo '=== Les collèges (attendu : 20 unités, 635 lignes, aucune sans collège ; vide à blanc si c''est déjà fait)'
+SELECT unit_id, count(*) FROM t254_com GROUP BY 1 ORDER BY 1;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t254_com) <> 635 OR EXISTS (SELECT 1 FROM t254_com WHERE unit_id IS NULL)
+       OR (SELECT count(DISTINCT unit_id) FROM t254_com) <> 20 THEN
+        RAISE EXCEPTION '254 : 635 lignes attendues, toutes dans un des 20 morceaux de collège.';
+    END IF;
+END $$;
+INSERT INTO p254_trace (quoi, cle, valid_from, valid_to)
+SELECT 'borne_membership', membership_id::text, valid_from, valid_to FROM t254_com;
+INSERT INTO p254_trace (quoi, cle, valid_from, valid_to)
+SELECT 'borne_version', unit_version_id::text, valid_from, valid_to FROM unit_version
+ WHERE unit_id IN ('73-01@1860', '73-02@1860', '74-01@1860', '74-02@1860')
+   AND valid_from = DATE '1860-01-01';
+UPDATE membership m SET valid_from = DATE '1861-01-01' FROM p254_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle::bigint;
+UPDATE unit_version v SET valid_from = DATE '1861-01-01' FROM p254_trace t
+ WHERE t.quoi = 'borne_version' AND v.unit_version_id = t.cle::bigint;
+INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+SELECT unit_id, 'circo', dep, split_part(unit_id, '@', 1), 'uninominal', 1860, nom, false FROM t254_unit;
+INSERT INTO p254_trace (quoi, cle) SELECT 'unit', unit_id FROM t254_unit;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT unit_id, nom, DATE '1860-01-01', DATE '1861-01-01' FROM t254_unit;
+WITH i AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', DATE '1860-01-01', DATE '1861-01-01' FROM t254_com
+    RETURNING membership_id)
+INSERT INTO p254_trace (quoi, cle) SELECT 'pose', membership_id::text FROM i;
+\echo '=== Trace (attendu : 635 poses, 20 unités, 635 et 4 bornes)'
+SELECT quoi, count(*) FROM p254_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 254
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 255 — les cantons du Nord et de la Moselle cédés en novembre 1815
+-- ═══════════════════════════════════════════════════════════
+\if :_e255
+-- ============================================================================
+-- histgis — avant_1945.sql § 255 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=255 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=255 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=255 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien) : même correction que `§ 248` et `§ 250`.
+--
+-- LA SOURCE. Gaudillère, cartes « 1815 » photographiées par Adrien
+-- (photos/1815_1870/nord_1815_p430.jpg et moselle_1815.jpg).
+--   Nord : Dour au collège de Douai ; Merbes-le-Château et Beaumont à Avesnes.
+--   Moselle : Rellingen et Sarrelouis à Thionville ; Sarrebrück et Saint-Jean à
+--   Sarreguemines. Sarrelouis a une enclave entre ces deux derniers (flèche).
+-- Le nom « Rellingen » est celui de l'atlas.
+--
+-- LE CHOIX, LES FORMES, LES ATOMES : voir `§ 248`. Écart médian du calage sur
+-- les cantons français : 162 m (Nord), 167 m (Moselle) ; 9 sur 10 sous 421 et
+-- 653 m. La limite entre Beaumont et le Walcourt de `248` est commune : jouer
+-- `248` avant. Croquis à remplacer si l'on obtient les communes.
+--
+-- Aucun canton resté français n'est étendu : l'atlas ne les fait déborder que de
+-- l'épaisseur de son lissage (9 km² au plus, à Longwy et à Sierck).
+--
+-- Réversible : `p255_trace`. Rejouable. Après `106`, `107` et `248` ; pour
+-- rejouer `106` ou `107` sur le 57 ou le 59, défaire `255` d'abord.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p255_trace (
+    quoi text NOT NULL CHECK (quoi IN ('atome', 'unit', 'source')),
+    cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+-- Rattachements et formes partent avec l'atome, les versions avec l'unité.
+DELETE FROM atom a USING p255_trace t WHERE t.quoi = 'atome' AND a.atom_id = t.cle;
+DELETE FROM unit u USING p255_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+DELETE FROM atom_geom_source s USING p255_trace t WHERE t.quoi = 'source' AND s.source = t.cle
+   AND NOT EXISTS (SELECT 1 FROM atom_geom g WHERE g.source = s.source);     -- partagée avec `248` et `250`
+DELETE FROM p255_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t255;
+CREATE TEMP TABLE t255 (atom_id text, dep text, nom text, canton text, college text, wkt text);
+INSERT INTO t255 VALUES
+    ('C1815-Dour', '59', 'Dour', 'C59-Dour', '59-Douai@1815',
+     'POLYGON((747016 7038662,747142 7038621,747568 7038204,747676 7037988,747611 7037541,747684 7037174,747822 7036973,748143 7036734,748519 7036668,748854 7036727,749314 7036638,750479 7036596,751832 7036349,754836 7035653,755763 7035536,757039 7034982,757636 7034232,757828 7033573,757985 7032649,758275 7032037,758599 7031575,759217 7030277,759404 7029733,759378 7029570,759480 7029179,759822 7028851,760475 7028680,760813 7028521,760984 7028357,761075 7028084,760583 7027567,760313 7027384,759719 7027125,759260 7027013,758831 7026763,758398 7026626,757909 7026558,756958 7026642,756386 7026785,755775 7026715,755099 7026803,753772 7026365,753607 7026082,753663 7025641,753609 7025085,753389 7024191,753095 7023643,752513 7023040,751013 7022266,750412 7022067,749972 7022006,749530 7022042,748964 7022192,748379 7022494,747921 7022932,747389 7023866,746824 7024477,746066 7025577,745914 7026050,745879 7026415,745513 7027066,745380 7027501,745305 7028055,745343 7028556,744850 7029361,744654 7030244,744746 7031192,744863 7031635,745134 7032150,745444 7032518,745694 7033110,745749 7033430,745705 7033709,745749 7034162,745694 7034389,745732 7034610,745570 7035185,745455 7036373,745546 7037078,745742 7037555,745947 7037858,746336 7038262,747016 7038662))'),
+    ('C1815-Merbes-le-Château', '59', 'Merbes-le-Château', 'C59-Merbes-le-Château', '59-Avesnes@1815',
+     'POLYGON((782430 7016233,781929 7016328,780943 7016364,780511 7016474,779977 7016760,779584 7017139,779205 7017874,779050 7018958,778640 7019489,778354 7020095,778213 7020855,778155 7021702,777672 7022101,776546 7022334,775898 7022675,775310 7023306,775139 7023637,774927 7024324,774032 7024860,773517 7025341,772908 7025668,772258 7026293,771749 7027238,771587 7027865,771341 7028404,771347 7028520,771595 7028505,772003 7028608,772326 7028904,772553 7029292,772770 7029358,772992 7029527,773526 7029622,773986 7030061,774701 7030309,775765 7030881,776246 7031245,777660 7031920,780313 7031929,781119 7031698,782441 7030931,783298 7030527,783611 7030475,784714 7030548,785268 7030672,786316 7030699,786574 7030630,787056 7030175,787483 7029547,788742 7028097,789664 7026918,790136 7025548,790131 7024848,789782 7023264,788924 7021894,788766 7021331,788511 7021303,788150 7021102,786838 7019566,785052 7018597,784902 7018137,783867 7017102,782430 7016233),(776137 7025996,775771 7025854,775521 7025599,775433 7025408,775379 7024913,775597 7024233,775891 7023974,776280 7023889,776592 7023959,776818 7024126,777049 7024399,777138 7024793,777027 7025342,776933 7025527,776563 7025876,776137 7025996))'),
+    ('C1815-Beaumont', '59', 'Beaumont', 'C59-Beaumont', '59-Avesnes@1815',
+     'POLYGON((782430 7016233,783867 7017102,784902 7018137,785052 7018597,786838 7019566,788150 7021102,788511 7021303,788766 7021331,788881 7021000,789519 7019978,789730 7019353,790030 7019048,790409 7018956,790664 7018999,791855 7019489,792045 7018690,792244 7017320,792658 7016122,793824 7014704,796550 7012121,796905 7011709,797808 7009684,798235 7007499,798182 7007006,798027 7006445,797638 7005670,796430 7003935,794914 7002333,794175 7001841,793123 7001487,791286 7000136,789854 6999325,789179 6998825,788504 6998489,787753 6998334,786601 6998350,785847 6998453,785237 6998709,784424 6999426,784118 6999948,783752 7001534,783713 7002153,783014 7001898,782471 7001816,781596 7001850,781126 7001975,780631 7002242,779705 7003127,779200 7004062,779087 7004750,779313 7006821,779590 7007597,780201 7008327,780072 7009204,780101 7009631,780269 7010293,780553 7010843,780822 7011668,780557 7012503,780489 7012997,780593 7013771,780975 7014557,781386 7014987,782176 7015544,782430 7016233))'),
+    ('C1815-Rellingen', '57', 'Rellingen', 'C57-Rellingen', '57-Thionville@1815',
+     'POLYGON((972775 6924367,972622 6924065,972059 6923480,971065 6922629,970770 6922017,970658 6921289,970720 6920840,970682 6920606,970917 6919068,971102 6918487,971012 6918130,970673 6917725,970357 6917520,967422 6916100,965967 6915521,965648 6915321,964463 6914103,964305 6914029,963698 6914409,963065 6914997,962475 6915334,962027 6915758,961685 6916291,961245 6916427,960755 6916687,959949 6917270,959500 6917689,959099 6918334,958756 6919215,958249 6919750,957898 6919974,957303 6920533,956913 6921186,956708 6921795,956631 6922297,956764 6923713,956897 6924140,957175 6924650,957566 6925056,957916 6925279,957948 6925371,957506 6925905,956663 6926319,955538 6927317,955149 6927965,955008 6928403,954959 6928803,954983 6929236,955097 6929679,955568 6930503,955867 6931377,956145 6931886,956321 6931981,956770 6931809,957020 6931485,957766 6930799,958824 6930610,959458 6929980,959686 6929865,959968 6929823,960634 6930012,961317 6930368,961810 6930790,962130 6930874,962482 6930771,962919 6930460,963253 6930400,963707 6930455,964021 6930369,965153 6929543,965488 6929483,965769 6929533,966239 6929448,966564 6929517,966936 6929833,967106 6930283,967508 6930848,967597 6931797,967538 6932072,967288 6932402,966998 6932571,966662 6932619,965906 6932386,965580 6932455,964768 6933140,964673 6933378,964833 6933929,965160 6934562,965322 6934742,966463 6935283,966711 6935550,966911 6936080,967101 6936290,967801 6936579,968240 6937000,968540 6937105,969197 6936850,969704 6936847,969925 6936781,970358 6936288,970755 6935992,971144 6935928,971432 6935986,972129 6935883,972387 6935796,972877 6935418,973162 6935376,973477 6935433,973874 6935785,974154 6936740,975145 6938146,975371 6938380,975578 6938466,975946 6938417,976374 6937974,976557 6937336,976882 6936848,976810 6936567,976189 6935979,975795 6935457,975089 6935167,974819 6934918,974512 6934317,973993 6933636,973631 6932920,973453 6932753,973035 6932586,972518 6932068,972175 6931887,971843 6931531,971653 6930934,971475 6930767,971025 6930576,970799 6930342,970710 6930148,970670 6929870,970729 6929595,971002 6929227,971074 6929023,970837 6928212,970959 6927705,970890 6927235,970951 6926927,971068 6926751,971692 6926212,972133 6924891,972582 6924465,972775 6924367))'),
+    ('C1815-Sarrelouis', '57', 'Sarrelouis', 'C57-Sarrelouis', '57-Thionville@1815',
+     'MULTIPOLYGON(((981587 6915908,981437 6916354,981361 6916691,981445 6916999,981889 6917535,982742 6917694,983030 6917690,983437 6917568,984388 6917104,985724 6916793,986108 6916646,986766 6916178,987160 6915619,987125 6914757,986959 6914016,986739 6913605,986495 6913328,986068 6912437,985679 6912298,985279 6912426,984935 6912736,984779 6913057,984609 6913665,984466 6913880,983592 6914425,983316 6914683,982843 6915338,982519 6915486,981814 6915542,981587 6915908)),((964463 6914103,965648 6915321,965967 6915521,967422 6916100,970357 6917520,970673 6917725,971012 6918130,971102 6918487,970917 6919068,970682 6920606,970720 6920840,970658 6921289,970770 6922017,971065 6922629,972059 6923480,972622 6924065,972775 6924367,973888 6924151,974298 6923980,974553 6923649,974747 6922779,975133 6922403,975606 6922301,976592 6922479,977387 6922107,978539 6922041,978895 6921931,979025 6921826,979254 6921405,979478 6921158,978690 6920441,977739 6919710,976998 6919229,976854 6918918,976812 6918235,976887 6917720,976768 6917163,976580 6916892,976258 6916635,975283 6916151,975146 6916000,975034 6915732,975283 6915468,975688 6915289,976143 6915279,976934 6915076,978101 6914961,978506 6914838,979054 6914564,979292 6914330,979505 6913949,979268 6913389,979075 6913122,977560 6911410,977223 6911110,976668 6910792,976427 6910514,975782 6909108,975368 6908546,974451 6908177,973755 6908163,973332 6908262,972937 6908146,971929 6907586,970954 6907274,970285 6907179,969499 6906580,968367 6906029,967757 6906357,967122 6906953,966592 6907778,966429 6908264,966347 6908774,966366 6909627,966132 6910158,966022 6910757,965080 6911271,964696 6911646,964324 6912330,964171 6913103,964305 6914029,964463 6914103)))'),
+    ('C1815-Sarrebrück', '57', 'Sarrebrück', 'C57-Sarrebrück', '57-Sarreguemines@1815',
+     'POLYGON((979505 6913949,979967 6914022,980245 6914154,981259 6914885,981814 6915542,982519 6915486,982843 6915338,983316 6914683,983592 6914425,984466 6913880,984609 6913665,984779 6913057,984935 6912736,985279 6912426,985679 6912298,986068 6912437,986495 6913328,986739 6913605,986959 6914016,987125 6914757,987160 6915619,988528 6915697,989533 6915625,990073 6915669,991030 6915890,991307 6915830,991493 6915718,992057 6915088,992147 6914821,992122 6914732,991733 6914419,991694 6914288,992100 6912833,992097 6912572,991212 6911544,991296 6911224,991623 6910529,991929 6910358,993130 6910010,993897 6909962,994502 6910073,995341 6910085,995514 6910018,995594 6909736,995641 6908629,995539 6908217,995572 6907404,996323 6905127,996326 6904903,996136 6904347,995817 6903911,995165 6903445,993755 6902951,992451 6902699,991939 6904182,991486 6904326,990530 6904806,989494 6905683,988860 6905603,988389 6905648,987593 6905924,986961 6906427,986551 6906913,986426 6906949,985814 6906626,984473 6906193,984007 6906139,983383 6906200,983665 6905529,983818 6904781,983773 6904210,983658 6903756,983357 6903196,982795 6902600,982834 6902222,982743 6901525,982378 6900745,981885 6900252,980858 6899700,980321 6899531,979796 6899463,979088 6899402,978561 6899462,977690 6899775,977018 6899929,976248 6900345,975547 6900585,974379 6900357,973798 6900401,972964 6900240,972447 6900293,971688 6900474,970875 6900898,969268 6902538,968707 6903515,968310 6904480,968226 6905046,968367 6906029,969499 6906580,970285 6907179,970954 6907274,971929 6907586,972937 6908146,973332 6908262,973755 6908163,974451 6908177,975368 6908546,975782 6909108,976427 6910514,976668 6910792,977223 6911110,977560 6911410,979075 6913122,979268 6913389,979505 6913949))'),
+    ('C1815-Saint-Jean', '57', 'Saint-Jean', 'C57-Saint-Jean', '57-Sarreguemines@1815',
+     'POLYGON((979505 6913949,979292 6914330,979054 6914564,978506 6914838,978101 6914961,976934 6915076,976143 6915279,975688 6915289,975283 6915468,975034 6915732,975146 6916000,975283 6916151,976258 6916635,976580 6916892,976768 6917163,976887 6917720,976812 6918235,976854 6918918,976998 6919229,977739 6919710,978690 6920441,979478 6921158,980015 6921011,980300 6921065,980611 6921222,981020 6921623,981283 6921697,981506 6921631,981665 6921496,981964 6920727,982332 6920387,982655 6920241,982931 6920208,983217 6920263,983799 6920617,984248 6920760,984599 6920993,984927 6921077,985205 6921003,985741 6920594,986064 6920550,986720 6920639,987538 6920278,987876 6920221,988328 6920347,988679 6920637,989102 6921419,989353 6921747,989718 6921897,990125 6921835,990530 6921949,990817 6922244,990963 6922723,991157 6922936,992176 6923174,992853 6923893,993109 6923993,994417 6924249,995475 6924327,995863 6924181,996304 6923728,996542 6923610,996822 6923578,998089 6923800,998370 6923730,998562 6923624,999119 6923105,999242 6922825,999230 6922669,999357 6922258,1000029 6921674,1000150 6921439,1000101 6921189,999975 6920968,999936 6920652,1000000 6920371,1000228 6919894,1000115 6919609,999933 6919440,999756 6919377,999051 6919457,998537 6919315,998248 6919019,998153 6918619,998237 6918264,998616 6917742,998700 6917526,998654 6917248,998501 6916940,998474 6916669,998538 6916387,998879 6915825,999105 6915206,999041 6914764,998684 6914306,998644 6914023,998693 6913753,998800 6913558,999051 6913328,999472 6913150,999634 6913010,999881 6912294,999789 6911665,999618 6911091,999027 6910399,998912 6909942,999412 6907441,999181 6906561,999325 6906115,999720 6905785,1000169 6905693,1001121 6905729,1001357 6905681,1002157 6905395,1002413 6905228,1002676 6904945,1002733 6904776,1002653 6904528,1002034 6904139,1001818 6903887,1001669 6903404,1001378 6903108,1000937 6902895,1000704 6902659,1000614 6902460,1000574 6902175,1000653 6901845,1001180 6901158,1001571 6900317,1001208 6900104,1000759 6899955,1000598 6899200,1000317 6898669,999711 6898044,999214 6897714,998931 6897015,998329 6896332,997269 6895791,996763 6895641,996303 6895601,995631 6895694,995111 6895899,994776 6896108,994308 6896548,993959 6897108,993337 6898792,993245 6899425,993322 6900239,992771 6901260,992548 6902006,992451 6902699,993755 6902951,995165 6903445,995817 6903911,996136 6904347,996326 6904903,996323 6905127,995572 6907404,995539 6908217,995641 6908629,995594 6909736,995514 6910018,995341 6910085,994502 6910073,993897 6909962,993130 6910010,991929 6910358,991623 6910529,991296 6911224,991212 6911544,992097 6912572,992100 6912833,991694 6914288,991733 6914419,992122 6914732,992147 6914821,992057 6915088,991493 6915718,991307 6915830,991030 6915890,990073 6915669,989533 6915625,988528 6915697,987160 6915619,986766 6916178,986108 6916646,985724 6916793,984388 6917104,983437 6917568,983030 6917690,982742 6917694,981889 6917535,981445 6916999,981361 6916691,981437 6916354,981587 6915908,981814 6915542,981259 6914885,980245 6914154,979967 6914022,979505 6913949))');
+
+DROP TABLE IF EXISTS t255_geom;
+CREATE TEMP TABLE t255_geom AS
+WITH france AS (
+    SELECT ST_Union(geom) AS g FROM snapshot_geom_anr('1815-06-01', 'canton')
+     WHERE dep IN ('02', '08', '54', '55', '57', '59', '62', '67')
+       AND unit_id <> ALL (SELECT canton FROM t255)),
+morceau AS (
+    SELECT t.atom_id, (ST_Dump(ST_Difference(ST_GeomFromText(t.wkt, 2154), f.g))).geom AS g
+      FROM t255 t, france f)
+SELECT atom_id, ST_Multi(ST_Union(g)) AS geom FROM morceau
+ WHERE ST_Area(g) > 500000 GROUP BY atom_id;     -- sous 50 ha : miettes de lisière
+
+\echo '=== Les parts cédées (attendu : 7 lignes, 1 148 km² en tout)'
+SELECT t.nom, t.canton, t.college, round((ST_Area(g.geom) / 1e6)::numeric, 1) AS km2
+  FROM t255 t LEFT JOIN t255_geom g USING (atom_id) ORDER BY t.college, t.nom;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t255_geom) <> 7
+       OR (SELECT sum(ST_Area(geom)) / 1e6 FROM t255_geom) NOT BETWEEN 1148 - 25 AND 1148 + 25 THEN
+        RAISE EXCEPTION '255 : 7 parts et 1 148 km² attendus.';
+    END IF;
+    IF (SELECT count(*) FROM unit WHERE unit_id IN (SELECT college FROM t255)) <> 4 THEN
+        RAISE EXCEPTION '255 : collèges de 1815 absents — `106` a-t-il été joué ?';
+    END IF;
+END $$;
+INSERT INTO atom_geom_source (source, pose_par, note) VALUES
+    ('atlas_1815', 'avant_1945.sql § 255', 'croquis de l''atlas Gaudillère numérisé : cantons cédés en 1815')
+ON CONFLICT (source) DO NOTHING;
+-- Tracée même déjà posée : le dernier retiré de `248`, `250` et `255` l'enlève.
+INSERT INTO p255_trace (quoi, cle) VALUES ('source', 'atlas_1815');
+WITH i AS (
+    INSERT INTO atom (atom_id, cassini, fraction) SELECT atom_id, atom_id, false FROM t255 RETURNING atom_id)
+INSERT INTO p255_trace (quoi, cle) SELECT 'atome', atom_id FROM i;
+INSERT INTO atom_geom (atom_id, geom, source) SELECT atom_id, geom, 'atlas_1815' FROM t255_geom;
+WITH i AS (
+    INSERT INTO unit (unit_id, niveau, dep, nom)
+    SELECT canton, 'canton', dep, nom FROM t255 RETURNING unit_id)
+INSERT INTO p255_trace (quoi, cle) SELECT 'unit', unit_id FROM i;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT canton, nom, DATE '1815-01-01', DATE '1816-01-01' FROM t255;
+INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT atom_id, canton, 'canton', DATE '1815-01-01', DATE '1816-01-01' FROM t255
+UNION ALL
+SELECT atom_id, college, 'circo', DATE '1815-01-01', DATE '1816-01-01' FROM t255;
+\echo '=== Trace (attendu : 7 atomes, 7 unités, 1 source)'
+SELECT quoi, count(*) FROM p255_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 255
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 253 — le canton de Saujon dans la circonscription de Saintes, 1928-1940
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e253
+-- ============================================================================
+-- histgis — avant_1945.sql § 253 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=253 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=253 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=253 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. Le canton de Saujon (1736) était dans Marennes (U1703@1928) de
+-- 1928 à 1940. La loi du 21 juillet 1927 (JO du 22, p. 7552-7553) le met dans
+-- Saintes. Les 39 autres cantons du département concordent avec elle, dont
+-- Le Château et Saint-Pierre dans Marennes (§ 198).
+--
+-- D'OÙ IL VIENT. Des données d'origine, build/membership_circo.csv : chaque
+-- reconstruction le ramène, et ce passage le corrige.
+--
+-- CE QUI EST POSÉ. Quatorze rattachements changent d'unité, sur place :
+-- U1703@1928 → U1706@1928. Accord d'Adrien, 23 décembre 2026.
+--
+-- Réversible : `p253_trace` garde l'unité d'avant. Rejouable.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p253_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p253_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p253_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t253;
+CREATE TEMP TABLE t253 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.unit_id IN ('U1703@1928', 'U1706@1928')
+   AND EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = '1736' AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t253) <> 14
+       OR EXISTS (SELECT 1 FROM t253 WHERE valid_from <> DATE '1928-01-01'
+                                        OR valid_to <> DATE '1941-01-01') THEN
+        RAISE EXCEPTION '253 : 14 rattachements de 1928 à 1941 attendus, trouvé %',
+            (SELECT count(*) FROM t253);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé dans Saintes (14, ou 0 si c''est déjà fait)'
+SELECT atom_id, actuel, valid_from, valid_to
+  FROM t253 WHERE actuel = 'U1703@1928' ORDER BY atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = 'U1706@1928'
+      FROM t253 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = 'U1703@1928'
+    RETURNING m.membership_id, m.atom_id)
+INSERT INTO p253_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, 'U1703@1928', 'U1706@1928' FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p253_trace;
+\endif
+
+\echo '=== Recette : circonscription de Saujon en 1934 (U1706@1928, 14 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.periode @> DATE '1934-01-01'
+   AND m.atom_id IN (SELECT atom_id FROM t253)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 253
 \endif

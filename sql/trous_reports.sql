@@ -7408,7 +7408,7 @@ SELECT quoi, count(*) FROM p215_trace GROUP BY 1;
 -- SEULES LES VILLES DONT LA VEILLE EST COUPÉE (`99` l'accepte) : Bordeaux,
 -- Montpellier, Clermont-Ferrand ; et Saint-Étienne, par le texte (ci-dessous :
 -- la veille y perd les communes annexées, mais le décret de 1973 DIVISE les
--- anciens cantons). Angers (aire perdue la veille), Nantes (treize fractions pour sept morceaux), Strasbourg, Limoges,
+-- anciens cantons). Nantes (treize fractions pour sept morceaux), Strasbourg, Limoges,
 -- Nice (pas de ligne la veille) restent à faire. Toulon : veille de 1964.
 --
 -- Plus trois rattachements de 2012 oubliés : la fraction de la commune dans
@@ -7453,6 +7453,33 @@ INSERT INTO t217_ville VALUES
   ('31555', '37818', 'Toulouse 2012',    '2012-06-10', '2013-01-01'),
   ('92026', '10602', 'Courbevoie 2012',  '2012-06-10', '2013-01-01');
 
+-- LOT 2, 22 décembre 2026 (validé par Adrien le même jour) :
+-- dix villes dont les lignes cantonales sont neuves (ou refermées)
+-- et dont la carte de la veille est coupée : même règle que Bordeaux. Lignes et
+-- ancres `<insee>-c58-*` et `#c58-*`, versées dans `cartes/coupes_ville_circo.csv`
+-- et `coupes_ville_ancres.csv` (`lot_circo_veille/genere_lot2.py`) : le § 0 AVANT
+-- 98 (clé étrangère des ancres). Va avec villes.sql § 224 (a_inscrire n° 284).
+-- Versailles s'arrête à 1968 : après, les lignes `78646-c67-*` servent déjà.
+INSERT INTO t217_ville VALUES
+  ('51454', '28831', 'Reims', '1973-09-23', '1986-11-24'),
+  ('71076', '7729', 'Chalon-sur-Saône', '1973-09-23', '1986-11-24'),
+  ('78646', '39569', 'Versailles', '1964-01-28', '1968-01-01'),
+  ('57463', '11767', 'Metz', '1982-03-14', '1986-11-24'),
+  ('66136', '26522', 'Perpignan', '1973-09-23', '1986-11-24'),
+  ('76540', '29752', 'Rouen', '1982-03-14', '1986-11-24'),
+  ('82121', '23155', 'Montauban', '1973-09-23', '1986-11-24'),
+  ('86194', '27358', 'Poitiers', '1973-09-23', '1986-11-24'),
+  ('14366', '19690', 'Lisieux', '1985-03-10', '1986-11-24'),
+  ('76351', '16833', 'Le Havre', '1964-01-28', '1986-11-24'),
+  -- Rennes et Chambéry, le même jour, avec villes.sql § 231 : veille du décret
+  -- de 1973 (Gaudillère), Rennes Nord-Est et Nord-Ouest en 1re, Sud-Est et
+  -- Sud-Ouest en 2e ; Chambéry-Nord en 1re, Sud en 3e.
+  ('35238', '28930', 'Rennes', '1973-09-23', '1986-11-24'),
+  ('73065', '7760', 'Chambéry', '1973-09-23', '1986-11-24'),
+  -- Angers, le même jour, avec villes.sql § 237 : veille du décret du 28 janvier
+  -- 1964 ; Nord-Est en 1re, Nord-Ouest en 6e, Sud-Est en 2e.
+  ('49007', '804', 'Angers', '1964-01-28', '1986-11-24');
+
 -- `force` : la circonscription donnée par le texte, quand ce n'est pas celle
 -- de la fraction la veille. SAINT-ÉTIENNE (décret 73-662 : les quatre cantons
 -- de 1860 « divisés » en neuf) : chaque canton de 1973 garde la circonscription
@@ -7494,6 +7521,24 @@ SELECT v.insee, v.chg, v.fin,
                ('37818', '3145', '31-09@2009', DATE '2012-06-10'),
                ('10602', '9216', '92-03@2009', DATE '2012-06-10'), ('10602', '9217', '92-06@2009', DATE '2012-06-10')) d(cas, c, force, du)
     ON d.cas = v.cassini AND d.du = v.chg;
+
+INSERT INTO t217_frac (insee, chg, fin, atom_id, ancien, force)
+SELECT v.insee, v.chg, v.fin, v.cassini || '#c58-' || f.c, v.cassini || '#' || f.c, NULL
+  FROM t217_ville v
+  JOIN (VALUES ('28831', '5119'), ('28831', '5120'), ('28831', '5121'), ('28831', '5122'),
+               ('7729', '7106'), ('7729', '7107'),
+               ('39569', '7838'), ('39569', '7839'), ('39569', '7840'),
+               ('11767', '5717'), ('11767', '5718'), ('11767', '5719'),
+               ('26522', '6608'), ('26522', '6609'),
+               ('29752', '7642'), ('29752', '7643'), ('29752', '7644'), ('29752', '7645'), ('29752', '7646'), ('29752', '7647'),
+               ('23155', '8215'), ('23155', '8216'),
+               ('27358', '8621'), ('27358', '8622'),
+               ('19690', '1421'), ('19690', '1422'),
+               ('16833', '7627'), ('16833', '7628'), ('16833', '7629'), ('16833', '7630'), ('16833', '7631'), ('16833', '7632'),
+               ('28930', '3529'), ('28930', '3530'), ('28930', '3531'), ('28930', '3532'),
+               ('7760', '7309'), ('7760', '7310'),
+               ('804', '4901'), ('804', '4902'), ('804', '4903')) f(cas, c)
+    ON f.cas = v.cassini;
 
 DROP TABLE IF EXISTS t217_pose;
 CREATE TEMP TABLE t217_pose (atom_id text, unit_id text, du date, au date, source text);
@@ -7573,7 +7618,7 @@ SELECT f.*, coalesce(f.force, (SELECT string_agg(m.unit_id, '+') FROM membership
               WHERE m.atom_id = f.ancien AND m.niveau = 'circo' AND m.periode @> (f.chg - 1))) AS unit_id
   FROM t217_frac f;
 
-\echo '=== Fractions de circonscription (attendu : 24, une circonscription chacune)'
+\echo '=== Fractions de circonscription (attendu : une circonscription chacune)'
 SELECT insee, atom_id, ancien, unit_id, chg, fin FROM t217_circo ORDER BY 1, 2;
 
 DROP TABLE IF EXISTS t217_touche;

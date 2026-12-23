@@ -56,6 +56,7 @@ DO $$ BEGIN RAISE EXCEPTION 'étape inconnue'; END $$;
 --       -lco GEOMETRY_NAME=geom -lco FID=gid -a_srs EPSG:2154 -overwrite \
 --       -lco SPATIAL_INDEX=NONE -lco UNLOGGED=YES \
 --       --config PG_USE_COPY YES -gt 65536
+--   psql -d histgis -c 'ALTER TABLE histgis.anr_commune SET LOGGED'   -- sinon vidée par un arrêt brutal
 --
 --   550 Mo de géométrie, 34 millions de sommets : de dix minutes à une
 --   demi-heure. `SPATIAL_INDEX=NONE` est le gros gain — ce fichier ne fait
@@ -1259,6 +1260,21 @@ COMMENT ON FUNCTION partition_reprise(date, text) IS
 --      qu'ANR ne pourvoit à aucune date : rien ne dit quand il naît, il reste
 --      en repli.
 --
+--      LES COMMUNES CRÉÉES APRÈS 1943 — 21 décembre 2026, signalé par Adrien
+--      (Incarville et Saint-Étienne-du-Vauvray, années 1820). Les 60 atomes
+--      `N…` de `socle.sql` (`atom_geom.source = 'creation_arriere'`) échappaient
+--      à la règle deux fois : `fraction = true` par convention, et aucun
+--      polygone ANR. Leur mère, elle, a le sien : elle gagnait toutes les
+--      faces, l'atome sortait du treillis sans être déclaré rendu, et l'export
+--      le faisait retomber sur GEOFLA 2011 dans le contour des unités.
+--      Val-de-Reuil (née en 1981) posait ainsi 8,9 km² du canton de
+--      Pont-de-l'Arche sur celui de Louviers, de 1815 à 1940.
+--      Ce qui dit qu'ils ne sont pas nés n'est pas `creation_fille.date_eff` :
+--      ANR ampute la mère l'année de l'acte ou celle d'avant (Magenta,
+--      Sainte-Suzanne). C'est ANR même : tant que ses polygones en vigueur à la
+--      date couvrent la moitié du sol de la fille, ce sol est à la mère. Là où
+--      ANR a un trou (Chisa ; Curan et Binos en 1825), la fille reste dessinée.
+--
 --      RÉVERSIBLE SANS REJOUER : `SET histgis.sol_avant_naissance = 'fille'`
 --      rend l'ensemble vide, donc la règle du 5 septembre mot pour mot. C'est
 --      aussi ce qui permet de mesurer l'écart sur la même base.
@@ -1279,7 +1295,26 @@ LANGUAGE sql STABLE AS $$
     JOIN   atom_geom_anr g ON g.atom_id = v.atom_id
     WHERE  coalesce(current_setting('histgis.sol_avant_naissance', true), '') <> 'fille'
     GROUP  BY v.atom_id
-    HAVING min(lower(g.periode)) > p_date;
+    HAVING min(lower(g.periode)) > p_date
+    UNION ALL
+    -- Les communes créées après 1943 (`N…`), et leurs fractions `N…#…`.
+    -- `naissance` : la fin du polygone ANR qui les couvre le plus à la date.
+    SELECT n.atom_id,
+           (array_agg(upper(g.periode)
+                      ORDER BY ST_Area(ST_Intersection(g.geom, n.geom)) DESC))[1]
+    FROM  (SELECT a.atom_id, ag.geom
+             FROM atom a
+             JOIN atom_geom ag  ON ag.atom_id = a.atom_id
+             JOIN atom_geom ag0 ON ag0.atom_id = a.cassini
+                               AND ag0.source = 'creation_arriere'
+            WHERE (p_dep IS NULL OR a.atom_id = ANY (p_proches))
+              AND EXISTS (SELECT 1 FROM membership m
+                           WHERE m.atom_id = a.atom_id AND m.periode @> p_date)) n
+    JOIN   atom_geom_anr g ON g.periode @> p_date AND g.geom && n.geom
+                          AND ST_Intersects(g.geom, n.geom)
+    WHERE  coalesce(current_setting('histgis.sol_avant_naissance', true), '') <> 'fille'
+    GROUP  BY n.atom_id, n.geom
+    HAVING sum(ST_Area(ST_Intersection(g.geom, n.geom))) > ST_Area(n.geom) / 2;
 $$;
 
 CREATE FUNCTION partition_a_naitre(p_date date, p_dep text DEFAULT NULL)

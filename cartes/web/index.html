@@ -741,6 +741,11 @@ function calibre() {
   // Emprise : celle de la configuration affichée, ou à défaut du contour de
   // référence. On la fige au premier rendu du département pour que le curseur
   // ne fasse pas sauter la carte d'une année à l'autre.
+  // Exception : une année au territoire propre (`contours_a_part`, Ardennes
+  // 1815) sort du cadre des autres ; on recadre en y entrant et en la quittant.
+  const part = ((S.depIndex && S.depIndex.contours_a_part) || []).includes(S.annee);
+  if (part !== !!S.cadrePart) S.cadre = null;
+  S.cadrePart = part;
   if (S.cadre) return;
   let b = [Infinity, Infinity, -Infinity, -Infinity];
   const src = (S.cfgCanton && S.cfgCanton.unites) || (S.cfgCirco && S.cfgCirco.unites);
@@ -972,7 +977,8 @@ function dessine() {
       // pas le même objet qu'un trou passé sous silence.
       if (!vg) { S.comptes.sansGeom++; continue; }
       if (grp.type !== "simple") S.comptes[grp.type]++;
-      if (vg.r) S.comptes.repli++;
+      // `atlas` : territoire sans commune, relevé sur une carte (Ardennes 1815).
+      if (vg.r && !c.atlas) S.comptes.repli++;
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", geomVersD(vg.g));
       p.setAttribute("class", "commune" +
@@ -1304,6 +1310,19 @@ function panneau() {
     h += `<p class="note"><b>Aucune circonscription en ${S.annee}, et c'est
       exact.</b> ${echappe(acPan.motif)} (${acPan.a}-${acPan.b}).</p>`;
   }
+  // Sans condition sur `kx` : dans le cas partiel (Rhône 1968-1972, Grasse
+  // 1861-1862) les autres circonscriptions sont dessinées.
+  const chevPan = circoACheval(S.annee);
+  if (chevPan) {
+    h += `<p class="note"><b>${chevPan.tout ? "Circonscriptions" : "Une partie des circonscriptions"}
+      non ${chevPan.tout ? "dessinées" : "dessinée"} en ${S.annee}.</b>
+      ${echappe(chevPan.motif[0].toUpperCase() + chevPan.motif.slice(1))}.</p>`;
+  }
+  // Notes propres à une période (`CIRCO_NOTES` dans `export_web.py`) : Nice 1860.
+  for (const [a, b, titre, texte] of (S.depIndex && S.depIndex.circo_notes) || [])
+    if (S.annee >= a && S.annee <= b)
+      h += `<p class="note"><b>${echappe(titre)}.</b>
+        ${echappe(texte[0].toUpperCase() + texte.slice(1))}.</p>`;
 
   h += `<h2>Légende</h2>
     <div class="cle"><svg viewBox="0 0 26 10"><line x1="1" y1="5" x2="25" y2="5"
@@ -1569,7 +1588,7 @@ function ficheCommune(aid) {
   const c = d.commune;
   if (!c) return "";
   const n = d.cantons.length;
-  let h = `<h2>${d.noms.length > 1 ? "Polygone contesté" : "Commune"}</h2>`;
+  let h = `<h2>${c.atlas ? "Territoire cédé" : d.noms.length > 1 ? "Polygone contesté" : "Commune"}</h2>`;
   h += `<table class="rec">`;
   h += `<tr><td>nom${d.noms.length > 1 ? "s" : ""} en ${S.annee}</td><td>${
         d.noms.map(echappe).join("<br>")}</td></tr>`;
@@ -1590,6 +1609,7 @@ function ficheCommune(aid) {
     const fin = (i >= 0 && i + 1 < c.v.length) ? c.v[i + 1].a - 1 : null;
     let src;
     if (!vg) src = "<b>aucune</b> — non dessinée à cette date";
+    else if (c.atlas) src = "croquis de l'atlas Gaudillère, 1815";
     else if (vg.r) src = "GEOFLA 2011 (repli)";
     else src = `ANR-COMMUNES, ${vg.a}${fin ? "–" + fin : " et après"}`;
     h += `<tr><td>forme</td><td>${src}</td></tr>`;
@@ -1604,6 +1624,10 @@ function ficheCommune(aid) {
         dont ce territoire dispose : elle vaut à toutes les dates. La commune est bien
         où la base la met ; sa <i>forme</i> n'est pas datée, et aucune source du
         projet ne la date aujourd'hui.</p>`;
+    } else if (vg && c.atlas) {
+      h += `<p class="note">Territoire cédé par le traité du 20 novembre 1815,
+        aujourd'hui ${["57", "67"].includes(S.dep) ? "allemand" : "belge"}. L'atlas le dessine à grands traits et n'en donne pas
+        les communes.</p>`;
     } else if (vg && vg.r) {
       h += `<p class="note">Forme empruntée à la trame de 2011 : ANR-COMMUNES ne
         donne pas de polygone pour cette commune en ${S.annee}. Ce n'est pas une
@@ -1651,11 +1675,11 @@ function ficheCommune(aid) {
       (<code>mod = '10'</code>). Le fichier de l'Insee commence en 1943 : le
       premier segment est le nom le plus ancien <i>connu</i>, pas
       nécessairement celui de ${S.annee}.</p>`;
-  } else if (c.d) {
+  } else if (c.d && !c.atlas) {
     h += `<p class="note">Commune absente de GEOFLA 2011 : le nom vient du
       <code>libelle_av</code> du fichier de mouvements. Un nom entre crochets
       est un code Insee — la commune n'a de nom dans aucune source.</p>`;
-  } else {
+  } else if (!c.atlas) {
     h += `<p class="note">Aucun renommage enregistré pour ce code : le nom
       affiché est celui de GEOFLA 2011, et peut être anachronique sur une
       planche ancienne — l'Insee ne recense les renommages qu'à partir de
@@ -1799,6 +1823,14 @@ function absencePour(annee) {
 function absenceCirco(annee) {
   for (const [a, b, motif] of (S.index && S.index.absences_circo) || [])
     if (annee >= a && annee <= b) return { a, b, motif };
+  return null;
+}
+
+// Troisième cas : les circonscriptions existent, mais débordent du département
+// (Corse 1976-1977). Voir `CIRCO_A_CHEVAL` dans `export_web.py`.
+function circoACheval(annee) {
+  for (const [a, b, motif, tout] of (S.depIndex && S.depIndex.circo_a_cheval) || [])
+    if (annee >= a && annee <= b) return { a, b, motif, tout };
   return null;
 }
 
@@ -3837,7 +3869,7 @@ async function verifieLiens() {
 // `fonds_communes.py` fait le pont : `cog_actuel.json` ramène chaque commune
 // nouvelle (Haut Valromey, Cherbourg-en-Cotentin) aux communes de 2012 qui la
 // composent, et la carte la dessine par elles. `france.json` porte le
-// médaillon, simplifié à 800 m et daté par époques (1871, 1919, 1968).
+// médaillon, simplifié à 800 m et daté par époques (1860, 1861, 1871, 1919, 1968).
 //
 // Le fond communal est celui d'une année — par défaut la dernière de la base —
 // lu comme la page le lit : une commune, ce sont les atomes que la composition
@@ -3847,7 +3879,7 @@ async function verifieLiens() {
 // Corbreuse après 1968) : sans la composition de l'année, l'Yvelines de 1990
 // s'étendrait jusqu'à Étampes. Rien n'est recalculé.
 // ===========================================================================
-const EPOQUES_DEP = [-10000, 1871, 1919, 1968];    // les mêmes que fonds_communes.py
+const EPOQUES_DEP = [-10000, 1860, 1861, 1871, 1919, 1968];    // les mêmes que fonds_communes.py
 const CL = { cogActuel: null, inactives: new Set(), millesime: null, france: null,
              absents: [], index: null, res: null, minuterie: null, minTexte: null, jeton: 0 };
 
@@ -3974,8 +4006,11 @@ function dossiersPour(code, Y) {
   else if ((d === "92" || d === "93" || d === "94") && Y < 1968) l = ["75", "78"];
   else if (d === "90" && Y < 1871) l = ["68"];
   else if ((d === "54" || d === "57") && Y < 1871) l = [d, d === "54" ? "57" : "54"];
+  // `existence` avant le repli global, comme dans `bornes()` : sans elle,
+  // Mayotte (aucune année servie) valait 1815-2012 et une commune mahoraise
+  // listée en 1900 tirait le contour de 2011.
   const ok = new Set(S.index.departements.filter(x => {
-    const [a, b] = x.bornes || [AN_MIN, AN_MAX];
+    const [a, b] = x.bornes || x.existence || [AN_MIN, AN_MAX];
     return Y >= a && Y <= b;
   }).map(x => x.code));
   return l.filter(x => ok.has(x));
@@ -3997,7 +4032,7 @@ async function chargeDossier(code, Y) {
                        ...Object.keys((x && x.rattachement) || {})]);
   const dep = S.index.departements.find(d => d.code === code) || { code, nom: code };
   return { code, dep, nomEpoque: nomDep(dep, Y), moderne: nomModerne(dep),
-           communes: com.communes, contours: cont, rat: rat.size ? rat : null, Y };
+           communes: com.communes, contours: cont, aPart: idx.contours_a_part, rat: rat.size ? rat : null, Y };
 }
 
 // Les atomes dessinables d'un dossier à la date : ceux que la composition de
@@ -4031,7 +4066,12 @@ function aireApprox(g) {
 // l'époque de la date, comme `fonds_communes.py` pour le médaillon. À défaut,
 // les communes elles-mêmes.
 function contourDossier(D) {
-  const ks = Object.keys(D.contours || {}).map(Number).sort((a, b) => a - b);
+  // `contours_a_part` : une année au territoire propre (Ardennes 1815) ne
+  // prête pas son contour aux autres, et n'emprunte pas le leur.
+  const part = D.aPart || [];
+  if (part.includes(D.Y) && D.contours[String(D.Y)]) return D.contours[String(D.Y)];
+  const ks = Object.keys(D.contours || {}).map(Number)
+    .filter(k => !part.includes(k)).sort((a, b) => a - b);
   const ep = y => EPOQUES_DEP.filter(b => y >= b).length - 1;
   let cands = ks.filter(k => ep(k) === ep(D.Y));
   if (!cands.length && ks.length)
@@ -4188,7 +4228,7 @@ function relisteBientot(delai = 600) {
 function franceA(Y) {
   const Ye = Math.max(Y, 1870), out = [];
   for (const [code, d] of Object.entries(CL.france || {})) {
-    const [a, b] = d.bornes || [AN_MIN, AN_MAX];
+    const [a, b] = d.bornes || d.existence || [AN_MIN, AN_MAX];
     if (Ye < Math.max(a, 1870) || Ye > b) continue;
     if ((d.absences || []).some(([x, y]) => Ye >= x && Ye <= y)) continue;
     let v = d.v[0];

@@ -224,7 +224,13 @@ LIGNE = re.compile(
     # sont les confusions constantes de l'OCR sur les petits chiffres isolés
     # dans un filet. La ligne brute est conservée, donc la substitution reste
     # vérifiable sur l'image.
-    r"(?<![\d.])([\dOoSlIi]{1,2})\s+([\dOoSlIi]{1,2})\s*" + SEP +
+    #
+    # Le FILET lu « 1 » derrière un canton à deux chiffres : « 1 04 1 Sérilhac »,
+    # « 1 07 1St-Genis ». Sans le groupe facultatif, la lecture glissait d'un
+    # cran (arr. 4, canton 1 ; ou « 1S » pris pour 15). Corrigé le 23 décembre
+    # 2026 ; sur les 958 pages d'OCR, 44 lignes changent, toutes en bien.
+    r"(?<![\d.])([\dOoSlIi]{1,2})\s+([\dOoSlIi]{1,2})"
+    r"(?:(?<=\s\d\d)\s+1(?!\d))?\s*" + SEP +
     # Les parenthèses appartiennent au nom : le volume écrit « Haucourt (Le) »,
     # « Hérie-la-Viéville (Le) ». Les exclure perdait la commune entière.
     r"\s*([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\-\.\(\) ]{1,44}?)" +

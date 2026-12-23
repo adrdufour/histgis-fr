@@ -626,6 +626,10 @@ seul côté, c'est la rue.
   rattachements plus tard (`189` joué deux fois). Pour des circonscriptions par arrondissements,
   les limites viennent de `iris_ville` (union des IRIS par `code_insee` 132xx : 56 ha d'écart à
   l'ANR) et non de `atom_geom` des `A132xx`, généralisé (222 sommets pour 16 arrondissements).
+- **Un canton partagé entre deux circonscriptions dans une ville à UN SEUL canton** (Lens 1902-1904,
+  22 décembre 2026 ; `avant_1945.sql § 239`). Les fractions doivent porter les DEUX niveaux, circo et
+  canton (le même canton pour toutes), et la commune-mère n'en porter aucun sur la fenêtre. Si la mère
+  garde le canton, `99` ne sort pas les fractions : la ville manque aux circonscriptions, sans message.
 - **Un canton partagé entre deux circonscriptions dans une ville à plusieurs cantons** (Aix 2012,
   13 décembre 2026 ; `sql/193`). Même modèle que Marseille : des fractions de circonscription de
   la commune (`320#12-11`, `320#12-14`), et le retrait des rattachements de circo des fractions
@@ -2114,3 +2118,40 @@ seul côté, c'est la rue.
   une passe ; `DTX`, une autre date d'essai) permet d'éprouver tout à blanc d'un trait, puis d'écrire tout, puis de
   réécrire un régime seul. Éprouver aussi une date après un changement de contour (Lyon 1973 : 4 551 → 4 790 ha).
   Des notes générées (un corps par ligne, une tête et une DATE par régime) restent cohérentes d'une passe à l'autre.
+
+### Lot de décembre 2026 (42 villes, 22 décembre)
+
+- **`pose_coupe.py` lit les lignes déjà posées dans la TABLE, pas dans le CSV.** Une ligne redatée dans le CSV n'est vue
+  qu'après un `98` : pour un régime qui garde d'anciennes lignes, les reposer toutes sous un identifiant du nouveau.
+- **Dater les ancres non datées AVANT une passe `--ancres-datees`** sur la même fraction : elle les efface sinon.
+- **Un même code de fraction peut désigner deux quartiers selon l'époque** (Metz-1 et Metz-2) : vérifier l'ancre par la
+  géométrie et les communes rurales, pas par le numéro.
+- **Le décret renvoie à un plan non publié** : la population par canton du recensement de 1968 (tableau III, une ligne
+  par partie de ville) départage les limites possibles ; les populations légales de 2011 font de même après 1985.
+- **Les décrets de 2014 récitent parfois une vieille limite jamais publiée** (Abbeville 1963) : lire la page Wikipédia du
+  canton de 2015, puis contrôler par la population de 2011.
+- **Les archives départementales indexent les recensements par rue et par canton** (Strasbourg 1836-1866, rues limites en
+  rouge) : chercher « index des rues », « listes nominatives », « canton Nord intra-muros » avant toute hypothèse. Les
+  notices de FranceArchives décrivent aussi des limites de canton (Annecy 1860).
+- **L'arrêté préfectoral des bureaux de vote donne la limite rue par rue** quand la ville est partagée entre deux
+  circonscriptions selon ses cantons (Carpentras 2022, art. 3) : apparier la liste des rues à la BAN et compter les
+  longueurs du mauvais côté. Le plan des bureaux d'avant 2015 porte souvent la limite (Lunéville 2014).
+- **Une rivière à deux bras** : vérifier lequel la ligne suit (Lunéville, 17 ha).
+- **Avant une annexion, la limite entre cantons est souvent celle des anciennes communes** (Le Havre / Ingouville). Si l'ANR
+  ne l'a pas, la relever sur la carte d'état-major (WMS IGN `GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40`).
+- **Un canton en îlot au milieu de la ville** (Lisieux) : c'est la ville d'avant une annexion, dont la couronne est restée au
+  canton voisin.
+- **Deux fractions en base ne prouvent pas deux cantons** (Wattrelos, Boulogne avant 1869, Oloron) : lire le texte d'abord.
+- **Avant de rejouer `98`, regarder `pg_stat_activity` et `pgrep -af export_web`** : un export en cours mélangerait les
+  anciennes et les nouvelles lignes dans ses fichiers.
+- **Poser un canton manquant peut aussi ouvrir un trou de circonscription** (Reims, Metz, Perpignan, Rouen…) : la ville, laissée
+  entière faute de fractions, se découpe alors, et les cantons sans circonscription de 1958 restent blancs. Essayer le SQL
+  dans une transaction annulée (`BEGIN; \i …; carte_partition(…,'circo',…); ROLLBACK;`) avant de le proposer.
+- **Éprouver chaque régime dans `99`, pas seulement dans `98`** (22 décembre 2026 : « conforme » dans `98`, Le Havre n'a jamais
+  été découpé dans la carte servie). `BEGIN; CREATE TEMP TABLE z AS SELECT count(*) FROM partition_coupe_un_dep('<date>','<dep>');
+  SELECT * FROM t99_bilan WHERE insee='<insee>'; ROLLBACK;` : `refus` doit être vide.
+- **Un port fait se rejoindre deux cantons** (Le Havre, La Rochelle) : le contour servi compte les bassins et la passe, le contour ANR
+  non. La limite doit traverser le bassin jusqu'à la mer (`76351-*-port`), avec une ancre pour chaque rive isolée sur l'ANR.
+- **`--ancres-datees` efface les ancres NON DATÉES de la fraction, donc aussi pour les régimes suivants** (Montauban 1992,
+  Villeurbanne 1985) : relire `git diff cartes/coupes_ville_ancres.csv | grep '^-'` et remettre, datées, celles des autres régimes.
+

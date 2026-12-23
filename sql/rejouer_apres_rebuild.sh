@@ -577,6 +577,9 @@ if [ -f "$ANR_GPKG" ] && [ -f "$RACINE/build/anr_variantes.csv" ]; then
         -lco GEOMETRY_NAME=geom -lco FID=gid -a_srs EPSG:2154 -overwrite \
         -lco SPATIAL_INDEX=NONE -lco UNLOGGED=YES \
         --config PG_USE_COPY YES -gt 65536
+    # Chargée UNLOGGED pour la vitesse, puis passée en LOGGED : sinon un arrêt
+    # brutal de PostgreSQL la vide, et `export_web.py` y lit les noms d'époque.
+    $PSQL -c "ALTER TABLE histgis.anr_commune SET LOGGED"
     echo "  chargé : histgis.anr_commune"
 
     etape "82 — trame ANR datée, à CÔTÉ de atom_geom et non à sa place"
@@ -959,6 +962,19 @@ PY
         $PSQL -P pager=off -1 -v atomes=1 \
               -v etape=217 -f "$ICI/trous_reports.sql" > "$RACINE/build/p217_atomes.log" 2>&1 \
             || { echo "  217 § 0 refusé — voir build/p217_atomes.log" >&2; exit 1; }
+
+        # `237` § 0 AVANT `98` : la rive droite de Bordeaux (4923#3319) porte une ancre.
+        etape "237 § 0 — fraction de la rive droite de Bordeaux (prérequis de 98)"
+        $PSQL -P pager=off -1 -v atomes=1 \
+              -v etape=237 -f "$ICI/villes.sql" > "$RACINE/build/p237_atomes.log" 2>&1 \
+            || { echo "  237 § 0 refusé — voir build/p237_atomes.log" >&2; exit 1; }
+
+        # `243` § 0 AVANT `98` : Metz, Strasbourg, Saint-Priest et quinze quartiers de
+        # Paris partagés en 2012 ; leurs fractions portent des ancres.
+        etape "243 § 0 — fractions de circonscription de 2012 (prérequis de 98)"
+        $PSQL -P pager=off -1 -v atomes=1 \
+              -v etape=243 -f "$ICI/circo_1986_2012.sql" > "$RACINE/build/p243_atomes.log" 2>&1 \
+            || { echo "  243 § 0 refusé — voir build/p243_atomes.log" >&2; exit 1; }
 
         etape "98 — les villes multicantonales, découpées par leurs lignes"
         $PSQL -1 -v appliquer=1 -v etape=98 -f "$ICI/villes.sql"
@@ -1812,6 +1828,135 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=222 -f "$ICI/villes.sql" > "$RACINE/build/p222.log" 2>&1 \
     || { echo "  222 refusé — voir build/p222.log" >&2; exit 1; }
 
+# Ajouté le 22 décembre 2026. `224` : les cantons qui manquaient aux fractions
+# découpées en décembre 2026 (Poitiers, Perpignan, Reims, Strasbourg…). Va avec
+# le lot 2 de `217`, sans quoi il ouvre des trous de circonscription. Toulon
+# 1964 et Pau 1968 sont de côté, faute de source (`-v sans_source=1`).
+etape "224 — cantons manquants des villes découpées"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=224 -f "$ICI/villes.sql" > "$RACINE/build/p224.log" 2>&1 \
+    || { echo "  224 refusé — voir build/p224.log" >&2; exit 1; }
+
+# Ajouté le 22 décembre 2026. `225` : Le Havre-Est en 1864, Lomme dans Lille en
+# 2001, Douai-Nord-Est en 1994, Lyon 1954 sans la commune entière.
+etape "225 — Le Havre, Lille, Douai, Lyon : rattachements qui empêchent la découpe"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=225 -f "$ICI/villes.sql" > "$RACINE/build/p225.log" 2>&1 \
+    || { echo "  225 refusé — voir build/p225.log" >&2; exit 1; }
+
+# Ajouté le 22 décembre 2026. `231` : Rennes, Brest, Chambéry, Belfort,
+# Chartres, Caen, Idron, les cantons de 1967-1992 que les lignes attendaient
+# (ancres de `98`, fractions de circonscription de `217`).
+etape "231 — cantons de 1967-1992 de sept villes découpées"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=231 -f "$ICI/villes.sql" > "$RACINE/build/p231.log" 2>&1 \
+    || { echo "  231 refusé — voir build/p231.log" >&2; exit 1; }
+
+# Ajouté le 22 décembre 2026. `237` : Angers 1964-1973, Feytiat, Liévin 1975, la
+# rive droite de Bordeaux avant 1865 (sa fraction est créée avant `98`).
+etape "237 — Angers, Feytiat, Liévin, rive droite de Bordeaux"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=237 -f "$ICI/villes.sql" > "$RACINE/build/p237.log" 2>&1 \
+    || { echo "  237 refusé — voir build/p237.log" >&2; exit 1; }
+
+# Ajouté le 22 décembre 2026. `226` : erreurs de canton d'avant 1955, trois
+# restes de circonscription. Repeint des lignes de `211`, `216` et `218` : après
+# elles. `227` : les cantons de la Seine et de Paris, `228` : ceux de la Moselle
+# française et ses circonscriptions, 1815-1870. `227` lit la vie des atomes sur
+# leurs circonscriptions, fractions de Belleville comprises : après `91` et `98`.
+# `229` : Villeurbanne et ses voisines en Isère, Montbéliard, L'Aubépin, Andillé.
+# `230` : Mulhouse 1941-1958, Calais 1941-1968.
+# `232` : communes entières rattachées en double de leurs fractions.
+# `234` : communes blanches sur la carte des cantons (Pont-Péan, Les Ulis…).
+# `236` : noms de canton d'un décret de 1958-1991, posés avant 1999.
+# `238` : six communes avant leur création ou pendant leur réunion à une voisine.
+# `241` : la Vendée avant la loi du 21 juillet 1824.
+for n in 226 227 228 229 230 232 234 235 236 238 241; do
+    etape "$n — cantons d'avant 1955 et d'avant 1870 (cantons.sql)"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -v etape=$n -f "$ICI/cantons.sql" > "$RACINE/build/p$n.log" 2>&1 \
+        || { echo "  $n refusé — voir build/p$n.log" >&2; exit 1; }
+done
+
+# Ajouté le 22 décembre 2026. `233` : six communes rurales de Rennes-Sud-Est et
+# de Rennes-Nord-Ouest dans la circonscription de leur canton, 1928-1940. Lit
+# les cantons corrigés par `114` et suit `123`.
+etape "233 — Rennes 1928-1940 : circonscription des communes rurales"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=233 -f "$ICI/avant_1945.sql" > "$RACINE/build/p233.log" 2>&1 \
+    || { echo "  233 refusé — voir build/p233.log" >&2; exit 1; }
+
+etape "239 — Lens 1902-1910 : le canton et la ville divisés"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=239 -f "$ICI/avant_1945.sql" > "$RACINE/build/p239.log" 2>&1 \
+    || { echo "  239 refusé — voir build/p239.log" >&2; exit 1; }
+
+etape "240 — l'arrondissement de Grasse dans le Var, 1815-1863"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=240 -f "$ICI/avant_1945.sql" > "$RACINE/build/p240.log" 2>&1 \
+    || { echo "  240 refusé — voir build/p240.log" >&2; exit 1; }
+
+etape "242 — Saint-Dié divisée par la Meurthe, 1881-1885 et 1889-1919"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=242 -f "$ICI/avant_1945.sql" > "$RACINE/build/p242.log" 2>&1 \
+    || { echo "  242 refusé — voir build/p242.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `247` : 1860 montre le comté de Nice seul, ses quatre
+# collèges sardes de mars ; Grasse et la circonscription unique partent de 1861. Après `240`.
+etape "247 — le comté de Nice en 1860"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=247 -f "$ICI/avant_1945.sql" > "$RACINE/build/p247.log" 2>&1 \
+    || { echo "  247 refusé — voir build/p247.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `248` : 1815 montre les Ardennes avec leurs huit cantons
+# cédés en novembre (Philippeville, Couvin, Bouillon…). Après `106` et `107`.
+etape "248 — les Ardennes de 1815"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=248 -f "$ICI/avant_1945.sql" > "$RACINE/build/p248.log" 2>&1 \
+    || { echo "  248 refusé — voir build/p248.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `249` : Lisieux-1 en Calvados-1, Lisieux-2 en Calvados-2.
+etape "249 — Lisieux partagée, 1919-1924"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=249 -f "$ICI/avant_1945.sql" > "$RACINE/build/p249.log" 2>&1 \
+    || { echo "  249 refusé — voir build/p249.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `250` : 1815 montre le Bas-Rhin avec Landau, Candel et Bergzabern.
+etape "250 — le Bas-Rhin de 1815"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=250 -f "$ICI/avant_1945.sql" > "$RACINE/build/p250.log" 2>&1 \
+    || { echo "  250 refusé — voir build/p250.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `251` : l'île d'Oléron à La Rochelle, et non à Marennes. Après `106`.
+etape "251 — l'île d'Oléron à La Rochelle, 1815-1831"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=251 -f "$ICI/avant_1945.sql" > "$RACINE/build/p251.log" 2>&1 \
+    || { echo "  251 refusé — voir build/p251.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `252` : le canton de Briec dans la 4e du Finistère, et non la 3e. Après `106`.
+etape "252 — Briec dans la 4e du Finistère, 1820-1831"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=252 -f "$ICI/avant_1945.sql" > "$RACINE/build/p252.log" 2>&1 \
+    || { echo "  252 refusé — voir build/p252.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `254` : la Savoie de 1860 dans ses dix-huit collèges sardes. Après `106`.
+etape "254 — la Savoie et la Haute-Savoie en 1860"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=254 -f "$ICI/avant_1945.sql" > "$RACINE/build/p254.log" 2>&1 \
+    || { echo "  254 refusé — voir build/p254.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `255` : 1815 montre le Nord et la Moselle avec leurs sept cantons cédés. Après `248`.
+etape "255 — le Nord et la Moselle de 1815"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=255 -f "$ICI/avant_1945.sql" > "$RACINE/build/p255.log" 2>&1 \
+    || { echo "  255 refusé — voir build/p255.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `253` : Saujon à Saintes, et non à Marennes (loi du 21 juillet 1927).
+etape "253 — Saujon dans la circonscription de Saintes, 1928-1940"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=253 -f "$ICI/avant_1945.sql" > "$RACINE/build/p253.log" 2>&1 \
+    || { echo "  253 refusé — voir build/p253.log" >&2; exit 1; }
+
 # Ajouté le 24 octobre 2026. `126` pose les circonscriptions des quatre DOM de
 # 1946 à 1986 (liste départementale, puis 1958 commune par commune). Il écrit
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
@@ -1843,6 +1988,42 @@ if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; t
 else
     echo "  om_atom absente — 126, 129 et 135 sautés." >&2
 fi
+
+# Ajouté le 22 décembre 2026. `243` : les circonscriptions de 2012 qui partagent un
+# canton (Metz, Strasbourg, Lyon, Saint-Priest) ou un arrondissement (Paris, dont la
+# trame des quartiers est prolongée jusqu'à la fin de 2012). Après `103`, `217`.
+etape "243 — circonscriptions partagées de 2012"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=243 -f "$ICI/circo_1986_2012.sql" > "$RACINE/build/p243.log" 2>&1 \
+    || { echo "  243 refusé — voir build/p243.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `244` : cinq fractions nées d'un numéro de canton mal lu
+# dans le recensement de 1968. En fin de chaîne : le bon canton doit être posé partout.
+etape "244 — fractions fantômes du recensement de 1968"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=244 -f "$ICI/cantons.sql" > "$RACINE/build/p244.log" 2>&1 \
+    || { echo "  244 refusé — voir build/p244.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `245` : cantons d'Échirolles et de Saint-Martin-d'Hères,
+# 1973-1985. Après `villes.sql § 144` (noms de 3847 et 3854) et `cantons.sql § 211`.
+etape "245 — Échirolles et Saint-Martin-d'Hères, 1973-1985"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=245 -f "$ICI/cantons.sql" > "$RACINE/build/p245.log" 2>&1 \
+    || { echo "  245 refusé — voir build/p245.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `246` : Montreuil en trois cantons, 1968-1976. Sa fraction
+# `23806#9325` naît au § 181, avant `98`.
+etape "246 — Montreuil, 1968-1976"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=246 -f "$ICI/villes.sql" > "$RACINE/build/p246.log" 2>&1 \
+    || { echo "  246 refusé — voir build/p246.log" >&2; exit 1; }
+
+# Ajouté le 23 décembre 2026. `256` : canton faux sur une période (sept
+# communes, 1968-1999). Après `81`, `133` et `214`.
+etape "256 — canton d'une période faux : sept communes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=256 -f "$ICI/cantons.sql" > "$RACINE/build/p256.log" 2>&1 \
+    || { echo "  256 refusé — voir build/p256.log" >&2; exit 1; }
 
 # ============================================================================
 # LES DROITS DU RÔLE DE LA CARTE — ajouté le 22 septembre 2026

@@ -5,9 +5,9 @@ atom_id,note,wkt,valid_from,valid_to
 8443#0837,canton Villers-Semeuse (est),POINT(824937.93 6963961.350000001),,
 8443#0805,canton Charleville (point explicite),POINT(824450 6965350),,
 320#1347,canton Aix-en-Provence-Centre (point explicite),POINT(898000 6272850),,
-19690#1421,canton Lisieux-1 (point explicite),POINT(497550 6899900),,
-19690#1421,canton Lisieux-1 (point explicite),POINT(497705 6897640),,
-19690#1422,canton Lisieux-2 (point explicite),POINT(497300 6896000),,
+19690#1421,canton Lisieux-1 (point explicite),POINT(497550 6899900),1960-01-31,2013-01-01
+19690#1421,canton Lisieux-1 (point explicite),POINT(497705 6897640),1960-01-31,2013-01-01
+19690#1422,canton Lisieux-2 (point explicite),POINT(497300 6896000),1960-01-31,2013-01-01
 19690#1449,canton Lisieux  3e  Canton (point explicite),POINT(498300 6898700),,
 25988#0123,canton Oyonnax-Nord (point explicite),POINT(906000 6575000),,
 25988#0141,canton Oyonnax-Sud (point explicite),POINT(902400 6579000),,
@@ -71,8 +71,8 @@ atom_id,note,wkt,valid_from,valid_to
 38378#5961,canton Tourcoing-Nord (point explicite),POINT(709635 7070216),1895-01-01,2013-01-01
 38378#5962,canton Tourcoing-Nord-Est (point explicite),POINT(711626 7070814),1895-01-01,2013-01-01
 38378#5963,canton Tourcoing-Sud (point explicite),POINT(711748 7068874),1895-01-01,2013-01-01
-7729#7106,canton Chalon-sur-Saône-Nord (point explicite),POINT(840512 6633485),1876-01-01,1985-03-10
-7729#7107,canton Chalon-sur-Saône-Sud (point explicite),POINT(841676 6631834),1876-01-01,1985-03-10
+7729#7106,canton Chalon-sur-Saône-Nord (point explicite),POINT(840512 6633485),1801-01-01,1973-09-23
+7729#7107,canton Chalon-sur-Saône-Sud (point explicite),POINT(841676 6631834),1801-01-01,1973-09-23
 38657#5967,canton Valenciennes-Sud (point explicite),POINT(735810 7028436),1801-01-01,2013-01-01
 38657#5966,canton Valenciennes-Nord (point explicite),POINT(737717 7030535),1801-01-01,2013-01-01
 38657#5965,canton Valenciennes-Est (point explicite),POINT(737930 7028863),1801-01-01,2013-01-01
@@ -99,8 +99,8 @@ atom_id,note,wkt,valid_from,valid_to
 21801#7731,canton Meaux-Sud (point explicite),POINT(692070 6871985),1976-03-07,2013-01-01
 21914#7718,canton Melun-Nord (point explicite),POINT(674295 6827673),1976-03-07,2013-01-01
 21914#7719,canton Melun-Sud (point explicite),POINT(674773 6826418),1976-03-07,2013-01-01
-25044#7920,canton Niort-1 (point explicite),POINT(434165 6587186),1870-01-01,1964-06-21
-25044#7921,canton Niort-2 (point explicite),POINT(434523 6585794),1870-01-01,1964-06-21
+25044#7920,canton Niort-1 (point explicite),POINT(434165 6587186),1801-01-01,1964-06-21
+25044#7921,canton Niort-2 (point explicite),POINT(434523 6585794),1801-01-01,1964-06-21
 25044#7920,canton Niort-Nord (point explicite),POINT(434250 6589700),1973-09-23,2013-01-01
 25044#7933,canton Niort-Est (point explicite),POINT(436934 6585100),1973-09-23,2013-01-01
 25044#7921,canton Niort-Ouest (point explicite),POINT(430800 6585866),1973-09-23,2013-01-01
@@ -119,8 +119,8 @@ atom_id,note,wkt,valid_from,valid_to
 37084#6530,canton Tarbes  3e  Canton (point explicite),POINT(460800 6242500),1973-09-23,2013-01-01
 37084#6531,canton Tarbes  4e  Canton (point explicite),POINT(461300 6241800),1973-09-23,2013-01-01
 37084#6532,canton Tarbes  5e  Canton (point explicite),POINT(460800 6240300),1973-09-23,2013-01-01
-26522#6609,canton Perpignan-Ouest (point explicite),POINT(691100 6177500),1870-01-01,1973-09-23
-26522#6608,canton Perpignan-Est (point explicite),POINT(692500 6178500),1870-01-01,1973-09-23
+26522#6609,canton Perpignan-Ouest (point explicite),POINT(691100 6177500),1801-01-01,1973-09-23
+26522#6608,canton Perpignan-Est (point explicite),POINT(692500 6178500),1801-01-01,1973-09-23
 26522#6608,canton Perpignan-I (1er canton en base) (point explicite),POINT(691000 6180500),1973-09-23,1982-03-14
 26522#6608,canton Perpignan-I (1er canton en base) (point explicite),POINT(696000 6179650),1973-09-23,1982-03-14
 26522#6609,canton Perpignan-II (2e canton en base) (point explicite),POINT(693500 6178500),1973-09-23,1982-03-14
@@ -163,12 +163,12 @@ atom_id,note,wkt,valid_from,valid_to
 16833#7632,"Le Havre-6 (point explicite ; Sanvic, annexee en 1955, deja commune du 6e : deduction)",POINT(490787 6938533),1955-01-01,1964-01-28
 16833#7632,Le Havre-6 (point explicite ; plan de 1888 dans Gaudillere),POINT(489832 6937197),1888-07-07,1964-01-28
 16833#7632,"Le Havre-6 (point explicite ; Bleville, annexee en 1953, deja commune du 6e : deduction)",POINT(490061 6940102),1953-01-01,1964-01-28
-29752#7642,canton Rouen-1 (point explicite),POINT(561336 6928547),1801-01-01,1982-01-27
-29752#7643,canton Rouen-2 (point explicite),POINT(561899 6928961),1801-01-01,1982-01-27
-29752#7644,canton Rouen-3 (point explicite),POINT(561876 6928247),1801-01-01,1982-01-27
-29752#7645,canton Rouen-4 (point explicite),POINT(562745 6928534),1801-01-01,1982-01-27
-29752#7646,canton Rouen-5 (point explicite),POINT(559628 6928944),1801-01-01,1982-01-27
-29752#7647,canton Rouen-6 (point explicite),POINT(561117 6927377),1801-01-01,1982-01-27
+29752#7642,canton Rouen-1 (point explicite),POINT(561336 6928547),1801-01-01,1982-03-14
+29752#7643,canton Rouen-2 (point explicite),POINT(561899 6928961),1801-01-01,1982-03-14
+29752#7644,canton Rouen-3 (point explicite),POINT(561876 6928247),1801-01-01,1982-03-14
+29752#7645,canton Rouen-4 (point explicite),POINT(562745 6928534),1801-01-01,1982-03-14
+29752#7646,canton Rouen-5 (point explicite),POINT(559628 6928944),1801-01-01,1982-03-14
+29752#7647,canton Rouen-6 (point explicite),POINT(561117 6927377),1801-01-01,1982-03-14
 39569#7838,canton Versailles-Nord (point explicite),POINT(637129 6857360),1801-01-01,1964-01-28
 39569#7839,canton Versailles-Ouest (point explicite),POINT(634200 6857560),1801-01-01,1964-01-28
 39569#7840,canton Versailles-Sud (point explicite),POINT(634286 6854979),1801-01-01,1964-01-28
@@ -176,20 +176,20 @@ atom_id,note,wkt,valid_from,valid_to
 37812#8328,canton Toulon-Ouest (point explicite),POINT(938438 6229401),1901-07-08,1964-01-28
 37812#8329,canton Toulon-3 (point explicite),POINT(940712 6229675),1901-07-08,1964-01-28
 37812#8330,canton Toulon-4 (point explicite),POINT(942134 6230001),1901-07-08,1964-01-28
-27358#8621,canton Poitiers-Nord (point explicite),POINT(498583 6613519),1862-04-16,1973-07-13
-27358#8622,canton Poitiers-Sud (point explicite),POINT(496118 6610647),1862-04-16,1973-07-13
+27358#8621,canton Poitiers-Nord (point explicite),POINT(498583 6613519),1862-04-16,1973-09-23
+27358#8622,canton Poitiers-Sud (point explicite),POINT(496118 6610647),1862-04-16,1973-09-23
 22356#9222,canton Issy-les-Moulineaux-Ouest (point explicite),POINT(644628 6857454),,
 22356#9226,canton Meudon (point explicite),POINT(643099 6856151),,
 15323#9434,canton Arcueil (point explicite),POINT(651412 6857312),,
 15323#9416,canton Kremlin-Bicêtre (point explicite),POINT(652073 6857087),,
 35344#9523,canton Sarcelles-Nord-Est (point explicite),POINT(655305 6877180),1985-03-10,2013-01-01
 35344#9533,canton Sarcelles-Sud-Ouest (point explicite),POINT(654117 6876064),1985-03-10,2013-01-01
-12105#5922,canton Douai-Nord (point explicite),POINT(707028 7032222),1922-12-27,1982-03-14
-12105#5923,canton Douai-Ouest (point explicite),POINT(705239 7031413),1922-12-27,1982-03-14
-12105#5924,canton Douai-Sud (point explicite),POINT(705799 7029125),1922-12-27,1982-03-14
-22347#5717,canton Metz-1 (point explicite),POINT(932560 6895777),1801-01-01,1941-01-01
-22347#5718,canton Metz-2 (point explicite),POINT(931883 6896833),1801-01-01,1941-01-01
-22347#5719,canton Metz-3 (point explicite),POINT(931681 6895183),1801-01-01,1941-01-01
+12105#5922,canton Douai-Nord (point explicite),POINT(707028 7032222),1922-12-27,1994-03-20
+12105#5923,canton Douai-Ouest (point explicite),POINT(705239 7031413),1922-12-27,1994-03-20
+12105#5924,canton Douai-Sud (point explicite),POINT(705799 7029125),1922-12-27,1994-03-20
+22347#5718,canton Metz-2 (point explicite),POINT(932560 6895777),1801-01-01,1961-01-01
+22347#5717,canton Metz-1 (point explicite),POINT(931883 6896833),1801-01-01,1961-01-01
+22347#5719,canton Metz-3 (point explicite),POINT(931681 6895183),1801-01-01,1961-01-01
 24537#5420,canton Nancy-Nord (point explicite),POINT(933300 6849300),1871-01-01,1973-09-23
 24537#5421,canton Nancy-Ouest (point explicite),POINT(933000 6848000),1871-01-01,1973-09-23
 24537#5419,canton Nancy-Est (point explicite),POINT(935000 6848000),1871-01-01,1973-09-23
@@ -198,9 +198,9 @@ atom_id,note,wkt,valid_from,valid_to
 24537#9917,canton Nancy-Nord du departement de la Meurthe (point explicite),POINT(933300 6849300),1801-01-01,1871-01-01
 24537#9918,canton Nancy-Ouest du departement de la Meurthe (point explicite),POINT(933000 6848000),1801-01-01,1871-01-01
 24537#9916,canton Nancy-Est du departement de la Meurthe (point explicite),POINT(935000 6848000),1801-01-01,1871-01-01
-804#4901,canton Angers-Nord-Est (point explicite),POINT(433863 6715370),1801-01-01,1964-01-01
-804#4902,canton Angers-Nord-Ouest (point explicite),POINT(430535 6714860),1801-01-01,1964-01-01
-804#4903,canton Angers-Sud-Est (point explicite),POINT(431824 6712006),1801-01-01,1964-01-01
+804#4901,canton Angers-Nord-Est (point explicite),POINT(433863 6715370),1801-01-01,1964-01-28
+804#4902,canton Angers-Nord-Ouest (point explicite),POINT(430535 6714860),1801-01-01,1964-01-28
+804#4903,canton Angers-Sud-Est (point explicite),POINT(431824 6712006),1801-01-01,1964-01-28
 24557#4420,canton Nantes-1 (plan Gaudillere 1908-1973),POINT(354773 6692851),1801-01-01,1973-09-23
 24557#4421,canton Nantes-2 (plan Gaudillere 1908-1973),POINT(357775 6693502),1801-01-01,1973-09-23
 24557#4422,canton Nantes-3 (plan Gaudillere 1908-1973),POINT(355468 6689454),1801-01-01,1973-09-23
@@ -218,9 +218,9 @@ atom_id,note,wkt,valid_from,valid_to
 31635#4222,canton Saint-Étienne-Sud-Ouest (point explicite),POINT(807918 6480943),1857-01-01,1973-09-23
 28294#4319,canton Le Puy-Nord-Ouest (point explicite),POINT(769890 6438900),1802-03-16,1973-09-23
 28294#4320,canton Le Puy-Sud-Est (point explicite),POINT(769545 6438450),1802-03-16,1973-09-23
-37911#3722,canton Tours-Nord (point explicite),POINT(525600 6702750),1801-01-01,1956-08-04
-37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1801-01-01,1956-08-04
-37911#3723,canton Tours-Sud (point explicite),POINT(525500 6700000),1801-01-01,1956-08-04
+37911#3722,canton Tours-Nord (point explicite),POINT(525600 6702750),1801-01-01,1958-04-20
+37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1801-01-01,1958-04-20
+37911#3723,canton Tours-Sud (point explicite),POINT(525500 6700000),1801-01-01,1958-04-20
 28930#3529,canton Rennes-Nord-Est (point explicite),POINT(353500 6790500),1801-01-01,1973-09-23
 28930#3530,canton Rennes-Nord-Ouest (point explicite),POINT(350000 6791000),1801-01-01,1973-09-23
 28930#3531,canton Rennes-Sud-Est (point explicite),POINT(353500 6787500),1801-01-01,1973-09-23
@@ -258,8 +258,8 @@ PQ79#86NO,"quartier PQ79, cote NO (52.4 ha) : 75-06@1986",POINT(655210 6863144),
 PQ79#86SE,"quartier PQ79, cote SE (108.3 ha) : 75-21@1986",POINT(655697 6862704),,
 PQ51#86O,"quartier PQ51, cote O (178.4 ha) : 75-10@1986",POINT(652257 6858413),,
 PQ51#86E,"quartier PQ51, cote E (45.1 ha) : 75-09@1986",POINT(653016 6858350),,
-PQ62#86N,"quartier PQ62, cote NO (484.3 ha) : 75-15@1986",POINT(645002 6863037),,
-PQ62#86S,"quartier PQ62, cote SE (63.3 ha) : 75-14@1986",POINT(647040 6861819),,
+PQ62#86N,"quartier PQ62, cote NO (494.9 ha) : 75-15@1986",POINT(645002 6863037),,
+PQ62#86S,"quartier PQ62, cote SE (52.7 ha) : 75-14@1986",POINT(647040 6861819),,
 PQ67#86O,"quartier PQ67, cote SO (34.2 ha) : 75-16@1986",POINT(649643 6865302),,
 PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),,
 37818#3135,canton Toulouse-Ouest (point explicite),POINT(571000 6278000),1801-01-01,1973-09-23
@@ -315,8 +315,8 @@ PQ67#86E,"quartier PQ67, cote NE (109.9 ha) : 75-17@1986",POINT(649618 6865706),
 25041#3017,canton Nimes-1 (point explicite),POINT(806000 6304000),1801-01-01,1880-03-13
 25041#3018,canton Nimes-2 (point explicite),POINT(811000 6309000),1801-01-01,1880-03-13
 25041#3019,canton Nimes-3 (point explicite),POINT(812000 6304000),1801-01-01,1880-03-13
-853#1602,canton Angoulême-1 (point explicite),POINT(476911 6509218),1876-01-01,1982-03-14
-853#1603,canton Angoulême-2 (point explicite),POINT(479658 6509101),1876-01-01,1982-03-14
+853#1602,canton Angoulême-1 (point explicite),POINT(476911 6509218),1801-01-01,1982-03-14
+853#1603,canton Angoulême-2 (point explicite),POINT(479658 6509101),1801-01-01,1982-03-14
 3735#2403,canton Bergerac (nord),POINT(501512.29000000004 6422026.05),,
 3735#2448,canton Bergerac  2e  Canton (sud),POINT(502624.17 6417353.850000001),,
 23289#4011,canton Mont-de-Marsan (nord),POINT(419511.66000000003 6318646.15),,
@@ -987,7 +987,7 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 21932#4825,canton Mende-Sud (point explicite),POINT(739680 6379950),,
 804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1964-01-28,1973-09-23
 804#4902,canton Angers-Nord-Ouest (point explicite),POINT(429559 6713878),1964-01-28,1973-09-23
-804#4903,canton Angers-Sud-Est (point explicite),POINT(431692 6711609),1964-01-28,1973-09-23
+804#4903,canton Angers-Est (point explicite),POINT(432950 6713350),1964-01-28,1973-09-23
 804#4901,canton Angers-Nord-Est (point explicite),POINT(433928 6715479),1973-09-23,1975-10-19
 804#4902,canton Angers-Nord-Ouest (point explicite),POINT(434460 6714270),1973-09-23,1975-10-19
 804#4903,canton Angers-Sud-Est (point explicite),POINT(432950 6713350),1973-09-23,1975-10-19
@@ -1161,9 +1161,7 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 12088#6830,canton Mulhouse-Ouest (point explicite),POINT(1022604 6747268),1988-09-25,2013-01-01
 39301#6941,canton Vénissieux-Nord (point explicite),POINT(846490 6514142),,
 39301#6942,canton Vénissieux-Sud (point explicite),POINT(847077 6511648),,
-40608#6933,canton Villeurbanne-Nord (point explicite),POINT(847266 6521708),,
 40608#6947,canton Villeurbanne-Centre (point explicite),POINT(845579 6520737),,
-40608#6934,canton Villeurbanne-Sud (point explicite),POINT(847498 6519405),,
 125#7023,canton Saulx (point explicite),POINT(952180 6738769),,
 125#7031,canton Lure-Nord (point explicite),POINT(956320 6740208),,
 16993#7030,canton Héricourt-Est (point explicite),POINT(983259 6726611),,
@@ -1220,10 +1218,6 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 10913#8139,canton Carmaux-Sud (point explicite),POINT(633374 6327243),,
 21736#8119,canton Mazamet-Nord-Est (point explicite),POINT(649840 6263245),,
 21736#8142,canton Mazamet-Sud-Ouest (point explicite),POINT(649079 6266326),,
-23155#8215,canton Montauban  1er Canton (point explicite),POINT(565930 6329917),,
-23155#8216,canton Montauban  2e  Canton (point explicite),POINT(571738 6326653),,
-23155#8227,canton Montauban  3e  Canton (point explicite),POINT(572869 6323404),,
-23155#8228,canton Montauban  4e  Canton (point explicite),POINT(565536 6325015),,
 23155#8229,canton Montauban  5e  Canton (point explicite),POINT(571595 6329439),,
 23155#8230,canton Montauban  6e  Canton (point explicite),POINT(569201 6322327),,
 17134#8343,canton Hyères-Ouest (point explicite),POINT(955346 6225307),,
@@ -1242,8 +1236,8 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 32730#8724,canton Saint-Junien-Est (point explicite),POINT(539386 6534776),,
 12739#8812,canton Épinal-Est (point explicite),POINT(960152 6791727),,
 12739#8830,canton Épinal-Ouest (point explicite),POINT(955570 6789458),,
-31211#8831,canton Saint-Dié-des-Vosges-Ouest (point explicite),POINT(990363 6806895),,
-31211#8824,canton Saint-Dié-des-Vosges-Est (point explicite),POINT(994643 6807169),,
+31211#8831,canton Saint-Dié-des-Vosges-Ouest (point explicite),POINT(990363 6806895),1982-03-14,2013-01-01
+31211#8824,canton Saint-Dié-des-Vosges-Est (point explicite),POINT(994643 6807169),1982-03-14,2013-01-01
 22966#8941,canton Auxerre-Nord (point explicite),POINT(743218 6749065),,
 22966#8928,canton Seignelay (point explicite),POINT(745453 6751193),,
 10246#9106,canton Corbeil-Essonnes-Ouest (point explicite),POINT(660187 6833481),,
@@ -1345,12 +1339,12 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 15089#9538,canton Garges-lès-Gonesse-Est (est),POINT(656663.97 6874566.95),,
 32095#7820,canton Saint-Germain-en-Laye-Nord (point explicite),POINT(633397 6871400),,
 32095#7821,canton Saint-Germain-en-Laye-Sud (point explicite),POINT(631409 6867510),,
-26299#6430,canton Pau-Centre (point explicite),POINT(426706 6250521),,
-26299#6431,canton Pau-Est (point explicite),POINT(429976 6252288),,
-26299#6446,canton Jurançon (point explicite),POINT(425531 6249566),,
-26299#6447,canton Pau-Sud (point explicite),POINT(428300 6250405),,
-26299#6448,canton Pau-Ouest (point explicite),POINT(425747 6250368),,
-26299#6449,canton Pau-Nord (point explicite),POINT(428530 6253785),,
+26299#6430,canton Pau-Centre (point explicite),POINT(426706 6250521),1973-09-23,2013-01-01
+26299#6431,canton Pau-Est (point explicite),POINT(429976 6252288),1973-09-23,2013-01-01
+26299#6446,canton Jurançon (point explicite),POINT(425531 6249566),1973-09-23,2013-01-01
+26299#6447,canton Pau-Sud (point explicite),POINT(428300 6250405),1973-09-23,2013-01-01
+26299#6448,canton Pau-Ouest (point explicite),POINT(425747 6250368),1973-09-23,2013-01-01
+26299#6449,canton Pau-Nord (point explicite),POINT(428530 6253785),1982-03-14,2013-01-01
 7959#9404,canton Bry-sur-Marne (point explicite),POINT(662856 6858505),,
 7959#9406,canton Champigny-sur-Marne-Ouest (point explicite),POINT(662827 6857539),,
 7959#9435,canton Champigny-sur-Marne-Est (point explicite),POINT(666903 6856923),,
@@ -1371,23 +1365,23 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 390#8143,canton Albi-Nord-Est (point explicite),POINT(632311 6316474),,
 390#8144,canton Albi-Est (point explicite),POINT(634885 6312660),,
 390#8145,canton Albi-Ouest (point explicite),POINT(628814 6315356),,
-36842#6727,canton Strasbourg  1er Canton (point explicite),POINT(1050055 6842701),,
-36842#6728,canton Strasbourg  2e  Canton (point explicite),POINT(1049291 6841641),,
-36842#6729,canton Strasbourg  3e  Canton (point explicite),POINT(1051361 6841560),,
-36842#6730,canton Strasbourg  4e  Canton (point explicite),POINT(1051957 6842584),,
-36842#6736,canton Strasbourg  5e  Canton (point explicite),POINT(1054071 6846061),,
-36842#6737,canton Strasbourg  6e  Canton (point explicite),POINT(1047510 6842937),,
-36842#6738,canton Strasbourg  7e  Canton (point explicite),POINT(1050259 6839134),,
-36842#6739,canton Strasbourg  8e  Canton (point explicite),POINT(1051666 6840433),,
-36842#6740,canton Strasbourg  9e  Canton (point explicite),POINT(1047326 6840570),,
-36842#6741,canton Strasbourg 10e  Canton (point explicite),POINT(1052781 6837677),,
+36842#6727,canton Strasbourg  1er Canton (point explicite),POINT(1050055 6842701),1973-09-23,2013-01-01
+36842#6728,canton Strasbourg  2e  Canton (point explicite),POINT(1049291 6841641),1973-09-23,2013-01-01
+36842#6729,canton Strasbourg  3e  Canton (point explicite),POINT(1051361 6841560),1973-09-23,2013-01-01
+36842#6730,canton Strasbourg  4e  Canton (point explicite),POINT(1051957 6842584),1973-09-23,2013-01-01
+36842#6736,canton Strasbourg  5e  Canton (point explicite),POINT(1054071 6846061),1973-09-23,2013-01-01
+36842#6737,canton Strasbourg  6e  Canton (point explicite),POINT(1047510 6842937),1973-09-23,2013-01-01
+36842#6738,canton Strasbourg  7e  Canton (point explicite),POINT(1050259 6839134),1973-09-23,2013-01-01
+36842#6739,canton Strasbourg  8e  Canton (point explicite),POINT(1051666 6840433),1973-09-23,2013-01-01
+36842#6740,canton Strasbourg  9e  Canton (point explicite),POINT(1047326 6840570),1973-09-23,2013-01-01
+36842#6741,canton Strasbourg 10e  Canton (point explicite),POINT(1052781 6837677),1973-09-23,2013-01-01
 3469#9008,canton Belfort-Nord (point explicite),POINT(987046 6735859),,
 3469#9009,canton Belfort-Ouest (point explicite),POINT(988143 6733777),,
 3469#9014,canton Belfort-Sud (point explicite),POINT(988986 6732402),,
-659#8007,canton Amiens  1er (Ouest) (point explicite),POINT(646465 6978454),,
-659#8008,canton Amiens  2e  (Nord-Ouest) (point explicite),POINT(647240 6980870),,
-659#8009,canton Amiens  3e  (Nord-Est) (point explicite),POINT(650192 6977909),,
-659#8010,canton Amiens  4e  (Est) (point explicite),POINT(651810 6976032),,
+659#8007,canton Amiens  1er (Ouest) (point explicite),POINT(646465 6978454),1973-09-23,2013-01-01
+659#8008,canton Amiens  2e  (Nord-Ouest) (point explicite),POINT(647240 6980870),1973-09-23,2013-01-01
+659#8009,canton Amiens  3e  (Nord-Est) (point explicite),POINT(650192 6977909),1973-09-23,2013-01-01
+659#8010,canton Amiens  4e  (Est) (point explicite),POINT(651810 6976032),1973-09-23,2013-01-01
 659#8042,canton Amiens  5e  (Sud-Est) (point explicite),POINT(651059 6974991),,
 659#8043,canton Amiens  6e  (Sud) (point explicite),POINT(648959 6975502),,
 659#8044,canton Amiens  7e  (Sud-Ouest) (point explicite),POINT(647385 6976341),,
@@ -1488,10 +1482,10 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 19196#6231,canton Lens-Est (point explicite),POINT(687700 7036600),1992-03-22,2013-01-01
 19196#6249,canton Lens-Nord-Est (point explicite),POINT(687500 7038500),1992-03-22,2013-01-01
 19196#6250,canton Lens-Nord-Ouest (point explicite),POINT(686000 7037500),1992-03-22,2013-01-01
-24984#0614,canton Nice-Est (point explicite),POINT(1044500 6297850),1919-02-07,1941-01-01
-24984#0615,canton Nice-2 (point explicite),POINT(1045600 6299000),1919-02-07,1941-01-01
-24984#0616,canton Nice-3 (point explicite),POINT(1044300 6300000),1919-02-07,1941-01-01
-24984#0617,canton Nice-4 (point explicite),POINT(1042000 6299000),1919-02-07,1941-01-01
+24984#0614,canton Nice-Est (point explicite),POINT(1044500 6297850),1919-02-07,1955-01-21
+24984#0615,canton Nice-2 (point explicite),POINT(1045600 6299000),1919-02-07,1955-01-21
+24984#0616,canton Nice-3 (point explicite),POINT(1044300 6300000),1919-02-07,1955-01-21
+24984#0617,canton Nice-4 (point explicite),POINT(1042000 6299000),1919-02-07,1955-01-21
 16147#3812,canton Grenoble-Est (point explicite),POINT(915000 6458700),1891-04-16,1973-09-23
 16147#3813,canton Grenoble-Nord (point explicite),POINT(914230 6458370),1891-04-16,1973-09-23
 16147#3814,canton Grenoble-Sud (point explicite),POINT(912800 6457900),1891-04-16,1973-09-23
@@ -1809,8 +1803,8 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 21387#28-7,"circo U1310@1928 Marseille-7 (11e canton, sud)",POINT(892026 6245253),1928-01-01,1941-01-01
 21387#28-5,"circo U1308@1928 Marseille-5 (12e canton, nord)",POINT(899026 6250455),1928-01-01,1941-01-01
 21387#28-6,"circo U1309@1928 Marseille-6 (12e canton, sud)",POINT(900500 6246800),1928-01-01,1941-01-01
-24#8001,canton Abbeville-Nord (nord),POINT(616060.67 7002857.95),,
-24#8002,canton Abbeville-Sud (sud),POINT(615929.7000000001 7000464.75),,
+24#8001,canton Abbeville-Nord (nord),POINT(616060.67 7002857.95),1801-11-08,1963-10-25
+24#8002,canton Abbeville-Sud (sud),POINT(615929.7000000001 7000464.75),1801-11-08,1963-10-25
 39839#3838,canton Vienne-Nord (point explicite),POINT(847132.4400000001 6494498.25),,
 39839#3839,canton Vienne-Sud (point explicite),POINT(846257.53 6491379),,
 18964#5317,canton Laval-Est (est),POINT(420555.19 6781564.2),1801-11-04,1863-01-01
@@ -1905,24 +1899,24 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 20464#43-G,canton de La Guillotière (rive gauche ; 204),POINT(844500 6519000),1852-01-01,1854-06-22
 20464#64-13,canton Lyon-13 (Gerland ; 204),POINT(843500 6515800),1964-01-28,1964-08-12
 20464#64-13,canton Lyon-13 (Gerland ; 204),POINT(843500 6515800),1964-08-12,1999-01-01
-20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(839500 6518500),1986-11-24,2012-06-10
-20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(840000 6520800),1986-11-24,2012-06-10
-20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(841800 6517600),1986-11-24,2012-06-10
-20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(843500 6515800),1986-11-24,2012-06-10
-20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(841900 6518700),1986-11-24,2012-06-10
-20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842500 6519700),1986-11-24,2012-06-10
-20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842400 6520500),1986-11-24,2012-06-10
-20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842200 6521500),1986-11-24,2012-06-10
-20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(840000 6521800),1986-11-24,2012-06-10
-20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(843700 6519300),1986-11-24,2012-06-10
-20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(843500 6518200),1986-11-24,2012-06-10
-20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(845500 6517200),1986-11-24,2012-06-10
-20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(846000 6515700),1986-11-24,2012-06-10
-20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(845100 6516500),1986-11-24,2012-06-10
-20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(843800 6521000),1986-11-24,2012-06-10
-20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(843800 6520200),1986-11-24,2012-06-10
-20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(845500 6519000),1986-11-24,2012-06-10
-20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(846500 6517000),1986-11-24,2012-06-10
+20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(839500 6518500),1986-11-24,2013-01-01
+20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(840000 6520800),1986-11-24,2013-01-01
+20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(841800 6517600),1986-11-24,2013-01-01
+20464#86-1,circo 69e circonscription n° 01 (point explicite),POINT(843500 6515800),1986-11-24,2013-01-01
+20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(841900 6518700),1986-11-24,2013-01-01
+20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842500 6519700),1986-11-24,2013-01-01
+20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842400 6520500),1986-11-24,2013-01-01
+20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(842200 6521500),1986-11-24,2013-01-01
+20464#86-2,circo 69e circonscription n° 02 (point explicite),POINT(840000 6521800),1986-11-24,2013-01-01
+20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(843700 6519300),1986-11-24,2013-01-01
+20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(843500 6518200),1986-11-24,2013-01-01
+20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(845500 6517200),1986-11-24,2013-01-01
+20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(846000 6515700),1986-11-24,2013-01-01
+20464#86-3,circo 69e circonscription n° 03 (point explicite),POINT(845100 6516500),1986-11-24,2013-01-01
+20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(843800 6521000),1986-11-24,2013-01-01
+20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(843800 6520200),1986-11-24,2013-01-01
+20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(845500 6519000),1986-11-24,2013-01-01
+20464#86-4,circo 69e circonscription n° 04 (point explicite),POINT(846500 6517000),1986-11-24,2013-01-01
 6530#1408,canton Caen-Est (est),POINT(455976.13 6903523.7),1815-01-01,1967-09-24
 6530#1409,canton Caen-Ouest (ouest),POINT(453507.08 6903582.600000001),1815-01-01,1967-09-24
 6530#1409,canton Caen-Ouest (point explicite),POINT(452500 6902300),1967-09-24,1973-09-23
@@ -2032,3 +2026,440 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 37818#c12-3145,circonscription de 2009 : Toulouse IX a l'ouest du canal du Midi (9e),POINT(575699 6276738),2012-06-10,2013-01-01
 10602#c12-9216,3e circonscription de 2009 (Courbevoie Nord et nord du Sud),POINT(646610 6867156),2012-06-10,2013-01-01
 10602#c12-9217,"6e circonscription de 2009 (sud du canton Sud, La Defense)",POINT(644767 6866100),2012-06-10,2013-01-01
+27358#8621,canton Poitiers-Nord (point explicite),POINT(495500 6614500),1973-09-23,1982-03-14
+27358#8622,canton Poitiers-Sud (point explicite),POINT(497200 6613650),1973-09-23,1982-03-14
+27358#8633,canton Poitiers  3e  Canton (point explicite),POINT(499000 6611900),1973-09-23,1982-03-14
+27358#8634,canton Poitiers  4e  Canton (point explicite),POINT(496450 6611400),1973-09-23,1982-03-14
+27358#8635,canton Poitiers  5e  Canton (point explicite),POINT(494100 6610250),1973-09-23,1982-03-14
+23155#8215,canton Montauban-I (point explicite),POINT(567000 6328000),1973-09-23,1992-03-22
+23155#8216,canton Montauban-II (point explicite),POINT(572000 6327500),1973-09-23,1992-03-22
+23155#8227,canton Montauban  3e  Canton (point explicite),POINT(571500 6324300),1973-09-23,1992-03-22
+23155#8228,canton Montauban  4e  Canton (point explicite),POINT(567500 6322500),1973-09-23,1992-03-22
+21595#5944,canton Maubeuge-Nord (point explicite),POINT(768500 7022000),1910-01-01,2013-01-01
+21595#5945,canton Maubeuge-Sud (point explicite),POINT(769300 7019300),1910-01-01,2013-01-01
+21595#5945,canton Maubeuge-Sud (point explicite),POINT(767600 7019500),1910-01-01,2013-01-01
+29736#5953,canton Roubaix-Nord (point explicite),POINT(712666 7067070),1982-03-14,1994-03-20
+29736#5954,canton Roubaix-Ouest (point explicite),POINT(711467 7066075),1982-03-14,1994-03-20
+29736#5975,canton Roubaix-Centre (point explicite),POINT(712900 7065300),1982-03-14,1994-03-20
+29736#5952,canton Roubaix-Est (point explicite),POINT(714500 7065300),1982-03-14,1994-03-20
+12297#5973,canton Grande-Synthe (point explicite),POINT(648073 7101841),1982-03-14,2010-01-01
+12297#5973,canton Grande-Synthe (point explicite),POINT(651772 7103435),1982-03-14,2010-01-01
+12297#5926,canton Dunkerque-Ouest (point explicite),POINT(654800 7102900),1982-03-14,2010-01-01
+12297#5972,canton Coudekerque-Branche (point explicite),POINT(657078 7105331),1982-03-14,2010-01-01
+12297#5925,canton Dunkerque-Est (point explicite),POINT(659313 7105912),1982-03-14,2010-01-01
+12297#5973,canton Grande-Synthe (point explicite),POINT(648073 7101841),2010-01-01,2013-01-01
+12297#5973,canton Grande-Synthe (point explicite),POINT(651772 7103435),2010-01-01,2013-01-01
+12297#5926,canton Dunkerque-Ouest (point explicite),POINT(654800 7102900),2010-01-01,2013-01-01
+12297#5972,canton Coudekerque-Branche (point explicite),POINT(657078 7105331),2010-01-01,2013-01-01
+12297#5925,canton Dunkerque-Est (point explicite),POINT(659313 7105912),2010-01-01,2013-01-01
+26522#6608,canton Perpignan-Est (point explicite),POINT(690395 6181058),1982-03-14,1985-03-10
+26522#6609,canton Perpignan-Ouest (point explicite),POINT(693667 6178371),1982-03-14,1985-03-10
+26522#6620,canton Perpignan  3e  Canton (point explicite),POINT(693133 6175468),1982-03-14,1985-03-10
+26522#6620,canton Perpignan  3e  Canton (point explicite),POINT(695992 6177601),1982-03-14,1985-03-10
+26522#6621,canton Perpignan  4e  Canton (point explicite),POINT(691880 6174717),1982-03-14,1985-03-10
+26522#6622,canton Perpignan  5e  Canton (point explicite),POINT(688903 6174966),1982-03-14,1985-03-10
+26522#6623,canton Perpignan  6e  Canton (point explicite),POINT(691210 6177459),1982-03-14,1985-03-10
+26522#6625,canton Perpignan  8e  Canton (point explicite),POINT(687434 6176516),1982-03-14,1985-03-10
+26522#6626,canton Perpignan  9e  Canton (point explicite),POINT(692418 6179274),1982-03-14,1985-03-10
+26522#6626,canton Perpignan  9e  Canton (point explicite),POINT(695735 6179859),1982-03-14,1985-03-10
+26522#6608,canton Perpignan  1er Canton (point explicite),POINT(690395 6181058),1985-03-10,2013-01-01
+26522#6621,canton Perpignan  4e  Canton (point explicite),POINT(691880 6174717),1985-03-10,2013-01-01
+26522#6622,canton Perpignan  5e  Canton (point explicite),POINT(688903 6174966),1985-03-10,2013-01-01
+26522#6623,canton Perpignan  6e  Canton (point explicite),POINT(691210 6177459),1985-03-10,2013-01-01
+26522#6625,canton Perpignan  8e  Canton (point explicite),POINT(687434 6176516),1985-03-10,2013-01-01
+26522#6626,canton Perpignan  9e  Canton (point explicite),POINT(692418 6179274),1985-03-10,2013-01-01
+26522#6626,canton Perpignan  9e  Canton (point explicite),POINT(695735 6179859),1985-03-10,2013-01-01
+26522#6609,canton Perpignan  2e  Canton (point explicite),POINT(691732 6177801),1985-03-10,2013-01-01
+26522#6620,canton Perpignan  3e  Canton (point explicite),POINT(693178 6175402),1985-03-10,2013-01-01
+26522#6624,canton Perpignan  7e  Canton (point explicite),POINT(694946 6177975),1985-03-10,2013-01-01
+29752#7642,canton Rouen-1 (point explicite),POINT(558665 6928072),1982-03-14,2013-01-01
+29752#7643,canton Rouen-2 (point explicite),POINT(561449 6929424),1982-03-14,2013-01-01
+29752#7644,canton Rouen-3 (point explicite),POINT(559665 6929222),1982-03-14,2013-01-01
+29752#7645,canton Rouen-4 (point explicite),POINT(562798 6928008),1982-03-14,2013-01-01
+29752#7646,canton Rouen-5 (point explicite),POINT(564292 6930048),1982-03-14,2013-01-01
+29752#7647,canton Rouen-6 (point explicite),POINT(561351 6926999),1982-03-14,2013-01-01
+29752#7668,canton Rouen  7e  Canton (point explicite),POINT(564173 6929167),1982-03-14,2013-01-01
+16104#7627,canton Le Havre-Nord (point explicite),POINT(490044 6936300),1982-03-14,2013-01-01
+16104#7629,canton Le Havre-Est (point explicite),POINT(494496 6934554),1982-03-14,2013-01-01
+16104#7630,canton Le Havre-4 (point explicite),POINT(493992 6937891),1982-03-14,2013-01-01
+16104#7631,canton Le Havre-5 (point explicite),POINT(492500 6937650),1982-03-14,2013-01-01
+16104#7632,canton Le Havre-6 (point explicite),POINT(490500 6937167),1982-03-14,2013-01-01
+16104#7656,canton Havre  6e  Canton (point explicite),POINT(490222 6938388),1982-03-14,2013-01-01
+16104#7657,canton Havre  7e  Canton (point explicite),POINT(489755 6940123),1982-03-14,2013-01-01
+16104#7658,canton Havre  8e  Canton (point explicite),POINT(492470 6939166),1982-03-14,2013-01-01
+16104#7659,canton Havre  9e  Canton (point explicite),POINT(494837 6939191),1982-03-14,2013-01-01
+20932#7219,canton Le Mans-1 (point explicite),POINT(491258 6770675),1982-03-14,2013-01-01
+20932#7220,canton Le Mans-2 (point explicite),POINT(492319 6769277),1982-03-14,2013-01-01
+20932#7221,canton Le Mans-3 (point explicite),POINT(493102 6771474),1982-03-14,2013-01-01
+20932#7234,canton Mans-Nord-Ouest (point explicite),POINT(488766 6772623),1982-03-14,2013-01-01
+20932#7235,canton Mans-Sud-Est (point explicite),POINT(492085 6765386),1982-03-14,2013-01-01
+20932#7236,canton Mans-Sud-Ouest (point explicite),POINT(490138 6767161),1982-03-14,2013-01-01
+20932#7237,canton Mans-Est-Campagne (point explicite),POINT(493420 6768386),1982-03-14,2013-01-01
+20932#7238,canton Mans-Nord-Campagne (point explicite),POINT(491901 6772153),1982-03-14,2013-01-01
+20932#7239,canton Mans-Ouest (point explicite),POINT(489433 6770229),1982-03-14,2013-01-01
+2448#6406,canton Bayonne-Nord-Est (point explicite),POINT(338530 6275834),1982-03-14,2013-01-01
+2448#6407,canton Bayonne-Nord-Ouest (point explicite),POINT(340159 6277162),1982-03-14,2013-01-01
+2448#6443,canton Bayonne-Ouest (point explicite),POINT(337344 6274449),1982-03-14,2013-01-01
+2448#6406,canton Bayonne-Nord-Est (point explicite),POINT(338532 6275719),1973-09-23,1982-03-14
+2448#6407,canton Bayonne-Nord-Ouest (point explicite),POINT(337344 6274449),1973-09-23,1982-03-14
+28831#5119,canton Reims-1 (point explicite),POINT(774454 6906175),1973-09-23,1982-03-14
+28831#5120,canton Reims-2 (point explicite),POINT(776855 6907992),1973-09-23,1982-03-14
+28831#5121,canton Reims-3 (point explicite),POINT(775423 6905192),1973-09-23,1982-03-14
+28831#5138,canton Reims  5e  Canton (point explicite),POINT(773241 6904456),1973-09-23,1982-03-14
+28831#5139,canton Reims  6e  Canton (point explicite),POINT(777188 6906322),1973-09-23,1982-03-14
+28831#5140,canton Reims  7e  Canton (point explicite),POINT(777404 6904186),1973-09-23,1982-03-14
+28831#5122,canton Reims-4 (point explicite),POINT(773999 6910101),1973-09-23,1982-03-14
+28831#5141,canton Reims  8e  Canton (point explicite),POINT(773516 6909167),1973-09-23,1982-03-14
+28831#5119,canton Reims-1 (point explicite),POINT(774454 6906175),1982-03-14,1985-03-10
+28831#5120,canton Reims-2 (point explicite),POINT(776855 6907992),1982-03-14,1985-03-10
+28831#5121,canton Reims-3 (point explicite),POINT(775423 6905192),1982-03-14,1985-03-10
+28831#5138,canton Reims  5e  Canton (point explicite),POINT(773241 6904456),1982-03-14,1985-03-10
+28831#5139,canton Reims  6e  Canton (point explicite),POINT(777188 6906322),1982-03-14,1985-03-10
+28831#5140,canton Reims  7e  Canton (point explicite),POINT(777404 6904186),1982-03-14,1985-03-10
+28831#5122,canton Reims-4 (point explicite),POINT(773999 6910101),1982-03-14,1985-03-10
+28831#5141,canton Reims  8e  Canton (point explicite),POINT(773516 6909167),1982-03-14,1985-03-10
+28831#5142,canton Reims  9e  Canton (point explicite),POINT(774510 6903137),1982-03-14,1985-03-10
+28831#5119,canton Reims-1 (point explicite),POINT(774454 6906175),1985-03-10,2013-01-01
+28831#5120,canton Reims-2 (point explicite),POINT(776855 6907992),1985-03-10,2013-01-01
+28831#5121,canton Reims-3 (point explicite),POINT(775423 6905192),1985-03-10,2013-01-01
+28831#5138,canton Reims  5e  Canton (point explicite),POINT(773241 6904456),1985-03-10,2013-01-01
+28831#5139,canton Reims  6e  Canton (point explicite),POINT(777188 6906322),1985-03-10,2013-01-01
+28831#5140,canton Reims  7e  Canton (point explicite),POINT(777404 6904186),1985-03-10,2013-01-01
+28831#5122,canton Reims-4 (point explicite),POINT(773999 6910101),1985-03-10,2013-01-01
+28831#5141,canton Reims  8e  Canton (point explicite),POINT(773516 6909167),1985-03-10,2013-01-01
+28831#5142,canton Reims  9e  Canton (point explicite),POINT(774510 6903137),1985-03-10,2013-01-01
+28831#5144,canton Reims 10e  Canton (point explicite),POINT(774700 6908000),1985-03-10,2013-01-01
+22347#5717,canton Metz-1 (point explicite),POINT(931077 6897243),1961-01-01,1968-01-01
+22347#5719,canton Metz-3 (point explicite),POINT(931778 6894121),1961-01-01,1968-01-01
+22347#5718,canton Metz-2 (point explicite),POINT(933229 6894498),1961-01-01,1968-01-01
+11767#5717,canton Metz-1 (point explicite),POINT(931077 6897243),1968-01-01,1982-03-14
+11767#5719,canton Metz-3 (point explicite),POINT(931778 6894121),1968-01-01,1982-03-14
+11767#5718,canton Metz-2 (point explicite),POINT(933229 6894498),1968-01-01,1982-03-14
+11767#5717,canton Metz-1 (point explicite),POINT(931077 6897243),1982-03-14,2013-01-01
+11767#5719,canton Metz-3 (point explicite),POINT(931778 6894121),1982-03-14,2013-01-01
+11767#5718,canton Metz-2 (point explicite),POINT(933229 6894498),1982-03-14,2013-01-01
+11767#5746,canton Metz-Ville  4e  Canton (point explicite),POINT(935595 6895023),1982-03-14,2013-01-01
+12105#5922,canton Douai-Nord (point explicite),POINT(707028 7032222),1994-03-20,2013-01-01
+12105#5923,canton Douai-Ouest (point explicite),POINT(704831 7031267),1994-03-20,2013-01-01
+12105#5924,canton Douai-Sud (point explicite),POINT(705799 7029125),1994-03-20,2013-01-01
+12105#5977,canton Douai-Nord-Est (point explicite),POINT(706299 7032134),1994-03-20,2013-01-01
+19581#5934,canton Lille-Centre (point explicite),POINT(703700 7059201),1941-01-01,1977-01-01
+19581#5936,canton Lille-Nord (point explicite),POINT(704616 7060768),1941-01-01,1977-01-01
+19581#5937,canton Lille-Nord-Est (point explicite),POINT(706001 7060713),1941-01-01,1977-01-01
+19581#5938,canton Lille-Ouest (point explicite),POINT(703464 7060613),1941-01-01,1977-01-01
+19581#5939,canton Lille-Sud (point explicite),POINT(704665 7057704),1941-01-01,1977-01-01
+19581#5940,canton Lille-Sud-Est (point explicite),POINT(704711 7059483),1941-01-01,1977-01-01
+19581#5935,canton Lille-Est (point explicite),POINT(706200 7058900),1941-01-01,1977-01-01
+19581#5941,canton Lille-Sud-Ouest (point explicite),POINT(702563 7058323),1941-01-01,1977-01-01
+19581#5934,canton Lille-Centre (point explicite),POINT(703700 7059201),1977-01-01,2000-01-01
+19581#5936,canton Lille-Nord (point explicite),POINT(704616 7060768),1977-01-01,2000-01-01
+19581#5937,canton Lille-Nord-Est (point explicite),POINT(706001 7060713),1977-01-01,2000-01-01
+19581#5938,canton Lille-Ouest (point explicite),POINT(703464 7060613),1977-01-01,2000-01-01
+19581#5939,canton Lille-Sud (point explicite),POINT(704665 7057704),1977-01-01,2000-01-01
+19581#5940,canton Lille-Sud-Est (point explicite),POINT(704711 7059483),1977-01-01,2000-01-01
+19581#5935,canton Lille-Est (point explicite),POINT(707193 7058809),1977-01-01,2000-01-01
+19581#5941,canton Lille-Sud-Ouest (point explicite),POINT(702563 7058323),1977-01-01,2000-01-01
+19581#5934,canton Lille-Centre (point explicite),POINT(703700 7059201),2000-01-01,2013-01-01
+19581#5936,canton Lille-Nord (point explicite),POINT(704616 7060768),2000-01-01,2013-01-01
+19581#5937,canton Lille-Nord-Est (point explicite),POINT(706001 7060713),2000-01-01,2013-01-01
+19581#5938,canton Lille-Ouest (point explicite),POINT(703464 7060613),2000-01-01,2013-01-01
+19581#5939,canton Lille-Sud (point explicite),POINT(704665 7057704),2000-01-01,2013-01-01
+19581#5940,canton Lille-Sud-Est (point explicite),POINT(704711 7059483),2000-01-01,2013-01-01
+19581#5935,canton Lille-Est (point explicite),POINT(707193 7058809),2000-01-01,2013-01-01
+19581#5941,canton Lille-Sud-Ouest (point explicite),POINT(702563 7058323),2000-01-01,2013-01-01
+19581#5974,canton Lomme (point explicite),POINT(699572 7060709),2000-01-01,2013-01-01
+7729#7153,canton Chalon-sur-Saône-Nord (point explicite),POINT(841461 6635152),1973-09-23,1985-03-10
+7729#7106,canton Chalon-sur-Saône-Nord (point explicite),POINT(840810 6633525),1973-09-23,1985-03-10
+7729#7107,canton Chalon-sur-Saône-Sud (point explicite),POINT(841589 6631840),1973-09-23,1985-03-10
+7729#7106,canton Chalon-sur-Saône-Nord (point explicite),POINT(841449 6634054),1985-03-10,2013-01-01
+7729#7107,canton Chalon-sur-Saône-Sud (point explicite),POINT(841589 6631840),1985-03-10,2013-01-01
+7729#7153,canton Chalon-sur-Saône-Nord (point explicite),POINT(842406 6635175),1985-03-10,2013-01-01
+7729#7157,canton Chalon-sur-Saône-Ouest (point explicite),POINT(840031 6633809),1985-03-10,2013-01-01
+36842#6728,canton Strasbourg-Nord (point explicite),POINT(1053273 6845389),1880-01-01,1962-01-27
+36842#6729,canton Strasbourg-Ouest (point explicite),POINT(1047310 6841344),1880-01-01,1962-01-27
+36842#6730,canton Strasbourg-Sud (point explicite),POINT(1049809 6841409),1880-01-01,1962-01-27
+36842#6730,canton Strasbourg-Sud (point explicite),POINT(1052848 6835743),1880-01-01,1962-01-27
+36842#6727,canton Strasbourg-Est (point explicite),POINT(1051699 6840264),1880-01-01,1962-01-27
+36842#6727,canton Strasbourg-Est (point explicite),POINT(1050055 6842701),1962-01-27,1973-09-23
+36842#6728,canton Strasbourg-Nord (point explicite),POINT(1049291 6841641),1962-01-27,1973-09-23
+36842#6729,canton Strasbourg-Ouest (point explicite),POINT(1051361 6841560),1962-01-27,1973-09-23
+36842#6730,canton Strasbourg-Sud (point explicite),POINT(1051957 6842584),1962-01-27,1973-09-23
+36842#6736,canton Strasbourg  5e  Canton (point explicite),POINT(1054071 6846061),1962-01-27,1973-09-23
+36842#6737,canton Strasbourg  6e  Canton (point explicite),POINT(1047310 6841344),1962-01-27,1973-09-23
+36842#6738,canton Strasbourg  7e  Canton (point explicite),POINT(1050259 6839134),1962-01-27,1973-09-23
+36842#6739,canton Strasbourg  8e  Canton (point explicite),POINT(1052781 6837677),1962-01-27,1973-09-23
+24984#0614,canton Nice-Est (point explicite),POINT(1044784 6298014),1955-01-21,1973-09-23
+24984#0615,canton Nice-2 (point explicite),POINT(1046032 6298199),1955-01-21,1973-09-23
+24984#0616,canton Nice-3 (point explicite),POINT(1046258 6300248),1955-01-21,1973-09-23
+24984#0617,canton Nice-4 (point explicite),POINT(1043194 6299313),1955-01-21,1973-09-23
+24984#0632,canton Nice  5e  Canton (point explicite),POINT(1044081 6301923),1955-01-21,1973-09-23
+24984#0633,canton Nice  6e  Canton (point explicite),POINT(1040182 6298358),1955-01-21,1973-09-23
+24984#0614,canton Nice-Est (point explicite),POINT(1044784 6298014),1973-09-23,1982-03-14
+24984#0615,canton Nice-2 (point explicite),POINT(1046032 6298199),1973-09-23,1982-03-14
+24984#0616,canton Nice-3 (point explicite),POINT(1046258 6300248),1973-09-23,1982-03-14
+24984#0614,canton Nice-Est (point explicite),POINT(1046500 6299500),1860-06-14,1919-02-07
+24984#0615,canton Nice-Ouest (point explicite),POINT(1042000 6299000),1860-06-14,1919-02-07
+25044#7920,canton Niort-1 (point explicite),POINT(434165 6587186),1964-06-21,1965-01-01
+25044#7921,canton Niort-2 (point explicite),POINT(437158 6586446),1964-06-21,1965-01-01
+25044#7920,canton Niort-1 (point explicite),POINT(434165 6587186),1965-01-01,1973-09-23
+25044#7921,canton Niort-2 (point explicite),POINT(434523 6585794),1965-01-01,1973-09-23
+31635#4219,canton Saint-Étienne-Est (point explicite),POINT(808699 6483476),1801-01-01,1857-01-01
+31635#4220,canton Saint-Étienne-Est (point explicite),POINT(808917 6482457),1801-01-01,1857-01-01
+31635#4221,canton Saint-Étienne-Ouest (point explicite),POINT(808224 6483405),1801-01-01,1857-01-01
+31635#4222,canton Saint-Étienne-Ouest (point explicite),POINT(808277 6482368),1801-01-01,1857-01-01
+20024#5617,canton Lorient-1 (point explicite),POINT(223950 6757800),1801-01-01,1982-03-14
+20024#5618,canton Lorient-2 (point explicite),POINT(223200 6759000),1801-01-01,1982-03-14
+16147#3812,canton Grenoble-Est (point explicite),POINT(914550 6458500),1801-01-01,1891-04-16
+16147#3813,canton Grenoble-Nord (point explicite),POINT(914150 6458400),1801-01-01,1891-04-16
+16147#3814,canton Grenoble-Sud (point explicite),POINT(914000 6456500),1801-01-01,1891-04-16
+11845#2109,canton Dijon-Est (point explicite),POINT(855600 6694000),1801-01-01,1907-01-01
+11845#2110,canton Dijon-Nord (point explicite),POINT(852500 6694500),1801-01-01,1907-01-01
+11845#2111,canton Dijon-Ouest (point explicite),POINT(853500 6690700),1801-01-01,1907-01-01
+38837#5637,canton Vannes-Est (point explicite),POINT(270000 6744800),1801-01-01,1982-03-14
+38837#5638,canton Vannes-Ouest (point explicite),POINT(266500 6743700),1801-01-01,1982-03-14
+35814#0826,canton Sedan-Nord (point explicite),POINT(840900 6958700),1801-01-01,1846-01-01
+35814#0827,canton Sedan-Sud (point explicite),POINT(840600 6956900),1801-01-01,1846-01-01
+35814#0826,canton Sedan-Nord (point explicite),POINT(840900 6958700),1846-01-01,1973-09-23
+35814#0827,canton Sedan-Sud (point explicite),POINT(840600 6956900),1846-01-01,1973-09-23
+5761#2903,canton Brest-Ville (point explicite),POINT(146400 6835800),1801-01-01,1973-09-23
+5761#2904,canton Brest-2 (point explicite),POINT(147200 6836400),1801-01-01,1973-09-23
+5761#2905,canton Brest-3 (point explicite),POINT(145500 6835900),1801-01-01,1973-09-23
+19609#8712,canton Limoges-Nord (point explicite),POINT(563000 6529000),1801-01-01,1901-01-01
+19609#8714,canton Limoges-Sud (point explicite),POINT(566000 6525000),1801-01-01,1901-01-01
+19609#8713,canton Limoges-Ouest (point explicite),POINT(562000 6528000),1901-01-01,1962-01-01
+19609#8712,canton Limoges-Nord (point explicite),POINT(565500 6529000),1901-01-01,1962-01-01
+19609#8711,canton Limoges-Est (point explicite),POINT(567000 6528700),1901-01-01,1962-01-01
+19609#8714,canton Limoges-Sud (point explicite),POINT(566000 6525000),1901-01-01,1962-01-01
+19609#8713,canton Limoges-Ouest (point explicite),POINT(562000 6528000),1962-01-01,1973-09-23
+19609#8712,canton Limoges-Nord (point explicite),POINT(565500 6529000),1962-01-01,1973-09-23
+19609#8711,canton Limoges-Est (point explicite),POINT(567000 6528700),1962-01-01,1973-09-23
+19609#8714,canton Limoges-Sud (point explicite),POINT(566000 6525000),1962-01-01,1973-09-23
+19609#8713,canton Limoges-Ouest (point explicite),POINT(567000 6535500),1962-01-01,1973-09-23
+1196#7801,canton Argenteuil (point explicite),POINT(645500 6873200),1964-03-08,1968-01-01
+1196#C78-Argenteuil-Sud,canton Argenteuil-Sud (point explicite),POINT(643000 6872000),1964-03-08,1968-01-01
+37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1958-04-20,1964-01-01
+37911#3722,canton Tours-Nord (point explicite),POINT(525331 6702595),1958-04-20,1964-01-01
+37911#3723,canton Tours-Sud (point explicite),POINT(525500 6700300),1958-04-20,1964-01-01
+37911#3725,canton Tours-Ouest (point explicite),POINT(524400 6700700),1958-04-20,1964-01-01
+37911#3726,canton Tours-Est (point explicite),POINT(526800 6700900),1958-04-20,1964-01-01
+37911#3725,canton Tours-Ouest (point explicite),POINT(524000 6699000),1958-04-20,1964-01-01
+37911#3726,canton Tours-Est (point explicite),POINT(527000 6698500),1958-04-20,1964-01-01
+37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1964-01-01,1970-01-01
+37911#3722,canton Tours-Nord (point explicite),POINT(525331 6702595),1964-01-01,1970-01-01
+37911#3723,canton Tours-Sud (point explicite),POINT(525500 6700300),1964-01-01,1970-01-01
+37911#3725,canton Tours-Ouest (point explicite),POINT(524400 6700700),1964-01-01,1970-01-01
+37911#3726,canton Tours-Est (point explicite),POINT(527283 6700281),1964-01-01,1970-01-01
+37911#3726,canton Tours-Est (point explicite),POINT(526320 6701309),1964-01-01,1970-01-01
+37911#3721,canton Tours-Centre (point explicite),POINT(525800 6701900),1970-01-01,1973-09-23
+37911#3722,canton Tours-Nord (point explicite),POINT(526500 6704500),1970-01-01,1973-09-23
+37911#3723,canton Tours-Sud (point explicite),POINT(525500 6700300),1970-01-01,1973-09-23
+37911#3725,canton Tours-Ouest (point explicite),POINT(524400 6700700),1970-01-01,1973-09-23
+37911#3726,canton Tours-Est (point explicite),POINT(526800 6700900),1970-01-01,1973-09-23
+37911#3725,canton Tours-Ouest (point explicite),POINT(524000 6699000),1970-01-01,1973-09-23
+37911#3726,canton Tours-Est (point explicite),POINT(527000 6698500),1970-01-01,1973-09-23
+23155#8215,canton Montauban-Est (point explicite),POINT(567000 6330000),1801-01-01,1973-09-23
+23155#8216,canton Montauban-Ouest (point explicite),POINT(569000 6324600),1801-01-01,1973-09-23
+12105#5922,canton Douai-Nord (point explicite),POINT(707028 7032222),1801-01-01,1922-12-27
+12105#5923,canton Douai-Ouest (point explicite),POINT(705239 7031413),1801-01-01,1922-12-27
+12105#5923,canton Douai-Ouest (point explicite),POINT(705331 7029300),1801-01-01,1922-12-27
+12105#5924,canton Douai-Sud (point explicite),POINT(706100 7029500),1801-01-01,1922-12-27
+19581#5938,canton Lille-Ouest (point explicite),POINT(703453 7060576),1801-01-01,1858-10-13
+19581#5934,canton Lille-Centre (point explicite),POINT(704445 7060936),1801-01-01,1858-10-13
+19581#5937,canton Lille-Nord-Est (point explicite),POINT(705037 7059838),1801-01-01,1858-10-13
+19581#5940,canton Lille-Sud-Est (point explicite),POINT(704812 7059388),1801-01-01,1858-10-13
+19581#5941,canton Lille-Sud-Ouest (point explicite),POINT(704000 7059800),1801-01-01,1858-10-13
+659#8007,canton Amiens-1 (point explicite),POINT(648833 6980720),1801-01-01,1954-01-01
+659#8010,canton Amiens-4 (point explicite),POINT(646514 6978388),1801-01-01,1954-01-01
+659#8008,canton Amiens-2 (point explicite),POINT(651393 6975024),1801-01-01,1954-01-01
+659#8009,canton Amiens-3 (point explicite),POINT(648339 6975814),1801-01-01,1954-01-01
+659#8007,canton Amiens-1 (point explicite),POINT(648833 6980720),1954-01-01,1973-09-23
+659#8008,canton Amiens-2 (point explicite),POINT(646514 6978388),1954-01-01,1973-09-23
+659#8009,canton Amiens-3 (point explicite),POINT(651393 6975024),1954-01-01,1973-09-23
+659#8010,canton Amiens-4 (point explicite),POINT(648339 6975814),1954-01-01,1973-09-23
+40608#6933,canton Villeurbanne (point explicite),POINT(846322 6521714),1964-03-08,1985-03-10
+40608#6934,canton Villeurbanne-Sud (point explicite),POINT(847493 6519557),1964-03-08,1985-03-10
+891#7403,canton Annecy-Nord (point explicite),POINT(942713 6539886),1860-01-01,1973-09-23
+891#7404,canton Annecy-Sud (point explicite),POINT(941974 6535682),1860-01-01,1973-09-23
+37812#8327,canton Toulon-Est (point explicite),POINT(937243 6231574),1964-01-28,1973-09-23
+37812#8328,canton Toulon-Ouest (point explicite),POINT(938438 6229401),1964-01-28,1973-09-23
+37812#8329,canton Toulon-3 (point explicite),POINT(939400 6229000),1964-01-28,1973-09-23
+37812#8330,canton Toulon-4 (point explicite),POINT(942134 6230001),1964-01-28,1973-09-23
+37812#8331,canton Toulon  5e  Canton (point explicite),POINT(940712 6231200),1964-01-28,1973-09-23
+34088#6215,canton Calais-Nord-Ouest (point explicite),POINT(617592 7094994),1973-09-23,1985-03-10
+34088#6216,canton Calais-Centre (point explicite),POINT(619707 7094462),1973-09-23,1985-03-10
+34088#6254,canton Calais-Est (point explicite),POINT(621696 7096954),1973-09-23,1985-03-10
+34088#6215,canton Calais-Nord-Ouest (point explicite),POINT(617592 7094994),1941-01-01,1973-09-23
+34088#6216,canton Calais-Sud-Est (point explicite),POINT(621696 7096954),1941-01-01,1973-09-23
+6584#6215,canton Calais-Nord-Ouest (point explicite),POINT(617592 7094994),1887-01-01,1941-01-01
+6584#6216,canton Calais-Sud-Est (point explicite),POINT(621696 7096954),1887-01-01,1941-01-01
+5200#6213,canton Boulogne-sur-Mer-Nord (point explicite),POINT(601714 7071914),1869-04-15,1958-01-01
+5200#6214,canton Boulogne-sur-Mer-Sud (point explicite),POINT(601871 7069714),1869-04-15,1958-01-01
+3332#6003,canton Beauvais-Nord-Est (point explicite),POINT(633651 6927696),1801-01-01,1958-01-01
+3332#6004,canton Beauvais-Sud-Ouest (point explicite),POINT(633828 6924694),1801-01-01,1958-01-01
+2448#6406,canton Bayonne-Nord-Est (point explicite),POINT(338530 6275300),1801-01-01,1973-09-23
+2448#6407,canton Bayonne-Nord-Ouest (point explicite),POINT(337344 6274449),1801-01-01,1973-09-23
+26299#6430,canton Pau-Est (point explicite),POINT(427500 6252500),1801-01-01,1973-09-23
+26299#6431,canton Pau-Ouest (point explicite),POINT(425747 6250368),1801-01-01,1973-09-23
+39569#7838,canton Versailles-Nord (point explicite),POINT(637500 6857000),1964-01-28,1968-01-01
+39569#C78-Versailles-Nord-Ouest,canton Versailles-Nord-Ouest (point explicite),POINT(636700 6857300),1964-01-28,1968-01-01
+39569#7840,canton Versailles-Sud (point explicite),POINT(635279 6854834),1964-01-28,1968-01-01
+39569#7839,canton Versailles-Ouest (point explicite),POINT(634000 6856500),1964-01-28,1968-01-01
+24#8001,canton Abbeville-Nord (point explicite),POINT(616601 7003082),1963-10-25,2013-01-01
+24#8002,canton Abbeville-Sud (point explicite),POINT(615380 7000849),1963-10-25,2013-01-01
+16833#7627,canton Le Havre-Nord (point explicite),POINT(490500 6937200),1801-01-01,1864-05-21
+16833#7628,canton Le Havre-Sud (point explicite),POINT(490124 6936043),1801-01-01,1864-05-21
+16833#7627,canton Le Havre-Nord (point explicite),POINT(490303 6937126),1864-05-21,1888-07-07
+16833#7628,canton Le Havre-Sud (point explicite),POINT(490137 6935981),1864-05-21,1888-07-07
+16833#7629,canton Le Havre-Est (point explicite),POINT(492194 6935763),1864-05-21,1888-07-07
+37812#8327,canton Toulon-Est (point explicite),POINT(940272 6230377),1801-01-01,1901-07-08
+37812#8328,canton Toulon-Ouest (point explicite),POINT(936340 6231357),1801-01-01,1901-07-08
+36842#6728,canton Strasbourg-Nord (point explicite),POINT(1053273 6845389),1801-01-01,1880-01-01
+36842#6729,canton Strasbourg-Ouest (point explicite),POINT(1047310 6841344),1801-01-01,1880-01-01
+36842#6730,canton Strasbourg-Sud (point explicite),POINT(1049809 6841409),1801-01-01,1880-01-01
+36842#6730,canton Strasbourg-Sud (point explicite),POINT(1052848 6835743),1801-01-01,1880-01-01
+36842#6727,canton Strasbourg-Est (point explicite),POINT(1051699 6840264),1801-01-01,1880-01-01
+24395#6816,canton Mulhouse-Nord (point explicite),POINT(1024251 6748900),1861-07-03,1958-04-20
+24395#6817,canton Mulhouse-Sud (point explicite),POINT(1023900 6747200),1861-07-03,1958-04-20
+38378#5961,canton Tourcoing-Nord (point explicite),POINT(711626 7070814),1801-01-01,1895-01-01
+38378#5963,canton Tourcoing-Sud (point explicite),POINT(711748 7068874),1801-01-01,1895-01-01
+19690#1421,canton Lisieux-1 (point explicite),POINT(497764 6897638),1801-01-01,1875-01-01
+19690#1422,canton Lisieux-2 (point explicite),POINT(497373 6897435),1801-01-01,1875-01-01
+19690#1421,canton Lisieux-1 (point explicite),POINT(497764 6897638),1875-01-01,1960-01-31
+19690#1422,canton Lisieux-2 (point explicite),POINT(497691 6898500),1875-01-01,1960-01-31
+16833#7627,"sol au sud du port, avant 1864 : au meme canton que les quais nord-est",POINT(491893 6933600),1801-01-01,1864-05-21
+16833#7629,"sol au sud du port, 1864-1888",POINT(491893 6933600),1864-05-21,1888-07-07
+37911#3726,"Tours, rive du Cher : morceau separe sur le contour de la carte servie (99)",POINT(527283 6700281),1958-04-20,1964-01-01
+20932#7219,canton Le Mans-1 : pointe separee sur le contour de la carte servie (99),POINT(490573 6770786),1801-01-01,1892-07-13
+30314#5956,"canton Saint-Amand-rive gauche : morceau de 1,8 ha separe sur le contour de la carte servie (99)",POINT(732282 7040523),,
+23155#8215,canton Montauban  1er Canton (point explicite),POINT(565930 6329917),1992-03-22,2013-01-01
+23155#8216,canton Montauban  2e  Canton (point explicite),POINT(571738 6326653),1992-03-22,2013-01-01
+23155#8227,canton Montauban  3e  Canton (point explicite),POINT(572869 6323404),1992-03-22,2013-01-01
+23155#8228,canton Montauban  4e  Canton (point explicite),POINT(565536 6325015),1992-03-22,2013-01-01
+40608#6933,canton Villeurbanne-Nord (point explicite),POINT(847266 6521708),1985-03-10,2013-01-01
+40608#6934,canton Villeurbanne-Sud (point explicite),POINT(847498 6519405),1985-03-10,2013-01-01
+34088#6216,"Calais, port : morceau separe sur le contour de la carte servie (99)",POINT(617986 7096574),1985-03-10,2013-01-01
+36623#7670,Sotteville-les-Rouen-Ouest : morceau separe sur le contour de la carte servie (99),POINT(562823 6925448),1982-03-14,2013-01-01
+28831#c58-5119,"circonscription de la veille (1973-09-22), canton 5119 : point de l'ancre cantonale",POINT(773781 6905187),1973-09-23,1986-11-24
+28831#c58-5120,"circonscription de la veille (1973-09-22), canton 5120 : point de l'ancre cantonale",POINT(777072 6907315),1973-09-23,1986-11-24
+28831#c58-5121,"circonscription de la veille (1973-09-22), canton 5121 : point de l'ancre cantonale",POINT(776810 6904065),1973-09-23,1986-11-24
+28831#c58-5122,"circonscription de la veille (1973-09-22), canton 5122 : point de l'ancre cantonale",POINT(774032 6908299),1973-09-23,1986-11-24
+7729#c58-7106,"circonscription de la veille (1973-09-22), canton 7106 : point de l'ancre cantonale",POINT(840512 6633485),1973-09-23,1986-11-24
+7729#c58-7107,"circonscription de la veille (1973-09-22), canton 7107 : point de l'ancre cantonale",POINT(841676 6631834),1973-09-23,1986-11-24
+39569#c58-7838,"circonscription de la veille (1964-01-27), canton 7838 : point de l'ancre cantonale",POINT(637129 6857360),1964-01-28,1968-01-01
+39569#c58-7839,"circonscription de la veille (1964-01-27), canton 7839 : point de l'ancre cantonale",POINT(634200 6857560),1964-01-28,1968-01-01
+39569#c58-7840,"circonscription de la veille (1964-01-27), canton 7840 : point de l'ancre cantonale",POINT(634286 6854979),1964-01-28,1968-01-01
+11767#c58-5717,"circonscription de la veille (1982-03-13), canton 5717 : point de l'ancre cantonale",POINT(931077 6897243),1982-03-14,1986-11-24
+11767#c58-5718,"circonscription de la veille (1982-03-13), canton 5718 : point de l'ancre cantonale",POINT(933229 6894498),1982-03-14,1986-11-24
+11767#c58-5719,"circonscription de la veille (1982-03-13), canton 5719 : point de l'ancre cantonale",POINT(931778 6894121),1982-03-14,1986-11-24
+26522#c58-6608,"circonscription de la veille (1973-09-22), canton 6608 : point de l'ancre cantonale",POINT(692500 6178500),1973-09-23,1986-11-24
+26522#c58-6609,"circonscription de la veille (1973-09-22), canton 6609 : point de l'ancre cantonale",POINT(691100 6177500),1973-09-23,1986-11-24
+29752#c58-7642,"circonscription de la veille (1982-03-13), canton 7642 : point de l'ancre cantonale",POINT(561336 6928547),1982-03-14,1986-11-24
+29752#c58-7643,"circonscription de la veille (1982-03-13), canton 7643 : point de l'ancre cantonale",POINT(561899 6928961),1982-03-14,1986-11-24
+29752#c58-7644,"circonscription de la veille (1982-03-13), canton 7644 : point de l'ancre cantonale",POINT(561876 6928247),1982-03-14,1986-11-24
+29752#c58-7645,"circonscription de la veille (1982-03-13), canton 7645 : point de l'ancre cantonale",POINT(562745 6928534),1982-03-14,1986-11-24
+29752#c58-7646,"circonscription de la veille (1982-03-13), canton 7646 : point de l'ancre cantonale",POINT(559628 6928944),1982-03-14,1986-11-24
+29752#c58-7647,"circonscription de la veille (1982-03-13), canton 7647 : point de l'ancre cantonale",POINT(561117 6927377),1982-03-14,1986-11-24
+23155#c58-8215,"circonscription de la veille (1973-09-22), canton 8215 : point de l'ancre cantonale",POINT(567000 6330000),1973-09-23,1986-11-24
+23155#c58-8216,"circonscription de la veille (1973-09-22), canton 8216 : point de l'ancre cantonale",POINT(569000 6324600),1973-09-23,1986-11-24
+27358#c58-8621,"circonscription de la veille (1973-09-22), canton 8621 : point de l'ancre cantonale",POINT(498583 6613519),1973-09-23,1986-11-24
+27358#c58-8622,"circonscription de la veille (1973-09-22), canton 8622 : point de l'ancre cantonale",POINT(496118 6610647),1973-09-23,1986-11-24
+19690#c58-1421,"circonscription de la veille (1985-03-09), canton 1421 : point de l'ancre cantonale",POINT(497550 6899900),1985-03-10,1986-11-24
+19690#c58-1421,"circonscription de la veille (1985-03-09), canton 1421 : point de l'ancre cantonale",POINT(497705 6897640),1985-03-10,1986-11-24
+19690#c58-1422,"circonscription de la veille (1985-03-09), canton 1422 : point de l'ancre cantonale",POINT(497300 6896000),1985-03-10,1986-11-24
+16833#c58-7627,"circonscription de la veille (1964-01-27), canton 7627 : point de l'ancre cantonale",POINT(490044 6936005),1964-01-28,1986-11-24
+16833#c58-7628,"circonscription de la veille (1964-01-27), canton 7628 : point de l'ancre cantonale",POINT(491071 6935954),1964-01-28,1986-11-24
+16833#c58-7629,"circonscription de la veille (1964-01-27), canton 7629 : point de l'ancre cantonale",POINT(492365 6935425),1964-01-28,1986-11-24
+16833#c58-7629,"circonscription de la veille (1964-01-27), canton 7629 : point de l'ancre cantonale",POINT(491893 6933600),1964-01-28,1986-11-24
+16833#c58-7630,"circonscription de la veille (1964-01-27), canton 7630 : point de l'ancre cantonale",POINT(492311 6937152),1964-01-28,1986-11-24
+16833#c58-7630,"circonscription de la veille (1964-01-27), canton 7630 : point de l'ancre cantonale",POINT(494940 6937180),1964-01-28,1986-11-24
+16833#c58-7631,"circonscription de la veille (1964-01-27), canton 7631 : point de l'ancre cantonale",POINT(490826 6936976),1964-01-28,1986-11-24
+16833#c58-7632,"circonscription de la veille (1964-01-27), canton 7632 : point de l'ancre cantonale",POINT(490787 6938533),1964-01-28,1986-11-24
+16833#c58-7632,"circonscription de la veille (1964-01-27), canton 7632 : point de l'ancre cantonale",POINT(489832 6937197),1964-01-28,1986-11-24
+16833#c58-7632,"circonscription de la veille (1964-01-27), canton 7632 : point de l'ancre cantonale",POINT(490061 6940102),1964-01-28,1986-11-24
+5761#2953,canton Brest-IV (point explicite),POINT(149034 6836462),1973-09-23,1985-03-10
+5761#2947,canton Brest-VI (point explicite),POINT(146663 6838642),1973-09-23,1985-03-10
+5761#2944,canton Brest-VII (point explicite),POINT(146829 6840978),1973-09-23,1985-03-10
+5761#2953,canton Brest-IV (point explicite),POINT(149034 6836462),1985-03-10,1992-03-22
+5761#2947,canton Brest-VI (point explicite),POINT(146060 6838588),1985-03-10,1992-03-22
+5761#2944,"canton Brest-VII, nord (point explicite)",POINT(146810 6840987),1985-03-10,1992-03-22
+5761#2944,"canton Brest-VII, sud (point explicite)",POINT(143686 6837183),1985-03-10,1992-03-22
+5761#2950,canton Brest-VIII (point explicite),POINT(147883 6838123),1985-03-10,1992-03-22
+28930#c58-3529,"circonscription de la veille (1973-09-22), canton 3529 : point de l'ancre cantonale",POINT(353500 6790500),1973-09-23,1986-11-24
+28930#c58-3530,"circonscription de la veille (1973-09-22), canton 3530 : point de l'ancre cantonale",POINT(350000 6791000),1973-09-23,1986-11-24
+28930#c58-3531,"circonscription de la veille (1973-09-22), canton 3531 : point de l'ancre cantonale",POINT(353500 6787500),1973-09-23,1986-11-24
+28930#c58-3532,"circonscription de la veille (1973-09-22), canton 3532 : point de l'ancre cantonale",POINT(350000 6788000),1973-09-23,1986-11-24
+7760#c58-7309,"circonscription de la veille (1973-09-22), canton 7309 : point de l'ancre cantonale",POINT(927563 6502484),1973-09-23,1986-11-24
+7760#c58-7309,"circonscription de la veille (1973-09-22), canton 7309 : point de l'ancre cantonale",POINT(925840 6503285),1973-09-23,1986-11-24
+7760#c58-7310,"circonscription de la veille (1973-09-22), canton 7310 : point de l'ancre cantonale",POINT(927019 6500546),1973-09-23,1986-11-24
+19510#6232,canton Lens-Ouest (point explicite),POINT(684679 7035883),1964-03-08,1975-10-08
+19510#6251,canton Bully-les-Mines (point explicite),POINT(681700 7036900),1964-03-08,1975-10-08
+804#4937,canton Angers-Sud (point explicite),POINT(431692 6711609),1964-01-28,1973-09-23
+4923#3319,"rive droite de Bordeaux, a Cenon jusqu en 1865 (point explicite)",POINT(419333 6422541),1801-01-01,1865-01-01
+804#c58-4901,"circonscription de la veille (1964-01-27), canton 4901 : point de l'ancre cantonale",POINT(433863 6715370),1964-01-28,1986-11-24
+804#c58-4902,"circonscription de la veille (1964-01-27), canton 4902 : point de l'ancre cantonale",POINT(430535 6714860),1964-01-28,1986-11-24
+804#c58-4903,"circonscription de la veille (1964-01-27), canton 4903 : point de l'ancre cantonale",POINT(431824 6712006),1964-01-28,1986-11-24
+19196#6231,"Lens a l'est de la route Arras - La Bassee, Bethune-2 (point explicite)",POINT(688232 7038028),1902-01-01,1904-01-01
+19196#6232,"Lens a l'ouest de la route Arras - La Bassee, Bethune-3 (point explicite)",POINT(686235 7037616),1902-01-01,1904-01-01
+31211#8824,"Saint-Die rive droite, Saint-Die-1, 1881-1885 (point explicite)",POINT(993291 6808043),1881-01-01,1885-01-01
+31211#8831,"Saint-Die rive gauche, Saint-Die-2, 1881-1885 (point explicite)",POINT(989728 6806186),1881-01-01,1885-01-01
+31211#8824,"Saint-Die rive droite, Saint-Die-1, 1889-1919 (point explicite)",POINT(993291 6808043),1889-01-01,1919-01-01
+31211#8831,"Saint-Die rive gauche, Saint-Die-2, 1889-1919 (point explicite)",POINT(989728 6806186),1889-01-01,1919-01-01
+36842#c12-1,"circo 67-01, canton 6727 : point de l ancre cantonale",POINT(1050055 6842701),2012-06-10,2013-01-01
+36842#c12-1,"circo 67-01, canton 6728 : point de l ancre cantonale",POINT(1049291 6841641),2012-06-10,2013-01-01
+36842#c12-2,"circo 67-02, canton 6729 : point de l ancre cantonale",POINT(1051361 6841560),2012-06-10,2013-01-01
+36842#c12-1,"circo 67-01, canton 6730 : point de l ancre cantonale",POINT(1051957 6842584),2012-06-10,2013-01-01
+36842#c12-3,"circo 67-03, canton 6736 : point de l ancre cantonale",POINT(1054071 6846061),2012-06-10,2013-01-01
+36842#c12-2,"circo 67-02, canton 6738 : point de l ancre cantonale",POINT(1050259 6839134),2012-06-10,2013-01-01
+36842#c12-2,"circo 67-02, canton 6739 : point de l ancre cantonale",POINT(1051666 6840433),2012-06-10,2013-01-01
+36842#c12-1,"circo 67-01, canton 6740 : point de l ancre cantonale",POINT(1047326 6840570),2012-06-10,2013-01-01
+36842#c12-2,"circo 67-02, canton 6741 : point de l ancre cantonale",POINT(1052781 6837677),2012-06-10,2013-01-01
+11767#c12-3,"circo 57-03, canton 5717 : point de l ancre cantonale",POINT(931077 6897243),2012-06-10,2013-01-01
+11767#c12-3,"circo 57-03, canton 5718 : point de l ancre cantonale",POINT(933229 6894498),2012-06-10,2013-01-01
+11767#c12-2,"circo 57-02, canton 5746 : point de l ancre cantonale",POINT(935595 6895023),2012-06-10,2013-01-01
+11767#c12-1,"circo 57-01, Metz-III a l ouest de la voie ferree",POINT(931100 6894500),2012-06-10,2013-01-01
+11767#c12-3,"circo 57-03, Metz-III a l est de la voie ferree",POINT(932000 6893600),2012-06-10,2013-01-01
+36842#c12-1,"circo 67-01, Strasbourg-VI au sud de la route d Oberhausbergen et a l ouest de la voie ferree",POINT(1046462 6842627),2012-06-10,2013-01-01
+36842#c12-3,"circo 67-03, reste de Strasbourg-VI",POINT(1048200 6843300),2012-06-10,2013-01-01
+34291#c12-13,"circo 69-13, est de Saint-Priest",POINT(852999 6513169),2012-06-10,2013-01-01
+34291#c12-14,"circo 69-14, ouest de Saint-Priest",POINT(849075 6513211),2012-06-10,2013-01-01
+PQ36#12S,"circo 75-01, quartier 36 partie S",POINT(651916 6864433),2012-06-10,2013-01-01
+PQ36#12N,"circo 75-18, quartier 36 partie N",POINT(651952 6864809),2012-06-10,2013-01-01
+PQ69#12SE,"circo 75-18, quartier 69 partie SE",POINT(651072 6865541),2012-06-10,2013-01-01
+PQ69#12SE,"circo 75-18, quartier 69 partie SE",POINT(651616 6866850),2012-06-10,2013-01-01
+PQ69#12NO,"circo 75-03, quartier 69 partie NO",POINT(651260 6866479),2012-06-10,2013-01-01
+PQ63#12N,"circo 75-04, quartier 63 partie N",POINT(646560 6863768),2012-06-10,2013-01-01
+PQ63#12S,"circo 75-14, quartier 63 partie S",POINT(647379 6863041),2012-06-10,2013-01-01
+PQ41#12O,"circo 75-07, quartier 41 partie O",POINT(653753 6863055),2012-06-10,2013-01-01
+PQ41#12E,"circo 75-06, quartier 41 partie E",POINT(654174 6863350),2012-06-10,2013-01-01
+PQ42#12O,"circo 75-07, quartier 42 partie O",POINT(653976 6862497),2012-06-10,2013-01-01
+PQ42#12E,"circo 75-06, quartier 42 partie E",POINT(654611 6862782),2012-06-10,2013-01-01
+PQ43#12O,"circo 75-07, quartier 43 partie O",POINT(654293 6861999),2012-06-10,2013-01-01
+PQ43#12E,"circo 75-06, quartier 43 partie E",POINT(654971 6862278),2012-06-10,2013-01-01
+PQ44#12O,"circo 75-07, quartier 44 partie O",POINT(654412 6861530),2012-06-10,2013-01-01
+PQ44#12E,"circo 75-06, quartier 44 partie E",POINT(655295 6861491),2012-06-10,2013-01-01
+PQ77#12O,"circo 75-06, quartier 77 partie O",POINT(654982 6863556),2012-06-10,2013-01-01
+PQ77#12E,"circo 75-15, quartier 77 partie E",POINT(655517 6863798),2012-06-10,2013-01-01
+PQ79#12O,"circo 75-06, quartier 79 partie O",POINT(655499 6862745),2012-06-10,2013-01-01
+PQ79#12E,"circo 75-15, quartier 79 partie E",POINT(656078 6862937),2012-06-10,2013-01-01
+PQ80#12N,"circo 75-15, quartier 80 partie N",POINT(656490 6862101),2012-06-10,2013-01-01
+PQ80#12S,"circo 75-08, quartier 80 partie S",POINT(656780 6861316),2012-06-10,2013-01-01
+PQ54#12S,"circo 75-10, quartier 54 partie S",POINT(651273 6858113),2012-06-10,2013-01-01
+PQ54#12N,"circo 75-11, quartier 54 partie N",POINT(651350 6858938),2012-06-10,2013-01-01
+PQ55#12S,"circo 75-10, quartier 55 partie S",POINT(650262 6858269),2012-06-10,2013-01-01
+PQ55#12N,"circo 75-11, quartier 55 partie N",POINT(650688 6859043),2012-06-10,2013-01-01
+PQ56#12S,"circo 75-10, quartier 56 partie S",POINT(649491 6858771),2012-06-10,2013-01-01
+PQ56#12N,"circo 75-11, quartier 56 partie N",POINT(650077 6859644),2012-06-10,2013-01-01
+PQ57#12S,"circo 75-13, quartier 57 partie S",POINT(648333 6859552),2012-06-10,2013-01-01
+PQ57#12N,"circo 75-12, quartier 57 partie N",POINT(648722 6860381),2012-06-10,2013-01-01
+PQ57#12N,"circo 75-12, quartier 57 partie N",POINT(649170 6859890),2012-06-10,2013-01-01
+PQ76#12S,"circo 75-16, quartier 76 partie S",POINT(654623 6864500),2012-06-10,2013-01-01
+PQ76#12O,"circo 75-17, quartier 76 partie O",POINT(653998 6864500),2012-06-10,2013-01-01
+PQ60#86N,"quartier PQ60, cote NE (39.6 ha) : 75-12@1986",POINT(647688 6860755),,
+PQ60#86S,"quartier PQ60, cote SO (220.5 ha) : 75-13@1986",POINT(647084 6860146),,
+PQ69#86N,"quartier PQ69, cote N (101.2 ha) : 75-17@1986",POINT(651260 6866479),,
+PQ69#86S,"quartier PQ69, cote S (89.1 ha) : 75-18@1986",POINT(651072 6865541),,
+PQ59#27E,"quartier PQ59, cote est (46.6 ha) : Q1928_1940#2/15",POINT(648425 6861081),,
+PQ59#27O,"quartier PQ59, cote ouest (100.5 ha) : Q1928_1940#3/15",POINT(647845 6861500),,
+PQ60#27E,"quartier PQ60, cote est (45.2 ha) : Q1928_1940#1/15",POINT(647692 6860277),,
+PQ60#27O,"quartier PQ60, cote ouest (214.9 ha) : Q1928_1940#3/15",POINT(646804 6860133),,
+23806#9325,canton Romainville : part de Montreuil 1968-1976 (point explicite),POINT(659026 6863595),1968-01-01,1976-03-07

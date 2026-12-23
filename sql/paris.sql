@@ -1508,13 +1508,14 @@ SELECT d::date AS a_la_date,
 -- CE QUE CE FICHIER NE FAIT PAS
 -- =============================
 --   * il ne corrige pas les numéros de circonscription que le plan de l'atlas
---     contredit (11e : XI2 et XI3 y sont nommées 1/11 et 2/11 ; 7e en 1928) :
+--     contredit (11e de 1889 à 1919 : XI2 et XI3 y sont nommées 1/11 et 2/11 ;
+--     1928-1940 est réglé par la loi de 1927, `circo/paris_loi_1927.csv`) :
 --     les fractions vont aux unités de la transcription, voir
 --     `cartes/a_inscrire_en_base.md`, section Paris ;
---   * il ne pose pas les quartiers dont le partage n'est pas établi : Javel et
---     Grandes-Carrières en 1986, Grenelle et Javel en 1928-1940, Épinettes en
+--   * il ne pose pas les quartiers dont le partage n'est pas établi : Épinettes en
 --     1958-1986 (entier dans la 24e selon le plan, cité deux fois par la
---     transcription).
+--     transcription). Javel et Grandes-Carrières en 1986 : tranchés par la loi
+--     86-1197 le 23 décembre 2026 (PQ60#86N/S, PQ69#86N/S).
 -- ============================================================================
 
 \set ON_ERROR_STOP on

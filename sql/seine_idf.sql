@@ -5067,6 +5067,8 @@ INSERT INTO t133_lu VALUES
 ('78321','Jouars-Pontchartrain','7805','1968-01-01','1976-03-07','67-594 §23 : Chevreuse'),
 ('78321','Jouars-Pontchartrain','7815','1976-03-07','1994-03-20','76-57 art. 2 : rattachée au canton de Montfort-l''Amaury'),
 ('78575','Saint-Rémy-lès-Chevreuse','7805','1968-01-01','1976-03-07','67-594 §23 : Chevreuse'),
+-- FAUX, corrigé par `cantons.sql § 256` : un rectificatif (JO du 29 janvier 1976) met
+-- Saint-Rémy-l'Honoré à Montfort, pas Saint-Rémy-lès-Chevreuse.
 ('78575','Saint-Rémy-lès-Chevreuse','7815','1976-03-07','1994-03-20','76-57 art. 2 : rattachée au canton de Montfort-l''Amaury'),
 ('78168','Coignières','7805','1968-01-01','1976-03-07','67-594 §23 : Chevreuse'),
 ('78168','Coignières','7834','1976-03-07','1994-03-20','76-57 art. 1er : canton de Maurepas'),

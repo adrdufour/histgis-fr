@@ -43,11 +43,12 @@ FRANCE2012 = ICI.parents[1] / "sources" / "cog" / "2012" / "france2012.txt"
 TOL_KM = 0.8          # tolérance de simplification du médaillon
 DEPUIS = "2012-01-01"  # état du COG que lit la base
 # Les seules dates où la carte des départements change à l'échelle du
-# médaillon : 1871 (Francfort : Meurthe-et-Moselle, Belfort, l'Alsace-Moselle
+# médaillon : 1860 (Nice et la Savoie), 1861 (Grasse passe du Var aux
+# Alpes-Maritimes, voir `avant_1945.sql § 247`), 1871 (Francfort : Meurthe-et-Moselle, Belfort, l'Alsace-Moselle
 # annexée), 1919 (retour), 1968 (région parisienne). La Corse de 1976 n'en
 # est pas une : `20` et `2A`/`2B` sont des départements distincts, dont les
 # bornes disent quand chacun paraît.
-EPOQUES = [-10000, 1871, 1919, 1968]
+EPOQUES = [-10000, 1860, 1861, 1871, 1919, 1968]
 
 
 # --------------------------------------------------------------------------
@@ -160,6 +161,8 @@ def france():
         # étendu, c'est-à-dire le plus complet.
         par_epoque = {}
         for an in sorted(cont, key=int):
+            if int(an) in (idx.get("contours_a_part") or []):   # Ardennes 1815
+                continue
             e = max(k for k, b in enumerate(EPOQUES) if int(an) >= b)
             g = contour_simplifie(cont[an], tol, aire_min)
             if not g:
@@ -174,7 +177,12 @@ def france():
         if not versions:
             continue
         deps[code] = {"nom": d["nom"], "noms": d.get("noms"),
-                      "bornes": idx.get("bornes") or d.get("bornes"),
+                      # `existence` avant le repli : Mayotte n'a aucune année
+                      # servie, et sans elle le médaillon la montrait dès 1870
+                      # (21 décembre 2026). Pour le médaillon c'est la période
+                      # du département qui compte, pas celle des données.
+                      "bornes": (idx.get("bornes") or idx.get("existence")
+                                 or d.get("bornes") or d.get("existence")),
                       "absences": [[a, b] for a, b, *_ in idx.get("absences") or []],
                       "outremer": dom,
                       "v": versions}

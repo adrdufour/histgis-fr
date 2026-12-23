@@ -137,3 +137,16 @@ deux trous de la base ont été comblés le 15 décembre, Belfort 1967-1982 et P
 | ville | INSEE | réponse | jugement | ce qui a été fait |
 |---|---|---|---|---|
 | **Riom** (Est / Ouest, 1801-2013) | 63300 | C. Broet (14 décembre, réf. 2026-218) : rien dans les plans 1 Fi ni dans les séries K et W ; renvoi aux **listes nominatives de recensement 1872-1936, classées par canton (Riom-Est, Riom-Ouest)**, en ligne aux AD 63, et à archives@puy-de-dome.fr | insatisfaisante (aucun plan, aucun texte) | Riom est déjà écrite (`63300-1801`, arrêté de l'an X). Le site des AD 63 oppose une vérification anti-robot : les listes n'ont pas été lues. Elles trancheraient le doute sur l'extension nord (Est à 45,3 % par les IRIS contre 39,9 % pour la population légale) : à feuilleter par Adrien ou par un bénévole, rue par rue |
+
+## Réponses du 15 au 18 décembre 2026
+
+Relevé du 22 décembre : cinq courriels, dont deux villes nouvelles (Vienne, Lunéville) : **50 villes sur 80 ont répondu**
+(tableau `docs/suivi_archives_municipales_2026-12.xlsx` mis à jour). Aucun courriel envoyé.
+
+| ville | INSEE | réponse | jugement | ce qui a été fait |
+|---|---|---|---|---|
+| **Vienne** (Nord / Sud, 1815-1870) | 38544 | L.-P. Vial (15 décembre) : aucun document ; les premiers recensements disent « canton nord » ou « canton sud » sans nom de rue ; renvoi aux AD 38 | insatisfaisante | rien : la ligne `38544-1` suit déjà l'arrêté du 9 brumaire an X |
+| **Limoges** (1815-1973) | 87085 | Secrétariat (17 décembre) : la consultation est-elle maintenue, avant de ranger les documents ? | **réponse attendue de nous** | rien à tracer : 1801-1973 est écrit sur l'an X et Gaudillère ; 1K527 (plans des cantons, 1936-1956) ne servirait que de contrôle |
+| **Caen** (1815-1967) | 14118 | E. Fautrat (18 décembre) : six plans 5 Fi par lien de transfert (**expire le 1er janvier 2027**), liste de cotes (`caen/`) ; propose de dépouiller des boîtes | satisfaisante | plans exploités le 18 décembre (`14118-0` et contrôles de 1967-1982). Cotes neuves utiles : **CACLM 240W225, dossier 952, « Canton / Découpage électoral », 1978-1982** (doutes sur `14118-11`, `-15`, `-17`, `-19`) et **5 Fi 1051**, les quatre cantons nouveaux. Les 14 cotes 1K et 29W sont des résultats d'élections. Les images d'origine ne sont plus sur le disque |
+| **Carpentras** (Nord / Sud, 1815-2013) | 84031 | Y. Brossier, archives contemporaines (18 décembre) : rien en propre, mais joint l'arrêté préfectoral **DCL-BRTE-2022-034** (`carpentras/`) : 21 bureaux et leurs rues ; bureaux 1-11 dans la 5e circonscription (canton Nord), 12-21 dans la 3e (canton Sud) | satisfaisante | `84031-1801` **confirmée rue par rue** ; deux retouches : route de Monteux (4,3 ha), avenue du Mont-Ventoux (1,4 ha) |
+| **Lunéville** (Nord / Sud, 1815-2013) | 54329 | A. Chevrel (18 décembre, réf. DF/AC-110/2026) : plan des bureaux de vote de 2014, limite des cantons en tirets (`luneville/`) ; le bureau d'étude regardera ses plans début 2027 | satisfaisante | `54329-1825` **confirmée**, sauf au sud-ouest : elle suivait le mauvais bras de la Vezouze, **17,1 ha** passent au Nord. Le plan ne dit rien de 1801-1825 |

@@ -54,6 +54,11 @@ import psycopg2
 
 RACINE = Path(__file__).resolve().parent.parent
 DECOUPAGE = RACINE / "circo" / "paris_decoupage.csv"
+# La loi du 21 juillet 1927 (JO du 22, p. 7572-7573) contredit l'atlas dans six
+# arrondissements. `paris_decoupage.csv` reste la transcription de l'atlas ; ce
+# fichier-ci remplace, pour 1928-1940, les arrondissements qu'il nomme.
+# Le 5e n'y est pas : voir `cartes/a_inscrire_en_base.md`, Paris § 2.
+LOI_1927 = RACINE / "circo" / "paris_loi_1927.csv"
 SORTIE = RACINE / "circo" / "paris_circo_controle.csv"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -87,6 +92,12 @@ def annee(periode):
 
 def main():
     lignes = list(csv.DictReader(DECOUPAGE.open(encoding="utf-8")))
+
+    # --- 0. la loi de 1927 prime sur l'atlas ----------------------------
+    loi = list(csv.DictReader(LOI_1927.open(encoding="utf-8")))
+    remplaces = {(l["periode"], l["arrondissement"]) for l in loi}
+    lignes = [l for l in lignes
+              if (l["periode"], l["arrondissement"]) not in remplaces] + loi
 
     # --- 1. le renvoi de 1914-1919 -------------------------------------
     renvoi = [l for l in lignes if l["statut"] == "renvoi"]

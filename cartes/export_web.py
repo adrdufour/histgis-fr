@@ -319,6 +319,9 @@ NOMS_DEP = {
 # fausse — pas une commodité d'affichage.
 # ---------------------------------------------------------------------------
 ABSENCES = {
+    # Ajouté le 23 décembre 2026 (`avant_1945.sql § 247`).
+    "06": [(1815, 1859, "niçoise — province de Nice, États de la maison de "
+                        "Savoie jusqu'au traité de Turin (24 mars 1860)")],
     # Ajoutés le 4 octobre 2026, avec les découpages 1815-1870 (`106`).
     "73": [(1815, 1859, "savoyarde — États de la maison de Savoie jusqu'au "
                         "traité de Turin (24 mars 1860)")],
@@ -357,6 +360,119 @@ ABSENCES_CIRCO = [
      "représentation proportionnelle. Il n'existe aucune circonscription "
      "législative pendant cet intervalle"),
 ]
+
+# ---------------------------------------------------------------------------
+# Départements dont les circonscriptions EXISTENT mais ne se dessinent pas.
+#
+# Ni « pas de département » (`ABSENCES`), ni « pas d'élection »
+# (`ABSENCES_CIRCO`). En 1976 et 1977 la Corse vote encore dans ses trois
+# circonscriptions de 1958, codées `20`, dont deux sont à cheval sur la
+# Corse-du-Sud et la Haute-Corse (20-01 : 80 atomes et 33 ; 20-03 : 44 et
+# 109). Les couper à la limite des départements inventerait des unités.
+#
+# Quatrième champ : vrai si tout le département est concerné. Dans le Rhône de
+# 1968 à 1972, seules manquent les 26 communes venues de l'Isère et de l'Ain ;
+# la mesure des blancs continue donc de les compter.
+# ---------------------------------------------------------------------------
+CIRCO_A_CHEVAL = {
+    d: [(1976, 1977,
+         "la Corse est partagée en deux départements au 1er janvier 1976, mais "
+         "garde jusqu'en 1978 ses trois circonscriptions de 1958, dont deux "
+         "sont à cheval sur la Corse-du-Sud et la Haute-Corse. Elles sont "
+         "dessinées sur la carte de la Corse entière, en 1975", True)]
+    for d in ("2A", "2B")
+}
+CIRCO_A_CHEVAL["69"] = [
+    (1968, 1972,
+     "les 26 communes venues de l'Isère et de l'Ain au 1er janvier 1968 "
+     "votent jusqu'en 1973 dans leur circonscription d'origine, la 5e de "
+     "l'Isère ou la 3e de l'Ain, dessinée sur la carte de ces départements",
+     False),
+]
+
+CIRCO_A_CHEVAL["06"] = [
+    (1861, 1862,
+     "les 59 communes de l'arrondissement de Grasse, venues du Var en 1860, "
+     "restent jusqu'aux élections de 1863 dans la 1re circonscription du Var, "
+     "dessinée sur la carte de ce département",
+     False),
+]
+
+# Notes sur les circonscriptions d'une période, affichées telles quelles :
+# (début, fin, titre, texte).
+CIRCO_NOTES = {
+    "06": [
+        (1860, 1860, "Le comté de Nice en mars 1860",
+         "la carte montre la dernière élection au Parlement de Turin : la "
+         "province de Nice, seule, élit quatre députés (loi sarde du "
+         "20 novembre 1859). Remis à la France le 14 juin 1860, le comté est "
+         "réuni à l'arrondissement de Grasse, dessiné ici à partir de 1861. "
+         "La ville de Nice était partagée entre Nice-1 et Nice-2 ; aucune "
+         "trace de la limite n'est restée (Gaudillère), elle est donc montrée "
+         "entière, sous le nom « Nice (1-2) ». Tende et La Brigue, du collège "
+         "de Sospel, sont restées italiennes jusqu'en 1947 et ne sont pas "
+         "dessinées. Les cantons sont ceux du décret français d'octobre 1860"),
+    ],
+    # `avant_1945.sql § 248`.
+    "08": [
+        (1815, 1815, "Les Ardennes avant le traité du 20 novembre 1815",
+         "le département compte encore huit cantons, perdus à la fin de "
+         "l'année et aujourd'hui belges : Walcourt, Florennes, Philippeville, "
+         "Chimay, Couvin, Beauraing et Gédinne (collège de Rocroi), Bouillon "
+         "(collège de Sedan). Les cantons de Givet et de Fumay débordaient "
+         "aussi à l'ouest de la frontière actuelle. Leurs contours sont "
+         "relevés sur la carte de l'atlas de Gaudillère (p. 120), qui les "
+         "dessine à grands traits ; leurs communes ne sont pas connues de la "
+         "base"),
+    ],
+    # `avant_1945.sql § 255`.
+    "59": [
+        (1815, 1815, "Le Nord avant le traité du 20 novembre 1815",
+         "le département compte encore les cantons de Dour (collège de Douai), "
+         "Merbes-le-Château et Beaumont (collège d'Avesnes), perdus à la fin de "
+         "l'année et aujourd'hui belges. Leurs contours sont relevés sur la "
+         "carte de l'atlas de Gaudillère (p. 430), qui les dessine à grands "
+         "traits ; leurs communes ne sont pas connues de la base"),
+    ],
+    "57": [
+        (1815, 1815, "La Moselle avant le traité du 20 novembre 1815",
+         "le département compte encore les cantons de Rellingen et de Sarrelouis "
+         "(collège de Thionville), de Sarrebrück et de Saint-Jean (collège de "
+         "Sarreguemines), perdus à la fin de l'année et aujourd'hui allemands. "
+         "Leurs contours sont relevés sur la carte de l'atlas de Gaudillère, "
+         "qui les dessine à grands traits ; leurs communes ne sont pas connues "
+         "de la base"),
+    ],
+    # `avant_1945.sql § 250`.
+    "67": [
+        (1815, 1815, "Le Bas-Rhin avant le traité du 20 novembre 1815",
+         "le département compte encore les cantons de Landau, Candel et "
+         "Bergzabern (collège de Wissembourg), perdus à la fin de l'année et "
+         "aujourd'hui allemands. Les cantons de Wissembourg et de Lauterbourg "
+         "débordaient aussi au nord de la Lauter. Leurs contours sont relevés "
+         "sur la carte de l'atlas de Gaudillère (p. 498), qui les dessine à "
+         "grands traits ; leurs communes ne sont pas connues de la base"),
+    ],
+}
+for _d in ("73", "74"):    # `avant_1945.sql § 254`.
+    CIRCO_NOTES[_d] = [
+        (1860, 1860, "La Savoie en mars 1860",
+         "la carte montre la dernière élection au Parlement de Turin : les deux "
+         "départements actuels élisent ensemble dix-huit députés (loi sarde de "
+         "1859). La Savoie est remise à la France le 14 juin 1860 ; les "
+         "circonscriptions françaises, créées par le décret du 14 novembre, "
+         "sont dessinées à partir de 1861. Les collèges d'Ugine et d'Aix "
+         "s'étendaient sur les deux départements : chaque carte n'en montre "
+         "que sa partie. Les cantons sont les cantons français"),
+    ]
+
+# Atomes sans commune, dessinés d'après une carte de l'atlas (`§ 248`).
+PREFIXE_ATLAS = "C1815-"
+
+# Années dont le contour ne vaut que pour elles. Le médaillon et la carte-liste
+# prennent le contour le plus étendu d'une époque : sans cette liste, les
+# Ardennes garderaient jusqu'en 1860 leurs cantons belges de 1815.
+CONTOURS_A_PART = {"08": [1815], "57": [1815], "59": [1815], "67": [1815]}
 
 # Motifs de début et de fin d'existence, affichés en bout de curseur.
 BORNES_MOTIF = {
@@ -924,6 +1040,10 @@ def sql_communes(dico, geofla, mvt, anr_nom=False):
                           ORDER BY (nullif(x.enddt::text, ''))::numeric DESC NULLS LAST
                           LIMIT 1)""")
     champs.append("'[' || a.insee_geofla || ']'")
+    # `PREFIXE_ATLAS` : ni commune, ni code. `left` et non LIKE : `%` est à psycopg2.
+    champs.append(f"""CASE WHEN left(a.atom_id, {len(PREFIXE_ATLAS)}) = '{PREFIXE_ATLAS}'
+                           THEN substr(a.atom_id, {len(PREFIXE_ATLAS) + 1})
+                                || ' (territoire cédé en 1815)' END""")
     nom = f"coalesce({', '.join(champs)})"
     disparue = "(g.insee_com IS NULL)" if geofla else "NULL::boolean"
     return f"""
@@ -1837,6 +1957,8 @@ def exporte_departement(cur, dep, grille, prec, sortie, sql_com, anr,
             # trame de 2011 était incapable de dire.
             "v": v,
         }
+        if atom_id.startswith(PREFIXE_ATLAS):
+            communes[atom_id]["atlas"] = 1
         n_versions += len(v)
         if any(x["r"] for x in v):
             n_repli_atomes += 1
@@ -1949,6 +2071,9 @@ def exporte_departement(cur, dep, grille, prec, sortie, sql_com, anr,
         "contours": sorted(int(y) for y in contours),
         "bornes": [servies[0], servies[-1]] if servies else None,
         "absences": [list(x) for x in ABSENCES.get(dep, [])],
+        "circo_a_cheval": [list(x) for x in CIRCO_A_CHEVAL.get(dep, [])],
+        "circo_notes": [list(x) for x in CIRCO_NOTES.get(dep, [])],
+        "contours_a_part": CONTOURS_A_PART.get(dep, []),
         "motifs": list(BORNES_MOTIF.get(dep, (None, None))),
         # Ce que la page doit savoir pour ne pas mentir sur sa propre trame.
         "trame": "partition" if partition else ("anr" if anr else "geofla2011"),
@@ -2149,6 +2274,8 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
         "contours": sorted(int(y) for y in contours),
         "bornes": [servies[0], servies[-1]] if servies else None,
         "absences": [list(x) for x in ABSENCES.get(dep, [])],
+        "circo_a_cheval": [list(x) for x in CIRCO_A_CHEVAL.get(dep, [])],
+        "circo_notes": [list(x) for x in CIRCO_NOTES.get(dep, [])],
         "motifs": list(BORNES_MOTIF.get(dep, (None, None))),
         # La page lit d'abord la trame du DÉPARTEMENT, l'index racine ensuite :
         # c'est ce qui lui permet de dire « GEOFLA 2015 » ici et « partition »
@@ -2169,6 +2296,9 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
     return {
         "dep": dep,
         "bornes": [servies[0], servies[-1]] if servies else None,
+        # Remonte à l'index racine : voir `existence` ci-dessus et la boucle
+        # qui l'écrit dans `main()`.
+        "existence": [an_debut, AN_MAX],
         "communes": len(communes),
         "versions": len(communes),
         "repli": len(communes),
@@ -2384,6 +2514,13 @@ def main():
             sys.exit("--partition suppose la trame ANR : incompatible avec "
                      "--sans-anr, et inutile sans `82`.")
     anr_nom = existe(cur, "anr_commune")
+    # Vidée par un arrêt brutal de PostgreSQL (table UNLOGGED), elle a fait sortir
+    # toute la carte sans ses noms d'époque, sans un mot (22 décembre 2026).
+    if anr_nom:
+        cur.execute("SELECT EXISTS (SELECT 1 FROM anr_commune)")
+        if not cur.fetchone()[0]:
+            sys.exit("`anr_commune` est vide : la recharger (en-tête de "
+                     "sql/anr.sql § 82) avant d'exporter.")
     sql_com = sql_communes(dico, geofla, mvt, anr_nom)
     if not anr_nom:
         print("Attention : `anr_commune` absente — les communes sans code INSEE "
@@ -2566,6 +2703,13 @@ def main():
             "annees": r["annees"],
             "bornes": r["bornes"],
         })
+        # L'EXISTENCE AUSSI, ET PAS SEULEMENT DANS LE DOSSIER DU DÉPARTEMENT.
+        # La carte-liste choisit le dossier d'une commune sur l'index racine
+        # (`dossiersPour`), sans ouvrir celui du département. Avec `bornes`
+        # nul et rien d'autre, Mayotte y valait 1815-2012 : une commune
+        # mahoraise listée en 1900 tirait le contour de 2011 (21 décembre 2026).
+        if r.get("existence"):
+            index["departements"][-1]["existence"] = r["existence"]
     # Export partiel : l'index racine doit continuer à annoncer les
     # départements qu'on n'a pas touchés, sinon ils disparaissent du sélecteur
     # alors que leurs fichiers sont toujours là.

@@ -898,6 +898,17 @@ SELECT * FROM (VALUES
     ('U67V2@1928', '67', '6702', 'Strasbourg-Ville-2', 1928, date '1928-01-01', date '1941-01-01')
 ) v(unit_id, dep, code, nom, segment, du, au);
 
+-- 23 décembre 2026 : deux unités « fusionnées » de 1928 ne contiennent que la
+-- ville, qui est entière dans la 1re ; seules les parties rurales de ses cantons
+-- vont dans la 2e (loi du 21 juillet 1927, JO du 22). Un nom à corriger, rien à
+-- couper. Liste fixe : défaire rend l'ancien nom.
+DROP TABLE IF EXISTS t123_nom;
+CREATE TEMP TABLE t123_nom AS
+SELECT * FROM (VALUES
+    ('U8080@1928', 'Amiens (1-2)',   'Amiens-1'),
+    ('U6804@1928', 'Mulhouse (1-2)', 'Mulhouse-1')
+) v(unit_id, ancien, nouveau);
+
 -- ---------------------------------------------------------------------------
 -- Retirer la trace (défaire, ou avant de reposer)
 -- ---------------------------------------------------------------------------
@@ -909,6 +920,8 @@ SELECT * FROM (VALUES
 \endif
 
 \if :{?retirer}
+UPDATE unit u SET nom = n.ancien FROM t123_nom n WHERE u.unit_id = n.unit_id AND u.nom = n.nouveau;
+UPDATE unit_version v SET nom = n.ancien FROM t123_nom n WHERE v.unit_id = n.unit_id AND v.nom = n.nouveau;
 DELETE FROM membership m
  WHERE EXISTS (SELECT 1 FROM circo_ville_trace t
                 WHERE t.quoi IN ('pose', 'reste') AND t.cle = m.membership_id::text);
@@ -1171,6 +1184,16 @@ BEGIN
         INSERT INTO circo_ville_trace (quoi, cle, atom_id, unit_id, valid_from, valid_to)
         VALUES ('pose', id::text, p.atom_id, p.unit_id, p.valid_from, p.valid_to);
     END LOOP;
+END $$;
+
+UPDATE unit u SET nom = n.nouveau FROM t123_nom n WHERE u.unit_id = n.unit_id AND u.nom = n.ancien;
+UPDATE unit_version v SET nom = n.nouveau FROM t123_nom n WHERE v.unit_id = n.unit_id AND v.nom = n.ancien;
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t123_nom n JOIN unit u ON u.unit_id = n.unit_id AND u.nom = n.nouveau
+          JOIN unit_version v ON v.unit_id = n.unit_id AND v.nom = n.nouveau) <> 2 THEN
+        RAISE EXCEPTION '123 : Amiens-1 et Mulhouse-1 attendues.';
+    END IF;
 END $$;
 
 ANALYZE membership;

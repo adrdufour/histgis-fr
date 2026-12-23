@@ -472,8 +472,16 @@ elle est maintenant déclarée.
 Le tableau officiel de 1986 écrit pour certains cantons « circonscriptions 13 et
 16 » en toutes lettres, **sans dire quelle commune va où**. 135 lignes,
 24 cantons, recensées dans `circo/circo_1986_indetermine.csv`. C'est un fait de
-la source, pas un défaut — mais l'indétermination doit être **affichée**, et elle
-ne l'est pas encore (`RESTE_A_FAIRE.md` § 3).
+la source, pas un défaut.
+
+**Levé depuis** : la loi 86-1197 et les découpages de villes ont donné leur
+circonscription à ces communes. Le 22 décembre 2026, 121 des 125 codes du CSV
+en ont une en 1990 ; les quatre autres sont Lyon 2e, 7e, 8e et 9e, dont les
+atomes d'arrondissement ne servent qu'à partir de 1999. Le seul
+canton sans circonscription de 1986 à 2011 est le pseudo-canton `6999` « Lyon
+(cantons réunis) » (1999-2012) ; la circonscription y est portée par d'autres
+atomes de la ville, et la mesure de la carte n'y trouve aucun blanc de 1986 à
+2011.
 
 Conséquence méthodologique à ne pas oublier : le contrôle « aucun couple
 canton-commune partagé » de `note_circonscriptions.md` § 4 ter avait tourné **sur
