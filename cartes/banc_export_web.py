@@ -387,18 +387,18 @@ verifie("ses communes sont dessinées",
 verifie("mais elle ne sert aucune année", f["index.json"]["annees"], {})
 verifie("et ses bornes sont nulles, pas inventées",
         f["index.json"]["bornes"], None)
-verifie("son contour de référence est rangé sous 2011, sa départementalisation",
-        list(f["contours.json"]), ["2011"])
+verifie("son contour de référence est rangé sous 1977, son premier député",
+        list(f["contours.json"]), ["1977"])
 verifie("aucun fichier de configuration n'est écrit",
         [p for p in f if p.startswith(("c_", "x_"))], [])
 # LA GARDE QUI EMPÊCHE L'ANACHRONISME. `bornes` est nul : sans `existence`, la
 # page retomberait sur son curseur global, 1815-2012, et montrerait Mayotte au
 # temps de la Restauration. Ce champ-là est la seule chose qui l'en empêche.
 verifie("l'existence du département est déclarée, faute de bornes servies",
-        f["index.json"]["existence"], [2011, E.AN_MAX])
+        f["index.json"]["existence"], [1977, E.AN_MAX])
 verifie("et ses formes ne commencent pas avant",
         {v["a"] for c in f["communes.json"]["communes"].values()
-         for v in c["v"]}, {2011})
+         for v in c["v"]}, {1977})
 
 # --- la grille, et ce qu'elle garantit ------------------------------------
 # Même contrôle qu'au § 7, transposé : c'est la MÊME expression d'accrochage

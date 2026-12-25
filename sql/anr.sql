@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — anr.sql : la trame ANR datée, la partition de la carte et les successeurs ANR
 --
--- 6 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 7 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=82 -f sql/anr.sql
@@ -23,11 +23,12 @@
 --          (ancien 169_successeurs_avant_naissance.sql)
 --   § 170  les polygones des variantes ANR
 --          (ancien 170_anr_variantes_ecartees.sql)
+--   § 265  Beauvais avant 1943 : le contour de l'ancienne commune
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'anr.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (82, 84, 99, 138, 169, 170).'
+\warn 'anr.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (82, 84, 99, 138, 169, 170, 265).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '82' AS _e82,
@@ -36,7 +37,8 @@ SELECT :'etape' = '82' AS _e82,
        :'etape' = '138' AS _e138,
        :'etape' = '169' AS _e169,
        :'etape' = '170' AS _e170,
-       :'etape' IN ('82', '84', '99', '138', '169', '170') AS _etape_connue \gset
+       :'etape' = '265' AS _e265,
+       :'etape' IN ('82', '84', '99', '138', '169', '170', '265') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans anr.sql :' :etape
@@ -142,6 +144,8 @@ DO $$ BEGIN RAISE EXCEPTION 'étape inconnue'; END $$;
 --     absorbera, et le vrai Beauvais d'avant 1943 est ABSENT du jeu. Deux
 --     autres cas de la même famille : Flipou et Senneville, dont ANR a croisé
 --     les deux polygones. Ces trois groupes sont en abstention.
+--     CORRIGÉ LE 24 DÉCEMBRE 2026 POUR BEAUVAIS : la variante 0B EST l'ancien
+--     Beauvais. L'abstention de `82` reste ; le § 265 pose le contour après.
 --
 -- R5  REPLI. Un atome que ce fichier ne pourvoit pas garde sa géométrie
 --     actuelle : `snapshot_geom_anr()` retombe sur `atom_geom`. La trame est
@@ -3260,4 +3264,136 @@ SELECT (SELECT count(*) FROM anr_variante v JOIN atom a ON a.atom_id = v.id_com:
 SELECT verdict, count(*), round((sum(ST_Area(geom)) / 1e6)::numeric, 1) AS km2
 FROM   anr_variante_geom GROUP BY 1 ORDER BY 1;
 -- fin du § 170
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 265 — Beauvais avant 1943 : le contour de l'ancienne commune
+-- ═══════════════════════════════════════════════════════════
+\if :_e265
+-- ============================================================================
+-- histgis — anr.sql § 265 (24 décembre 2026)
+--
+--   psql -d histgis -v etape=265 -f sql/anr.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=265 -f sql/anr.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=265 -f sql/anr.sql
+--
+-- Signalé par Adrien (24 décembre 2026) : superposition à Beauvais vers 1830.
+--
+-- LE DÉFAUT. Faute de contour avant 1943, les deux fractions de Beauvais
+-- étaient dessinées sur le repli GEOFLA : la commune d'aujourd'hui, simplifiée,
+-- par-dessus ses voisines. `82` (R4) avait écarté les deux variantes ANR
+-- 1943_0A et 1943_0B, revendiquées à 100 % par Notre-Dame-du-Thil.
+--
+-- LA LECTURE. C'est le polygone de Notre-Dame-du-Thil (1 717 ha) qui est trop
+-- grand : il contient la ville. 0A (811 ha) et 0B (774 ha) sont disjointes et
+-- leur réunion est la part de ce polygone située dans la commune de 1943. 0B
+-- contient la cathédrale, la mairie et la gare : c'est Beauvais. 0A contient
+-- l'église de Notre-Dame-du-Thil. Beauvais (0B), Notre-Dame-du-Thil (0A),
+-- Marissel, Saint-Just-des-Marais et Voisinlieu couvrent exactement la
+-- commune de 1943.
+--
+-- CE QUI EST POSÉ, de 1790 à 1943 :
+--   * 0B à l'atome 3332 et à ses deux fractions. Les trois portent le MÊME
+--     polygone : `84` les réunit en un propriétaire, `99` le découpe ;
+--   * Notre-Dame-du-Thil (12335) moins 0B : 943 ha.
+-- L'ancre du Sud-Ouest à l'est de la ligne (20 ha) est dans le CSV de `98`.
+--
+-- Réversible : `p265_trace`. Rejouable. Après `82` et `98`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p265_trace (
+    quoi text NOT NULL, atom_id text NOT NULL,
+    geom_avant geometry(MultiPolygon, 2154), source_avant text,
+    pose timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, atom_id)
+);
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+DELETE FROM atom_geom_anr g USING p265_trace t
+ WHERE t.quoi = 'pose' AND g.atom_id = t.atom_id
+   AND g.periode = daterange('1790-01-01', '1943-01-01') AND g.source = 'anr+beauvais_265';
+UPDATE atom_geom_anr g SET geom = t.geom_avant, source = t.source_avant
+  FROM p265_trace t
+ WHERE t.quoi = 'reduit' AND g.atom_id = t.atom_id AND g.source = 'anr+beauvais_265';
+TRUNCATE p265_trace;
+\echo '=== Trace rembobinée.'
+\else
+\echo '=== À blanc : une trace non vide veut dire que la base est DÉJÀ corrigée.'
+SELECT quoi, count(*) FROM p265_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t265;
+CREATE TEMP TABLE t265 AS
+SELECT ST_Multi(geom)::geometry(MultiPolygon, 2154) AS geom, poly_id
+  FROM anr_commune WHERE poly_id = '1943_0B_0000000009731751';
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t265) <> 1 THEN
+        RAISE EXCEPTION '265 : la variante 1943_0B de Beauvais est attendue une fois dans anr_commune';
+    END IF;
+    IF NOT (SELECT ST_Contains(geom, ST_Transform(ST_SetSRID(ST_Point(2.0815, 49.4326), 4326), 2154)) FROM t265) THEN
+        RAISE EXCEPTION '265 : la variante 0B ne contient pas la cathédrale de Beauvais';
+    END IF;
+    IF (SELECT count(*) FROM atom WHERE atom_id IN ('3332', '3332#6003', '3332#6004')) <> 3
+       OR (SELECT count(*) FROM atom_geom_anr
+            WHERE atom_id = '12335' AND periode = daterange('1790-01-01', '1943-01-01')) <> 1 THEN
+        RAISE EXCEPTION '265 : atomes de Beauvais ou polygone de Notre-Dame-du-Thil absents';
+    END IF;
+END $$;
+
+\if :{?appliquer}
+INSERT INTO p265_trace (quoi, atom_id, geom_avant, source_avant)
+SELECT 'reduit', atom_id, geom, source FROM atom_geom_anr
+ WHERE atom_id = '12335' AND periode = daterange('1790-01-01', '1943-01-01');
+UPDATE atom_geom_anr g
+   SET geom = ST_Multi(ST_CollectionExtract(ST_Difference(g.geom, b.geom), 3)),
+       source = 'anr+beauvais_265'
+  FROM t265 b
+ WHERE g.atom_id = '12335' AND g.periode = daterange('1790-01-01', '1943-01-01');
+
+WITH ins AS (
+    INSERT INTO atom_geom_anr (atom_id, periode, geom, poly_id, pseudo_t, source)
+    SELECT a.atom_id, daterange('1790-01-01', '1943-01-01'), b.geom, b.poly_id, false, 'anr+beauvais_265'
+      FROM t265 b CROSS JOIN (VALUES ('3332'), ('3332#6003'), ('3332#6004')) a(atom_id)
+    RETURNING atom_id)
+INSERT INTO p265_trace (quoi, atom_id) SELECT 'pose', atom_id FROM ins;
+
+DO $$
+DECLARE trou numeric; dble numeric;
+BEGIN
+    SELECT ST_Area(ST_Difference(v.geom, u.geom)) INTO trou
+      FROM atom_geom_anr v,
+           (SELECT ST_Union(geom) AS geom FROM atom_geom_anr
+             WHERE atom_id IN ('3332', '12335', '21243', '32740', '40965') AND periode @> DATE '1935-01-01') u
+     WHERE v.atom_id = '3332' AND v.periode @> DATE '1950-01-01';
+    SELECT coalesce(sum(ST_Area(ST_Intersection(a.geom, x.geom))), 0) INTO dble
+      FROM atom_geom_anr a JOIN atom_geom_anr x
+        ON x.atom_id NOT LIKE '3332%' AND x.atom_id <> a.atom_id AND x.periode && a.periode AND x.geom && a.geom
+     WHERE a.atom_id = '3332' AND a.periode @> DATE '1935-01-01';
+    IF trou IS NULL OR trou > 100 OR dble > 100 THEN
+        RAISE EXCEPTION '265 : raccord inexact (% m² de trou, % m² en double)', trou, dble;
+    END IF;
+END $$;
+\endif
+
+\echo '=== Recette : hectares en 1835 (774,1 pour les trois 3332, 943,0 pour 12335 une fois posé)'
+SELECT atom_id, round((ST_Area(geom) / 1e4)::numeric, 1) AS ha, source
+  FROM atom_geom_anr
+ WHERE atom_id IN ('3332', '3332#6003', '3332#6004', '12335') AND periode @> DATE '1835-12-01' ORDER BY 1;
+
+\endif
+-- fin du § 265
 \endif

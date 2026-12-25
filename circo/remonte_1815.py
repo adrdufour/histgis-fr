@@ -173,9 +173,15 @@ REGLES = {
         "2": {"reprend": ["Meaux"], "plus": ["Tournan-en-Brie", "Brie-Comte-Robert"]},
         "3": {"reprend": ["Provins", "Coulommiers"]},
         "1": {"reste": True}}},
-    {"depuis": 1820, "jusqu": 1831, "base": "1863", "deplacer": [
+    # Adrien, 24 décembre 2026 : la 1re au nord, la 2e à l'est, la 3e à l'ouest
+    # avec Brie-Comte-Robert et Tournan (`avant_1945.sql § 270`).
+    {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
+        "1": {"reprend": ["Meaux"]},
+        "2": {"reprend": ["Provins", "Coulommiers"]},
+        "3": {"reste": True}}},
+    # Était une copie de 1820 ; laissé tel quel (décision d'Adrien, 24 décembre 2026).
+    {"depuis": 1852, "jusqu": 1863, "base": "1863", "deplacer": [
         (["Brie-Comte-Robert", "Tournan-en-Brie"], "3")]},
-    {"depuis": 1852, "jusqu": 1863, "base": "1820", "copie": True},
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "copie": True},
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "copie": True},
   ]},
@@ -342,11 +348,12 @@ REGLES = {
         "4": {"reste": True}}},
     {"depuis": 1857, "jusqu": 1863, "base": "1863", "deplacer": [
         (["Corbie"], "4")]},
+    # Albert est dans la 5e (Adrien, 24 décembre 2026), en 1852-1857 seulement.
     {"depuis": 1852, "jusqu": 1857, "base": "1857", "deplacer": [
         (["Roye"], "3"),
         (["Conty"], "4"),
         (["Moyenneville", "Gamaches", "Hallencourt"], "2"),
-        (["Ailly-le-Haut-Clocher", "Villers-Bocage"], "5")]},
+        (["Ailly-le-Haut-Clocher", "Villers-Bocage", "Albert"], "5")]},
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
         "1": {"cantons": ["Amiens-1", "Amiens-2", "Amiens-3", "Amiens-4"]},
         "3": {"cantons": ["Abbeville-Nord", "Abbeville-Sud"]},

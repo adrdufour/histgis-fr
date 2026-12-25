@@ -130,7 +130,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 
 ### 5. Le 3e canton : 1985, 1991 ou 1998 ?
 
-- **Trié le 23 décembre 2026 — reste, à trancher par Adrien** : `1449` de 1985 à 1992, selon que le décret 85-144 a été annulé ou non (RESTE_A_FAIRE § 0, n° 4).
+- **Trié le 23 décembre 2026 — clos** : la loi 86-1197 (JO du 25 novembre 1986) ne connaît pas de Lisieux III ; `1449` ne commence qu'au 1992-03-22 (`cantons.sql § 262`).
 - **Inscrit en partie par `sql/villes.sql § 144` (15 novembre 2026)** : `19690#1449` posé du 1992-03-22 au 1998-03-15 (décret 91-210, sûr dans les deux hypothèses) ; 1985-1992 attend la réponse sur l'annulation de 85-144 (Conseil d'État, à vérifier sur ArianeWeb). La base range déjà les communes rurales de 1449 dès le 1985-03-10.
 
 - **Sources** :
@@ -1000,6 +1000,7 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
 - **Tracé** :
   - `72181-1` à `-23` (1801 → 13 juillet 1892, fin calée ce jour sur la chronologie au lieu du
     1er janvier 1892) ;
+  - depuis le 24 décembre 2026, l'ancienne limite `72181-21` à `-23` vaut dès 1801 (et non 1855) ;
   - `72181-31` à `-33` (13 juillet 1892 → 8 août 1967), ancres datées : Le Mans-1 POINT(492000
     6772500), Le Mans-2 POINT(489000 6771500) et POINT(490892 6771343), Le Mans-3 POINT(491500
     6767000). Elles joueront de 1941 à 1967 dès que les appartenances seront inscrites.
@@ -1032,6 +1033,12 @@ Seine-Maritime 1982 ; Seclin 1992 ; Nay 1941), et 20 ancres datées ajoutées.
   ancienne limite de Graville en deux tronçons) ; `76351-8` (limite de Bléville, 1953-1964) et
   `-9` (limite de Sanvic, 1955-1964). Bléville et Sanvic vont au 6e, dont elles étaient
   communes.
+- **24 décembre 2026, page « Le Havre » 1958-1986 et 1986 photographiée par Adrien** : limite 5e/6e de 1982-2013 (4e/5e après 1991) reprise
+  sur le plan de 1986 ; posée. Limite 3e/4e de 1919-1964 au sud-est : NON modifiée. Le plan s'arrête aux quais et ne montre pas les terres au
+  sud (880 ha, au Havre avant 1919 d'après l'ANR, laissées au 3e) ; il ne contredit donc pas `76351-7`. `76351-1919-port-est` reste tracée
+  à la main, faute de source.
+- **À vérifier** : 1er et 2e cantons réunis en base dès 1982, alors que la réunion date du décret 91-218 ; Rouelles passe de la 6e à la 7e
+  circonscription en 1973.
 - **Corrigé dans `98`** (pas en base) : `cible_ville` écarte un atome absorbé dont toutes les ANR
   sont closes. Graville après 1919 reprenait jusque-là le contour moderne du Havre, et Gap
   l'atome 8884 après 1895. Il écarte aussi une commune encore à part qui a son propre canton
@@ -7292,7 +7299,7 @@ Rien à tracer ; la base est à corriger ou à laisser telle quelle :
   janvier 2000 (2 013 ha, puis 776).
 - **Dates arrondies au 1er janvier** : Nice (annexion du 14 juin 1860), Chambéry (24 novembre 1860), Angers (décret du
   28 janvier 1964).
-- **Beauvais** : pas de contour ANR de l'ancienne commune avant 1943 ; la cible est la commune moderne.
+- **Beauvais** : réglé le 24 décembre 2026 par `anr.sql § 265`. Le contour d'avant 1943 est la variante ANR `1943_0B` (774 ha).
 
 ### 282. Lisieux : le décret 85-144 est annulé
 
@@ -7355,11 +7362,11 @@ Ordre pour jouer : § 217 `atomes=1` avec `lot2=1` ; verser les deux CSV dans `c
 
 ### 285. Villes que la carte servie (`99`) laisse entières — INSCRIT EN PARTIE (`villes.sql § 225` et `§ 231`, 22 décembre 2026)
 
-- **Trié le 23 décembre 2026 — reste, faute de source** : Lille avant 1857, Beauvais avant 1943, Bayonne-Nord de 1973 à 1982.
+- **Trié le 23 décembre 2026 — reste, faute de source** : Lille avant 1857, Bayonne-Nord de 1973 à 1982. (Beauvais avant 1943 : fait, `anr.sql § 265`.)
 
 **Fait** : Le Havre 1815-1864, Lille 1986-2000 (Lomme entre en 2000), Brest, Rennes, Chambéry, Belfort, Chartres, Caen, Idron ; Montauban.
 Codes de Rennes V à X et de Brest IV, VI, VII, VIII : règle du 13 octobre, noms datés dans `unit_version` (sources dans l'en-tête du § 231).
-**Reste** : Lille 1815-1857 (quatre anciennes communes absentes de la base), Beauvais avant 1943, Angers (n° 287), Bayonne 1973-1982.
+**Reste** : Lille 1815-1857 (quatre anciennes communes absentes de la base), Angers (n° 287), Bayonne 1973-1982.
 Bobigny et Bondy 1972 sont justes : un seul canton, la ville entière. Ce qui suit est l'état d'avant.
 
 

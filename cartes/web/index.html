@@ -808,7 +808,7 @@ function echelleEcran() {
   }
   // Hachures : 5 px de pas à l'écran. En unités de carte elles valaient
   // six kilomètres, d'où un motif si étalé qu'il ne se lisait plus.
-  for (const id of ["hachure", "hachure-b"]) {
+  for (const id of ["hachure", "hachure-b", "hachure-c"]) {
     const p = svg.querySelector("#" + id);
     if (!p) continue;
     const pas = 5 * e;
@@ -878,6 +878,11 @@ function dessine() {
       <rect width="6" height="6" fill="#dde2ea"/>
       <line x1="0" y1="0" x2="0" y2="6" stroke="#40587e" stroke-width="1.5"/>
       <line x1="0" y1="0" x2="6" y2="0" stroke="#40587e" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="hachure-c" width="6" height="6" patternUnits="userSpaceOnUse"
+             patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f3f2ef"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#a5a29c" stroke-width="1.4"/>
     </pattern>`;
   frag.appendChild(defs);
 
@@ -926,9 +931,8 @@ function dessine() {
         bandeau(`<b>Communes dessinées, aucun rattachement.</b> La trame
           GEOFLA 2015 couvre ce département, mais la base ne tient ni canton ni
           circonscription pour lui : le fichier du ministère qui pose les
-          rattachements — <code>circo/circo_outremer_1986_2012.csv</code> — ne
-          contient pas Mayotte. Ses cantons existent pourtant en base, tirés de
-          GEOFLA seul. C'est un trou d'attribution, pas un trou de carte.`);
+          rattachements ne le contient pas. C'est un trou d'attribution, pas un
+          trou de carte.`);
       } else {
       bandeau(`<b>Aucune source pour ${S.annee}.</b> La base ne tient aucune
         composition cantonale à cette date.` +
@@ -955,6 +959,7 @@ function dessine() {
   // projet n'a pas Mayotte alors qu'il ne lui manque qu'un fichier.
   if ($("#v-communes").checked && (!vide || S.espace === "outremer")) {
     const gc = g("communes");
+    const ailleurs = mode === "canton" ? cantonAilleurs() : null;
     // L'ORDRE DE DESSIN : les groupes rattachés dans la couche ACTIVE en
     // dernier, donc au-dessus. Deux trames peuvent couvrir le même sol à la
     // même date — à Paris de 1876 à 1884 et de 1889 à 1940, les quartiers
@@ -987,6 +992,7 @@ function dessine() {
       p.setAttribute("fill",
         grp.type === "fraction" ? "url(#hachure)" :
         grp.type === "communes" ? "url(#hachure-b)" :
+        ailleurs && ailleurs.atomes.has(aid) ? "url(#hachure-c)" :
         (couleur.get(rattach[aid]) || "#eceae4"));
       p.dataset.atome = aid;
       gc.appendChild(p);
@@ -1318,6 +1324,13 @@ function panneau() {
       non ${chevPan.tout ? "dessinées" : "dessinée"} en ${S.annee}.</b>
       ${echappe(chevPan.motif[0].toUpperCase() + chevPan.motif.slice(1))}.</p>`;
   }
+  const aill = cantonAilleurs();
+  if (aill) {
+    const n = aill.atomes.size;
+    h += `<p class="note"><b>${n} communes hachurées en gris : passées au Rhône
+      en 1968.</b> Leur canton est sur la carte du Rhône. Elles restent dessinées
+      ici parce qu'elles votent jusqu'en 1973 dans ${aill.circo}.</p>`;
+  }
   // Notes propres à une période (`CIRCO_NOTES` dans `export_web.py`) : Nice 1860.
   for (const [a, b, titre, texte] of (S.depIndex && S.depIndex.circo_notes) || [])
     if (S.annee >= a && S.annee <= b)
@@ -1351,6 +1364,13 @@ function panneau() {
       height="8" fill="#eceae4" stroke="#40587e" stroke-width="1.1"
       stroke-dasharray="3 2"/></svg>
       plusieurs noms d'époque, même canton</div>`;
+  if (aill) h += `<div class="cle"><svg viewBox="0 0 26 10"><defs>
+      <pattern id="hc-c" width="5" height="5" patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"><rect width="5" height="5" fill="#f3f2ef"/>
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#a5a29c" stroke-width="1.3"/>
+      </pattern></defs><rect x="1" y="1" width="24" height="8" fill="url(#hc-c)"
+      stroke="#9a958c" stroke-width=".5"/></svg>
+      commune passée au Rhône, canton sur la carte du Rhône</div>`;
 
   // La pastille ne s'affiche que pour la couche effectivement coloriée :
   // une pastille qui ne correspond à rien sur la carte est pire que pas de
@@ -1609,7 +1629,9 @@ function ficheCommune(aid) {
     const fin = (i >= 0 && i + 1 < c.v.length) ? c.v[i + 1].a - 1 : null;
     let src;
     if (!vg) src = "<b>aucune</b> — non dessinée à cette date";
-    else if (c.atlas) src = "croquis de l'atlas Gaudillère, 1815";
+    else if (c.atlas) src = ["57", "67"].includes(S.dep)
+      ? "anciennes communes du cadastre allemand (© GeoBasis-DE, dl-de/by-2-0, modifié)"
+      : "anciennes communes du cadastre belge (© SPF Finances, modifié)";
     else if (vg.r) src = "GEOFLA 2011 (repli)";
     else src = `ANR-COMMUNES, ${vg.a}${fin ? "–" + fin : " et après"}`;
     h += `<tr><td>forme</td><td>${src}</td></tr>`;
@@ -1626,8 +1648,9 @@ function ficheCommune(aid) {
         projet ne la date aujourd'hui.</p>`;
     } else if (vg && c.atlas) {
       h += `<p class="note">Territoire cédé par le traité du 20 novembre 1815,
-        aujourd'hui ${["57", "67"].includes(S.dep) ? "allemand" : "belge"}. L'atlas le dessine à grands traits et n'en donne pas
-        les communes.</p>`;
+        aujourd'hui ${["57", "67"].includes(S.dep) ? "allemand" : "belge"}. Ses limites sont celles des anciennes communes, telles que
+        le cadastre d'aujourd'hui les garde, et non un relevé de 1815. Leur canton vient
+        de listes d'époque ou, à défaut, de l'atlas de Gaudillère.</p>`;
     } else if (vg && vg.r) {
       h += `<p class="note">Forme empruntée à la trame de 2011 : ANR-COMMUNES ne
         donne pas de polygone pour cette commune en ${S.annee}. Ce n'est pas une
@@ -1703,6 +1726,10 @@ svg.addEventListener("mousemove", ev => {
   if (d.cantons.length === 1) h += `<br>canton : ${echappe(d.cantons[0].nom)}`;
   else if (d.cantons.length > 1)
     h += `<br>cantons : ${d.cantons.map(u => echappe(u.nom)).join(", ")}`;
+  else {
+    const aill = cantonAilleurs();
+    if (aill && aill.atomes.has(aid)) h += `<br>canton : sur la carte du Rhône`;
+  }
   if (d.circos.length === 1) h += `<br>circonscription : ${echappe(d.circos[0].nom)}`;
   else if (d.circos.length > 1)
     h += `<br>circonscriptions : ${d.circos.map(u => echappe(u.nom)).join(", ")}`;
@@ -1832,6 +1859,24 @@ function circoACheval(annee) {
   for (const [a, b, motif, tout] of (S.depIndex && S.depIndex.circo_a_cheval) || [])
     if (annee >= a && annee <= b) return { a, b, motif, tout };
   return null;
+}
+
+// Le cas inverse, vu du département QUITTÉ (Isère, Ain, 1968-1972 ; demandé par
+// Adrien le 23 décembre 2026) : la commune y vote encore, donc sa circonscription
+// l'y dessine, mais son canton est déjà sur la carte du Rhône. Elle sortait en
+// blanc, sans un mot. Ne vaut que pour les communes ABSENTES de la couche
+// cantonale : avant avril 1969, celles de l'Ain y sont encore.
+const CANTON_AILLEURS = {
+  "38": [1968, 1972, "la 5e circonscription de l'Isère"],
+  "01": [1968, 1972, "la 3e circonscription de l'Ain"],
+};
+function cantonAilleurs() {
+  const x = CANTON_AILLEURS[S.dep];
+  if (!x || S.annee < x[0] || S.annee > x[1] || !S.cfgCanton || !S.cfgCirco) return null;
+  const k = S.cfgCanton.rattachement || {};
+  const atomes = new Set(Object.keys(S.cfgCirco.rattachement || {})
+    .filter(a => !k[a] && S.communes[a]));
+  return atomes.size ? { atomes, circo: x[2] } : null;
 }
 
 // Année servie la plus proche, pour ne pas laisser le curseur en terrain vide.
@@ -2153,9 +2198,12 @@ const COMMONS = {
     [1986, 2012, "Ministère de l'Intérieur, tableaux de correspondance " +
                  "communes-cantons-circonscriptions (Licence Ouverte)"],
   ],
-  // Source de la COMPOSITION électorale du Pacifique, qui n'est dans aucun
+  // Source de la COMPOSITION électorale de Mayotte (`290`, `291`) et du Pacifique, qui n'est dans aucun
   // fichier du ministère : les tableaux annexés aux lois, lus par `135`.
   sourcesParDep: {
+    "976": [[1977, 2011, "circonscription unique : Mayotte élit un député"],
+            [2012, 2012, "ordonnance n° 2009-935 du 29 juillet 2009, " +
+                         "tableau lu dans le rapport de l'Assemblée nationale n° 1949"]],
     "987": [[1945, 1977, "circonscription unique : le territoire entier " +
                          "élit un député"],
             [1978, 1985, "loi n° 77-1340 du 8 décembre 1977, tableau annexé"],
@@ -4223,7 +4271,7 @@ function relisteBientot(delai = 600) {
 
 // La France des départements à une date, pour le médaillon. Avant 1870 la
 // base n'a pas de contour : on prend la France de 1870. L'outre-mer (`dom`)
-// n'y paraît qu'à partir de sa départementalisation (1946, Mayotte 2011) :
+// n'y paraît qu'à partir de sa départementalisation (1946), Mayotte de son premier député (1977) :
 // avant, ce sont des colonies, et la carte des départements ne les montre pas.
 function franceA(Y) {
   const Ye = Math.max(Y, 1870), out = [];

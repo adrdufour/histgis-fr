@@ -852,7 +852,10 @@ SELECT v.d AS a_la_date,
 -- `106`) : ce fichier ne fait que vérifier ces périodes.
 --
 -- Réversible : `circo_ville_trace` (pose, reste, retire, unit). Le fichier
--- retire sa trace avant de reposer, et se rejoue sans risque.
+-- retire sa trace avant de reposer.
+-- NE PAS LE REJOUER SEUL SUR LA BASE FINIE (23 décembre 2026, essai) : il rend
+-- les rattachements que `217`, `239`, `257`… ont retirés après lui (Metz, Reims,
+-- Nice, Strasbourg, Bordeaux…). Soit la chaîne entière, soit une pose ciblée.
 -- ============================================================================
 
 \set ON_ERROR_STOP on
@@ -895,7 +898,9 @@ SELECT * FROM (VALUES
     ('U59V7@1893', '59', '5907', 'Lille-7', 1893, date '1893-01-01', date '1902-01-01'),
     ('U59V7@1902', '59', '5907', 'Lille-7', 1902, date '1902-01-01', date '1919-01-01'),
     ('U67V1@1928', '67', '6701', 'Strasbourg-Ville-1', 1928, date '1928-01-01', date '1941-01-01'),
-    ('U67V2@1928', '67', '6702', 'Strasbourg-Ville-2', 1928, date '1928-01-01', date '1941-01-01')
+    ('U67V2@1928', '67', '6702', 'Strasbourg-Ville-2', 1928, date '1928-01-01', date '1941-01-01'),
+    -- 23 décembre 2026 : la 1re de Rouen, que « Rouen (1-2) » cachait (loi du 21 juillet 1927)
+    ('U76V1@1928', '76', '7601', 'Rouen-1', 1928, date '1928-01-01', date '1941-01-01')
 ) v(unit_id, dep, code, nom, segment, du, au);
 
 -- 23 décembre 2026 : deux unités « fusionnées » de 1928 ne contiennent que la
@@ -971,7 +976,8 @@ SELECT n.unit_id, n.dep, n.code, n.segment, n.nom, daterange(n.du, n.au)
 DROP TABLE IF EXISTS t123_fusion;
 CREATE TEMP TABLE t123_fusion AS
 SELECT unit_id FROM unit WHERE niveau = 'circo'
-   AND (nom ~ ' \((Ville-)?\d+(-(Ville-)?\d+)+\)$' OR nom ~ ' \(\)$');
+   AND (nom ~ ' \((Ville-)?\d+(-(Ville-)?\d+)+\)$' OR nom ~ ' \(\)$'
+   OR nom = 'Chalon (sur-Saône-1-sur-Saône-2)');
 
 -- Le morceau attendu : fenêtre ∩ version de l'unité ∩ vie cantonale de la fraction.
 --   1871-1940 : l'unité porte le nom `<ville>-<n>` ;
@@ -2192,15 +2198,18 @@ GROUP  BY 1, 2 ORDER BY 1, 2;
 -- LES POSES, une ligne par canton, dans `circo/ordonnance_58_945_poses.csv`
 -- (relue à la main ; trois appariements faux retirés : Bastelica pris pour
 -- Bastia-II, Limonest et Neuville déplacés par une circonscription mal coupée) :
---   reclasse (17 cantons) : la base, d'après l'atlas, met le canton dans une
+--   reclasse (16 cantons) : la base, d'après l'atlas, met le canton dans une
 --     autre circonscription que le JO. Les rattachements à l'ancienne
 --     circonscription de 1958 des atomes du canton sont reportés sur celle du
 --     JO, bornes inchangées. Briec (29-07), Branne (33-08), Agde (34-04),
 --     Bourg-Argental et Saint-Genest-Malifaux (42-04), Angers-Sud-Est
---     (49-02), Sainte-Mère-Église (50-05), Lille-Est (59-04), Mouy (60-05),
+--     (49-02), Lille-Est (59-04), Mouy (60-05),
 --     Saint-Dier (63-01), Saint-Genis-Laval (69-07), Chambéry-Sud (73-03),
 --     Villers-Bocage (80-02), La Châtaigneraie et Pouzauges (85-01),
 --     Bains-les-Bains et Xertigny (88-04).
+--     Sainte-Mère-Église (Manche) en faisait partie à tort jusqu'au 23 décembre
+--     2026 : l'OCR avait rejeté « Sainte-Mère- » après la 5e. Le JO la met dans
+--     la 4e (« Quettehou, Sainte-Mère-Eglise, Saint-Sauveur… »), comme l'atlas.
 --   comble (46 cantons) : des atomes du canton n'ont aucune circonscription ;
 --     on pose celle du JO sur leur vie cantonale, de 1958 jusqu'au régime
 --     suivant (le premier rattachement à une circonscription d'un autre

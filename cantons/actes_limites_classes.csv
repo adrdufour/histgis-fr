@@ -2,15 +2,15 @@ legifrance_id,date_signature,dep,classe,jo,lecture
 JORFTEXT000000684599,1961-04-17,78,échange de parcelles,JORF_19610421_94,"Bezons / Sartrouville, Seine-et-Oise ; le registre porte 60 (Oise) à tort : « Seine-et-Oise » lu « Oise »"
 JORFTEXT000000876438,1961-04-17,80,échange de parcelles,JORF_19610421_94,Amiens / Rivery
 JORFTEXT000000878280,1981-07-29,64,limite déplacée à l'intérieur d'une ville,JORF_19810804_181,"n° 81-735, Biarritz-Est et -Ouest : limite de 1973 redessinée"
-JORFTEXT000000332419,1982-02-05,90,texte absent du disque,,"n° 82-135, JO du 6 février 1982"
+JORFTEXT000000332419,1982-02-05,90,limite déplacée à l'intérieur d'une ville,JORF_19820206_31,"n° 82-135, Belfort-Centre : article 1er du décret 82-85 remplacé"
 JORFTEXT000000508626,1985-01-22,11,limite déplacée à l'intérieur d'une ville,JORF_19850123_19,"n° 85-72, Narbonne-Ouest vers -Sud, Carcassonne-II vers -III"
 JORFTEXT000000866616,1985-01-29,36,"communes transférées, en base",JORF_19850130_25,"n° 85-133 : Diors, Luant, La Pérouille à Ardentes, Coings à Levroux ; et limites dans Châteauroux et Issoudun"
 JORFTEXT000000703413,1985-01-31,56,"communes transférées, en base",JORF_19850201_27,"n° 85-148 : Réminiac, de Malestroit à Guer"
 JORFTEXT000000337040,1985-01-31,84,limite déplacée à l'intérieur d'une ville,JORF_19850201_27,"n° 85-152, Avignon-Est vers -Nord, -Sud vers -Ouest"
 JORFTEXT000000696540,1987-02-09,87,limite déplacée à l'intérieur d'une ville,JORF_19870213_37,"n° 87-94, Limoges-Vigenal et -La Bastide"
-JORFTEXT000000716116,1990-04-23,78,texte absent du disque,,
-JORFTEXT000000350862,1990-04-24,78,texte absent du disque,,
-JORFTEXT000000159099,1990-06-12,01,texte absent du disque,,
+JORFTEXT000000716116,1990-04-23,78,échange de parcelles,JORF_19900427_99,Guyancourt / Voisins-le-Bretonneux
+JORFTEXT000000350862,1990-04-24,78,échange de parcelles,JORF_19900428_100,Voisins-le-Bretonneux / Montigny-le-Bretonneux
+JORFTEXT000000159099,1990-06-12,01,échange de parcelles,JORF_19900616_138,Crozet / Sergy
 JORFTEXT000000175127,1992-06-29,94,échange de parcelles,JORF_19920703_153,Champigny-sur-Marne / Villiers-sur-Marne
 JORFTEXT000000174732,1992-06-30,92,échange de parcelles,JORF_19920704_154,Fontenay-aux-Roses / Le Plessis-Robinson
 JORFTEXT000000539237,1992-07-02,54,échange de parcelles,JORF_19920708_157,Pont-à-Mousson / Norroy-lès-Pont-à-Mousson

@@ -950,8 +950,8 @@ REGLES_1815_1870 = {
   # Atlas : « Blamont » = Hérimoncourt ; « Montbéliard (2 c.) » sur les
   # cartes 1852-1870. Photos 103-106.
   "periodes": [
-    # Montbéliard et Audincourt ne sont pas sur la carte de 1815 : le pays
-    # de Montbéliard est alors haut-saônois (rattaché au Doubs en 1816).
+    # Montbéliard et Audincourt ne sont pas sur la carte de 1815 : ils
+    # sont alors haut-rhinois, collège de Belfort (`avant_1945.sql § 267`).
     # Arrondissement de Saint-Hippolyte = circo Montbéliard de 1876 sans eux.
     {"depuis": 1815, "jusqu": 1820, "base": "1876",
      "absents": ["Montbéliard", "Audincourt"],
@@ -1366,9 +1366,10 @@ REGLES_1815_1870 = {
     {"depuis": 1852, "jusqu": 1857, "base": "1876", "circos": {
         "1": {"cantons": ["Bordeaux-1", "Bordeaux-2", "Bordeaux-3",
                           "Bordeaux-4", "Bordeaux-5", "Bordeaux-6"]},
+        # Blanquefort dans la 2e (par le reste), et non la 4e : Adrien,
+        # 24 décembre 2026 (sql/avant_1945.sql § 273).
         "4": {"reprend": ["Lesparre", "Blaye"],
-              "plus": ["Castelnau-de-Médoc", "Blanquefort",
-                       "Saint-André-de-Cubzac"]},
+              "plus": ["Castelnau-de-Médoc", "Saint-André-de-Cubzac"]},
         "3": {"reprend": ["La Réole", "Bazas"]},
         "5": {"reprend": ["Libourne-1", "Libourne-2"]},
         "2": {"reste": True}}},
@@ -1541,10 +1542,11 @@ REGLES_1815_1870 = {
     # pastille « Tc » côté nord).
     # SAISIE (Adrien, partition_ville_saisie, 25 octobre 2026) : Tours-Sud dans la 3e (la carte
     # le joignait à Chinon dans la 2e).
+    # Adrien, 23 décembre 2026 : Tours-Sud dans la 3e, Montbazon dans la 2e.
     {"depuis": 1852, "jusqu": 1869, "base": "1876", "circos": {
         "1": {"reprend": ["Tours-2"], "moins": ["Amboise", "Bléré"],
               "plus": ["Tours-Nord", "Tours-Centre"]},
-        "2": {"reprend": ["Chinon"]},
+        "2": {"reprend": ["Chinon"], "plus": ["Montbazon"]},
         "3": {"reste": True}}},
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "1": {"reprend": ["Tours-2"], "moins": ["Amboise", "Bléré"],
@@ -1760,12 +1762,12 @@ REGLES_1815_1870 = {
                           "Le Chambon-Feugerolles",
                           "Saint-Genest-Malifaux", "Bourg-Argental"]},
         "1": {"reste": True}}},
-    # DOUTE : la flèche du 2 vise Saint-Héand et la ville ; Le Chambon,
-    # Saint-Genest et Bourg-Argental rejoignent la 1re.
+    # Adrien, 23 décembre 2026 : Saint-Héand dans la 1re (la flèche du 2 ne vise
+    # que la ville), avec Le Chambon, Saint-Genest et Bourg-Argental.
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "4": {"reprend": ["Roanne-1", "Roanne-2"]},
         "3": {"reprend": ["Montbrison-1", "Montbrison-2"]},
-        "2": {"cantons": ["Saint-Héand", "Saint-Étienne-Nord-Est",
+        "2": {"cantons": ["Saint-Étienne-Nord-Est",
                           "Saint-Étienne-Nord-Ouest", "Saint-Étienne-Sud-Est",
                           "Saint-Étienne-Sud-Ouest"]},
         "1": {"reste": True}}},
@@ -1987,9 +1989,10 @@ REGLES_1815_1870 = {
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
         "1": {"cantons": ["Agen-1", "Agen-2"]},
         "2": {"reprend": ["Agen"], "moins": ["Agen-1", "Agen-2"]},
-        "3": {"reprend": ["Marmande"], "moins": ["Castelmoron-sur-Lot"]},
+        # Adrien, 23 décembre 2026 : Castelmoron dans la 3e (la règle le mettait dans la 5e).
+        "3": {"reprend": ["Marmande"]},
         "4": {"reprend": ["Nérac"]},
-        "5": {"reprend": ["Villeneuve-sur-Lot"], "plus": ["Castelmoron-sur-Lot"]}}},
+        "5": {"reprend": ["Villeneuve-sur-Lot"]}}},
     {"depuis": 1852, "jusqu": 1863, "base": "1876", "circos": {
         "3": {"cantons": ["Duras", "Seyches", "Lauzun", "Marmande",
                           "Castillonnès", "Villeréal", "Cancon", "Monclar",
@@ -2244,10 +2247,10 @@ REGLES_1815_1870 = {
         "2": {"cantons": ["Pont-Scorff", "Lorient-1", "Lorient-2", "Port-Louis",
                           "Hennebont", "Belz", "Quiberon", "Belle-Île"]},
         "1": {"reste": True}}},
-    # DOUTE : la 1re (Vannes-Est, Vannes-Ouest, Grand-Champ) ; Elven et
-    # Sarzeau, hors du trait épais, vont à la 2e.
+    # Grand-Champ est dans la 2e (Adrien, 24 décembre 2026) ; la 1re se réduit
+    # à Vannes-Est et Vannes-Ouest. Elven et Sarzeau vont aussi à la 2e.
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
-        "1": {"cantons": ["Vannes-Est", "Vannes-Ouest", "Grand-Champ"]},
+        "1": {"cantons": ["Vannes-Est", "Vannes-Ouest"]},
         "3": {"cantons": ["Lorient-1", "Lorient-2"]},
         "4": {"cantons": ["Plouay", "Pont-Scorff", "Port-Louis", "Hennebont",
                           "Pluvigner", "Belz", "Auray", "Quiberon",
@@ -2505,17 +2508,18 @@ REGLES_1815_1870 = {
     # 2e 1852 = 3e 1820 (Clermont-Senlis), 3e 1852 = 2e 1820 (Compiègne) »
     {"depuis": 1852, "jusqu": 1863, "base": "1820", "renommer": {
         "1": "1", "3": "2", "2": "3"}},
+    # Noailles dans la 1re, et non la 2e : Adrien, 24 décembre 2026
+    # (sql/avant_1945.sql § 274) ; de même en 1869-1870 (§ 275).
     {"depuis": 1863, "jusqu": 1869, "base": "1876", "circos": {
-        "1": {"reprend": ["Beauvais-1", "Beauvais-2"],
-              "moins": ["Noailles", "Méru"]},
+        "1": {"reprend": ["Beauvais-1", "Beauvais-2"], "moins": ["Méru"]},
         "2": {"reprend": ["Clermont"],
-              "plus": ["Noailles", "Méru", "Neuilly-en-Thelle", "Creil"]},
+              "plus": ["Méru", "Neuilly-en-Thelle", "Creil"]},
         "3": {"reste": True}}},
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "1": {"reprend": ["Beauvais-1", "Beauvais-2"],
-              "moins": ["Noailles", "Méru"]},
+              "moins": ["Méru"]},
         "2": {"reprend": ["Clermont"], "moins": ["Estrées-Saint-Denis"],
-              "plus": ["Noailles", "Méru", "Neuilly-en-Thelle", "Creil"]},
+              "plus": ["Méru", "Neuilly-en-Thelle", "Creil"]},
         "3": {"reste": True}}},
   ]},
 
@@ -2828,8 +2832,8 @@ REGLES_1815_1870 = {
   # Lu au 1er juin 1870 (le département n'a pas de circonscription en
   # 1878) : toutes les périodes sont en listes de cantons. Le Territoire de
   # Belfort (Belfort, Delle, Fontaine, Giromagny) en fait partie.
-  # Montbéliard et Audincourt, haut-rhinois en 1815, sont au Doubs dans la
-  # base. Atlas : « Mulhouse » (avant 1863) = Mulhouse-Nord + -Sud ;
+  # Montbéliard et Audincourt, haut-rhinois en 1815 (collège de Belfort), ont
+  # des codes du Doubs : posés par `avant_1945.sql § 267`, pas ici. Atlas : « Mulhouse » (avant 1863) = Mulhouse-Nord + -Sud ;
   # « Soultz » = Soultz-Haut-Rhin. Pages 505-507, photos 65-67.
   "date": "1870-06-01",
   "periodes": [
@@ -2878,9 +2882,11 @@ REGLES_1815_1870 = {
                           "Habsheim", "Landser", "Altkirch", "Hirsingue",
                           "Huningue"]},
         "3": {"reste": True}}},
-    # DOUTE : Mulhouse-Nord et -Sud sont cernés de traits épais sur leurs
+    # Gardé en 2e : décision d'Adrien, 24 décembre 2026.
+    # Mulhouse-Nord et -Sud sont cernés de traits épais sur leurs
     # quatre côtés, sans chiffre. Rangés dans la 2e (Ensisheim), comme en
-    # 1869.
+    # 1869. Dannemarie dans la 3e, et non la 4e : Adrien, 24 décembre 2026,
+    # relu sur la photo 67, p. 507 (sql/avant_1945.sql § 276).
     {"depuis": 1863, "jusqu": 1869, "base": "1876", "circos": {
         "1": {"cantons": ["Sainte-Marie-aux-Mines", "Ribeauvillé",
                           "Lapoutroie", "Kaysersberg", "Colmar", "Andolsheim",
@@ -2888,7 +2894,7 @@ REGLES_1815_1870 = {
         "2": {"cantons": ["Rouffach", "Guebwiller", "Soultz-Haut-Rhin",
                           "Ensisheim", "Mulhouse-Nord", "Mulhouse-Sud"]},
         "3": {"cantons": ["Habsheim", "Landser", "Huningue", "Altkirch",
-                          "Hirsingue", "Ferrette"]},
+                          "Hirsingue", "Ferrette", "Dannemarie"]},
         "4": {"reste": True}}},
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "1": {"cantons": ["Sainte-Marie-aux-Mines", "Ribeauvillé",
@@ -2921,11 +2927,12 @@ REGLES_1815_1870 = {
      "absents": ["Villeurbanne"], "circos": {
         "Villefranche": {"reprend": ["Villefranche-1", "Villefranche-2"]},
         "Lyon": {"reste": True}}},
+    # Adrien, 24 décembre 2026 : Lyon-1 (avec La Guillotière) dans la 2e.
     {"depuis": 1820, "jusqu": 1831, "base": "1876",
      "absents": ["Villeurbanne"], "circos": {
         "3": {"reprend": ["Villefranche-1", "Villefranche-2"]},
         "1": {"cantons": ["L'Arbresle", "Vaugneray", "Limonest",
-                          "Neuville-sur-Saône", "Lyon-1", "Lyon-2", "Lyon-3",
+                          "Neuville-sur-Saône", "Lyon-2", "Lyon-3",
                           "Lyon-4", "Lyon-5", "Lyon-6", "Lyon-7", "Lyon-8"]},
         "2": {"reste": True}}},
     {"depuis": 1831, "jusqu": 1848, "base": "1876",
@@ -2935,13 +2942,17 @@ REGLES_1815_1870 = {
                           "Lyon-6", "Lyon-7", "Lyon-8"]},
         "4": {"reste": True}}},
     # Limonest passe à l'ouest du trait épais (3e) ; Neuville seul à l'est
-    # (2e). La Guillotière (= Villeurbanne) n'est séparée de Saint-Genis que
-    # par un trait fin : 3e.
+    # (2e). La Guillotière de la p. 512 est la partie est de Lyon, PAS le
+    # canton de Villeurbanne, que l'atlas ne dessine qu'en 1857. Ce canton
+    # tombe ici dans la 3e par le reste, mais `sql/avant_1945.sql § 279` rend
+    # ses quatre communes à la 4e de l'Isère pour 1852-1857.
+    # Tarare dans la 4e, et non la 1re, en 1852-1857 et 1857-1863 : Adrien,
+    # 24 décembre 2026, relu p. 512-513 (sql/avant_1945.sql § 277 et § 278).
     {"depuis": 1852, "jusqu": 1857, "base": "1876", "circos": {
         "4": {"cantons": ["Monsols", "Beaujeu", "Lamure-sur-Azergues",
                           "Belleville", "Villefranche-sur-Saône", "Thizy",
-                          "Amplepuis"]},
-        "1": {"cantons": ["Le Bois-d'Oingt", "Tarare", "Anse", "Lyon-1",
+                          "Amplepuis", "Tarare"]},
+        "1": {"cantons": ["Le Bois-d'Oingt", "Anse", "Lyon-1",
                           "Lyon-2", "Lyon-3", "Lyon-4", "Lyon-5", "Lyon-6",
                           "Lyon-7", "Lyon-8"]},
         "2": {"cantons": ["Neuville-sur-Saône"]},
@@ -3028,11 +3039,12 @@ REGLES_1815_1870 = {
         (["Mâcon-1", "Mâcon-2"], "Mâcon")]},
     # DOUTE : Mont-Saint-Vincent, cerné de traits épais au nord et au sud,
     # est rangé dans la 2e (Chalon) comme en 1815.
+    # Adrien, 24 décembre 2026 : le canton de Louhans dans la 1re.
     {"depuis": 1820, "jusqu": 1831, "base": "1876", "circos": {
         "1": {"reprend": ["Mâcon-1", "Mâcon-2"],
-              "plus": ["Cuisery", "Montpont", "Cuiseaux"]},
+              "plus": ["Cuisery", "Montpont", "Cuiseaux", "Louhans"]},
         "2": {"reprend": ["Chalon-1", "Chalon-2", "Louhans"],
-              "moins": ["Cuisery", "Montpont", "Cuiseaux"]},
+              "moins": ["Cuisery", "Montpont", "Cuiseaux", "Louhans"]},
         "3": {"reprend": ["Autun-1", "Autun-2"]},
         "4": {"reste": True}}},
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
@@ -3061,7 +3073,9 @@ REGLES_1815_1870 = {
                           "Chauffailles", "Semur-en-Brionnais", "Marcigny"]},
         "2": {"reste": True}}},
     {"depuis": 1863, "jusqu": 1870, "base": "1876", "circos": {
-        "1": {"reprend": ["Autun-1", "Autun-2"],
+        # Issy-l'Évêque dans la 3e : Adrien, 24 décembre 2026, relu p. 533
+        # (sql/avant_1945.sql § 280).
+        "1": {"reprend": ["Autun-1", "Autun-2"], "moins": ["Issy-l'Évêque"],
               "plus": ["Chagny", "Givry"]},
         "2": {"cantons": ["Verdun-sur-le-Doubs", "Chalon-sur-Saône-Nord",
                           "Chalon-sur-Saône-Sud", "Buxy", "Mont-Saint-Vincent",
@@ -3098,32 +3112,36 @@ REGLES_1815_1870 = {
         "4": {"reprend": ["Saint-Calais"],
               "plus": ["Tuffé", "Montmirail", "Montfort-le-Rotrou"]},
         "3": {"reste": True}}},
-    # DOUTE (fort) : la ville. « 1 » est posé entre Le Mans I et II, deux
-    # « 2 » sur Le Mans III et entre Le Mans I et le grand Le-Mans-III.
-    # Lecture : Le Mans-1 et -2 à la 1re, Le Mans-3 à la 2e avec Montfort,
-    # Écommoy et La Suze. Montmirail, cerné de traits épais, est une enclave
-    # de la 7e (Beaumont, Fresnay) ; Ballon va à la 3e.
+    # Relu agrandi le 24 décembre 2026 (demande d'Adrien) : la 1re est la
+    # bande de Le Mans I seule ; Le Mans II et III sont dans la 2e avec
+    # Montfort (sql/avant_1945.sql § 282). Marolles, fermé de traits épais
+    # vers Mamers, Bonnétable et Ballon, fin vers Beaumont : 7e (§ 281).
+    # Montmirail, cerné de traits épais, est une enclave de la 7e ; Ballon
+    # va à la 3e. La Suze et Écommoy, fermées vers Le Mans, tiennent à Loué
+    # par un trait fin : 3e (§ 283).
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
-        "1": {"cantons": ["Le Mans-1", "Le Mans-2"]},
-        "2": {"cantons": ["Le Mans-3", "Montfort-le-Rotrou", "Écommoy",
-                          "La Suze-sur-Sarthe"]},
-        "3": {"cantons": ["Sillé-le-Guillaume", "Conlie", "Loué", "Ballon"]},
+        "1": {"cantons": ["Le Mans-1"]},
+        "2": {"cantons": ["Le Mans-2", "Le Mans-3", "Montfort-le-Rotrou"]},
+        "3": {"cantons": ["Sillé-le-Guillaume", "Conlie", "Loué", "Ballon",
+                          "La Suze-sur-Sarthe", "Écommoy"]},
         "4": {"reprend": ["Saint-Calais"], "plus": ["Vibraye"]},
-        "6": {"cantons": ["Mamers", "Marolles-les-Braults", "Bonnétable",
-                          "La Ferté-Bernard", "Tuffé"]},
+        "6": {"cantons": ["Mamers", "Bonnétable", "La Ferté-Bernard",
+                          "Tuffé"]},
         "7": {"cantons": ["Fresnay-sur-Sarthe", "Saint-Paterne",
                           "La Fresnaye-sur-Chédouet", "Beaumont-sur-Sarthe",
-                          "Montmirail"]},
+                          "Marolles-les-Braults", "Montmirail"]},
         "5": {"reste": True}}},
-    # DOUTE : Le Mans I, bande cernée de traits épais à l'est et à l'ouest,
-    # est rangé dans la 1re ; Le Mans II dans la 3e, Le Mans III (marqué 4)
-    # dans la 4e. Marolles, cerné sauf côté Ballon, va à la 4e.
+    # Le Mans I, bande cernée de traits épais à l'est et à l'ouest, tient à
+    # Ballon par un trait fin, et Ballon à Montfort et à Marolles : tous dans
+    # la 1re (Adrien, 24 décembre 2026, relu p. 538, § 284). Le Mans II dans
+    # la 3e, Le Mans III (marqué 4) dans la 4e.
     {"depuis": 1852, "jusqu": 1870, "base": "1876", "circos": {
         "2": {"cantons": ["Fresnay-sur-Sarthe", "Saint-Paterne",
                           "La Fresnaye-sur-Chédouet", "Mamers",
                           "Beaumont-sur-Sarthe", "Sillé-le-Guillaume",
                           "Conlie", "Bonnétable", "La Ferté-Bernard"]},
-        "1": {"cantons": ["Le Mans-1", "Tuffé", "Montmirail", "Vibraye",
+        "1": {"cantons": ["Le Mans-1", "Ballon", "Marolles-les-Braults",
+                          "Tuffé", "Montmirail", "Vibraye",
                           "Montfort-le-Rotrou", "Bouloire", "Saint-Calais"]},
         "3": {"cantons": ["Le Mans-2", "Loué", "Brûlon", "La Suze-sur-Sarthe",
                           "Sablé-sur-Sarthe", "Malicorne-sur-Sarthe",

@@ -2784,7 +2784,7 @@ la base donnait dès 1815 ceux d'après la loi de 1824.
 - `123` rejoué en entier sur `histgis_essai` (transaction annulée) : il retrouve les quatre corrections. 67, 68 et 80 exportés et
   versés le même jour (version d'avant : `build/web_ancien/2026-12-23_12h26m24`) ; le 59 suit dans l'export de la session « Ardennes ».
 - Restent en unité fictive en 1928-1940, à couper : Chalon-sur-Saône, Chambéry, Niort, Rouen, Versailles (entre cantons entiers) ;
-  Le Havre et Toulon (un canton partagé par sections ou bureaux) ; Bordeaux 5e. Saint-Étienne-Sud-Ouest : 1er bureau en 3e, à couper.
+  Le Havre (coupé le 24 décembre, § 285) et Toulon (un canton partagé par sections ou bureaux) ; Bordeaux 5e. Saint-Étienne-Sud-Ouest : 1er bureau en 3e, coupé le 23 décembre (§ 260).
   Lyon : un rattachement fictif, non examiné.
 
 ## 23 décembre 2026 — le Nord et la Moselle de 1815 (`avant_1945.sql § 255`)
@@ -2858,3 +2858,411 @@ presque tous stables (enclaves, îles). Une partie seulement a été relue.
   réécrits après l'export du 20 décembre.
 - **Idron 1973-1982** : déjà juste sur la carte, aucune ligne à tracer.
 - **17e arrondissement, 1958-1986** : déjà juste en base ; `paris_decoupage.csv` reste la transcription de l'atlas.
+
+## 23 décembre 2026 — six villes de 1928-1940 préparées sur la loi de 1927 (en base le soir même, voir plus bas)
+
+Chalon-sur-Saône (Nord 1, Sud 2), Chambéry (Nord 1, Sud 2), Niort (1er en 1, 2e en 2), Rouen (1er à 5e en 1, 6e en 2),
+Versailles (Nord 4, Ouest et Sud 5) : relues sur l'image du JO du 22 juillet 1927. Limites de canton déjà tracées, rien à couper.
+Rouen-1 de 1928 n'existait pas comme unité : `U76V1@1928`.
+
+Bordeaux, 5e canton : ouest de la rue Sainte-Catherine en 2e (102 ha), est en 3e (52 ha). La loi dit « 5e canton, partie »
+(16 508 et 19 275 habitants) sans la limite ; la rue vient de la note d'Adrien. Au sud de la place de la Victoire, tout le canton
+va en 2e : la rue s'arrête sur la limite du 6e. Modèle d'Aix 2012 : quatre fractions de circonscription, `avant_1945.sql § 257`.
+
+Essai dans `histgis_circo28`, en 1930 et 1937 : découpes acceptées par `99`, surfaces totales des six départements inchangées.
+**Rejouer `§ 123` seul sur la base finie est faux** : il rend les rattachements retirés après lui par `217`, `239`… (une quinzaine
+de villes). Pose ciblée à la place. Marche à suivre : `cartes/sorties/decoupes/33063_bordeaux/circo28/LISEZMOI.md`.
+
+## 23 décembre 2026 — Hérault 1986-2012 : le canton de Claret divisé
+
+- Note de l'atlas donnée par Adrien : Campagne et Garrigues, enclavées dans le canton de Castries, sont placées avec lui dans la 3e
+  circonscription. Le reste du canton est dans la 4e (listes de Wikipédia d'après la loi 86-1197 ; Légifrance non lu, accès refusé).
+  La base mettait les neuf communes dans la 3e (le ministère, 1986) ; le découpage de 2012 avait déjà cette division.
+- Sept communes passées de 34-03@1986 à 34-04@1986 : sept lignes dans `circo/circo_1986_correctifs.csv`, `circo_1986_2012.sql § 51`
+  rejoué (rien d'autre ne change). La 3e et la 4e sont chacune d'un seul tenant.
+- Exporté et versé le même jour avec l'accord d'Adrien : 1986-2011 seulement, ces sept communes. Ancienne version :
+  `build/web_ancien/2026-12-23_18h18m18`.
+
+## 23 décembre 2026 — Indre-et-Loire 1852-1869 : Montbazon dans la 2e (`avant_1945.sql § 258`)
+
+- Demande d'Adrien : Tours-Sud dans la 3e circonscription, Montbazon dans la 2e. Tours-Sud y était déjà (saisie du 25 octobre) ;
+  Montbazon était dans la 3e par le « reste » de la règle. La page de l'atlas n'est plus dans `photos/` : non relue.
+- Quatorze rattachements passés de 37-03@1852 à 37-02@1852 ; règle et composition corrigées. Pose, rejeu et retrait éprouvés sur
+  `histgis_essai`. Les trois circonscriptions sont chacune d'un seul tenant. 1869-1870 inchangé (Montbazon dans la 3e).
+- Exporté et versé le même jour avec l'accord d'Adrien : 1852-1868 seulement, ces quatorze communes. Ancienne version :
+  `build/web_ancien/2026-12-23_18h41m48`.
+- `c15_composition` (base) remise d'accord avec le fichier pour Montbazon et pour l'île d'Oléron, oubliée au § 251.
+
+## 23 décembre 2026 — Saint-Priest « sans canton » en 1972 : hachures sur l'Isère et l'Ain (page seule)
+
+Signalé par Adrien. La base et la carte du Rhône sont justes (Saint-Symphorien-d'Ozon, Meyzieu). Le blanc était sur la carte de
+l'Isère : 23 communes passées au Rhône en 1968 y votent jusqu'en 1973 (5e circonscription), sans canton iséréen ; de même sur
+celle de l'Ain, une fois leur canton changé (avril 1969) : Rillieux, Sathonay-Camp, Sathonay-Village, et Crépieux-la-Pape jusqu'à sa fusion. `cartes/web/index.html`, `CANTON_AILLEURS` :
+hachures grises, note, légende et infobulle « canton : sur la carte du Rhône ». Ni base, ni export, ni limites touchés.
+
+## 23 décembre 2026 — six villes de 1928-1940 (`§ 257`) et Castelmoron 1831-1848 (`§ 261`) : en base
+
+- **Six villes** : pose ciblée de Chalon, Chambéry, Niort, Rouen, Versailles, puis `98` et `avant_1945.sql § 257` (Bordeaux). Toute la
+  base comparée avant et après : seuls changent les rattachements de circonscription de ces villes, 1928-1940. La recette de `98`
+  affiche « AIRE PERDUE » pour Bordeaux circo quand `257` n'est pas encore joué ; après lui, les quatre fractions couvrent la ville.
+- **Castelmoron-sur-Lot** (demande d'Adrien) : ses huit communes passent de la 5e à la 3e du Lot-et-Garonne, 1831-1848, soit
+  l'arrondissement de Marmande entier. `avant_1945.sql § 261`, règle et composition corrigées. Photo de l'atlas non relue.
+- **Piège** : `circo/remonte_1815.py --csv` effacerait la Mayenne de 1852-1870 (27 lignes du CSV absentes des règles). Ligne du 47
+  déplacée à la main, fichier non régénéré.
+- Export `build/web_257_261_2026-12-23` (33 47 71 73 76 78 79), non versé. Essai à blanc du versement : aucun canton changé ;
+  circonscriptions changées en 1928-1940 (33, 71, 73, 76, 78, 79) et en 1831-1847 (47) seulement.
+
+## 23 décembre 2026 — Sainte-Mère-Église (Manche) dans la 4e, 1958-1986 : fichiers corrigés, base à écrire
+
+- Signalé par Adrien. L'atlas la mettait bien dans la 4e ; `circo_1945_1986.sql § 149` l'avait passée à la 5e sur une erreur d'OCR du JO
+  du 14 octobre 1958 : « Sainte-Mère- », fin de ligne de la 4e (« Quettehou, Sainte-Mère-Eglise, Saint-Sauveur… »), rejeté après la 5e.
+- `circo/ordonnance_58_945.py` recolle le nom ; la ligne est retirée de `ordonnance_58_945_poses.csv` (16 reclassements au lieu de 17).
+  Les 16 autres cantons reclassés sont à leur place alphabétique dans le texte du JO.
+- Base : 26 communes à ramener de 50-05@1958 à 50-04@1958, essayé puis annulé : rien d'autre ne change. Non écrit, 50 non exporté.
+
+## 23 décembre 2026 (soir) — réponses d'Adrien au § 0, et la loi de 1986 lue au JO
+
+- **Validé** : n° 2 et 3 (codes ; photos à venir), 6, 9, 11 (la ligne `29019-1801-P` est gardée, non écrite), Nantes-6 du n° 5.
+  N° 10 : le texte prime, le tracé Mazargues / Sainte-Marguerite reste. N° 12, laissé à Claude : la carte lit la partition ANR,
+  `atom_geom` reste le secours et la trame des villes découpées.
+- **`cantons.sql § 262`** (23 lignes) : Lisieux-III ne naît qu'en 1992, la loi 86-1197 ne nommant que Lisieux I, Lisieux II et
+  Mézidon-Canon (six communes à Mézidon-Canon, douze à Lisieux-II, 1985-1992) ; Le Muy et Saint-Raphaël dès 1973 (décret 73-771,
+  art. 5 ; Saint-Raphaël n'était pas dans la liste des écarts) ; Allauch dans la 3e de 1831, avec Marseille-6. L'étape rend aussi à
+  la chaîne Allauch 1973-1992 (décret 73-812) et Le Mesnil-Ozenne 1984-1999. Des six écarts du n° 7, Lyon 1954 et les deux fractions
+  du Val-de-Marne n'existent plus en base ; PQ61 vient désormais de la loi de 1927.
+  Essayé sur `histgis_essai` : refus attendu, cette base est antérieure aux lignes de Mézidon du § 216. À éprouver au prochain rebuild.
+- **Loi 86-1197, communes détachées de leur canton** : les 74 communes nommées par la loi (hors Paris et outre-mer) comparées à la base.
+  27 rattachements étaient faux de 1986 à 2012, le ministère ayant ignoré l'exception : Lisieux I moins la ville (16, 3e -> 4e),
+  Metz (Chieulles, Mey, Saint-Julien, Vantoux, Vany : 2e -> 3e), Condé-sur-l'Escaut (5, 20e -> 21e), Cugnaux (6e -> 7e).
+  `circo_1986_correctifs.csv`, `§ 51` rejoué : ces 27 lignes changent, rien d'autre ; huit circonscriptions d'un seul tenant.
+- **Marseille, Lyon, Dunkerque 1986** : le JO donne les mêmes rues que les textes déjà tracés. Le partage du XVe de Marseille, posé
+  par contiguïté (ouest à la 4e), est confirmé par la loi. Les lignes n'ont pas été remesurées.
+- **JO reçus** (rangés dans `sources/JORF/`) : Yvelines 1990 et Ain juin 1990, échanges de parcelles ; Belfort 82-135, limite interne.
+  L'ordonnance de 1945 n'est pas dans le JO du 18 août, ni celle de 2009 dans le JO du 30 juillet : le projet donnait de mauvaises dates.
+- **Non exporté** : 13, 14, 31, 57, 59, 83. Sauvegarde : `build/membership_avant_262_2026-12-23.dump`.
+
+## 23 décembre 2026 (21 h 30) — six villes de 1928-1940 et Castelmoron : versés sur la carte servie
+
+- Complète la section « six villes […] en base », qui dit encore « non versé ». Accord d'Adrien ; versement fait par la session de
+  coordination : 33, 47, 71, 73, 76, 78, 79, identiques fichier par fichier à `build/web_257_261_2026-12-23`.
+- Circonscriptions changées en 1928-1940 (47 : 1831-1847), aucun canton. Tracés de 1928-1940 légèrement déplacés autour des villes
+  coupées, dessinées sur `atom_geom` : au plus 110 ha à Rouen, 26 à Versailles, 14 à Chambéry, 13 à Chalon, 0 à Niort.
+- Ancienne version : `build/web_ancien/2026-12-23_21h30m28`.
+
+## 23 décembre 2026 — Loire : Saint-Héand 1869, Saint-Étienne 1876-1893 (`§ 259`) et 1928-1940 (`§ 260`) : en base
+
+- **`avant_1945.sql § 259`**, sur indication d'Adrien (atlas non relu) : canton de Saint-Héand dans la 1re en 1869-1870 (9 communes) ;
+  de 1876 à 1885 et de 1889 à 1893, la ville seule en Saint-Étienne-1 (« Oui, la ville seule »), les deux autres communes
+  (atomes 29398 et 37261) en Saint-Étienne-2. L'unité « Saint-Étienne (1-2) » devient « Saint-Étienne-1 ».
+- **`avant_1945.sql § 260`** : loi du 21 juillet 1927, JO du 22, p. 7561. Le canton Sud-Ouest est partagé : le 1er bureau (7 265 hab.)
+  en 3e, le reste en 2e. Trois fractions `31635#c28-*`, trois lignes de niveau circo, dont `42218-c28-so` (1 099 m, sept voies,
+  lien droit de 8 m place Louis-Comte). 21,57 ha passent de la 2e à la 3e.
+- Joué dans l'ordre 260, 259, puis `98` : si `98` passe avant 260, sa recette dit à tort « AIRE PERDUE » (le 1er bureau). La chaîne de
+  reconstruction, qui ne joue que les fractions avant `98`, donnera ce message ; il disparaît une fois 260 posé.
+- Toute la base comparée avant et après : seul le 42 change, plus un doublon retiré par `98` (ancre `23806#9325` de Montreuil, deux fois
+  en base, une fois dans le CSV). `99` accepte Saint-Étienne à onze dates de 1869 à 2005 ; aucune surface perdue ni en double dans la Loire.
+- `c15_composition` (base) remise d'accord avec le fichier pour Saint-Héand en 1869. Chaîne complète non rejouée.
+- **Versé le 24 décembre à 11 h 38**, accord d'Adrien, depuis `build/web_42_2026-12-23`. Circonscriptions changées en 1869, 1876-1884,
+  1889-1892 et 1928-1940 ; aucun canton, aucun tracé de commune. Version précédente : `build/web_ancien/2026-12-24_11h38m12`.
+
+## 23 décembre 2026 (nuit) — la Marne de 1801 lue au Bulletin des lois ; Mareuil-le-Port (`263`)
+
+- **Arrêté du 29 fructidor an IX** (Bulletin des lois, 3e série, n° 105, p. 399-407, fourni par Adrien) comparé commune par commune aux
+  31 cantons de 1815. Une seule commune mal placée : Mareuil-le-Port, à Châtillon-sur-Marne et non à Dormans. L'EHESS la fait passer à
+  Dormans en 1824 (acte non trouvé). Corrobert est à Montmort en 1801, mais à Montmirail dès 1814 (EHESS) : la base est juste.
+- **`cantons.sql § 263`** : canton 5109 -> 5107 de 1815 à 1824 ; collège de Reims en 1815, 3e circonscription de 1820 à 1831.
+  Garder la 3e après 1824 est une décision d'Adrien, exception à la règle du § 106. Essayé sur `histgis_essai`, appliqué, comparé : l'atome 21156 seul.
+- **Non traité** : Nuisy (3 km², canton d'Anglure jusqu'en 1846) n'a pas d'atome ; La Neuvillette est dans Reims avant 1870, alors que l'EHESS
+  la dit réunie à Courcy de 1822 à 1870.
+
+## 23 décembre 2026 (soir) — Sainte-Mère-Église dans la 4e : écrite en base, exportée
+
+- Complète la section « Sainte-Mère-Église (Manche) dans la 4e », qui dit encore « base à écrire ». Écrit par
+  `cartes/sorties/sainte_mere_eglise_1958.sql` : 26 rattachements 50-05@1958 -> 50-04@1958 ; table `membership` comparée en entier,
+  rien d'autre ne change.
+- Export `build/web_50_2026-12-23`. À blanc : circonscriptions de 1958-1985 seules, ces 26 communes ; aucun canton, tracé ni nom.
+  Non versé : accord d'Adrien demandé.
+- **Export et versement** : 13 14 31 51 57 59 83 exportés dans `build/web_262_263_2026-12-23`, essai à blanc conforme (0 tracé, 0 nom).
+  Versés le 24 décembre à 00 h 40 : 13 14 31 57 59 83 (sauvegarde `build/web_ancien/2026-12-24_00h40m05`). Le 51 versé ensuite, le 24 décembre, sur son accord (sauvegarde `build/web_ancien/2026-12-24_11h38m23`).
+
+## 24 décembre 2026 — Manche versée sur la carte servie (Sainte-Mère-Église dans la 4e)
+
+- Accord d'Adrien. 50 seul, identique fichier par fichier à `build/web_50_2026-12-23` ; circonscriptions de 1958-1985 seulement.
+  Ancienne version : `build/web_ancien/2026-12-24_11h38m17`.
+
+## 24 décembre 2026 — Grand-Champ (Morbihan) dans la 2e, 1831-1848 (`avant_1945.sql § 264`)
+
+- Demande d'Adrien. La lecture de l'atlas, marquée DOUTE, mettait le canton dans la 1re avec Vannes. Quatre rattachements passent de
+  56-01@1831 à 56-02@1831, rien d'autre ne change. Règle et composition corrigées, règle rejouée dans une copie : identique au fichier.
+- Avec les limites de 1840, la 2e est d'un seul tenant (Plaudren touche le canton d'Elven). Photo de l'atlas non relue.
+- `c15_composition` (base) alignée pour Grand-Champ et pour Castelmoron, oublié au § 261.
+- Export `build/web_56_2026-12-24`. À blanc : circonscriptions de 1831-1847 seules, ces quatre communes ; aucun canton, tracé ni nom.
+  Versé le même jour avec l'accord d'Adrien. Ancienne version : `build/web_ancien/2026-12-24_13h52m40`.
+
+## 24 décembre 2026 — Beauvais avant 1943 : le contour de l'ancienne commune (`anr.sql § 265`)
+
+- Signalé par Adrien : superposition à Beauvais vers 1830. Les deux fractions de la ville étaient dessinées sur la commune actuelle
+  (repli GEOFLA simplifié), par-dessus ses voisines.
+- **Le contour existait dans l'ANR.** La variante `1943_0B` (774 ha), écartée par `82` parce que Notre-Dame-du-Thil la revendiquait, contient
+  la cathédrale, la mairie et la gare : c'est Beauvais. C'est le polygone de Notre-Dame-du-Thil qui contenait la ville à tort ; il passe de
+  1 717 à 943 ha. Avec Marissel, Saint-Just-des-Marais et Voisinlieu, le tout couvre exactement la commune de 1943.
+- Posé de 1790 à 1943 sur `3332` et ses deux fractions. Une ancre de plus pour le Sud-Ouest (îlot de 20 ha à l'est de la ligne).
+  La limite Nord-Est / Sud-Ouest dans la ville reste l'hypothèse des lignes `60057-1801-*`.
+- Contrôlé sur `histgis_essai` à sept dates de 1816 à 1950 : ville découpée (229 et 545 ha), aucun recouvrement entre communes, surface de
+  l'Oise inchangée. Avant 1943, seuls Beauvais, Notre-Dame-du-Thil et, en 1816, Marissel changent.
+- Appliqué à `histgis`. Chaîne complète non rejouée.
+- Export `build/web_60_2026-12-24` fini et contrôlé, à blanc : 0 rattachement, 0 nom, rien après 1942. Superposition Nord-Est / Sud-Ouest :
+  3 350 ha dans la carte servie, 0 dans l'export (1826, 1835, 1880, 1935, 1942). Tracés : Beauvais, Notre-Dame-du-Thil, Marissel de 1815 à 1825 ;
+  onze voisines bougent de 1,1 ha au plus (sommets de la bordure commune).
+- **Versé le 24 décembre à 14 h 05**, accord d'Adrien et contrôle de la coordination : 60 seul, identique fichier par fichier à l'export.
+  Version précédente : `build/web_ancien/2026-12-24_14h05m08`. `france.json` non refait.
+
+## 24 décembre 2026 — cantons cédés en 1815 : les anciennes communes au lieu du croquis (`avant_1945.sql § 266`)
+
+- Demande d'Adrien : de meilleurs contours dans les bases des pays voisins. Cadastres belge (SPF Finances), palatin et sarrois : leurs
+  divisions suivent en général les anciennes communes. Règle décidée par Adrien : **les textes d'abord, l'atlas à défaut**.
+- Environ 430 communes regroupées en 23 contours ; 163 placées d'après une liste d'époque, les autres d'après le croquis. La liste
+  de Dour (17 communes) est exactement ce que donnait l'atlas. 28 communes restent « à vérifier » (`cantons/cedes_1815/communes.csv`).
+- Textes contre atlas : Barbençon, Boussu-lez-Walcourt, Erpion, Renlies et Vergnies étaient à Solre-le-Château (Nord) jusqu'en 1815.
+  Neunkirchen-lès-Bouzonville, sans canton dans la base avant 1837, est rendue à Rellingen.
+- 4 017 km² au lieu de 4 104 : le croquis débordait sur des communes qu'il ne couvrait qu'en partie.
+- Essai annulé : pose, rejeu identique, retrait exact. Posé dans `histgis` avec l'accord d'Adrien ; 1815 seulement. Chaîne complète non rejouée.
+- Données brutes dans `sources/cadastre_1815/` (hors dépôt) ; `§ 266` ne lit que `cantons/cedes_1815/contours.csv`. Licences et
+  téléchargement : `cantons/cedes_1815/note.md`. **À vérifier avant Wikimedia Commons** : la licence belge (08 et 59, 1815).
+- Export `build/web_266_2026-12-24` (08 57 59 67) : seul 1815 change ; 94 communes françaises de la frontière recalées de 9 ha au plus, sauf
+  Vieux-Reng, qui regagne 62 ha pris par le croquis. Versé le même jour avec l'accord d'Adrien. Ancienne version :
+  `build/web_ancien/2026-12-24_16h31m28`. Morceaux détachés à relire : Sosoye (Florennes, atlas à 52 %), Ingenheim (Landau, texte de 1816).
+
+## 24 décembre 2026 — Montbéliard et Audincourt dans le Haut-Rhin en 1815 (`avant_1945.sql § 267`)
+
+- Signalé par Adrien. Les deux cantons passent au Doubs par la loi du 9 janvier 1816 ; avant, leurs 43 communes (223 km²) n'avaient ni
+  canton ni circonscription. Atlas p. 505 (photo 65), carte « 1815 » : Haut-Rhin, collège de Belfort.
+- Posés du 1er janvier 1815 au 10 janvier 1816 : `C68-Montbéliard` (20 communes), `C68-Audincourt` (23), 86 rattachements. Composition
+  de 1870 remontée, hypothèse de `107`. Contours : ceux des communes, déjà en base ; aucun croquis.
+- Essai annulé : pose, rejeu, retrait exact. Appliqué à `histgis`. Chaîne complète non rejouée.
+- `regles_1815_1870.py` disait le pays de Montbéliard haut-saônois : commentaire corrigé.
+- **Écart avec l'atlas** : Abbévillers (11 km², détachée du reste du canton) n'est pas dessinée dans le Haut-Rhin de 1815. Gardée à Audincourt :
+  Geneawiki la dit haut-rhinoise de 1801 à 1816 et du canton d'Audincourt de 1801 à 1901, la date de la base. Notice EHESS non lue (accès refusé).
+- **Non posé** : leur circonscription de 1816 à 1820, que l'atlas ne dit pas.
+- Export `build/web_68_2026-12-24` fini. À blanc : 1815 seul change, 43 communes ajoutées ; aucun rattachement, tracé ni nom existant modifié.
+  **Versé le 24 décembre à 15 h 12**, accord d'Adrien : 68 seul, identique fichier par fichier à l'export. Version précédente :
+  `build/web_ancien/2026-12-24_15h12m14`. `france.json` non refait.
+
+## 24 décembre 2026 — le 1er canton de Lyon dans la 2e du Rhône, 1820-1831 (`avant_1945.sql § 268`)
+
+- Demande d'Adrien. La règle posait tous les cantons de Lyon dans la 1re, faute de lire le partage de la ville sur l'atlas. Deux
+  rattachements passent de 69-01@1820 à 69-02@1820 : la fraction de Lyon (`20464#6911`) et La Guillotière (`16440`), du 1er canton
+  jusqu'en 1843. Règle, composition, `lyon.sql § 204` et `c15_composition` corrigés.
+- En 1825, la 1re et la 2e sont chacune d'un seul tenant. Essai annulé : pose, rejeu identique, retrait exact. Posé dans `histgis`.
+  Chaîne complète non rejouée.
+- Règle rejouée dans une copie : Rhône identique au fichier. Les 27 lignes de la Mayenne (1852-1870) ne sont pas rendues par la règle :
+  écart antérieur, à ne pas perdre si on régénère `composition_1815_1870.csv`.
+- Export `build/web_69_2026-12-24` : circonscriptions de 1820-1830 seules, ces deux communes ; aucun canton, tracé ni nom.
+  Versé le même jour avec l'accord d'Adrien. Ancienne version : `build/web_ancien/2026-12-24_15h44m58`. `france.json` non refait.
+
+## 24 décembre 2026 — Louhans dans la 1re de Saône-et-Loire, 1820-1831 (`avant_1945.sql § 269`)
+
+- Demande d'Adrien. La règle mettait le canton de Louhans (7123) dans la 2e avec Chalon. Ses dix rattachements passent de 71-02@1820 à
+  71-01@1820 ; Beaurepaire, Montret, Pierre et Saint-Germain-du-Bois restent dans la 2e. Règle, composition et `c15_composition` corrigées.
+- Règle rejouée dans une copie : Saône-et-Loire identique au fichier. Essai annulé : pose, rejeu identique, retrait exact. Posé dans
+  `histgis`. Chaîne complète non rejouée.
+- Export `build/web_71_2026-12-24` : circonscriptions de 1820-1830 seules, ces dix communes ; aucun canton, tracé ni nom.
+  Versé le même jour avec l'accord d'Adrien. Ancienne version : `build/web_ancien/2026-12-24_15h51m01`. `france.json` non refait.
+
+## 24 décembre 2026 — Le Mans avant 1855 : la Cité n'est plus isolée (`cartes/coupes_ville.csv`)
+
+- Signalé par Adrien. De 1815 à 1855, Le Mans-2 se réduisait à la Cité (13,5 ha), isolée dans Le Mans-1 ; la rive ouest était à Le Mans-1.
+- Cause : les quatre communes annexées en 1855 n'ont pas d'atome. La base découpait donc la commune agrandie, où la ligne de la Sarthe
+  s'arrête à l'ancienne limite et ne sépare rien.
+- `72181-21` à `-23` (ancienne limite du Mans) et trois ancres de Le Mans-3 partent de 1801 au lieu de 1855, selon la précision d'Adrien du
+  1er octobre : Le Mans-3 ne comprend que les communes suburbaines jusqu'en 1892.
+- Contrôlé en 1815, 1820, 1840 et 1854 : Le Mans-1 1 121 ha, Le Mans-2 634 ha avec la Cité, Le Mans-3 le reste ; ni trou ni recouvrement dans
+  la Sarthe. 1856 et 1880 restent bien coupés. Posé dans `histgis` ; chaîne complète non rejouée.
+- Exporté et versé le même jour avec l'accord d'Adrien : trois tracés changés (les fractions du Mans, 1815-1854), aucun rattachement.
+  Ancienne version : `build/web_ancien/2026-12-24_15h27m17`.
+- **À trancher : Arnage avant 1853.** La commune n'existe dans la base qu'à partir de 1853 ; avant, 421 ha de son sol sont comptés dans Le Mans
+  et passent de Le Mans-1 à Le Mans-3. La base met Arnage à Le Mans-1 de 1853 à 1892.
+
+## 24 décembre 2026 — Seine-et-Marne 1820-1831 : 1re au nord, 2e à l'est, 3e à l'ouest (`avant_1945.sql § 270`)
+
+- Demande d'Adrien. La règle (`remonte_1815.py`) partait des numéros de 1863 et mettait Tournan et Brie-Comte-Robert à l'est. Maintenant :
+  1re = Meaux ; 2e = Provins et Coulommiers ; 3e = Melun, Brie et Tournan compris, et Fontainebleau. 499 rattachements changent d'unité.
+- Seul le contenu de 1820-1831 change dans la composition. 1852-1863, copie de 1820 dans la règle, garde l'ancienne
+  disposition (1re Melun, 2e Meaux, 3e Provins avec Brie et Tournan) : décision d'Adrien, 24 décembre 2026.
+- Essai annulé : pose, rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export `build/web_77_2026-12-24` : circonscriptions de 1820-1830 seules, ces 499 communes ; aucun canton, tracé ni nom.
+  Versé avec l'accord d'Adrien. Ancienne version : `build/web_ancien/2026-12-24_16h26m23`. `france.json` non refait.
+
+## 24 décembre 2026 — Versailles, 1876-1885 et 1889-1919 : Nord dans la 2e, Ouest et Sud dans la 3e (`§ 123`)
+
+- Demande d'Adrien. La ville entière était dans l'unité fictive « Versailles (2-3) ». Six lignes ajoutées à `circo/partition_ville.csv`. En 1880,
+  1890 et 1912, les communes rurales des trois cantons étaient déjà rangées ainsi.
+- Pose ciblée (`§ 123` ne se rejoue pas seul sur la base finie), essayée puis annulée, puis posée dans `histgis` : 4 rattachements retirés à la
+  ville, 12 posés sur ses trois fractions, rien d'autre. `§ 123` à blanc rend « deja » pour les neuf lignes de Versailles.
+  Journal : `build/p123_versailles_2026-12-24.log`. Chaîne complète non rejouée.
+
+## 24 décembre 2026 — Niort, 1876-1885 et 1889-1919 : Niort-1 dans la 1re, Niort-2 dans la 2e (`§ 123`)
+
+- Demande d'Adrien, qui vaut aussi pour 1928-1940 : déjà en base depuis le 23 décembre, rien à changer. Avant, la ville était dans l'unité
+  fictive « Niort (1-2) ». Quatre lignes ajoutées à `circo/partition_ville.csv`. Les communes rurales des deux cantons étaient déjà rangées ainsi.
+- Pose ciblée comme pour Versailles, essayée puis annulée, puis posée dans `histgis` : 2 rattachements retirés à la ville, 4 posés sur ses deux
+  fractions, rien d'autre. `§ 123` à blanc rend « deja » pour les six lignes. Journal : `build/p123_niort_2026-12-24.log`. Chaîne complète non rejouée.
+- Export `build/web_79_2026-12-24` : circonscriptions de 1876-1884 et 1889-1918 seules ; aucun canton ni nom ; six tracés signalés, 0,00 ha
+  d'écart. **Versé le 24 décembre à 16 h 37**, accord d'Adrien : 79 seul, identique fichier par fichier à l'export. Version précédente :
+  `build/web_ancien/2026-12-24_16h37m59`. `france.json` non refait.
+- Export `build/web_78_2026-12-24` (Versailles) : circonscriptions de 1876-1884 et 1889-1918 seules ; aucun canton ni nom.
+  Neuf tracés changent ces années-là : la ville, dessinée sur `atom_geom`, cède 26,6 ha à ses voisines (Viroflay 14,3 ; Le Chesnay 5,4 ; Rocquencourt
+  5,2 ; Buc 1,5 ; Bailly 0,2), comme en 1928-1940. En 1885-1888 et 1919-1927, l'ancien contour reste. Saint-Cloud : 0,4 ha, dates de version.
+  **Versé le 24 décembre à 19 h 13**, accord d'Adrien : 78 seul, identique fichier par fichier à l'export. Version précédente :
+  `build/web_ancien/2026-12-24_19h13m13`. `france.json` non refait.
+
+## 24 décembre 2026 — Cantons cédés en 1815, commune par commune (`avant_1945.sql § 272`)
+
+- Demande d'Adrien : les cantons ajoutés en 1815 étaient d'un seul bloc. 420 communes (08 : 184, 57 : 116, 67 : 70, 59 : 50) au lieu de 23 atomes ;
+  contours de cantons inchangés, 1815 seulement. Fabrication : `cantons/cedes_1815/par_commune.py`, noms dans `noms_1815.csv`.
+- Communes nées après 1815 rendues à leur commune mère, réunions postérieures sous les deux noms (Wikipédia fr et de). Une quinzaine de communes
+  supprimées depuis (Mogimont, Botassart…) manquent : leur limite est inconnue.
+- **À trancher** : la liste de fr.wikipedia, sans source pour ces cantons, contredit l'atlas pour une quinzaine de communes des Ardennes (Agimont,
+  Heer, Vonêche, Silenrieux…). L'atlas est gardé.
+- Essai annulé : rejeu identique, retrait exact. Posé dans `histgis` avec l'accord d'Adrien. Export `build/web_272_2026-12-24`.
+- Premier passage de l'export : PostgreSQL s'est arrêté à 20 h 17 (signal 11 dans libgeos, `carte_partition_atome('1919-12-01', '57')`)
+  et a redémarré seul ; données contrôlées, intactes. Second passage de 57, 59 et 67 sans incident. Cause non établie.
+- Export contre carte servie : seule 1815 change (08 +184 −10 communes, 57 +116 −4, 59 +50 −4, 67 +70 −5) ; 88 communes
+  françaises de la frontière bougent de 1,4 ha au plus, par la grille de 25 m. Contrôlé aussi par la session de coordination.
+- **En ligne le 24 décembre à 22 h 12** avec l'accord d'Adrien ; fichiers servis identiques à l'export, vu à l'écran.
+  Sauvegarde : `build/web_ancien/2026-12-24_22h12m48`.
+
+## 24 décembre 2026 — Albert (Somme) dans la 5e, 1852-1857 (`avant_1945.sql § 271`)
+
+- Demande d'Adrien. La règle de 1852 partait de celle de 1857, où Albert est dans la 4e, sans déplacer le canton. 26 rattachements passent
+  de 80-04@1852 à 80-05@1852 ; rien ne change en 1857-1863. Photo de l'atlas non relue.
+- Règle (`circo/remonte_1815.py`), ligne de `composition_1815_1870.csv` et `c15_composition` corrigées. Les deux circonscriptions restent d'un
+  seul tenant. Essai annulé : rejeu identique, retrait exact. Appliqué à `histgis` avec son accord. Export `build/web_80_2026-12-24`.
+- Contrôlé par la session de coordination, puis versé le même jour avec l'accord d'Adrien : seules les circonscriptions de 1852-1856 changent.
+  Ancienne version : `build/web_ancien/2026-12-24_19h12m56`. `france.json` non refait.
+
+## 24 décembre 2026 — Le Havre : limite 5e/6e canton de 1982-2013 reprise sur le plan de 1986 (`cartes/coupes_ville.csv`)
+
+- Page « Le Havre » (1958-1986 et 1986) de Gaudillère, photographiée par Adrien. `76351-1982-v-vi` n'était qu'une hypothèse, et le plan la
+  contredit : le 5e est compact, au nord du 1er et du 2e ; le 6e va d'un seul tenant de la côte au 4e. Ligne refaite, deux ancres déplacées.
+- Le 5e fait 136,6 ha, le 6e 341,9 ha ; neuf fractions, aucune perte en 1985, 2000 et 2012. Circonscriptions de 1986 inchangées ; celles de
+  juin 2012 suivent (5e et 6e n'y sont pas ensemble).
+- Approché : plan schématique, recalé à 27-67 m ; environ 250 m en ligne droite entre la rue du 329e et la rue de Tourneville. La population ne
+  départage pas les deux tracés (5e à -2,2 % contre +2,6 %) : c'est le plan qui décide.
+- **Non modifiée : la limite 3e/4e de 1919-1964 au sud-est.** Le plan s'arrête aux quais et ne dit rien des 880 ha au sud. Le raccord
+  `76351-1919-port-est` reste tracé à la main.
+- Posé dans `histgis` par une mise à jour ciblée ; `§ 98` et chaîne complète non rejoués. Exporté, contrôlé contre la base par la session de
+  coordination et versé le même jour avec l'accord d'Adrien : deux tracés, 1982-2012, aucun rattachement. Ancienne version :
+  `build/web_ancien/2026-12-24_16h51m22`. `france.json` non refait.
+
+## 24 décembre 2026 — Blanquefort (Gironde) dans la 2e, 1852-1857 (`avant_1945.sql § 273`)
+
+- Demande d'Adrien. La règle de 1852 rangeait le canton dans la 4e, avec le Médoc et Blaye. 9 rattachements passent de 33-04@1852 à
+  33-02@1852 ; rien ne change en 1857-1870 (1re). Photo de l'atlas non relue.
+- Règle (`circo/regles_1815_1870.py`), ligne de `composition_1815_1870.csv` et `c15_composition` corrigées. Essai annulé : rejeu identique,
+  retrait exact. Posé dans `histgis`. Chaîne complète non rejouée. Export `build/web_33_2026-12-24`, **versé** le
+  24 décembre à 22 h 57, accord d'Adrien : 33 seul, identique à l'export. Ancienne version : `build/web_ancien/2026-12-24_22h57m44`. `france.json` non refait.
+
+## 24 décembre 2026 — Bourgueil (Indre-et-Loire), découpage de 1986 : reste dans la 5e
+
+- Demandé dans la 4e, posé (`circo_1986_2012.sql § 51`), puis annulé le même soir après vérification demandée par Adrien. Base et
+  `circo/circo_1986_correctifs.csv` remis comme avant ; carte jamais touchée. Journaux : `build/p51_bourgueil.log`, `build/p51_bourgueil_annule.log`.
+- Pour la 5e : loi 86-1197 (JO du 25 novembre 1986, p. 14177, relue en image), texte définitif du Sénat, tableau du ministère, Wikipédia (trois pages).
+- La 4e est celle de 1958-1986 : six communes sur huit ; Continvoir et Gizeux, venues de Langeais en 1977, y sont dans la 2e.
+
+## 24 décembre 2026 — Noailles (Oise) dans la 1re, 1863-1870 (`avant_1945.sql § 274` et `§ 275`)
+
+- Demande d'Adrien. La première lecture de l'atlas mettait le canton dans la 2e, avec Méru. 22 rattachements passent de 60-02@1863 à
+  60-01@1863, puis, Adrien ayant regardé l'atlas pour 1869-1870, 22 de 60-02@1869 à 60-01@1869. 1852-1863 : déjà la 1re.
+  Méru, lu en même temps, est bien dans la 2e en 1863-1870 (confirmé par Adrien).
+- Aucun texte pour recouper : photo de l'Oise (première série) absente du disque, Wikipédia muette sur 1863-1870.
+- Règles (`circo/regles_1815_1870.py`), deux lignes de `composition_1815_1870.csv` et `c15_composition` corrigées. Essais annulés : rejeu
+  identique, retrait exact, 1re et 2e d'un seul tenant. Posé dans `histgis`. Chaîne complète non rejouée. Export `build/web_60_noailles_2026-12-24`, **versé** le
+  24 décembre à 22 h 57, accord d'Adrien : 60 seul, identique à l'export. Ancienne version : `build/web_ancien/2026-12-24_22h57m51`. `france.json` non refait.
+
+## 24 décembre 2026 — Dannemarie (Haut-Rhin) dans la 3e, 1863-1869 (`avant_1945.sql § 276`)
+
+- Demande d'Adrien, **vérifiée sur l'atlas** (p. 507, photo 67) : la limite passe entre Dannemarie et Fontaine, Delle, Cernay. Première lecture
+  fautive. 27 rattachements passent de 68-04@1863 à 68-03@1863 ; 1852-1863 et 1869-1870 étaient déjà dans la 3e, conformes à l'atlas.
+- Règle, ligne de `composition_1815_1870.csv` et `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact, quatre
+  circonscriptions d'un seul tenant. Posé dans `histgis`. Chaîne complète non rejouée. Export `build/web_68_dannemarie_2026-12-24`, **versé** le
+  24 décembre à 22 h 57, accord d'Adrien : 68 seul, identique à l'export. Ancienne version : `build/web_ancien/2026-12-24_22h57m55`. `france.json` non refait.
+- Mulhouse-Nord et -Sud, cernés sans chiffre en 1863-1869 : gardés dans la 2e, décision d'Adrien.
+
+## 24 décembre 2026 — Tarare (Rhône) dans la 4e, 1852-1863 (`avant_1945.sql § 277` et `§ 278`)
+
+- Demande d'Adrien pour 1852-1857 (`§ 277`), **vérifiée sur l'atlas** (p. 512) : trait épais entre Tarare et Le Bois-d'Oingt, trait fin avec
+  Thizy. La p. 513 trace la même limite en 1857-1863, dont la règle reprend celle de 1852 : corrigé aussi, à part (`§ 278`).
+- 16 rattachements par période, de la 1re à la 4e. La 1re est en deux morceaux (Le Bois-d'Oingt et Anse ; Lyon), comme sur l'atlas. Dès 1863 : 3e, inchangé.
+- Règle, deux lignes de `composition_1815_1870.csv` et `c15_composition` corrigées. Essais annulés : rejeu identique, retrait exact. Posé dans
+  `histgis`. Chaîne complète non rejouée, export non lancé.
+- Villeurbanne et ses voisines en 1852-1857 : entrée suivante.
+
+## 24 décembre 2026 — Villeurbanne, Bron, Vaulx-en-Velin et Vénissieux dans la 4e de l'Isère, 1852-1857 (`avant_1945.sql § 279`)
+
+- Signalé et décidé par Adrien : l'atlas ne les dessine dans le Rhône qu'en 1857. La première lecture avait pris La Guillotière (p. 512) pour le
+  canton de Villeurbanne. Décret du 24 mars 1852, postérieur à la fixation des circonscriptions : elles votent avec Meyzieu et Saint-Symphorien-d'Ozon.
+- 4 rattachements de 69-03@1852 à 38-04@1852 ; leur canton reste dans le Rhône. Les deux circonscriptions sont d'un seul tenant. Essai annulé :
+  rejeu identique, retrait exact. Posé dans `histgis`. La composition donne toujours le canton à la 3e du Rhône : `§ 279` reste nécessaire après un rebuild.
+- 38 et 69 (avec Tarare) versés ensemble le 25 décembre, accord d'Adrien. Version d'avant : `build/web_ancien/2026-12-25_00h15m37` (38) et `_00h15m43` (69).
+- **À faire par Adrien** : remplacer sur Wikipédia la carte de l'Isère de 1852-1856, une fois le 38 versé.
+
+## 24 décembre 2026 — Issy-l'Évêque (Saône-et-Loire) dans la 3e, 1863-1870 (`avant_1945.sql § 280`)
+
+- Demande d'Adrien, **vérifiée sur l'atlas** (p. 533, photo 76) : trait épais avec Mesvres, trait fin avec Bourbon-Lancy, Gueugnon et
+  Toulon-sur-Arroux. Le reste de la carte de 1863-1870, relu, correspond à la règle.
+- 7 rattachements de 71-01@1863 à 71-03@1863 ; les cinq circonscriptions sont d'un seul tenant. Règle, composition et `c15_composition` corrigées.
+  Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export `build/web_71_issy_2026-12-24`, versé le 25 décembre, accord d'Adrien. Version d'avant : `build/web_ancien/2026-12-25_10h07m43`.
+
+## 24 décembre 2026 — Sarthe 1831-1848 : Marolles-les-Braults dans la 7e, Le Mans-2 dans la 2e (`avant_1945.sql § 281` et `§ 282`)
+
+- Demandes d'Adrien : Marolles en 7e, et vérifier les cantons du Mans. **Atlas relu agrandi** (p. 538, photo 78). Marolles : traits épais vers
+  Mamers, Bonnétable et Ballon, trait fin vers Beaumont. Le Mans : la 1re est la seule bande de Le Mans I ; Le Mans II et III portent un « 2 ».
+- `§ 281` : 18 rattachements de 72-06@1831 à 72-07@1831. `§ 282` : 7 rattachements de 72-01@1831 à 72-02@1831, fraction `20932#7220` comprise.
+  Le Mans-1 (1re) et Le Mans-3 (2e) étaient justes. Règle, composition et `c15_composition` corrigées.
+- Essais annulés : rejeu identique, retrait exact ; circonscriptions d'un seul tenant, sauf la 7e (enclave de Montmirail, dessinée par l'atlas).
+  Posé dans `histgis`. Chaîne complète non rejouée.
+- Vu à la même relecture : La Suze, Écommoy, Ballon et Marolles en 1852-1870, entrée suivante.
+
+## 24 décembre 2026 — Sarthe : La Suze et Écommoy dans la 3e (1831-1848), Ballon et Marolles dans la 1re (1852-1870) (`avant_1945.sql § 283` et `§ 284`)
+
+- Trouvé en relisant l'atlas (p. 538, photo 78), corrigé sur décision d'Adrien. La Suze et Écommoy sont fermées de traits épais vers Le Mans et
+  tiennent à Loué par un trait fin. Marolles tient à Ballon, et Ballon à Le Mans I et à Montfort, par des traits fins.
+- `§ 283` : 21 rattachements de 72-02@1831 à 72-03@1831. `§ 284` : 31 rattachements de 72-04@1852 à 72-01@1852. Règle, composition et
+  `c15_composition` corrigées. Les onze circonscriptions de 1831 et 1852 relues : conformes à l'atlas.
+- Essais annulés : rejeu identique, retrait exact ; d'un seul tenant, sauf la 7e de 1831. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export de `§ 281` à `§ 284`, `build/web_72_2026-12-24_soir`, versé le 25 décembre, accord d'Adrien. Version d'avant : `build/web_ancien/2026-12-25_10h07m45`.
+
+## 24 décembre 2026 — Mayotte : cantons et circonscriptions de 2011-2012 (`outremer.sql § 290`)
+
+- Signalé par Adrien. Mayotte était dessinée sans couleur et sans année servie : le fichier du ministère que lit `§ 40` ne la contient pas.
+- Cantons : un par commune (`CODE_CANT` de GEOFLA, noms concordants 16 sur 16) ; Mamoudzou réunit ses trois cantons, convention de `§ 129`.
+- Circonscriptions : tableau de l'ordonnance 2009-935 lu dans le rapport de l'Assemblée n° 1949. Une seule en 2011 ; deux en 2012,
+  Mamoudzou partagée entre elles (I et II dans la 1re, III dans la 2e).
+- 51 rattachements, 5 unités ; rejeu identique, les autres territoires inchangés. Numéro 290 pris à l'écart, `§ 285` étant en cours ailleurs.
+- Rien avant le 31 mars 2011 dans ce passage : voir `§ 291`.
+
+## 24 décembre 2026 — Le Havre 1928-1940 coupé entre ses deux circonscriptions (`avant_1945.sql § 285`)
+
+- Photo de l'atlas envoyée par Adrien, et sa remarque : « la superposition n'est pas jolie » (la circonscription suivait les quais, les cantons
+  prenaient les bassins). La ville entière était dans l'unité fictive « Le Havre (1-2) ».
+- Source : loi du 21 juillet 1927 (JO du 22, p. 7574, vue 30 du djvu de `sources/circo_1927/`). Le Havre-1 : 1er, 2e, 3e cantons, partie urbaine du 4e et
+  sections 81, 82, 83, 91, 93. Le Havre-2 : le reste du 4e, 5e, 6e, sept communes de Montivilliers (déjà en base). L'atlas donne les rues ; les deux concordent.
+- Posé : l'unité Le Havre-1 (`U76V3@1928`), deux fractions `16833#c28-*`, la ligne `76351-c28-1`. Quatre raccords droits (174, 186, 246 et 433 m),
+  surtout dans le port, qui a changé : dits dans la note. Dossier : `cartes/sorties/decoupes/76351_le-havre/circo28/`.
+- Essai annulé puis pose : `99` accepte la ville (refus vide) ; cantons et circonscriptions ont le même contour (0,000 ha d'écart, 445 ha avant) ;
+  des communes voisines bougent au bord, de 5,4 ha au plus dans l'export (Gonfreville-l'Orcher). Annulation éprouvée. Ni `98` ni la chaîne entière n'ont été rejoués : la ligne et les ancres
+  sont insérées à l'identique des CSV (comparés, aucun écart).
+- **Reste** : de 1876 à 1928, la ville entière dans une seule unité garde les deux contours (445 ha d'écart en 1880, 1900 et 1924). Le remède est dans `99`
+  (donner à la mère le contour de ses fractions) et toucherait d'autres villes : non fait. En 1889-1919, la ville est encore dans « Le Havre (1-2) », non coupée.
+- Export `build/web_76_havre_2026-12-24`, versé le 25 décembre, accord d'Adrien. Version d'avant : `build/web_ancien/2026-12-25_10h07m47`.
+
+## 25 décembre 2026 — Mayotte remontée à 1977 (`outremer.sql § 291`)
+
+- Décision d'Adrien, sur la règle du Pacifique (`§ 135`) : la borne est le premier député, élu le 13 mars 1977 (Sycomore), pas le statut.
+- Circonscription unique jusqu'en 2012. Cantons au décret 77-509 du 18 mai 1977 (JO p. 2836, table de 1977) : un par commune.
+  Mamoudzou : un canton jusqu'au décret 94-41 du 13 janvier 1994, trois ensuite. Une page de Wikipédia dit 1985 ; les autres et
+  statoids.com disent 1994. **Aucun des deux décrets n'a été lu** : Légifrance refuse les lectures automatiques.
+- 52 rattachements, 2 unités ; rejeu identique, les autres territoires inchangés. `AN_DEBUT_DOM` et le motif de borne passent à 1977.
+- Export : `build/web_976_2026-12-25`, versé le 25 décembre à 10 h 07 sur accord d'Adrien ; version précédente dans `build/web_ancien/2026-12-25_10h07m16`.

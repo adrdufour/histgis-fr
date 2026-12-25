@@ -18,9 +18,8 @@ l'ordonnance n° 58-945 du 13 octobre 1958 (JO du 14) n'est pas dans le
 dépôt : c'est lui qui départagerait.
 
 29 novembre 2026 : le tableau est lu (`circo/ordonnance_58_945.py`). Il
-départage 17 cantons que cette lecture rangeait mal (Briec, Branne, Agde,
-Bourg-Argental, Saint-Genest-Malifaux, Angers-Sud-Est, Sainte-Mère-Église,
-Lille-Est, Mouy, Saint-Dier, Saint-Genis-Laval, Chambéry-Sud,
+départage 16 cantons que cette lecture rangeait mal (Briec, Branne, Agde,
+Bourg-Argental, Saint-Genest-Malifaux, Angers-Sud-Est, Lille-Est, Mouy, Saint-Dier, Saint-Genis-Laval, Chambéry-Sud,
 Villers-Bocage, La Châtaigneraie, Pouzauges, Bains, Xertigny), corrigés en
 base par `sql/circo_1945_1986.sql § 149`. Ce fichier n'est pas modifié : il
 reste la lecture de l'atlas, et le JO l'emporte.

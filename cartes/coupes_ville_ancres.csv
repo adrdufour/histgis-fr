@@ -146,9 +146,9 @@ atom_id,note,wkt,valid_from,valid_to
 20932#7221,canton Le Mans-3 (point explicite ; rive gauche au sud de la ville : correction d'Adrien du 1er octobre 2026),POINT(489096 6768709),1801-01-01,1892-07-13
 20932#7221,canton Le Mans-3 (point explicite ; rive gauche au sud de la ville : correction d'Adrien du 1er octobre 2026),POINT(487831 6768364),1801-01-01,1892-07-13
 20932#7221,canton Le Mans-3 (point explicite ; rive gauche au sud de la ville : correction d'Adrien du 1er octobre 2026),POINT(488842 6767121),1801-01-01,1892-07-13
-20932#7221,canton Le Mans-3 (point explicite),POINT(493500 6768500),1855-01-01,1892-07-13
-20932#7221,canton Le Mans-3 (point explicite),POINT(488252 6772226),1855-01-01,1892-07-13
-20932#7221,canton Le Mans-3 (point explicite),POINT(489111 6769488),1855-01-01,1892-07-13
+20932#7221,canton Le Mans-3 (point explicite),POINT(493500 6768500),1801-01-01,1892-07-13
+20932#7221,canton Le Mans-3 (point explicite),POINT(488252 6772226),1801-01-01,1892-07-13
+20932#7221,canton Le Mans-3 (point explicite),POINT(489111 6769488),1801-01-01,1892-07-13
 20932#7219,canton Le Mans-1 (point explicite),POINT(492000 6772500),1892-07-13,1967-08-08
 20932#7220,canton Le Mans-2 (point explicite),POINT(489000 6771500),1892-07-13,1967-08-08
 20932#7220,canton Le Mans-2 (point explicite),POINT(490892 6771343),1892-07-13,1967-08-08
@@ -2082,8 +2082,8 @@ N38567#3844,canton Vizille (point explicite),POINT(927413 6450538),,
 16104#7627,canton Le Havre-Nord (point explicite),POINT(490044 6936300),1982-03-14,2013-01-01
 16104#7629,canton Le Havre-Est (point explicite),POINT(494496 6934554),1982-03-14,2013-01-01
 16104#7630,canton Le Havre-4 (point explicite),POINT(493992 6937891),1982-03-14,2013-01-01
-16104#7631,canton Le Havre-5 (point explicite),POINT(492500 6937650),1982-03-14,2013-01-01
-16104#7632,canton Le Havre-6 (point explicite),POINT(490500 6937167),1982-03-14,2013-01-01
+16104#7631,canton Le Havre-5 (point explicite),POINT(490826 6936976),1982-03-14,2013-01-01
+16104#7632,canton Le Havre-6 (point explicite),POINT(489832 6937197),1982-03-14,2013-01-01
 16104#7656,canton Havre  6e  Canton (point explicite),POINT(490222 6938388),1982-03-14,2013-01-01
 16104#7657,canton Havre  7e  Canton (point explicite),POINT(489755 6940123),1982-03-14,2013-01-01
 16104#7658,canton Havre  8e  Canton (point explicite),POINT(492470 6939166),1982-03-14,2013-01-01
@@ -2463,3 +2463,19 @@ PQ59#27O,"quartier PQ59, cote ouest (100.5 ha) : Q1928_1940#3/15",POINT(647845 6
 PQ60#27E,"quartier PQ60, cote est (45.2 ha) : Q1928_1940#1/15",POINT(647692 6860277),,
 PQ60#27O,"quartier PQ60, cote ouest (214.9 ha) : Q1928_1940#3/15",POINT(646804 6860133),,
 23806#9325,canton Romainville : part de Montreuil 1968-1976 (point explicite),POINT(659026 6863595),1968-01-01,1976-03-07
+4923#c28-1,circonscription Bordeaux-1 de 1928 (canton 1),POINT(419257 6426693),1928-01-01,1941-01-01
+4923#c28-4,circonscription Bordeaux-4 de 1928 (canton 2),POINT(417186 6422867),1928-01-01,1941-01-01
+4923#c28-4,circonscription Bordeaux-4 de 1928 (canton 3),POINT(417252 6422046),1928-01-01,1941-01-01
+4923#c28-2,circonscription Bordeaux-2 de 1928 (canton 4),POINT(415854 6420799),1928-01-01,1941-01-01
+4923#c28-2,"circonscription Bordeaux-2 de 1928 (canton 5, ouest de la rue Sainte-Catherine)",POINT(417357 6420418),1928-01-01,1941-01-01
+4923#c28-3,"circonscription Bordeaux-3 de 1928 (canton 5, est de la rue Sainte-Catherine)",POINT(418227 6421348),1928-01-01,1941-01-01
+4923#c28-3,circonscription Bordeaux-3 de 1928 (canton 6),POINT(419019 6420149),1928-01-01,1941-01-01
+4923#c28-3,circonscription Bordeaux-3 de 1928 (canton 7),POINT(419333 6422541),1928-01-01,1941-01-01
+31635#c28-1,circonscription Saint-Étienne-1 de 1928 (canton Nord-Est),POINT(809636 6485192),1928-01-01,1941-01-01
+31635#c28-2,circonscription Saint-Étienne-2 de 1928 (canton Sud-Est),POINT(810280 6481003),1928-01-01,1941-01-01
+31635#c28-2,"circonscription Saint-Étienne-2 de 1928 (canton Sud-Ouest, sud de la ligne)",POINT(807918 6480943),1928-01-01,1941-01-01
+31635#c28-3,circonscription Saint-Étienne-3 de 1928 (canton Nord-Ouest),POINT(807138 6484480),1928-01-01,1941-01-01
+31635#c28-3,"circonscription Saint-Étienne-3 de 1928 (canton Sud-Ouest, 1er bureau, nord de la ligne)",POINT(808400 6482600),1928-01-01,1941-01-01
+3332#6004,"canton Beauvais-Sud-Ouest (îlot à l'est de la ligne, dans l'ancienne commune ; point explicite)",POINT(635172 6925325),1801-01-01,1943-01-01
+16833#c28-1,"circonscription Le Havre-1 de 1928 (cantons 1 à 3, sud-ouest du 4e)",POINT(492700 6936000),1928-01-01,1941-01-01
+16833#c28-2,"circonscription Le Havre-2 de 1928 (cantons 5 et 6, nord-est du 4e)",POINT(493500 6938000),1928-01-01,1941-01-01

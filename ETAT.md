@@ -66,7 +66,7 @@ rattachements depuis le chargement initial. Ce qui suit est **ce que chaque
 | circonscriptions 1815-1870 | un département par appel, 84 journaux dans `build/p106_NN.log` ; hors 75 (`87`-`91`), 89 (`105`), 57 (`228`) ; l'Aveyron posé le 26 oct. | `64`, `105`, `106`, `228` | 4-6 oct., Moselle le 22 déc. — effectifs dans les journaux |
 | villes partagées entre circonscriptions | 15 villes de `circo/partition_ville.csv` (en cours) : 1876-1940, la circonscription portée par les fractions de 9 villes au lieu de l'unité fusionnée de la mère (11 unités « Ville (1-2) » vidées) ; Nice 5e et 6e en 1973-1986 ; 1986, 1820 et 1863 déjà en base. Nice n'a pas de lignes : ses fractions se superposent, hachurées | `123` | 21 oct. — `build/p123.log` |
 | circonscriptions 1958-1986 | 74 départements depuis le 21 oct. (06 posé : alias Nice-1 → Nice-Est, 277 unités, 30 683 rattachements) ; avant, 73 départements sur les cartes de l'atlas (19 oct., après `120` ; le Var sorti, Toulon-Est/Ouest à ranger) : 271 unités, 30 788 rattachements (1 082 par repli sur le premier canton connu) ; lecture de carte sur photo, 31 « DOUTE », non confrontée au JO ; 23 divisions en attente (`circo/composition_1958_etat.csv`) | `113` | 13 oct. — `build/p113.log` |
-| cantons 1815-1870 | le canton de 1870 remonté à 1815, sauf les exceptions de l'atlas ; France entière. Seine et Paris d'après l'arrêté du 24 fructidor an IX (212 rattachements), Moselle française (27 cantons, 635 atomes), Villeurbanne et ses voisines en Isère. Sans canton exprès : Savoie et Nice avant 1860, arrondissement de Grasse, Montbéliard avant 1816. Ardennes, Bas-Rhin, Nord et Moselle 1815 : les cantons cédés en novembre, d'après l'atlas (croquis) | `107`, `227`, `228`, `229`, `248`, `250`, `255` | 6 oct., 22 déc. — `build/p107.log`, `build/p22[789]_2026-12-22.log` |
+| cantons 1815-1870 | le canton de 1870 remonté à 1815, sauf les exceptions de l'atlas ; France entière. Seine et Paris d'après l'arrêté du 24 fructidor an IX (212 rattachements), Moselle française (27 cantons, 635 atomes), Villeurbanne et ses voisines en Isère. Sans canton exprès : Savoie et Nice avant 1860, arrondissement de Grasse. Montbéliard et Audincourt au Haut-Rhin en 1815. Ardennes, Bas-Rhin, Nord et Moselle 1815 : les cantons cédés en novembre, par anciennes communes des cadastres voisins, rattachées d'après les textes ou, à défaut, l'atlas | `107`, `227`, `228`, `229`, `248`, `250`, `255`, `266`, `267` | 6 oct., 22 déc. — `build/p107.log`, `build/p22[789]_2026-12-22.log` |
 | villes multicantonales découpées | 412 lignes de coupe pour 124 clés (communes et quartiers de Paris) dans `cartes/coupes_ville.csv` ; la carte les lit depuis `99` | `98`, `99`, `101_paris_fractions_quartier`, `108`, `109` | 11 oct., compté dans le CSV |
 | trous 1941-1998, par le JO | 691 périodes | `110` | 11 oct. |
 | périodes démenties par un transfert | 20 modifiées, 20 insérées | `111` | 11 oct., `p111_trace` |
@@ -454,6 +454,10 @@ une planche d'outre-mer :
 Toutes les communes d'outre-mer portent donc `r: 1` : leur forme est juste, sa
 *date* n'est pas attestée. C'est la convention que `--sans-anr` emploie déjà en
 métropole, pas une convention neuve.
+
+**Mayotte est comblée depuis le 24 décembre 2026** (`outremer.sql § 290`) :
+cantons et circonscriptions, de 1977 (`§ 291`) à 2012. Ce qui suit la concernant décrit
+l'état d'avant.
 
 **Deux trous connus, et l'export les montre au lieu de les combler.** Les 27
 communes multicantonales n'ont aucun rattachement cantonal — GEOFLA ne les

@@ -21,17 +21,10 @@ villes superposées ou non découpées (§ 2), et des choix à valider (§ 0).
 
 | # | question |
 |---|---|
-| 2 | **Règle du 13 octobre appliquée hors de la liste validée** : Brest-VII → 2944, Rennes-VII 1973-1982 → 3546, Anglet → 6442, Vénissieux → 6941, Sarcelles 1968-1976 → 9523, Joué-Ville 1982-1985 → 3735, Échirolles 1973-1985 → 3854, Saint-Martin-d'Hères 1973-1985 → 3852 |
-| 3 | **Codes de cantons** : Le Mans 1967 (déduits de l'ordre alphabétique) ; Rennes V à X et Brest IV, VI, VII, VIII de 1973 à 1992, posés par `villes.sql § 231` selon la règle du 13 octobre : à relire |
-| 4 | **Mézidon-Canon et Lisieux-III, 1985-1992** : décret 85-144 (appliqué) ou 91-210, qui « crée » Lisieux-III comme si celui de 1985 n'existait pas |
-| 5 | **Circonscriptions posées par déduction** : Vincennes, Fontenay-sous-Bois, Villejuif 1976-1985 (celle de 1967) ; Nantes-6 1973-1985 (1re) ; Trélazé 1985-1986 (2e) ; Grenoble-IV et V (4e), VI (2e) |
-| 6 | **Saint-Étienne 1969-1973** : les communes annexées restent dans leur ancien canton |
-| 7 | **Six écarts entre la base et la chaîne de reconstruction**, venus de retouches à la main : Allauch et Plan-de-Cuques, trois communes du Var, PQ61, Lyon 1954, `40231#9448` et `40749#9439`, Manche 22265 (JOURNAL, 19 décembre, nuit) |
-| 8 | **Quartiers de Paris coupés par une rue** : Grandes-Carrières et Javel 1986, Grenelle et Javel 1928-1940, Plaine-Monceau / Épinettes 1958-1986, numéros du 7ᵉ et du 11ᵉ |
-| 9 | **Points de `144` à relire** : Issoudun 1815-1985, Montluçon 1858-1863, Saint-Herblain 1973 (code 4452), Seclin 1992, gestes « en sus » |
-| 10 | **Marseille 2004-2013** : limite Mazargues / Sainte-Marguerite (≈ 2 850 habitants d'écart) ; codes officiels des unités provisoires |
-| 11 | **Brest, an X** : garder ou non la ligne d'hypothèse `29019-1801-P` |
-| 12 | **Double trame** : acter que la carte lit la partition ANR (`84`) et que `atom_geom` est seulement gardée |
+| 3 | **Codes de cantons** (Le Mans 1967 ; Rennes V à X, Brest IV, VI, VII, VIII de 1973 à 1992) : acceptés le 23 décembre ; Adrien envoie des photos pour contrôle |
+| 5 | **Circonscriptions posées par déduction**, qu'Adrien vérifiera en arrivant à ces départements : Vincennes et Fontenay-sous-Bois (7e), Villejuif (1re), 1976-1985 ; Trélazé 1985-1986 (2e) ; Grenoble-IV et V (4e), VI (2e). Nantes-6 est validée |
+| 8 | **Paris, 7ᵉ et 11ᵉ, 1889-1919** : numéros des circonscriptions, sans texte. Le reste de l'ancienne question est réglé (`a_inscrire`, Paris §§ 1 à 4) |
+| 10 | **Marseille 2004-2013** : codes officiels des unités provisoires. (Limite Mazargues / Sainte-Marguerite : on garde le tracé du texte, 23 décembre) |
 
 ---
 
@@ -45,7 +38,7 @@ villes superposées ou non découpées (§ 2), et des choix à valider (§ 0).
 | **Neuf communes de Moselle** ont dès 1815 leur canton de 1870, qui n'est pas celui de l'an X : Lubey, Giraumont, Brettnach, Remelfang, Condé-Northen, Manom, Algrange, Haute-Kontz, Malling (`cantons.sql § 228`) | acte à trouver |
 | **Défauts d'extraction** à corriger à la source avant le prochain rebuild. Faits le 23 décembre 2026 : le « 1 » isolé (44 lignes de 1954) et les noms de moins de quatre lettres (116 lignes ; `noms_1954.csv` n'était pas en cause). Restent : les jalons mal lus corrigés seulement en base (`§ 216`, 1954 et 1968 ; plus d'aller-retour inexpliqué en 1954) ; pages du JO fausses dans `cantons/transferts_tables_jo.csv`, `_trous.csv` et `dates_par_tables_jo.csv` pour cinq communes, corrigées seulement par `§ 226` (à corriger avec `§ 226`, dont les garde-fous attendent les dates fausses) | seul |
 | **Lebetain** (90) : date de son retour de Beaucourt à Delle, posée en 1985 sans acte | acte à trouver |
-| **Actes de limites cantonales** : 36 restaient à classer, 31 le sont (`cantons/actes_limites_classes.csv`). Aucune appartenance à corriger. Cinq textes manquent : Belfort n° 82-135, Yvelines 23 et 24 avril 1990, Ain 12 juin 1990 et 7 octobre 1996. Verser les actes sans effet dans `acte_sans_effet.csv` lève des verrous de report (`72`, `trous_reports.sql`) : à faire avec un rebuild d'essai | seul, avec un rebuild |
+| **Actes de limites cantonales** : 36 restaient à classer, 35 le sont (`cantons/actes_limites_classes.csv`). Aucune appartenance à corriger. Un texte manque : Ain, 7 octobre 1996 (absent des deux fascicules du JO du 10 octobre ; à dater). Verser les actes sans effet dans `acte_sans_effet.csv` lève des verrous de report (`72`, `trous_reports.sql`) : à faire avec un rebuild d'essai | seul, avec un rebuild |
 | **Attester les absences d'acte** par les tables du JO, département par année | seul, ~½ journée |
 | Faible valeur : 177 transferts isolés à remesurer ; `pct_jamais_nommes` dans `p79_qualite` ; trois substitutions d'OCR de 1954 | seul |
 | Recensement de 1962 (contrôle de `97`), puis de 1975 | téléchargement |
@@ -79,7 +72,6 @@ p. 2710 (téléchargement ; `cartes/a_inscrire_en_base.md`, Paris § 2).
 | Lille | 1815-1857 | quatre anciennes communes absentes de la base |
 | Wattrelos, Roubaix | 1815-1891 | la base a deux cantons au lieu d'un (n° 281) |
 | Boulogne | 1815-1868 | la base a deux cantons au lieu d'un (n° 281) |
-| Beauvais | avant 1943 | le contour de l'ancienne commune |
 
 Contrôle du 23 décembre sur toute la France
 (`build/diag/superpositions_2026-12-23.csv`) : 39 paires, les villes ci-dessus, Bayonne
@@ -102,7 +94,7 @@ Les 42 villes de la liste ont leurs lignes et leurs ancres (JOURNAL du 22 décem
 | **Bayonne** : l'acte de 1857 qui réunit Saint-Esprit | téléchargement |
 | **`cartes/a_inscrire_en_base.md`** trié le 23 décembre : 40 entrées closes sur 67 ; plus rien à y faire seul. Le reste attend une décision ou une source (lignes suivantes) | — |
 | **Bordure des villes découpées** : leurs fractions sont dessinées sur `atom_geom`, pas sur le contour ANR ; les voisines prennent ou perdent une bande (Montreuil / Bagnolet : 10 ha). Remède : découper le contour ANR, puis réexporter les départements touchés | seul, chantier à part |
-| Même liste, à trancher : Lisieux 1985-1992, bascule de Marseille en 1886, sortie de Port-Saint-Louis en 1932, Chamrousse, Mauvezin-sur-Gupie, Saint-Pair et Carolles, Beuvry | Adrien |
+| Même liste, à trancher : bascule de Marseille en 1886, sortie de Port-Saint-Louis en 1932, Chamrousse, Mauvezin-sur-Gupie, Saint-Pair et Carolles, Beuvry | Adrien |
 | Même liste, faute de source (13 entrées) ou de contour ANR (7) : voir les lignes « Trié le 23 décembre 2026 » | selon la source |
 
 ---
@@ -131,8 +123,8 @@ S'y ajoute la fraction de Dunkerque `12297#5926` (13,8 km²), sans circonscripti
 
 | tâche | qui |
 |---|---|
-| **Collationner sur le JO** : loi 86-1197 (JO du 25 novembre 1986 : Marseille, Lyon, Dunkerque) et ordonnance 2009-935 (JO du 30 juillet 2009), lues sur Wikipédia ou la Banque des Territoires | téléchargement |
-| **Ordonnance du 17 août 1945** (JO du 18) : la base applique le découpage de 1946 dès 1945 | téléchargement |
+| **Collationner sur le JO** : ordonnance 2009-935 (absente du JO du 30 juillet 2009 : sans doute celui du **31 juillet**, n° 175). La loi 86-1197 est lue au JO (23 décembre) | téléchargement |
+| **Ordonnance du 17 août 1945** (absente du JO du 18 : sans doute celui du **19 août 1945**) : la base applique le découpage de 1946 dès 1945 | téléchargement |
 | **Contrôler par l'annexe VI**, §§ 1, 3, 4, et § 6 pour 1958 et 1986. Le nombre de villes partagées s'écarte surtout en 1890 (14 contre 22) | seul, ~1 jour |
 | **Contrôle indépendant** par les contours publiés sur data.gouv.fr | téléchargement |
 | Metz-Campagne en 1958 : répartition entre les deux rives, à confirmer dans Gaudillère | Adrien |
@@ -153,7 +145,7 @@ S'y ajoute la fraction de Dunkerque `12297#5926` (13,8 km²), sans circonscripti
 ## 5. ANR-COMMUNES
 
 **Signaler à l'équipe ANR** (brouillon : `docs/brouillon_signalement_anr.md`,
-envoi Adrien) : Beauvais, Flipou / Senneville, la Corse sans édition historique,
+envoi Adrien) : Notre-Dame-du-Thil (contient Beauvais avant 1943), Flipou / Senneville, la Corse sans édition historique,
 3 `Poly_ID` à double fenêtre, 532 trous de chronologie, Le Perreux, le sens de
 `1923_0/1_<IGN>`.
 

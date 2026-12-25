@@ -12,9 +12,8 @@ base PostgreSQL/PostGIS qui répond à ce genre de question, géométries compri
 ne bougent pas, leur rattachement change. Image produite par
 <a href="docs/images/genere_illustration.py"><code>docs/images/genere_illustration.py</code></a>.</sub></p>
 
-- **Période couverte** : 1870-2012 pour la métropole. Paris et la Seine
-  remontent à 1815, comme désormais les cantons et une partie des
-  circonscriptions du reste de la France. L'outre-mer est traité à part.
+- **Période couverte** : 1815-2012 pour la métropole, cantons et
+  circonscriptions. L'outre-mer est traité à part.
 - **Niveaux** : communes, cantons et circonscriptions législatives.
 - **Projection** : Lambert-93 (EPSG:2154), partout et sans exception.
 - **Finalité** : alimenter Wikipédia, Wikidata et Wikimedia Commons. D'où une
@@ -23,8 +22,7 @@ ne bougent pas, leur rattachement change. Image produite par
 
 > **In English, in short.** *histgis-fr* builds a PostGIS database of French
 > historical administrative boundaries (cantons and parliamentary
-> constituencies, 1870-2012, Paris and the cantons from 1815), queryable at any
-> date: `SELECT * FROM snapshot_geom_anr('1885-06-01', 'canton')`. The
+> constituencies, 1815-2012), queryable at any date: `SELECT * FROM snapshot_geom_anr('1885-06-01', 'canton')`. The
 > repository holds the code, the SQL pipeline, the hand-curated CSV files and
 > the research notes. It does **not** hold the source data or the database
 > itself: these must be downloaded and rebuilt (see
@@ -40,7 +38,8 @@ ne bougent pas, leur rattachement change. Image produite par
 [Plan du dépôt](#plan-du-dépôt) ·
 [Par où commencer](#par-où-commencer-la-lecture) ·
 [Sources et licences](#sources-et-licences) ·
-[Où en est le projet](#où-en-est-le-projet-novembre-2026) ·
+[Où en est le projet](#où-en-est-le-projet-décembre-2026) ·
+[Remerciements](#remerciements) ·
 [Contribuer](#contribuer-signaler-une-erreur)
 
 ---
@@ -48,7 +47,7 @@ ne bougent pas, leur rattachement change. Image produite par
 ## Le principe : séparer la géométrie de l'appartenance
 
 Les limites des cantons et des circonscriptions ont changé des milliers de
-fois depuis 1870 : créations, scissions, fusions de communes, redécoupages
+fois depuis 1815 : créations, scissions, fusions de communes, redécoupages
 électoraux. Il existe des cartes ponctuelles (une année ici, un département
 là), mais pas de série continue, datée au jour près et dessinable.
 
@@ -100,8 +99,9 @@ même instant, ou qu'un atome ait deux polygones à la même date.
 ## D'où viennent les données
 
 Aucune source ne couvre seule la période. La base les croise, et plusieurs
-servent à se contrôler mutuellement. La chaîne de chargement est une suite de
-fichiers SQL numérotés, joués dans l'ordre par deux scripts.
+servent à se contrôler mutuellement. La chaîne de chargement est une suite
+d'étapes SQL numérotées, réunies en quinze fichiers et jouées dans l'ordre par
+deux scripts.
 
 ```mermaid
 flowchart TB
@@ -112,7 +112,7 @@ flowchart TB
         S3["ANR-COMMUNES<br/>trame datée"]
         S4["Recensements<br/>1954 et 1968 (PDF)"]
         S5["Journal officiel,<br/>Légifrance (PDF)"]
-        S6["Atlas de Gaudillère,<br/>HAC, IRIS, BD TOPO"]
+        S6["Atlas de Gaudillère, HAC,<br/>IRIS, BD TOPO,<br/>archives municipales"]
     end
 
     subgraph E["Extraction et saisie"]
@@ -124,7 +124,7 @@ flowchart TB
         E5["<code>cartes/coupes_ville.csv</code><br/>villes découpées par leurs rues"]
     end
 
-    subgraph Q["Chaîne SQL, 01 à 143"]
+    subgraph Q["Chaîne SQL, étapes numérotées"]
         direction LR
         Q1["<code>rebuild.sh</code><br/>1870-1940 + trame GEOFLA"]
         Q2["<code>rejouer_apres_rebuild.sh</code><br/>période moderne, jalons, reports,<br/>Paris, circonscriptions, trame ANR,<br/>villes coupées, partition"]
@@ -183,10 +183,10 @@ gantt
     COG 1999-2012                             :done, c3, 1999, 2013
 
     section Circonscriptions
-    Atlas, département par département        :active, c4, 1815, 1870
+    Atlas, département par département        :done, c4, 1815, 1870
     TRF-GIS                                   :done, c5, 1870, 1941
     Listes départementales                    :done, c9, 1945, 1958
-    1958-1986 (atlas, 74 départements)        :active, c6, 1958, 1986
+    1958-1986 (atlas, Journal officiel)       :done, c6, 1958, 1986
     Découpage de 1986                         :done, c7, 1986, 2010
     Découpage de 2010                         :done, c8, 2010, 2013
 
@@ -268,8 +268,8 @@ Le mode d'emploi est dans [`cartes/web/LISEZMOI.md`](cartes/web/LISEZMOI.md).
 **Il contient** :
 
 - le code qui extrait les sources (Python) ;
-- la chaîne de chargement de la base (SQL : plus de 120 fichiers numérotés de
-  01 à 143, leurs scripts de jeu, des bancs d'essai et des diagnostics) ;
+- la chaîne de chargement de la base (SQL : quinze fichiers par
+  chantier, leurs scripts de jeu, des bancs d'essai et des diagnostics) ;
 - les tableaux saisis ou dépouillés à la main (CSV) : décrets, recensements,
   circonscriptions de Paris, villes à découper, etc. ;
 - la carte web interactive (une page HTML et son script d'export) ;
@@ -315,7 +315,7 @@ réunir les sources et rejouer la chaîne. La procédure est décrite dans
 │  │                         trfgis_fetch_inspect.py (téléchargement depuis Harvard Dataverse)
 │  ├─ anr/                   arbitrage des variantes de la trame ANR (→ build/anr_variantes.csv)
 │  └─ hac/                   filiation communale extraite de HAC (contrôle indépendant)
-├─ sql/                      LA CHAÎNE : fichiers 01 à 202, scripts de reconstruction
+├─ sql/                      LA CHAÎNE : quinze fichiers par chantier, scripts de reconstruction
 │  ├─ diag/                  diagnostics en lecture seule
 │  └─ bancs/                 bancs d'essai sur base jetable
 ├─ cantons/                  registre des mouvements cantonaux : décrets, Journal officiel,
@@ -386,6 +386,8 @@ vaut qu'à la date de sa mesure**.
 | **Gaudillère**, *Atlas historique des circonscriptions électorales françaises* (Droz, 1995) | mouvements cantonaux datés au décret, villes divisées, circonscriptions 1815-1870 et 1958-1986 | — |
 | **CONTOURS-IRIS** (INSEE-IGN) | trame infra-communale pour découper les villes et reconstituer les quartiers de Paris | Licence Ouverte 2.0 |
 | **BD TOPO** (IGN) | voirie et cours d'eau, pour tracer les limites qui passent dans les villes | Licence Ouverte |
+| **Cadastres belge, palatin et sarrois** (SPF Finances ; © GeoBasis-DE / LVermGeoRP 2018 ; © GeoBasis DE/LVGL-SL 2026) | anciennes communes des cantons cédés en 1815, données modifiées (voir [`cantons/cedes_1815/note.md`](cantons/cedes_1815/note.md)) | licence du SPF Finances (Belgique) ; [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0) (Allemagne) |
+| **Archives municipales et intercommunales** | plans, recensements et délibérations qui donnent la limite des cantons dans les villes (voir [Remerciements](#remerciements)) | selon le service |
 
 DOI, URL et pièges de lecture de chaque source : `METHODE.md` § 3,
 `LISEZMOI.md` et [`docs/reconstruire.md`](docs/reconstruire.md).
@@ -410,9 +412,9 @@ réutilisation doit citer ces sources, en particulier TRF-GIS (CC BY 4.0).
 | cantons 1870-1940 | complète, contrôlée contre les cantons dissous publiés par Gay |
 | cantons 1941-1998 | reconstituée à partir de jalons (recensements de 1954 et 1968) et des décrets lus au Journal officiel, avec des trous résiduels en cours de lecture |
 | cantons 1999-2012 | complète, contrôlée contre GEOFLA 2014 |
-| circonscriptions | 1815-1870 (département par département), 1870-1940 (TRF-GIS), 1945-1958 (listes départementales), 1958-1986 (74 départements), 1986-2010 et 2010-2013 ; Paris et la Seine depuis 1815 |
+| circonscriptions | 1815-1870 (département par département), 1870-1940 (TRF-GIS), 1945-1958 (listes départementales), 1958-1986 (atlas et Journal officiel), 1986-2010 et 2010-2013 ; toute la métropole |
 | trame géométrique | deux trames : GEOFLA 2011 (une forme par commune) et ANR-COMMUNES (formes datées) |
-| villes partagées entre plusieurs cantons | 328 communes (dont les quartiers de Paris) ont leurs lignes de coupe, tracées dans la voirie : 1 613 lignes dans `cartes/coupes_ville.csv` au 16 décembre 2026 ; les coupes de circonscription (Marseille 1876-1940 notamment) sont dans `cartes/coupes_ville_circo.csv` |
+| villes partagées entre plusieurs cantons | 342 codes de commune (dont les quartiers de Paris) ont leurs lignes de coupe, tracées dans la voirie : 2 033 lignes dans `cartes/coupes_ville.csv` au 24 décembre 2026 ; les coupes de circonscription (Marseille 1876-1940 notamment) sont dans `cartes/coupes_ville_circo.csv` |
 | outre-mer | traité dans un espace séparé (`om_*`), Pacifique compris |
 
 Le détail et les chiffres sont dans `ETAT.md`. Les limites connues, **à
@@ -441,5 +443,57 @@ parce qu'une source datée dit autre chose. C'est ainsi que sont tenus
 Avant toute modification de la chaîne SQL, lisez « Qui dépend de qui » dans
 `sql/README.md`. Un fichier rejoué isolément peut défaire en silence le
 travail d'un autre.
+
+---
+
+## Remerciements
+
+Ce projet repose sur le travail de beaucoup d'autres.
+
+**Les auteurs des données et des ouvrages de référence**
+
+- **Victor Gay**, pour TRF-GIS, socle de la période 1870-1940, pour ses
+  cantons dissous qui servent d'étalon, et pour ses échanges sur la
+  comparaison des deux reconstructions.
+- **Bernard Gaudillère**, dont l'*Atlas historique des circonscriptions
+  électorales françaises* (Droz, 1995) a servi de guide de 1815 à 1986.
+- L'équipe du projet **ANR-COMMUNES**, pour la trame communale datée.
+- L'équipe de l'**EHESS** qui publie *Des villages de Cassini aux communes
+  d'aujourd'hui*.
+- L'**IGN** et l'**INSEE**, pour leurs données ouvertes, ainsi que la
+  bibliothèque numérique de la statistique publique (**BnSP**), **Légifrance**
+  et **Gallica** (BnF), pour les recensements et les textes officiels.
+
+- Les **Archives de l'État en Belgique**, pour leurs inventaires des justices de
+  paix, et les cadastres ouverts du **SPF Finances** (Belgique), du **LVermGeo**
+  (Rhénanie-Palatinat) et du **LVGL** (Sarre), qui ont rendu leurs communes aux
+  cantons cédés en 1815.
+
+**Les services d'archives et les villes qui ont répondu** à la demande de
+novembre 2026 sur les limites des cantons.
+
+- *Ils ont fourni des plans, des textes ou des relevés* : Avignon, Bailleul,
+  Caen, Carpentras (archives et bibliothèque-musée Inguimbertine),
+  Clermont-Ferrand, Dunkerque, Grenoble, Lens, Lunéville, Mâcon, Reims,
+  Roubaix, Saint-Omer (Communauté d'agglomération du Pays de Saint-Omer),
+  Saumur, Toulon et Villeurbanne.
+- *Ils ont cherché dans leurs fonds, indiqué des cotes ou orienté les
+  recherches* : Aix-en-Provence, Alès, Amiens, Annecy, Arras, Auxerre,
+  Beauvais, Bordeaux, Brest, Chambéry, Chartres, Dijon, Douai, Laval, Le Mans,
+  Lille, Limoges, Lorient, Lyon, Melun, Moissac, Montauban, Nancy, Nice, Niort,
+  Oloron-Sainte-Marie, Orange, Pau, Riom, Sens (Grand Sénonais), Tours,
+  Vannes, Vienne et Wattrelos.
+
+**Les contributeurs de Wikipédia, de Wikidata et de Wikimedia Commons**, dont
+les articles sur les cantons ont servi de repère et de contrôle.
+
+**Les logiciels libres** sans lesquels rien de tout cela ne tournerait :
+PostgreSQL, PostGIS, QGIS, GDAL, GEOS, Python, Shapely, pandas, Matplotlib,
+Tesseract et Poppler.
+
+Les erreurs qui restent sont celles de l'auteur, pas des personnes et des
+services remerciés ici. Un oubli ? Signalez-le, il sera réparé.
+
+---
 
 Auteur : Adrien Dufour.

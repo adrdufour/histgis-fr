@@ -87,6 +87,11 @@ DEBUT = re.compile(r"^\s*(?:\S{1,4}\s+)?((?:Cantons?|Communes?|Arrondissements?|
 
 def lire():
     lignes = open(SRC, encoding='utf-8').read().split('\n')[480:3990]
+    # Manche : la fin de ligne « Sainte-Mère- » de la 4e, coupée avant « Eglise »,
+    # est sortie de l'OCR après la 5e (23 décembre 2026).
+    i, j = lignes.index('Sainte-Mère-'), lignes.index('Eglise, Saint-Sauveur-le-Vicomle, Valognes.')
+    lignes[j] = 'Sainte-Mère-' + lignes[j]
+    lignes[i] = ''
     deps, cur = [], None
     for brut in lignes:
         l = brut.strip()

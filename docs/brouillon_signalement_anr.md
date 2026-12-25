@@ -18,12 +18,13 @@ cantons et circonscriptions législatives françaises de 1815 à 2012 (projet
 `histgis`). Le jeu nous a beaucoup servi, et en le confrontant à d'autres
 sources nous avons relevé quelques points qui pourraient vous intéresser.
 
-1. **Beauvais (Oise) avant 1943.** Les deux variantes `1943_0A` et `1943_0B`
-   rangées sous Beauvais sont entièrement contenues dans Notre-Dame-du-Thil,
-   qui a par ailleurs son propre polygone (17,2 km²). Beauvais avant 1943
-   mesurerait 7,7 ou 8,1 km² contre 33,0 après : il semble qu'un morceau de la
-   commune absorbée en 1943 ait été rangé sous Beauvais, et que le territoire
-   de Beauvais avant 1943 manque. [JOURNAL, l. 5117-5124]
+1. **Beauvais (Oise) avant 1943.** Le polygone de Notre-Dame-du-Thil
+   valable jusqu'en 1943 (17,2 km²) contient la ville de Beauvais. Les deux
+   variantes `1943_0A` et `1943_0B` rangées sous Beauvais y sont incluses et ne
+   se recouvrent pas : `0B` (7,7 km²) contient le centre-ville et correspond à
+   Beauvais avant 1943 ; `0A` (8,1 km²) est la part de Notre-Dame-du-Thil
+   réunie en 1943. Il suffirait de retirer `0A` de Beauvais et `0B` de
+   Notre-Dame-du-Thil. [JOURNAL, 24 décembre 2026]
 
 2. **Flipou et Senneville (Eure).** Les deux polygones paraissent croisés
    entre les deux communes. [JOURNAL, l. 5273-5274 — à préciser avant envoi :

@@ -71,11 +71,13 @@
 --   § 244  cinq fractions fantômes du recensement de 1968
 --   § 245  cantons d'Échirolles et de Saint-Martin-d'Hères, 1973-1985
 --   § 256  canton d'une période faux : jalons de 1968, homonymes, rectificatif de 1976
+--   § 262  Lisieux-III né en 1992 et non en 1985 ; Le Muy et Saint-Raphaël dès 1973 ; Allauch
+--   § 263  Mareuil-le-Port (51) à Châtillon jusqu'en 1824
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211, 213, 214, 216, 218, 226, 227, 228, 229, 230, 232, 234, 235, 236, 238, 241, 244, 245, 256).'
+\warn 'cantons.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (24, 25, 38, 72, 75, 76, 77, 134, 145, 148, 150, 177, 184, 185, 187, 197, 210, 211, 213, 214, 216, 218, 226, 227, 228, 229, 230, 232, 234, 235, 236, 238, 241, 244, 245, 256, 262).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '24' AS _e24,
@@ -114,7 +116,9 @@ SELECT :'etape' = '24' AS _e24,
        :'etape' = '244' AS _e244,
        :'etape' = '245' AS _e245,
        :'etape' = '256' AS _e256,
-       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211', '213', '214', '216', '218', '226', '227', '228', '229', '230', '232', '234', '235', '236', '238', '241', '244', '245', '256') AS _etape_connue \gset
+       :'etape' = '262' AS _e262,
+       :'etape' = '263' AS _e263,
+       :'etape' IN ('24', '25', '38', '72', '75', '76', '77', '134', '145', '148', '150', '177', '184', '185', '187', '197', '210', '211', '213', '214', '216', '218', '226', '227', '228', '229', '230', '232', '234', '235', '236', '238', '241', '244', '245', '256', '262', '263') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans cantons.sql :' :etape
@@ -10009,4 +10013,199 @@ END $$;
 \endif
 \endif
 -- fin du § 256
+\endif
+
+
+-- ============================================================================
+\if :_e262
+-- histgis — cantons.sql § 262 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=262 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=262 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=262 -f sql/cantons.sql
+--
+-- Réponses d'Adrien du 23 décembre 2026 (RESTE_A_FAIRE § 0, n° 4 et 7).
+--   A. Lisieux-III (1449), 1985-1992. Le tableau annexé à la loi 86-1197 (JO du
+--      25 novembre 1986) nomme, pour le Calvados, Lisieux I, Lisieux II et
+--      Mézidon-Canon, aucun Lisieux III : le canton du décret 85-144 n'existait
+--      plus. Wikipédia le dit annulé par le Conseil d'État le 23 octobre 1985
+--      (n° 66.608 ; arrêt non lu). Le canton naît du décret 91-210, au
+--      1992-03-22. D'ici là six communes sont à Mézidon-Canon (1424) et douze
+--      à Lisieux-II (1422), leur canton de 1973 à 1985. Reprend la famille R
+--      du § 216.
+--   B. Var, 1973-1998 : décret 73-771 du 2 août 1973, art. 5 (JO du 4 août) :
+--      Le Muy, Roquebrune, Le Puget au canton du Muy (8337), Saint-Raphaël au
+--      canton de Saint-Raphaël (8339). La base gardait Fréjus (8313).
+--   C. Allauch et Plan-de-Cuques, 1973-1992 : canton d'Allauch (1335), décret
+--      73-812. Déjà fait en base ; la chaîne les rendait à 1324.
+--   D. Allauch, 1831-1848 : canton de Marseille-6, que composition_1815_1870.csv
+--      met dans la 3e circonscription, avec la fraction de la ville.
+--   E. Le Mesnil-Ozenne (22265), 1984-1999 : Ducey (5013). Déjà en base, manquait
+--      à la chaîne.
+-- `p262_trace` garde l'unité d'avant ; unit_avant nul = ligne créée.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p262_trace (
+    membership_id bigint PRIMARY KEY, unit_avant text,
+    unit_apres text NOT NULL, pose timestamptz NOT NULL DEFAULT now()
+);
+DROP TABLE IF EXISTS t262;
+CREATE TEMP TABLE t262 (famille text, atom_id text, niveau text, du date, au date, avant text, apres text);
+INSERT INTO t262
+SELECT 'A', a, 'canton', '1985-03-10'::date, '1992-03-22'::date, '1449', '1424'
+  FROM unnest(ARRAY['11072','12371','19718','23326','32875','33035']) a
+UNION ALL
+SELECT 'A', a, 'canton', '1985-03-10', '1992-03-22', '1449', '1422'
+  FROM unnest(ARRAY['17292','19307','22236','22286','22828','26782','27946','28025','31180','32061','32489','4716']) a
+UNION ALL
+SELECT 'B', a, 'canton', '1973-09-23', '1998-03-15', '8313', '8337'
+  FROM unnest(ARRAY['24478','28253','29606']) a
+UNION ALL VALUES
+ ('B', '34387', 'canton', '1973-09-23'::date, '1998-03-15'::date, '8313', '8339'),
+ ('C', '447',   'canton', '1973-09-23', '1992-03-22', '1324', '1335'),
+ ('C', '27027', 'canton', '1973-09-23', '1992-03-22', '1324', '1335'),
+ ('D', '447',   'circo',  '1831-01-01', '1848-01-01', '13-02@1831', '13-03@1831'),
+ ('E', '22265', 'canton', '1984-01-01', '1999-01-01', NULL, '5013');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p262_trace t WHERE t.membership_id = m.membership_id AND t.unit_avant IS NULL;
+UPDATE membership m SET unit_id = t.unit_avant FROM p262_trace t
+ WHERE t.membership_id = m.membership_id AND t.unit_avant IS NOT NULL AND m.unit_id = t.unit_apres;
+DELETE FROM p262_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+\echo '=== À corriger, par famille (en base le 23 décembre : A 18, B 4, D 1)'
+SELECT t.famille, t.avant, t.apres, count(*) FROM t262 t JOIN membership m
+    ON m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.avant
+   AND m.valid_from >= t.du AND m.valid_to <= t.au GROUP BY 1, 2, 3 ORDER BY 1, 3;
+\if :{?appliquer}
+WITH c AS (
+    UPDATE membership m SET unit_id = t.apres FROM t262 t
+     WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.unit_id = t.avant
+       AND m.valid_from >= t.du AND m.valid_to <= t.au
+    RETURNING m.membership_id, t.avant, t.apres)
+INSERT INTO p262_trace (membership_id, unit_avant, unit_apres) SELECT * FROM c;
+WITH c AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT t.atom_id, t.apres, t.niveau, t.du, t.au FROM t262 t
+     WHERE t.avant IS NULL AND NOT EXISTS (SELECT 1 FROM membership m
+           WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau AND m.periode && daterange(t.du, t.au))
+    RETURNING membership_id, unit_id)
+INSERT INTO p262_trace (membership_id, unit_apres) SELECT * FROM c;
+-- Recette : chaque période est couverte en entier par l'unité voulue.
+DO $$ DECLARE faux text; BEGIN
+    SELECT string_agg(t.atom_id || ' ' || t.apres, ', ') INTO faux FROM t262 t
+     WHERE (t.au - t.du) <> coalesce((SELECT sum(least(m.valid_to, t.au) - greatest(m.valid_from, t.du))
+              FROM membership m WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau
+               AND m.unit_id = t.apres AND m.periode && daterange(t.du, t.au)), 0);
+    IF faux IS NOT NULL THEN RAISE EXCEPTION 'REFUS : période non couverte : %', faux; END IF;
+    IF EXISTS (SELECT 1 FROM membership WHERE unit_id = '1449' AND valid_from < '1992-03-22') THEN
+        RAISE EXCEPTION 'REFUS : Lisieux-III porte encore une commune avant 1992.';
+    END IF;
+END $$;
+SELECT unit_avant, unit_apres, count(*) FROM p262_trace GROUP BY 1, 2 ORDER BY 2;
+\echo '=== Appliqué : toutes les périodes sont couvertes.'
+\endif
+\endif
+-- fin du § 262
+\endif
+
+
+-- ============================================================================
+\if :_e263
+-- histgis — cantons.sql § 263 (23 décembre 2026)
+--
+--   psql -d histgis -v etape=263 -f sql/cantons.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=263 -f sql/cantons.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=263 -f sql/cantons.sql
+--
+-- Mareuil-le-Port (51346, atome 21156) est du canton de Châtillon-sur-Marne
+-- (5107) jusqu'en 1824, puis de Dormans (5109).
+--   Texte : arrêté du 29 fructidor an IX (Bulletin des lois, 3e série, n° 105,
+--   p. 400, « Mareuil-sur-le-Port-à-Buisson »), lu à l'image. L'année 1824 vient
+--   de la notice communale de l'EHESS, acte non trouvé ; faute de jour, 1er janvier.
+-- Circonscription : celle de Châtillon, collège de Reims en 1815, 3e en 1820.
+--   Elle reste dans la 3e jusqu'en 1831 : DÉCISION d'Adrien du 23 décembre 2026
+--   (« Garder la 3e »), aucun texte ne disant ce que devient le collège en 1824.
+--   Exception voulue à la règle du § 106 (la commune suit son nouveau canton à
+--   la date de l'acte, donc la 1re dès 1824) : ne pas « corriger », et ne pas
+--   passer par cantons/changements_communes_1815_1870.csv, qui l'appliquerait.
+-- Seule commune mal placée des 31 cantons de la Marne en 1815 (les 9 pages de
+-- l'arrêté comparées à la base). Accord d'Adrien le 23 décembre 2026.
+-- `p263_trace` garde l'état d'avant ; unite_avant nulle = ligne créée.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p263_trace (
+    membership_id bigint PRIMARY KEY, atom_id text NOT NULL, unite_avant text,
+    fin_avant date, unite_apres text NOT NULL, pose timestamptz NOT NULL DEFAULT now()
+);
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?appliquer}
+\set rendre 1
+\endif
+\if :{?rendre}
+DELETE FROM membership m USING p263_trace t WHERE t.membership_id = m.membership_id AND t.unite_avant IS NULL;
+UPDATE membership m SET unit_id = t.unite_avant, valid_to = t.fin_avant FROM p263_trace t
+ WHERE t.membership_id = m.membership_id AND t.unite_avant IS NOT NULL;
+DELETE FROM p263_trace;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+\echo '=== À corriger (attendu : 1 canton coupé en 1824, 2 circonscriptions)'
+SELECT niveau, unit_id, valid_from, valid_to FROM membership
+ WHERE atom_id = '21156'
+   AND ((niveau = 'canton' AND unit_id = '5109' AND valid_from = '1815-01-01' AND valid_to > '1824-01-01')
+     OR (niveau = 'circo' AND unit_id IN ('51-Épernay@1815', '51-01@1820')))
+ ORDER BY niveau, valid_from;
+\if :{?appliquer}
+INSERT INTO p263_trace (membership_id, atom_id, unite_avant, fin_avant, unite_apres)
+SELECT membership_id, atom_id, unit_id, valid_to,
+       CASE unit_id WHEN '5109' THEN '5107' WHEN '51-Épernay@1815' THEN '51-Reims@1815' ELSE '51-03@1820' END
+  FROM membership WHERE atom_id = '21156'
+   AND ((niveau = 'canton' AND unit_id = '5109' AND valid_from = '1815-01-01' AND valid_to > '1824-01-01')
+     OR (niveau = 'circo' AND unit_id IN ('51-Épernay@1815', '51-01@1820')));
+UPDATE membership m SET unit_id = t.unite_apres,
+       valid_to = CASE m.niveau WHEN 'canton' THEN '1824-01-01'::date ELSE m.valid_to END
+  FROM p263_trace t WHERE t.membership_id = m.membership_id;
+WITH c AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, '5109', 'canton', '1824-01-01', fin_avant FROM p263_trace WHERE unite_avant = '5109'
+    RETURNING membership_id, atom_id, unit_id)
+INSERT INTO p263_trace (membership_id, atom_id, unite_apres) SELECT * FROM c;
+-- Recette : les quatre états voulus, sans trou.
+DO $$ BEGIN
+    IF (SELECT count(*) FROM p263_trace) <> 4 THEN
+        RAISE EXCEPTION 'REFUS : % lignes tracées, 4 attendues.', (SELECT count(*) FROM p263_trace);
+    END IF;
+    IF (SELECT count(*) FROM (VALUES
+          ('canton', '1816-01-01'::date, '5107'), ('canton', '1823-12-31', '5107'),
+          ('canton', '1824-01-01', '5109'), ('canton', '1869-12-31', '5109'),
+          ('circo', '1816-01-01', '51-Reims@1815'), ('circo', '1820-01-01', '51-03@1820'),
+          ('circo', '1830-12-31', '51-03@1820'), ('circo', '1831-01-01', '51-04@1831')) v(n, d, u)
+        JOIN membership m ON m.atom_id = '21156' AND m.niveau = v.n AND m.unit_id = v.u AND m.periode @> v.d) <> 8 THEN
+        RAISE EXCEPTION 'REFUS : Mareuil-le-Port n''est pas rattachée comme prévu.';
+    END IF;
+END $$;
+\echo '=== Appliqué : Mareuil-le-Port à Châtillon jusqu''en 1824.'
+\endif
+\endif
+-- fin du § 263
 \endif

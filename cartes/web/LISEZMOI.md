@@ -239,7 +239,7 @@ le médaillon montre la France de 1870, et l'aperçu le signale.
 empilées en bas à gauche sur l'Atlantique, chacune à sa propre échelle (et
 simplifiée quatre fois moins que la métropole). Les cases paraissent dans le
 médaillon et sur la situation en France à partir de la départementalisation
-(1946, Mayotte 2011). Une liste de communes d'outre-mer marche comme une autre :
+(1946 ; Mayotte dès son premier député, 1977). Une liste de communes d'outre-mer marche comme une autre :
 la carte des communes est celle du département, le médaillon le colore dans sa
 case. Les communes partagées entre cantons que la base ne découpe pas
 (Saint-Denis de La Réunion) ne sont rattachées à aucun canton : une commune est

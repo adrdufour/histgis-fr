@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — outremer.sql : l'outre-mer : espace séparé om_*
 --
--- 4 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 6 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=40 -f sql/outremer.sql
@@ -19,18 +19,22 @@
 --          (ancien 129_outremer_villes_partagees.sql)
 --   § 135  la Polynésie française et la Nouvelle-Calédonie
 --          (ancien 135_pacifique.sql)
+--   § 290  Mayotte, 2011-2012
+--   § 291  Mayotte, 1977-2011
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'outremer.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (40, 126, 129, 135).'
+\warn 'outremer.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (40, 126, 129, 135, 290, 291).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '40' AS _e40,
        :'etape' = '126' AS _e126,
        :'etape' = '129' AS _e129,
        :'etape' = '135' AS _e135,
-       :'etape' IN ('40', '126', '129', '135') AS _etape_connue \gset
+       :'etape' = '290' AS _e290,
+       :'etape' = '291' AS _e291,
+       :'etape' IN ('40', '126', '129', '135', '290', '291') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans outremer.sql :' :etape
@@ -1496,4 +1500,261 @@ ORDER BY 1;
 \endif
 \endif
 -- fin du § 135
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 290 — Mayotte, 2011-2012
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e290
+-- ============================================================================
+-- histgis — outremer.sql § 290 : les cantons et circonscriptions de Mayotte
+--
+--   psql -d histgis -v etape=290 -f sql/outremer.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=290 -f sql/outremer.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=290 -f sql/outremer.sql
+--
+-- LE TROU : le fichier du ministère que lit `40` ne contient pas Mayotte. Ses
+-- 17 communes étaient dessinées sans couleur, sans aucune année servie.
+--
+-- CANTONS. Un canton par commune, sauf Mamoudzou, partagée en trois (décrets
+-- 77-509 du 18 mai 1977 et 94-41 du 13 janvier 1994, cités par Wikipédia,
+-- « Liste des cantons de Mayotte »). GEOFLA dit la même chose : le CODE_CANT de
+-- chaque commune est celui d'un canton posé par `40`. Mamoudzou suit la
+-- convention de `129` : une unité qui réunit ses cantons, nommée pour le dire.
+--
+-- CIRCONSCRIPTIONS. Ordonnance n° 2009-935 du 29 juillet 2009, tableau lu dans
+-- le rapport de l'Assemblée nationale n° 1949 (6 octobre 2009), qui donne
+-- « Circonscription unique » pour l'état antérieur, puis :
+--   1re : Acoua, Bandraboua, Dzaoudzi, Koungou, Mamoudzou I et II, Mtsamboro,
+--         Pamandzi ;
+--   2e  : Bandrele, Bouéni, Chiconi, Chirongui, Dembeni, Kani-Kéli,
+--         Mamoudzou III, M'Tsangamouji, Ouangani, Sada, Tsingoni.
+-- Bascule au 10 juin 2012, comme `40`. Mamoudzou est donc partagée entre les deux.
+--
+-- FENÊTRE : du 31 mars 2011 (département) au 1er janvier 2013. `291` prolonge
+-- jusqu'en 1977, année des premiers cantons et du premier député.
+--
+-- Réversible, rejouable. Après `40`, qui recrée les tables. Le retrait se fait
+-- par département et non par la trace : `40` ne pose aucun rattachement au 976,
+-- et ses identifiants repartent de 1 à chaque passage.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+\set debut_976 '2011-03-31'
+\set bascule   '2012-06-10'
+\set fin_12    '2013-01-01'
+
+CREATE TABLE IF NOT EXISTS om_mayotte_trace (
+    quoi text NOT NULL, cle text NOT NULL,
+    pose_le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+\if :{?retirer}
+DELETE FROM om_membership WHERE atom_id LIKE '976%';
+DELETE FROM om_unit WHERE dep = '976' AND (niveau = 'circo' OR unit_id LIKE '976-V%');
+DELETE FROM om_mayotte_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== Mayotte retirée. ==='
+\else
+DROP TABLE IF EXISTS t290_unit;
+CREATE TEMP TABLE t290_unit (unit_id text, niveau text, code text, regime text,
+                             seg int, nom text, du date, au date);
+INSERT INTO t290_unit VALUES
+('976-V97611', 'canton', 'V97611', NULL, NULL,
+ 'Mamoudzou (ville à plusieurs cantons, non découpée)', :'debut_976', :'fin_12'),
+('976-01@1986', 'circo', '976-01', 'uninominal', 1986,
+ 'Mayotte — circonscription unique', :'debut_976', :'bascule'),
+('976-01@2012', 'circo', '976-01', 'uninominal', 2009, '1re circonscription', :'bascule', :'fin_12'),
+('976-02@2012', 'circo', '976-02', 'uninominal', 2009, '2e circonscription', :'bascule', :'fin_12'),
+('976-V97611@2012', 'circo', '976-V97611', 'uninominal', 2009,
+ 'Mamoudzou (partagée entre les circonscriptions 1, 2)', :'bascule', :'fin_12');
+
+DROP TABLE IF EXISTS t290_pose;
+CREATE TEMP TABLE t290_pose AS
+SELECT a.atom_id, 'canton'::text AS niveau,
+       CASE WHEN a.multi THEN '976-V' || a.atom_id ELSE '976' || s.code_cant END AS unit_id,
+       :'debut_976'::date AS du, :'fin_12'::date AS au
+  FROM om_atom a JOIN om_commune_src s ON s.insee_com = a.atom_id
+ WHERE a.dep = '976'
+UNION ALL
+SELECT atom_id, 'circo', '976-01@1986', :'debut_976'::date, :'bascule'::date
+  FROM om_atom WHERE dep = '976'
+UNION ALL
+SELECT atom_id, 'circo',
+       CASE WHEN atom_id = '97611' THEN '976-V97611@2012'
+            -- Acoua, Bandraboua, Dzaoudzi, Koungou, Mtsamboro, Pamandzi
+            WHEN atom_id IN ('97601','97602','97608','97610','97612','97615') THEN '976-01@2012'
+            -- Bandrele, Bouéni, Chiconi, Chirongui, Dembeni, Kani-Kéli,
+            -- M'Tsangamouji, Ouangani, Sada, Tsingoni
+            WHEN atom_id IN ('97603','97604','97605','97606','97607','97609',
+                             '97613','97614','97616','97617') THEN '976-02@2012' END,
+       :'bascule'::date, :'fin_12'::date
+  FROM om_atom WHERE dep = '976';
+
+\echo '=== 1. Ce qui sera posé ==='
+SELECT p.niveau, p.unit_id, coalesce(t.nom, u.nom) AS unite, p.du, p.au,
+       string_agg(a.nom, ', ' ORDER BY a.atom_id) AS communes
+  FROM t290_pose p JOIN om_atom a USING (atom_id)
+  LEFT JOIN t290_unit t ON t.unit_id = p.unit_id
+  LEFT JOIN om_unit u ON u.unit_id = p.unit_id
+ GROUP BY 1, 2, 3, 4, 5 ORDER BY 1, 4, 2;
+
+DO $$
+DECLARE n int; k int;
+BEGIN
+    SELECT count(*), count(*) FILTER (WHERE unit_id IS NULL) INTO n, k FROM t290_pose;
+    IF n <> 51 OR k > 0 THEN
+        RAISE EXCEPTION '% rattachements dont % sans unité ; 51 et 0 attendus '
+                        '(17 communes, 3 fois).', n, k;
+    END IF;
+    -- le canton d'une commune porte son nom : contrôle du code par le nom
+    SELECT count(*) INTO n FROM t290_pose p JOIN om_atom a USING (atom_id)
+      JOIN om_unit u ON u.unit_id = p.unit_id
+     WHERE p.niveau = 'canton' AND u.unit_id NOT LIKE '976-V%' AND u.nom = a.nom;
+    IF n <> 16 THEN
+        RAISE EXCEPTION '% cantons au nom de leur commune, 16 attendus.', n;
+    END IF;
+END $$;
+
+\if :{?appliquer}
+INSERT INTO om_unit (unit_id, niveau, dep, code, regime, segment_depuis, nom)
+SELECT unit_id, niveau, '976', code, regime, seg, nom FROM t290_unit;
+INSERT INTO om_unit_version (unit_id, nom, valid_from, valid_to)
+SELECT unit_id, nom, du, au FROM t290_unit;
+INSERT INTO om_mayotte_trace (quoi, cle) SELECT 'unit', unit_id FROM t290_unit;
+WITH ins AS (
+    INSERT INTO om_membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, du, au FROM t290_pose
+    RETURNING om_membership_id
+)
+INSERT INTO om_mayotte_trace (quoi, cle)
+SELECT 'membership', om_membership_id::text FROM ins;
+\echo '=== 2. Posé ==='
+SELECT quoi, count(*) FROM om_mayotte_trace GROUP BY 1 ORDER BY 1;
+\else
+\echo '=== À blanc — relancer avec -1 -v appliquer=1 ==='
+\endif
+\endif
+-- fin du § 290
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 291 — Mayotte, 1977-2011
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e291
+-- ============================================================================
+-- histgis — outremer.sql § 291 : Mayotte depuis son premier député
+--
+--   psql -d histgis -v etape=291 -f sql/outremer.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=291 -f sql/outremer.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=291 -f sql/outremer.sql
+--
+-- Prolonge `290` vers l'arrière, à la demande d'Adrien (25 décembre 2026), sur
+-- la règle de `135` : la borne est le premier député, pas le statut.
+--
+-- * Circonscription unique dès le 13 mars 1977, élection partielle de Younoussa
+--   Bamana (Assemblée nationale, base Sycomore ; collège convoqué par le décret
+--   77-124, table analytique du JO 1977). Avant, Mayotte relève du territoire
+--   des Comores : non posé. Segment 1986 au 24 novembre 1986, comme ailleurs.
+-- * Cantons dès le 18 mai 1977 : décret n° 77-509 (JO p. 2836, d'après la table
+--   de 1977), élection convoquée le même jour (décret 77-510). Un canton par
+--   commune, 17 en tout (Wikipédia ; statoids.com). TEXTE DU DÉCRET NON LU.
+-- * Mamoudzou : un canton jusqu'au décret n° 94-41 du 13 janvier 1994, trois
+--   ensuite (Wikipédia, cantons de Mamoudzou-1, -2, -3 ; statoids.com). Un
+--   article de Wikipédia donne 1985, contre tous les autres : écarté.
+--
+-- Réversible, rejouable. Après `290`, dont le rejeu efface ce passage.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS om_mayotte_1977_trace (
+    quoi text NOT NULL, cle text NOT NULL,
+    pose_le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM om_membership
+         WHERE atom_id LIKE '976%' AND valid_from >= '2011-03-31') <> 51 THEN
+        RAISE EXCEPTION 'Mayotte 2011-2012 absente : jouer § 290 d''abord.';
+    END IF;
+END $$;
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+\if :{?retirer}
+DELETE FROM om_membership WHERE atom_id LIKE '976%' AND valid_to <= '2011-03-31';
+DELETE FROM om_unit_version WHERE unit_id LIKE '976%' AND valid_to <= '2011-03-31';
+DELETE FROM om_unit WHERE unit_id IN ('976-M1977', '976-01@1977');
+DELETE FROM om_mayotte_1977_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== Mayotte 1977-2011 retirée. ==='
+\else
+DROP TABLE IF EXISTS t291_pose;
+CREATE TEMP TABLE t291_pose AS
+-- seize communes : le canton de 290, prolongé
+SELECT m.atom_id, m.niveau, m.unit_id, '1977-05-18'::date AS du, '2011-03-31'::date AS au
+  FROM om_membership m
+ WHERE m.atom_id LIKE '976%' AND m.atom_id <> '97611' AND m.niveau = 'canton'
+   AND m.valid_from = '2011-03-31'
+UNION ALL VALUES
+('97611', 'canton', '976-M1977',  '1977-05-18'::date, '1994-01-13'::date),
+('97611', 'canton', '976-V97611', '1994-01-13'::date, '2011-03-31'::date);
+INSERT INTO t291_pose
+SELECT a.atom_id, 'circo', s.u, s.du, s.au
+  FROM om_atom a, (VALUES ('976-01@1977', '1977-03-13'::date, '1986-11-24'::date),
+                          ('976-01@1986', '1986-11-24'::date, '2011-03-31'::date)) s(u, du, au)
+ WHERE a.dep = '976';
+
+\echo '=== 1. Ce qui sera posé ==='
+SELECT niveau, du, au, count(DISTINCT unit_id) AS unites, count(*) AS communes
+  FROM t291_pose GROUP BY 1, 2, 3 ORDER BY 1, 2;
+
+\if :{?appliquer}
+INSERT INTO om_unit (unit_id, niveau, dep, code, regime, segment_depuis, nom) VALUES
+('976-M1977', 'canton', '976', 'MYT-M', NULL, NULL, 'MAMOUDZOU'),
+('976-01@1977', 'circo', '976', '976-01', 'uninominal', 1977, 'Mayotte — circonscription unique');
+INSERT INTO om_unit_version (unit_id, nom, valid_from, valid_to)
+SELECT DISTINCT p.unit_id, u.nom, p.du, p.au
+  FROM t291_pose p JOIN om_unit u USING (unit_id)
+ WHERE p.niveau = 'circo' OR p.atom_id = '97611';
+INSERT INTO om_mayotte_1977_trace VALUES ('unit', '976-M1977'), ('unit', '976-01@1977');
+WITH ins AS (
+    INSERT INTO om_membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, du, au FROM t291_pose
+    RETURNING om_membership_id
+)
+INSERT INTO om_mayotte_1977_trace (quoi, cle)
+SELECT 'membership', om_membership_id::text FROM ins;
+
+\echo '=== 2. Cantons et circonscriptions par date (attendu : 0 commune sans l''un ou l''autre) ==='
+SELECT d, count(*) FILTER (WHERE m.niveau = 'canton') AS avec_canton,
+       count(*) FILTER (WHERE m.niveau = 'circo') AS avec_circo,
+       count(DISTINCT m.unit_id) FILTER (WHERE m.niveau = 'canton') AS cantons,
+       count(DISTINCT m.unit_id) FILTER (WHERE m.niveau = 'circo') AS circos
+  FROM unnest(ARRAY['1976-12-01','1977-04-01','1977-12-01','1985-12-01','1994-12-01',
+                    '2010-12-01','2011-12-01','2012-12-01']::date[]) d
+  LEFT JOIN om_membership m ON m.atom_id LIKE '976%' AND m.periode @> d
+ GROUP BY 1 ORDER BY 1;
+\else
+\echo '=== À blanc — relancer avec -1 -v appliquer=1 ==='
+\endif
+\endif
+-- fin du § 291
 \endif

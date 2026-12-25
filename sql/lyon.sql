@@ -305,7 +305,8 @@ SELECT d.d, m.atom_id, m.unit_id FROM (VALUES (DATE '1853-06-01'), (DATE '1860-0
 --    La base mettait tout Lyon dans la 1re et n'avait ni la 2e ni la 3e de
 --    1831 : `69-02@1831` et `69-03@1831` sont créées (provisoires, comme
 --    `69-01@1831`). Les trois communes suivent leur canton aux autres
---    périodes : collège de Lyon (1815-1820), 1re (1820-1831), liste
+--    périodes : collège de Lyon (1815-1820), 1re (1820-1831 ; La
+--    Guillotière, du 1er canton, dans la 2e : `avant_1945.sql § 268`), liste
 --    départementale (1848-1852).
 --
 -- Réversible, rejouable : `p204_trace` (créations), `p204_modif` (rattachements
@@ -387,7 +388,7 @@ INSERT INTO t204_rat VALUES
     ('11174#6913',  '69-Lyon@1815',       'circo',  '1815-01-01', '1820-01-01'),
     ('11174#6914',  '69-Lyon@1815',       'circo',  '1815-01-01', '1820-01-01'),
     ('38585',       '69-01@1820',         'circo',  '1820-01-01', '1831-01-01'),
-    ('16440',       '69-01@1820',         'circo',  '1820-01-01', '1831-01-01'),
+    ('16440',       '69-02@1820',         'circo',  '1820-01-01', '1831-01-01'),
     ('11174#6913',  '69-01@1820',         'circo',  '1820-01-01', '1831-01-01'),
     ('11174#6914',  '69-01@1820',         'circo',  '1820-01-01', '1831-01-01'),
     ('38585',       '69-03@1831',         'circo',  '1831-01-01', '1848-01-01'),

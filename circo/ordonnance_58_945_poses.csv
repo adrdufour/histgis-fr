@@ -26,7 +26,6 @@ dep,canton_id,canton_base,canton_jo,circo_jo,base,geste,appariement
 45,4522,Orléans-Ouest,Orléans-Ouest,45-02@1958,AUCUNE:1,comble,exact
 49,4903,Angers-Sud-Est,Angers-Sud-Est,49-02@1958,49-01@1958:2,reclasse,exact
 50,5001,Avranches,Avranehes,50-02@1958,"50-02@1958:15,AUCUNE:1",comble,ressemblance
-50,5037,Sainte-Mère-Église,Sainte-Mère-,50-05@1958,50-04@1958:26,reclasse,prefixe
 54,5421,Nancy-Ouest,Nancy-Ouest,54-02@1958,"54-02@1958:11,AUCUNE:1",comble,exact
 58,5807,Cosne,Cosne,58-02@1958,"58-02@1958:9,AUCUNE:1",comble,exact
 59,5934,Lille-Centre,Lille-Centre,59-01@1958,AUCUNE:1,comble,exact

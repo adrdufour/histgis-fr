@@ -420,28 +420,31 @@ CIRCO_NOTES = {
          "l'année et aujourd'hui belges : Walcourt, Florennes, Philippeville, "
          "Chimay, Couvin, Beauraing et Gédinne (collège de Rocroi), Bouillon "
          "(collège de Sedan). Les cantons de Givet et de Fumay débordaient "
-         "aussi à l'ouest de la frontière actuelle. Leurs contours sont "
-         "relevés sur la carte de l'atlas de Gaudillère (p. 120), qui les "
-         "dessine à grands traits ; leurs communes ne sont pas connues de la "
-         "base"),
+         "aussi à l'ouest de la frontière actuelle. "
+         "Leurs communes sont dessinées d'après les limites du "
+         "cadastre belge d'aujourd'hui ; leur canton suit les textes pour Chimay et la carte "
+         "de l'atlas de Gaudillère (p. 120) pour les autres"),
     ],
     # `avant_1945.sql § 255`.
     "59": [
         (1815, 1815, "Le Nord avant le traité du 20 novembre 1815",
          "le département compte encore les cantons de Dour (collège de Douai), "
          "Merbes-le-Château et Beaumont (collège d'Avesnes), perdus à la fin de "
-         "l'année et aujourd'hui belges. Leurs contours sont relevés sur la "
-         "carte de l'atlas de Gaudillère (p. 430), qui les dessine à grands "
-         "traits ; leurs communes ne sont pas connues de la base"),
+         "l'année et aujourd'hui belges. Celui de Solre-le-Château comptait "
+         "cinq communes de plus, aujourd'hui belges. "
+         "Leurs communes sont dessinées d'après les limites du "
+         "cadastre belge d'aujourd'hui ; leur canton suit les listes des Archives de l'État "
+         "à Mons"),
     ],
     "57": [
         (1815, 1815, "La Moselle avant le traité du 20 novembre 1815",
          "le département compte encore les cantons de Rellingen et de Sarrelouis "
          "(collège de Thionville), de Sarrebrück et de Saint-Jean (collège de "
          "Sarreguemines), perdus à la fin de l'année et aujourd'hui allemands. "
-         "Leurs contours sont relevés sur la carte de l'atlas de Gaudillère, "
-         "qui les dessine à grands traits ; leurs communes ne sont pas connues "
-         "de la base"),
+         "Leurs communes sont dessinées d'après les limites du "
+         "cadastre allemand d'aujourd'hui ; leur canton suit les listes de 1802 pour "
+         "Rellingen et Sarrelouis, la carte de l'atlas de Gaudillère "
+         "pour les autres"),
     ],
     # `avant_1945.sql § 250`.
     "67": [
@@ -449,9 +452,17 @@ CIRCO_NOTES = {
          "le département compte encore les cantons de Landau, Candel et "
          "Bergzabern (collège de Wissembourg), perdus à la fin de l'année et "
          "aujourd'hui allemands. Les cantons de Wissembourg et de Lauterbourg "
-         "débordaient aussi au nord de la Lauter. Leurs contours sont relevés "
-         "sur la carte de l'atlas de Gaudillère (p. 498), qui les dessine à "
-         "grands traits ; leurs communes ne sont pas connues de la base"),
+         "débordaient aussi au nord de la Lauter. "
+         "Leurs communes sont dessinées d'après les limites du "
+         "cadastre allemand d'aujourd'hui ; leur canton suit l'annuaire de 1816 pour Landau, "
+         "Candel et Lauterbourg, la carte de l'atlas de Gaudillère "
+         "(p. 498) pour les autres"),
+    ],
+    # `avant_1945.sql § 267`.
+    "68": [
+        (1815, 1815, "Le Haut-Rhin avant la loi du 9 janvier 1816",
+         "le département compte encore les cantons de Montbéliard et "
+         "d'Audincourt (collège de Belfort), passés ensuite au Doubs"),
     ],
 }
 for _d in ("73", "74"):    # `avant_1945.sql § 254`.
@@ -466,13 +477,14 @@ for _d in ("73", "74"):    # `avant_1945.sql § 254`.
          "que sa partie. Les cantons sont les cantons français"),
     ]
 
-# Atomes sans commune, dessinés d'après une carte de l'atlas (`§ 248`).
+# Territoires cédés en 1815 : `C1815-<canton>` (`§ 248`), puis `C1815-<canton>/<commune>` (`§ 272`).
 PREFIXE_ATLAS = "C1815-"
 
 # Années dont le contour ne vaut que pour elles. Le médaillon et la carte-liste
 # prennent le contour le plus étendu d'une époque : sans cette liste, les
 # Ardennes garderaient jusqu'en 1860 leurs cantons belges de 1815.
-CONTOURS_A_PART = {"08": [1815], "57": [1815], "59": [1815], "67": [1815]}
+CONTOURS_A_PART = {"08": [1815], "57": [1815], "59": [1815], "67": [1815],
+                   "68": [1815]}
 
 # Motifs de début et de fin d'existence, affichés en bout de curseur.
 BORNES_MOTIF = {
@@ -498,8 +510,9 @@ BORNES_MOTIF = {
     "972": ("département par la loi du 19 mars 1946", None),
     "973": ("département par la loi du 19 mars 1946", None),
     "974": ("département par la loi du 19 mars 1946", None),
-    "976": ("département depuis le 31 mars 2011 seulement — collectivité "
-            "territoriale auparavant", None),
+    "976": ("premier député élu le 13 mars 1977 ; auparavant dans le "
+            "territoire des Comores. Collectivité territoriale, puis "
+            "département depuis le 31 mars 2011", None),
     # Ni l'un ni l'autre n'est un département : ce sont des territoires (puis
     # une collectivité, et un statut propre pour la Nouvelle-Calédonie), sans
     # cantons. La borne est le premier député, pas un statut.
@@ -531,10 +544,10 @@ AN_DEBUT_DOM = {
     # avec des députés mais pas de cantons au sens métropolitain — `40` s'en
     # explique et refuse de poser 1870-1946.
     "971": 1946, "972": 1946, "973": 1946, "974": 1946,
-    # Mayotte devient département le 31 mars 2011 : collectivité territoriale
-    # auparavant, et c'est aussi pourquoi elle est absente du fichier du
-    # ministère de 1986 et de 2012 qui pose les rattachements.
-    "976": 2011,
+    # Mayotte ne devient département que le 31 mars 2011, mais elle a son
+    # député et ses cantons depuis 1977 (`outremer.sql § 291`) : même règle
+    # que le Pacifique ci-dessous, la borne est le premier député.
+    "976": 1977,
     # Le Pacifique n'est pas départementalisé : sa borne est celle de son
     # premier député, le 21 octobre 1945 (`135`). La planche de décembre 1945
     # le montre donc déjà.
@@ -1042,8 +1055,9 @@ def sql_communes(dico, geofla, mvt, anr_nom=False):
     champs.append("'[' || a.insee_geofla || ']'")
     # `PREFIXE_ATLAS` : ni commune, ni code. `left` et non LIKE : `%` est à psycopg2.
     champs.append(f"""CASE WHEN left(a.atom_id, {len(PREFIXE_ATLAS)}) = '{PREFIXE_ATLAS}'
-                           THEN substr(a.atom_id, {len(PREFIXE_ATLAS) + 1})
-                                || ' (territoire cédé en 1815)' END""")
+                           THEN coalesce(nullif(split_part(a.atom_id, '/', 2), ''),
+                                substr(a.atom_id, {len(PREFIXE_ATLAS) + 1})
+                                || ' (territoire cédé en 1815)') END""")
     nom = f"coalesce({', '.join(champs)})"
     disparue = "(g.insee_com IS NULL)" if geofla else "NULL::boolean"
     return f"""
@@ -1454,10 +1468,11 @@ def sql_par_date(anr, partition=False):
 #     `om_membership_non_chevauchant` refuserait de les mettre dans quatre
 #     cantons à la fois. Elles sortent avec `p: 1`, donc hachurées par la page,
 #     qui dit déjà « le tracé reste à faire, sur la trame IRIS » ;
-#   * **Mayotte n'a aucun rattachement du tout** : ses 16 cantons viennent de
+#   * **Mayotte n'avait aucun rattachement** avant `outremer.sql § 290`
+#     (24 décembre 2026), qui pose 2011-2012 : ses 16 cantons viennent de
 #     GEOFLA, mais le fichier du ministère qui pose les rattachements ne la
-#     contient pas. Le département sortira avec ses communes dessinées et zéro
-#     année servie.
+#     contient pas. Sans `290`, le département sort avec ses communes
+#     dessinées et zéro année servie.
 #
 # C'EST POURQUOI LES ATOMES SONT LUS PAR `om_atom.dep` ET NON PAR LE
 # MEMBERSHIP. La requête métropolitaine part du `membership` — un atome sans
@@ -2554,8 +2569,8 @@ def main():
             # Annoncé AVANT l'export et non déduit après : un lecteur qui voit
             # un département vide doit savoir d'avance que c'est un fait de la
             # source et non une panne de ce script.
-            print(f"  {n_orph} communes n'ont AUCUN rattachement — Mayotte est "
-                  f"absente du fichier du ministère qui les pose. Elles seront "
+            print(f"  {n_orph} communes n'ont AUCUN rattachement (Mayotte, si "
+                  f"outremer.sql § 290 n'est pas passé). Elles seront "
                   f"dessinées sans couleur, et leur département servira zéro "
                   f"année : c'est le trou, pas son maquillage.")
     if partition:
