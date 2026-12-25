@@ -1,0 +1,3 @@
+fraction_id,insee,niveau,unit_id,valid_from,valid_to,note,wkt
+97209#86-2,97209,circo,972-02@1986,1986-11-24,2012-06-10,"ouest : cantons 1, 2, 3, 9 et 10",POINT(-61.075411 14.652822)
+97209#86-3,97209,circo,972-03@1986,1986-11-24,2012-06-10,est : cantons 4 a 8,POINT(-61.051472 14.624382)

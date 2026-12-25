@@ -142,6 +142,11 @@
   .circo-tr { fill: none; stroke: var(--trait-circo); stroke-width: 3.4;
               vector-effect: non-scaling-stroke; stroke-linejoin: round;
               stroke-linecap: round; pointer-events: none; }
+  /* Limites de l'autre collège, dessinées SOUS celles du collège choisi : ne
+     se voient que là où les deux découpages diffèrent. */
+  .circo-autre { fill: none; stroke: #b02a2a; stroke-width: 2;
+                 stroke-dasharray: 6 4; vector-effect: non-scaling-stroke;
+                 stroke-linejoin: round; pointer-events: none; }
   .contour-ref { fill: var(--vide); stroke: var(--gris-clair); stroke-width: 1.5;
                  stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
   /* La taille du texte est posée en unités du viewBox par applique(), pas ici :
@@ -262,6 +267,13 @@
   <div class="ligne">
     <label for="dep">Département</label>
     <select id="dep"></select>
+    <span id="bloc-college" style="display:none">
+      <label for="college" title="De 1945 à 1958, deux collèges électoraux votent séparément outre-mer, souvent dans des circonscriptions différentes">collège</label>
+      <select id="college">
+        <option value="1er">1er</option>
+        <option value="2e" selected>2e</option>
+      </select>
+    </span>
     <span style="width:8px"></span>
     <label><input type="checkbox" id="v-communes" checked> communes</label>
     <label><input type="checkbox" id="v-cantons" checked> cantons</label>
@@ -467,6 +479,10 @@ const TRAMES_OM = {
                 fond: "Gouvernement de la Nouvelle-Calédonie, limites " +
                       "communales terrestres simplifiées (BDADMIN-NC), 2024 " +
                       "(Licence Ouverte 2.0)" },
+  ocha:       { nom: "la trame actuelle diffusée par l'OCHA",
+                fond: "OCHA, limites administratives actuelles (Common " +
+                      "Operational Datasets, CC BY-IGO)",
+                fondDep: { DZA: " ; données OpenStreetMap (ODbL)" } },
 };
 const trameOM = () => TRAMES_OM[S.trame] || null;
 
@@ -509,6 +525,9 @@ const S = {
   annee: 1870,
   cfgCanton: null,    // configuration cantonale chargée
   cfgCirco: null,
+  cfgAutre: null,     // l'autre collège, quand deux votent à la même date
+  college: "2e",      // le choix du lecteur
+  collegeAff: null,   // le collège réellement affiché, null s'il n'y en a qu'un
   vue: null,          // {x, y, k} panoramique et zoom
   cadre: null,        // bbox projetée du département
   surligne: null,
@@ -638,15 +657,66 @@ async function chargeDepartement(dep) {
   }
 }
 
+// Deux collèges à la même date (`colonies.sql § 302`) : `x` tient le 2e, `x1`
+// le 1er. Le choix du lecteur décide, sauf quand un seul des deux est en base
+// (Cameroun, 1946-1958). Partout ailleurs `x1` n'existe pas et rien ne change.
+function cleCirco(e) {
+  if (!e.x1) return e.x;
+  return !e.x || S.college === "1er" ? e.x1 : e.x;
+}
+
+// Communes déjà passées au département, mais qui votent encore dans l'ancien :
+// la carte ne les montre pas, comme l'atlas de Gaudillère (Adrien, 25 décembre
+// 2026). Rhône 1852-1856 : quatre communes venues de l'Isère par le décret du
+// 24 mars 1852, dessinées dans la 4e de l'Isère (`avant_1945.sql § 279`). La
+// base garde leur canton ; ici on les retire de la couche cantonale. Le canton
+// de Villeurbanne se réduit à sa part de Lyon (dès 1854), ou disparaît.
+const VOTE_AILLEURS = {
+  "69": { a: 1852, b: 1856, atomes: ["40608", "6036", "39055", "39301"],
+          titre: "Villeurbanne, Bron, Vaulx-en-Velin et Vénissieux ne sont pas dessinées",
+          texte: "Passées au Rhône par le décret du 24 mars 1852, elles votent " +
+                 "jusqu'en 1857 dans la 4e circonscription de l'Isère : voir la " +
+                 "carte de ce département" },
+};
+function voteAilleurs(dep, annee) {
+  const v = VOTE_AILLEURS[dep];
+  return v && annee >= v.a && annee <= v.b ? v : null;
+}
+// Copie, jamais modification : le fichier `c_` en cache sert à d'autres années.
+function sansVoteAilleurs(c, dep, annee) {
+  const v = voteAilleurs(dep, annee);
+  if (!c || !v) return c;
+  const r = Object.assign({}, c.rattachement), touches = new Set();
+  for (const a of v.atomes) if (a in r) { touches.add(r[a]); delete r[a]; }
+  const unites = [];
+  for (const u of c.unites) {
+    if (!touches.has(u.id)) { unites.push(u); continue; }
+    const reste = Object.keys(r).filter(a => r[a] === u.id);
+    const polys = reste.flatMap(a => polygonesDe((versionA(S.communes[a], annee) || {}).g));
+    if (polys.length) unites.push(Object.assign({}, u, { n: reste.length,
+      g: { type: "MultiPolygon", coordinates: polys } }));
+  }
+  return Object.assign({}, c, { rattachement: r, unites });
+}
+
 async function chargeAnnee(annee) {
   const e = S.depIndex.annees[String(annee)] || { c: "", x: "" };
   const j = ++S.jeton;
   const p = [];
   p.push(e.c ? charge(`${RACINE}/dep/${S.dep}/c_${e.c}.json`) : Promise.resolve(null));
-  p.push(e.x ? charge(`${RACINE}/dep/${S.dep}/x_${e.x}.json`) : Promise.resolve(null));
-  const [c, x] = await Promise.all(p);
+  const kx = cleCirco(e), ka = e.x1 && e.x ? (kx === e.x ? e.x1 : e.x) : "";
+  p.push(kx ? charge(`${RACINE}/dep/${S.dep}/x_${kx}.json`) : Promise.resolve(null));
+  p.push(ka ? charge(`${RACINE}/dep/${S.dep}/x_${ka}.json`) : Promise.resolve(null));
+  const [c, x, autre] = await Promise.all(p);
   if (j !== S.jeton) return false;
-  [S.cfgCanton, S.cfgCirco] = deplieMeres(c, x, annee);
+  [S.cfgCanton, S.cfgCirco] = deplieMeres(sansVoteAilleurs(c, S.dep, annee), x, annee);
+  S.cfgAutre = autre;
+  S.collegeAff = !e.x1 ? null : (kx === e.x1 ? "1er" : "2e");
+  $("#bloc-college").style.display = e.x1 ? "" : "none";
+  if (e.x1) {
+    $("#college").value = S.collegeAff;
+    $("#college").disabled = !e.x;
+  }
   return true;
 }
 
@@ -923,7 +993,10 @@ function dessine() {
       // eu d'élection. Dire « aucune source » des deux ferait passer un fait
       // historique pour un défaut de la base.
       const ac = absenceCirco(S.annee);
-      if (S.espace === "outremer") {
+      if (S.espace === "outremer" && ac && ac.propre) {
+        bandeau(`<b>Aucun député en ${S.annee}.</b> ${echappe(maj(ac.motif))}.
+          Ce n'est pas une lacune de la base.`);
+      } else if (S.espace === "outremer") {
         // Le trou n'est pas au même endroit qu'en métropole, et le dire
         // change ce qu'il faut faire pour le combler. Ici les communes sont
         // dessinées : ce qui manque est le fichier qui les range dans leurs
@@ -1013,6 +1086,16 @@ function dessine() {
   }
 
   // --- circonscriptions ---------------------------------------------------
+  if ($("#v-circos").checked && S.cfgAutre) {
+    const ga = g("circos-autre");
+    for (const u of S.cfgAutre.unites) {
+      if (!u.g) continue;
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", geomVersD(u.g));
+      p.setAttribute("class", "circo-autre");
+      ga.appendChild(p);
+    }
+  }
   if ($("#v-circos").checked && S.cfgCirco) {
     const gx = g("circos");
     for (const u of S.cfgCirco.unites) {
@@ -1171,6 +1254,15 @@ function panneau() {
   if (kx && kx.unites.length) {
     const reg = [...new Set(kx.unites.map(u => u.regime).filter(Boolean))].join(", ");
     if (reg) h += `<tr><td>scrutin</td><td>${reg}</td></tr>`;
+    const sieges = kx.unites.reduce((s, u) => s + (u.sieges || 0), 0);
+    if (sieges) h += `<tr><td>sièges</td><td>${sieges}</td></tr>`;
+    if (S.collegeAff) h += `<tr><td>collège affiché</td><td>${S.collegeAff}</td></tr>`;
+    if (S.cfgAutre) {
+      const n = S.cfgAutre.unites.length;
+      const sa = S.cfgAutre.unites.reduce((s, u) => s + (u.sieges || 0), 0);
+      h += `<tr><td>${S.collegeAff === "1er" ? "2e" : "1er"} collège</td><td>${n}
+        circonscription${n > 1 ? "s" : ""}${sa ? `, ${sa} siège${sa > 1 ? "s" : ""}` : ""}</td></tr>`;
+    }
   }
   h += `</table>`;
 
@@ -1193,7 +1285,10 @@ function panneau() {
   // 1870 », deux lacunes de la métropole qui ne la concernent pas : sa
   // carte commence en 2011, et ce qui lui manque est le fichier de
   // rattachements (voir le bandeau, plus haut).
-  if (!kc && !kx && S.espace === "outremer") {
+  const acp = absenceCirco(S.annee);
+  if (!kc && !kx && acp && acp.propre) {
+    h += `<p class="note">Aucun député à cette date (voir le bandeau).</p>`;
+  } else if (!kc && !kx && S.espace === "outremer") {
     h += `<p class="avert">Aucun rattachement à cette date : les communes
       sont dessinées, mais aucun fichier ne les range dans leurs cantons ni
       leurs circonscriptions (voir le bandeau).</p>`;
@@ -1331,6 +1426,8 @@ function panneau() {
       en 1968.</b> Leur canton est sur la carte du Rhône. Elles restent dessinées
       ici parce qu'elles votent jusqu'en 1973 dans ${aill.circo}.</p>`;
   }
+  const va = voteAilleurs(S.dep, S.annee);
+  if (va) h += `<p class="note"><b>${echappe(va.titre)}.</b> ${echappe(va.texte)}.</p>`;
   // Notes propres à une période (`CIRCO_NOTES` dans `export_web.py`) : Nice 1860.
   for (const [a, b, titre, texte] of (S.depIndex && S.depIndex.circo_notes) || [])
     if (S.annee >= a && S.annee <= b)
@@ -1344,7 +1441,10 @@ function panneau() {
       stroke="var(--trait-canton)" stroke-width="2"/></svg> limite cantonale</div>
     <div class="cle"><svg viewBox="0 0 26 10"><line x1="1" y1="5" x2="25" y2="5"
       stroke="var(--trait-circo)" stroke-width="4" stroke-linecap="round"/></svg>
-      limite de circonscription</div>
+      limite de circonscription</div>${S.cfgAutre ? `
+    <div class="cle"><svg viewBox="0 0 26 10"><line x1="1" y1="5" x2="25" y2="5"
+      stroke="#b02a2a" stroke-width="2" stroke-dasharray="6 4"/></svg> limite propre au ${
+      S.collegeAff === "1er" ? "2e" : "1er"} collège</div>` : ""}
     <div class="cle"><svg viewBox="0 0 26 10"><defs>
       <pattern id="hc-a" width="5" height="5" patternUnits="userSpaceOnUse"
         patternTransform="rotate(45)"><rect width="5" height="5" fill="#f0e2c4"/>
@@ -1492,8 +1592,9 @@ function nomA(c, annee) {
 // La distinction n'est pas cosmétique : l'une désigne du travail à faire,
 // l'autre une limite de la trame qu'aucun travail de tracé ne lèvera.
 // ===========================================================================
+const cleGroupes = () => `${S.dep}/${S.annee}/${S.collegeAff || ""}`;
 function groupes() {
-  if (S._groupes && S._groupesCle === (S.dep + "/" + S.annee)) return S._groupes;
+  if (S._groupes && S._groupesCle === cleGroupes()) return S._groupes;
   const kc = S.cfgCanton, kx = S.cfgCirco;
   // UNION des deux couches, et non l'une OU l'autre.
   //
@@ -1540,10 +1641,16 @@ function groupes() {
   // d'être écrite ici plutôt que déduite plus tard.*
   const aids = S.espace === "outremer" ? Object.keys(S.communes)
                                        : Object.keys(src);
+  // Une commune d'outre-mer coupée (« 97209#86-2 », `outremer.sql § 301`) : ses
+  // fractions ne valent que rattachées, et la remplacent alors.
+  const coupees = new Set(Object.keys(src).filter(a => a.includes("#"))
+                                          .map(a => a.slice(0, a.indexOf("#"))));
   const par = new Map();
   for (const aid of aids) {
     const c = S.communes[aid];
     if (!c) continue;
+    if (S.espace === "outremer" && !(aid in src)
+        && (aid.includes("#") || coupees.has(aid))) continue;
     // L'empreinte est DATÉE, et c'est un gain, pas une complication. Deux
     // atomes qui partageaient le polygone de 2011 pouvaient en avoir deux
     // distincts en 1870 : la trame de 2011 les confondait, celle d'ANR les
@@ -1570,7 +1677,7 @@ function groupes() {
     else g.type = "simple";
   }
   S._groupes = par;
-  S._groupesCle = S.dep + "/" + S.annee;
+  S._groupesCle = cleGroupes();
   return par;
 }
 
@@ -1612,13 +1719,23 @@ function ficheCommune(aid) {
   h += `<table class="rec">`;
   h += `<tr><td>nom${d.noms.length > 1 ? "s" : ""} en ${S.annee}</td><td>${
         d.noms.map(echappe).join("<br>")}</td></tr>`;
-  h += `<tr><td>code INSEE 2011</td><td>${echappe(c.i || "—")}</td></tr>`;
+  h += `<tr><td>${S.trame === "ocha" ? "code" : "code INSEE 2011"}</td><td>${echappe(c.i || "—")}</td></tr>`;
   h += `<tr><td>atome${d.atomes.length > 1 ? "s" : ""}</td><td>${
         d.atomes.map(echappe).join("<br>")}</td></tr>`;
   h += `<tr><td>canton${n > 1 ? "s" : ""}</td><td>${
         n ? d.cantons.map(u => echappe(u.nom)).join("<br>") : "—"}</td></tr>`;
-  h += `<tr><td>circonscription${d.circos.length > 1 ? "s" : ""}</td><td>${
-        d.circos.length ? d.circos.map(u => echappe(u.nom)).join("<br>") : "—"}</td></tr>`;
+  // Avec deux collèges, les deux circonscriptions, le 1er d'abord ; leur nom
+  // dit le collège.
+  let circos = d.circos;
+  if (S.cfgAutre) {
+    const ids = new Set(d.atomes.map(a => S.cfgAutre.rattachement[a]));
+    const autres = S.cfgAutre.unites.filter(u => ids.has(u.id));
+    circos = S.collegeAff === "1er" ? [...circos, ...autres] : [...autres, ...circos];
+  }
+  const nomSieges = u => echappe(u.nom) + (u.sieges
+    ? ` — ${u.sieges} siège${u.sieges > 1 ? "s" : ""}` : "");
+  h += `<tr><td>circonscription${circos.length > 1 ? "s" : ""}</td><td>${
+        circos.length ? circos.map(nomSieges).join("<br>") : "—"}</td></tr>`;
   // D'où vient la forme affichée, commune par commune. C'est la question que le
   // panneau global ne peut pas répondre : il dit COMBIEN de communes sont en
   // repli, pas LESQUELLES. Sans cette ligne, un lecteur qui voit un liseré pâle
@@ -1632,7 +1749,7 @@ function ficheCommune(aid) {
     else if (c.atlas) src = ["57", "67"].includes(S.dep)
       ? "anciennes communes du cadastre allemand (© GeoBasis-DE, dl-de/by-2-0, modifié)"
       : "anciennes communes du cadastre belge (© SPF Finances, modifié)";
-    else if (vg.r) src = "GEOFLA 2011 (repli)";
+    else if (vg.r) src = S.trame === "ocha" ? "limites actuelles (OCHA)" : "GEOFLA 2011 (repli)";
     else src = `ANR-COMMUNES, ${vg.a}${fin ? "–" + fin : " et après"}`;
     h += `<tr><td>forme</td><td>${src}</td></tr>`;
     if (c.v.length > 1)
@@ -1848,6 +1965,8 @@ function absencePour(annee) {
 // qui est une vraie lacune de source. Celui-ci est plus court, et il est
 // documenté plutôt que subi.
 function absenceCirco(annee) {
+  for (const [a, b, motif] of (S.depIndex && S.depIndex.absences_circo) || [])
+    if (annee >= a && annee <= b) return { a, b, motif, propre: true };
   for (const [a, b, motif] of (S.index && S.index.absences_circo) || [])
     if (annee >= a && annee <= b) return { a, b, motif };
   return null;
@@ -1912,7 +2031,7 @@ function dessineJauge() {
   for (let a = a0; a <= a1 + 1; a++) {
     const e = S.depIndex.annees[String(a)];
     const cls = !e ? (absencePour(a) ? "j-abs" : null)
-              : (e.c && e.x ? "j-both" : (e.c ? "j-can" : "j-cir"));
+              : (e.c && (e.x || e.x1) ? "j-both" : (e.c ? "j-can" : "j-cir"));
     if (cls !== cour) {
       if (cour) pose(debut, a - 1, cour);
       cour = cls; debut = a;
@@ -2002,7 +2121,8 @@ async function majDep(dep) {
   // On garde l'année en cours si le département la sert ; sinon on se pose sur
   // la plus proche qu'il serve, plutôt que d'ouvrir sur une carte vide.
   let a = Math.min(a1, Math.max(a0, S.annee));
-  if (!S.depIndex.annees[String(a)]) a = plusProcheServie(a);
+  // Une année sans élection propre au territoire (Algérie, 1956) a son bandeau : on y reste.
+  if (!S.depIndex.annees[String(a)] && !(absenceCirco(a) || {}).propre) a = plusProcheServie(a);
   await majAnnee(a);
   S.cadre = null; calibre();
   dessine();
@@ -2020,7 +2140,8 @@ async function majDep(dep) {
 }
 
 function lien() {
-  history.replaceState(null, "", `#${S.dep}/${S.annee}`);
+  history.replaceState(null, "", `#${S.dep}/${S.annee}` +
+    (S.collegeAff === "1er" && S.cfgAutre ? "/1er" : ""));
 }
 
 $("#curseur").addEventListener("input", ev => {
@@ -2032,6 +2153,10 @@ $("#curseur").addEventListener("input", ev => {
 });
 $("#curseur").addEventListener("change", ev => majAnnee(+ev.target.value));
 $("#dep").addEventListener("change", ev => majDep(ev.target.value));
+$("#college").addEventListener("change", ev => {
+  S.college = ev.target.value;
+  majAnnee(S.annee);
+});
 ["v-communes", "v-cantons", "v-circos", "v-noms", "teinte"]
   .forEach(id => $("#" + id).addEventListener("change", dessine));
 $("#recadrer").addEventListener("click", () => { S.cadre = null; calibre(); });
@@ -2103,7 +2228,10 @@ $("#lecture").addEventListener("click", () => {
   // alors que la Réunion était bien exportée. La vérification d'appartenance à
   // la ligne suivante reste la vraie garde ; ce motif ne fait que ne plus
   // exclure d'avance.
-  const m = location.hash.match(/^#([0-9AB]{2,3})\/(\d{4})$/);
+  // Trois lettres pour l'Algérie, le Cameroun et Madagascar (DZA, CMR, MDG), qui n'ont pas de
+  // code INSEE ; « /1er » en fin d'adresse choisit le 1er collège.
+  const m = location.hash.match(/^#([0-9A-Z]{2,3})\/(\d{4})(?:\/(1er|2e))?$/);
+  if (m && m[3]) S.college = m[3];
   const dep = (m && S.index.departements.some(d => d.code === m[1])) ? m[1]
             : S.index.departements[0].code;
   S.annee = m ? Math.min(AN_MAX, Math.max(AN_MIN, +m[2])) : 1870;
@@ -2201,6 +2329,18 @@ const COMMONS = {
   // Source de la COMPOSITION électorale de Mayotte (`290`, `291`) et du Pacifique, qui n'est dans aucun
   // fichier du ministère : les tableaux annexés aux lois, lus par `135`.
   sourcesParDep: {
+    "DZA": [[1945, 1945, "décret du 17 août 1945, JO du 19, p. 5171-5172"],
+            [1946, 1955, "décret n° 46-2199 du 11 octobre 1946, JO du 12, p. 8641"],
+            [1958, 1961, "ordonnances n° 58-964 et 58-965 du 16 octobre 1958, JO du 17, p. 9503-9505 ; " +
+                         "communes des arrondissements : décret n° 57-604 du 20 mai 1957"]],
+    "CMR": [[1945, 1945, "ordonnance n° 45-1874 du 22 août 1945, article 12"],
+            [1946, 1950, "loi n° 46-2151 du 5 octobre 1946, tableau annexe n° 3 ; décret n° 46-2191 " +
+                         "du 10 octobre 1946, JO du 11, p. 8622"],
+            [1951, 1958, "loi n° 51-586 du 23 mai 1951 ; décret n° 51-597 du 24 mai 1951, JO du 25, p. 5451"]],
+    "MDG": [[1945, 1945, "ordonnance n° 45-1874 du 22 août 1945, article 12 ; limites supposées, " +
+                         "d'après le décret n° 46-2191 du 10 octobre 1946"],
+            [1946, 1958, "loi n° 46-2151 du 5 octobre 1946, tableau annexe n° 3 ; décret n° 46-2191 " +
+                         "du 10 octobre 1946, JO du 11, p. 8622"]],
     "976": [[1977, 2011, "circonscription unique : Mayotte élit un député"],
             [2012, 2012, "ordonnance n° 2009-935 du 29 juillet 2009, " +
                          "tableau lu dans le rapport de l'Assemblée nationale n° 1949"]],
@@ -2267,13 +2407,31 @@ const DEP_MASC = new Set(["Nord", "Rhône", "Gard", "Gers", "Lot", "Jura",
   "Cantal", "Calvados", "Var", "Tarn", "Doubs", "Cher", "Loiret", "Finistère",
   "Morbihan", "Pas-de-Calais", "Puy-de-Dôme", "Haut-Rhin", "Bas-Rhin",
   "Vaucluse", "Val-de-Marne", "Val-d'Oise", "Territoire de Belfort",
-  "Loir-et-Cher", "Haut-Rhin"]);
+  "Loir-et-Cher", "Haut-Rhin", "Cameroun", "Mont-Blanc"]);
+// Ni département, ni code INSEE : la phrase dit « de l'Algérie », pas « du
+// département de l'Algérie ».
+const TERRITOIRES = { DZA: { art: "l'", pays: "Algeria", en: "Algeria under French rule" },
+                      // plus de député après la législature de 1956
+                      CMR: { art: "le ", pays: "Cameroon", dernier: 1956,
+                             en: "Cameroon under French mandate and trusteeship" },
+                      // sa trame est celle des districts, non des communes
+                      MDG: { art: "", pays: "Madagascar", dernier: 1956, mot: "district",
+                             en: "Madagascar under French rule" } };
+// Avant l'annexion, Savoie, Haute-Savoie et comté de Nice élisent au Parlement
+// de Turin (`avant_1945.sql § 247`, `§ 254`, `§ 307`).
+const SARDE = { fin: 1860, elections: [1848, 1849, 1853, 1857, 1860],
+  per: [1848, 1860, "", "Chambre des députés du Parlement de Turin",
+        "Chamber of Deputies of the Kingdom of Sardinia"] };
+const motCommune = () => (TERRITOIRES[S.dep] || {}).mot || "commune";
+const estSarde = () => S.annee <= SARDE.fin && ["06", "73", "74"].includes(S.dep);
+const duDep = nom => (TERRITOIRES[S.dep] ? "" : estSarde() ? "du territoire de l'actuel département "
+                      : "du département ") + deDep(nom);
 const DEP_PLUR = /^(Bouches|Basses|Hautes|Côtes|Deux|Pyrénées|Alpes|Ardennes|Landes|Vosges|Yvelines|Hauts)\b/;
 function deDep(nom) {
   if (DEP_PLUR.test(nom)) return "des " + nom;
   if (DEP_MASC.has(nom)) return "du " + nom;
   const voyelle = /^[AEIOUYÉÈH]/.test(nom) && !/^Haute?-/.test(nom);
-  if (/-et-/.test(nom) || nom === "Paris" || nom === "Mayotte")
+  if (/-et-/.test(nom) || nom === "Paris" || nom === "Mayotte" || nom === "Madagascar")
     return (voyelle ? "d'" : "de ") + nom;
   if (voyelle) return "de l'" + nom;
   return "de la " + nom;
@@ -2299,7 +2457,10 @@ function nomModerne(dep) {
 // pris pour un ordinal), « Paris 1e » pour « 1re », « Chalon (sur-Saône-1-
 // sur-Saône-2) » pour une ville partagée non découpée, « Lisieux () ».
 const ordinal = n => (+n === 1 ? "1re" : `${+n}e`);
+// « Alger (2e collège) » : la parenthèse n'est pas une ville partagée.
+const RE_COLLEGE = / \((?:1er|2e) collège\)$/;
 function nomCommons(u) {
+  if (RE_COLLEGE.test(String(u.nom || ""))) return u.nom;
   const s = SECTEURS_SEINE[u.id];
   if (s) return `${s[0] < 4 ? "Paris" : "Seine"} ${ordinal(s[0])} circonscription (${s[1].toLowerCase()})`;
   let n = String(u.nom || u.code || "");
@@ -2340,6 +2501,12 @@ function nomCommons(u) {
 //    circonscription ; quand il en forme plusieurs (1919-1928 : Seine,
 //    Aveyron, Calvados…), leur numéro, le `L` du code ôté (`L7504` → 4).
 function etiquetteCourte(u) {
+  if (TERRITOIRES[S.dep]) {
+    const n = /-0*(\d+)$/.exec(String(u.code || ""));
+    if (n) return n[1];
+    const m = /^(.+), (\d+)(?:re|e) circonscription/.exec(String(u.nom || ""));
+    return m ? `${m[1]}-${m[2]}` : String(u.nom || "").replace(RE_COLLEGE, "");
+  }
   if (SECTEURS_SEINE[u.id]) return String(SECTEURS_SEINE[u.id][0]);
   let c = String(u.code || "");
   if (u.regime === "liste" || /^L/.test(c)) {
@@ -2428,10 +2595,11 @@ async function plageDecoupage() {
   // Pour une année : identifiants d'unités, et atome -> [circo, canton].
   const compo = async a => {
     const e = an[String(a)];
-    if (!e || !e.x) return null;
-    const cle = e.x + "/" + (e.c || "");
+    const ex = e && cleCirco(e);
+    if (!ex) return null;
+    const cle = ex + "/" + (e.c || "");
     if (!memo.has(cle)) {
-      const x = await charge(`${RACINE}/dep/${S.dep}/x_${e.x}.json`);
+      const x = await charge(`${RACINE}/dep/${S.dep}/x_${ex}.json`);
       const c = e.c ? await charge(`${RACINE}/dep/${S.dep}/c_${e.c}.json`) : null;
       const nom = new Map(c ? c.unites.map(u => [u.id, u.nom]) : []);
       const cr = (c && c.rattachement) || {};
@@ -2457,7 +2625,7 @@ async function plageDecoupage() {
   let a0 = S.annee, a1 = S.annee;
   while (a0 - 1 >= b0 && await memes(a0 - 1)) a0--;
   while (a1 + 1 <= b1 && await memes(a1 + 1)) a1++;
-  return { a0, a1, ouvertDebut: a0 === b0, ouvertFin: a1 === b1 };
+  return { a0, a1, ouvertDebut: a0 === b0, ouvertFin: a1 === b1 && !TERRITOIRES[S.dep] };
 }
 
 // ---------------------------------------------------------------------------
@@ -3444,6 +3612,7 @@ const etListe = l => l.length <= 1 ? (l[0] || "") : l.slice(0, -1).join(", ") + 
 // d'arrondissement de 1876-1919 : « Beaune-1 », « Semur »).
 function affCirco(u) {
   const nc = nomCommons(u);
+  if (RE_COLLEGE.test(nc)) return { n: null, court: nc, prose: `circonscription « ${nc} »` };
   const m = /(\d+)(?:re|er|e) circonscription(?: \([^()]*\))?$/.exec(nc);
   if (m) return { n: +m[1], court: `${ordinal(m[1])} circonscription`,
                   prose: `${ordinal(m[1])} circonscription` };
@@ -3462,7 +3631,7 @@ function contexte(plage) {
   const { a0, a1 } = plage;
   return {
     dep, nomEpoque: nomDep(dep, S.annee), moderne: nomModerne(dep),
-    per: periodeDe(S.annee), a0, a1,
+    per: estSarde() ? SARDE.per : periodeDe(S.annee), a0, a1,
     periodeTxt: a0 === a1 ? `${a0}` : `${a0}-${a1}`,
     deLaPeriode: a0 === a1 ? `en ${a0}` : `de ${a0} à ${a1}`,
     enPeriode: a0 === a1 ? `in ${a0}` : `from ${a0} to ${a1}`,
@@ -3480,7 +3649,7 @@ const CREDIT_CASSINI = "Identifiants et filiation des communes : « Des villages
 function fondCommunal(k) {
   const repli = k.unites.reduce((s, u) => s + (u.repli || 0), 0);
   return trameOM()
-    ? trameOM().fond
+    ? trameOM().fond + ((trameOM().fondDep || {})[S.dep] || "")
     : "ANR-COMMUNES, trame communale historique datée (Zenodo)" +
       (repli ? " ; IGN, GEOFLA 2011 (Licence Ouverte) pour " + repli +
                " commune" + (repli > 1 ? "s" : "") + " non pourvue" + (repli > 1 ? "s" : "") : "");
@@ -3518,7 +3687,7 @@ function assemble(X, a) {
 
 =={{int:license-header}}==
 ${COMMONS.licence}`;
-  const vars = { dep: X.moderne, periode: X.per ? X.per[2] : "" };
+  const vars = { dep: (TERRITOIRES[S.dep] || {}).pays || (S.dep === "MB" ? "Savoie" : X.moderne), periode: X.per ? X.per[2] : "" };
   const cats = a.categories
     .map(c => c.replace(/\{(\w+)\}/g, (_, k) => vars[k] || ""))
     .concat(CX.categoriesEnPlus || [])
@@ -3540,7 +3709,8 @@ function propositionCirco(o, plage) {
   const unites = unitesDe("circo");
   const liste = unites.length === 1 && unites[0].regime === "liste";
   const listes = !liste && unites.every(u => u.regime === "liste" || /^L/.test(String(u.code || "")));
-  const elections = COMMONS.elections.filter(a => a >= a0 && a <= a1);
+  const elections = (estSarde() ? SARDE.elections : COMMONS.elections).filter(a => a >= a0 && a <= a1 &&
+    a <= ((TERRITOIRES[S.dep] || {}).dernier || AN_MAX));
   const chambreFr = per ? per[3] : "Chambre des députés";
   const chambreEn = per ? per[4] : "Chamber of Deputies";
   const cpc = cantonsParCirco();
@@ -3556,23 +3726,31 @@ function propositionCirco(o, plage) {
     const t = etiquetteCourte(u);
     const q = quartiers.get(u.id) || 0, nc = u.n - q;
     const compte = [q ? `${q} quartier${q > 1 ? "s" : ""}` : "",
-                    nc || !q ? `${nc} commune${nc > 1 ? "s" : ""}` : ""].filter(Boolean).join(" et ");
+                    nc || !q ? `${nc} ${motCommune()}${nc > 1 ? "s" : ""}` : ""].filter(Boolean).join(" et ");
     return `* ${t && /^[\d\/-]+$/.test(t) ? "n° " + t + " — " : ""}${nomCommons(u)} : ` +
-           compte +
+           (u.sieges ? `${u.sieges} siège${u.sieges > 1 ? "s" : ""}, ` : "") + compte +
+           (TERRITOIRES[S.dep] ? ` actuel${TERRITOIRES[S.dep].mot ? "" : "le"}${nc > 1 ? "s" : ""}` : "") +
            (ks && ks.length ? ` ; canton${ks.length > 1 ? "s" : ""} : ${ks.join(", ")}` : "");
   };
 
+  // Le collège, quand il y en a deux : sans lui, deux images différentes
+  // porteraient le même nom de fichier.
+  const col = S.collegeAff, colNom = col ? ` - ${col} collège` : "";
+  const fichierDep = `Circonscriptions législatives ${deDep(nomEpoque)}${colNom} (${periodeTxt}).svg`;
+  const terr = TERRITOIRES[S.dep];
+  const enDep = terr ? terr.en : estSarde() ? `the present-day ${nomEpoque} department, then in the Kingdom of Sardinia`
+    : `the ${nomEpoque} department, France`;
   let nom, fr, en, titre;
   if (!cible) {
-    nom = `Circonscriptions législatives ${deDep(nomEpoque)} (${periodeTxt}).svg`;
-    titre = `Circonscriptions législatives ${deDep(nomEpoque)}, ${periodeTxt}`;
-    fr = `Carte des circonscriptions électorales (${chambreFr}) du département ` +
-         `${deDep(nomEpoque)}, découpage en vigueur ${deLaPeriode}` +
+    nom = fichierDep;
+    titre = `Circonscriptions législatives ${deDep(nomEpoque)}${col ? `, ${col} collège` : ""}, ${periodeTxt}`;
+    fr = `Carte des circonscriptions électorales (${chambreFr}) ${duDep(nomEpoque)}` +
+         `${col ? `, ${col} collège` : ""}, découpage en vigueur ${deLaPeriode}` +
          (liste ? ` : scrutin de liste départemental, le département forme une seule circonscription.`
           : listes ? ` : ${unites.length} circonscriptions, les députés de chacune élus au scrutin de liste.`
                    : ` : ${unites.length} circonscription${unites.length > 1 ? "s" : ""}, un député par circonscription.`);
-    en = `Map of the electoral constituencies (${chambreEn}) of the ${nomEpoque} ` +
-         `department, France, ${enPeriode}` +
+    en = `Map of the electoral constituencies (${chambreEn}) of ${enDep}, ` +
+         `${col ? (col === "1er" ? "first" : "second") + " electoral college, " : ""}${enPeriode}` +
          (liste ? ` (department-wide list voting, one single constituency).`
           : listes ? ` (${unites.length} multi-member constituencies, list voting).`
                    : ` (${unites.length} single-member constituencies).`);
@@ -3580,20 +3758,24 @@ function propositionCirco(o, plage) {
   } else {
     nom = `${nomCommons(cible)} ${periodeTxt} (localisation).svg`;
     titre = `${nomCommons(cible)}, ${periodeTxt}`;
-    fr = `Carte de situation : ${nomCommons(cible)} (${chambreFr}), dans le département ` +
+    fr = `Carte de situation : ${nomCommons(cible)} (${chambreFr}), ${terr ? "dans la carte " : "dans le département "}` +
          `${deDep(nomEpoque)}, découpage en vigueur ${deLaPeriode}.\n` + ligneUnite(cible);
-    en = `Locator map of the constituency « ${nomCommons(cible)} » (${chambreEn}) within the ` +
-         `${nomEpoque} department, France, ${enPeriode}.`;
+    en = `Locator map of the constituency « ${nomCommons(cible)} » (${chambreEn}) within ` +
+         `${enDep}, ${enPeriode}.`;
   }
   if (elections.length) {
     fr += `\nÉlections générales sur ce découpage : ${elections.join(", ")}.`;
     en += ` General elections held on these boundaries: ${elections.join(", ")}.`;
   }
+  if (terr) {
+    fr += `\nLimites approchées : ${motCommune() === "district" ? "districts actuels rangés" : "communes actuelles rangées"} dans les circonscriptions d'alors.`;
+    en += ` Approximate boundaries, drawn from present-day ${motCommune() === "district" ? "districts" : "municipalities"}.`;
+  }
   return assemble(X, {
     nom, titre, fr, en,
     source: "Composition électorale : " + sourceDe(S.annee),
     fond: fondCommunal(kx),
-    autre: cible ? `[[:File:${nomFichierPropre(`Circonscriptions législatives ${deDep(nomEpoque)} (${periodeTxt}).svg`)}]]` : "",
+    autre: cible ? `[[:File:${nomFichierPropre(fichierDep)}]]` : "",
     categories: cible ? COMMONS.categories.circo : COMMONS.categories.departement,
   });
 }
@@ -3726,6 +3908,10 @@ function lienDep(X) {
   return lienWP([`${X.nomEpoque} (département)`, X.nomEpoque],
                 `département ${deDep(X.nomEpoque)}`, /département|^[^(]+$/);
 }
+function leDep(X) {
+  const t = TERRITOIRES[S.dep];
+  return t ? t.art + lienWP([X.nomEpoque], X.nomEpoque) : `le ${lienDep(X)}`;
+}
 function phrasePeriode() {
   const p = CX.plage;
   if (p.a0 === p.a1) return `En ${p.a0}`;
@@ -3733,7 +3919,7 @@ function phrasePeriode() {
   return `De ${p.a0} à ${p.a1}`;
 }
 function listeCommunes(cs) {
-  return `${cs.length} commune${cs.length > 1 ? "s" : ""} (${etListe(cs.map(lienCommune))})`;
+  return `${cs.length} ${motCommune()}${cs.length > 1 ? "s" : ""} (${etListe(cs.map(lienCommune))})`;
 }
 
 // Ce qui compose une circonscription : arrondissements de Paris, cantons, ou
@@ -3764,8 +3950,8 @@ function compoCirco(u, X, croise, communes, lister, prose) {
     return morceaux.join(prose ? " et " : " ; ");
   }
   const cs = (communes && communes.get(u.id)) || [];
-  if (!cs.length) return `${u.n} commune${u.n > 1 ? "s" : ""}`;
-  return lister ? listeCommunes(cs) : `${cs.length} commune${cs.length > 1 ? "s" : ""}`;
+  if (!cs.length) return `${u.n} ${motCommune()}${u.n > 1 ? "s" : ""}`;
+  return lister ? listeCommunes(cs) : `${cs.length} ${motCommune()}${cs.length > 1 ? "s" : ""}`;
 }
 
 function paragrapheWiki(o) {
@@ -3781,7 +3967,7 @@ function wikiCircos(o, X, lister) {
   const unites = unitesDe("circo");
   const croise = compositionCroisee();
   const communes = communesDe("circo");
-  const per = phrasePeriode();
+  const per = phrasePeriode() + (S.collegeAff ? `, pour le ${S.collegeAff} collège` : "");
   const liste = unites.length === 1 && unites[0].regime === "liste";
   const cible = o.type === "situation" ? unites.find(u => u.id === o.unite) : null;
   if (cible) {
@@ -3790,7 +3976,7 @@ function wikiCircos(o, X, lister) {
            compoCirco(cible, X, croise, communes, lister, true) + ".";
   }
   if (liste)
-    return `${per}, le ${lienDep(X)} forme une seule circonscription, ` +
+    return `${per}, ${leDep(X)} forme une seule circonscription, ` +
            `dont les députés sont élus au scrutin de liste.`;
   // « 1re circonscription » quand elle a un numéro départemental, sinon
   // « 1re circonscription de Beaune », « circonscription de Semur ».
@@ -3801,12 +3987,12 @@ function wikiCircos(o, X, lister) {
     const reste = unites.filter(u => !paris.includes(u));
     return `${per}, Paris comprend ${lettres(paris.length, true)} circonscription` +
       `${paris.length > 1 ? "s" : ""}, sur les ${lettres(unites.length, true)} que compte ` +
-      `le ${lienDep(X)}.\n\n` + paris.map(puce).join("\n") +
+      `${leDep(X)}.\n\n` + paris.map(puce).join("\n") +
       `\n\nLe reste du département ${reste.length > 1 ? "forme les " + lettres(reste.length, true) +
         " autres circonscriptions" : "forme la dernière circonscription"} :\n\n` +
       reste.map(puce).join("\n");
   }
-  return `${per}, le ${lienDep(X)} comprend ${lettres(unites.length, true)} circonscription` +
+  return `${per}, ${leDep(X)} comprend ${lettres(unites.length, true)} circonscription` +
          `${unites.length > 1 ? "s" : ""}.\n\n` + unites.map(puce).join("\n");
 }
 
@@ -4053,6 +4239,7 @@ function dossiersPour(code, Y) {
   else if ((d === "91" || d === "95") && Y < 1968) l = ["78", "75"];
   else if ((d === "92" || d === "93" || d === "94") && Y < 1968) l = ["75", "78"];
   else if (d === "90" && Y < 1871) l = ["68"];
+  else if ((d === "73" || d === "74") && Y === 1815) l = ["MB"];
   else if ((d === "54" || d === "57") && Y < 1871) l = [d, d === "54" ? "57" : "54"];
   // `existence` avant le repli global, comme dans `bornes()` : sans elle,
   // Mayotte (aucune année servie) valait 1815-2012 et une commune mahoraise
@@ -4074,7 +4261,7 @@ async function chargeDossier(code, Y) {
   const e = (idx.annees || {})[String(Y)] || {};
   const [c, x] = await Promise.all([
     e.c ? charge(`${base}/c_${e.c}.json`) : null,
-    e.x ? charge(`${base}/x_${e.x}.json`) : null,
+    e.x || e.x1 ? charge(`${base}/x_${e.x || e.x1}.json`) : null,
   ]);
   const rat = new Set([...Object.keys((c && c.rattachement) || {}),
                        ...Object.keys((x && x.rattachement) || {})]);
@@ -4666,12 +4853,13 @@ async function plageCantons() {
   const sig = async a => {
     const e = an[String(a)];
     if (!e || !e.c) return null;
-    if (!memo.has(e.c)) {
-      const c = await charge(`${RACINE}/dep/${S.dep}/c_${e.c}.json`);
+    const cle = e.c + (voteAilleurs(S.dep, a) ? "/sans" : "");
+    if (!memo.has(cle)) {
+      const c = sansVoteAilleurs(await charge(`${RACINE}/dep/${S.dep}/c_${e.c}.json`), S.dep, a);
       const nom = new Map(c.unites.map(u => [u.id, u.nom]));
-      memo.set(e.c, Object.entries(c.rattachement).map(([x, k]) => x + ">" + nom.get(k)).sort().join("|"));
+      memo.set(cle, Object.entries(c.rattachement).map(([x, k]) => x + ">" + nom.get(k)).sort().join("|"));
     }
-    return memo.get(e.c);
+    return memo.get(cle);
   };
   const ref = await sig(S.annee);
   let a0 = S.annee, a1 = S.annee;
@@ -4699,7 +4887,7 @@ async function ouvreCommons() {
   if (!$c("c-annee-liste").value) $c("c-annee-liste").value = (S.index && S.index.an_max) || AN_MAX;
   // Une nouvelle année ou un nouveau département : les champs retouchés à la
   // main pour une autre carte n'ont plus de sens, ni la période calculée.
-  const cle = S.dep + "/" + S.annee;
+  const cle = `${S.dep}/${S.annee}/${S.collegeAff || ""}`;
   const neuf = CX.cle !== cle;
   if (neuf) { oublieRetouches(); CX.plages = {}; }
   CX.cle = cle;

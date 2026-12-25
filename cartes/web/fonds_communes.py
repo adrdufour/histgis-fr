@@ -49,6 +49,12 @@ DEPUIS = "2012-01-01"  # état du COG que lit la base
 # est pas une : `20` et `2A`/`2B` sont des départements distincts, dont les
 # bornes disent quand chacun paraît.
 EPOQUES = [-10000, 1860, 1861, 1871, 1919, 1968]
+# La Savoie est servie depuis 1848 (collèges sardes, `avant_1945.sql § 307`),
+# mais le médaillon montre la FRANCE : rien d'elle avant 1860. La part
+# française de 1815 vient du Mont-Blanc (`MB`), que ses bornes limitent à 1815.
+FRANCAIS_DEPUIS = {"73": 1860, "74": 1860}
+# Algérie, Cameroun, Madagascar (`colonies.sql § 302`) : pas de case au médaillon.
+SANS_CASE = {"DZA", "CMR", "MDG"}
 
 
 # --------------------------------------------------------------------------
@@ -140,6 +146,8 @@ def france():
     deps = {}
     for d in index["departements"]:
         code = d["code"]
+        if code in SANS_CASE:
+            continue
         f_cont = RACINE / "dep" / code / "contours.json"
         f_idx = RACINE / "dep" / code / "index.json"
         if not f_cont.exists():
@@ -159,6 +167,9 @@ def france():
         # ne retient donc que les ÉPOQUES où la carte des départements change
         # vraiment à cette échelle, et prend dans chacune le contour le plus
         # étendu, c'est-à-dire le plus complet.
+        debut = FRANCAIS_DEPUIS.get(code)
+        if debut:
+            cont = {an: g for an, g in cont.items() if int(an) >= debut}
         par_epoque = {}
         for an in sorted(cont, key=int):
             if int(an) in (idx.get("contours_a_part") or []):   # Ardennes 1815
@@ -176,14 +187,19 @@ def france():
                     for e, (_, g) in sorted(par_epoque.items())]
         if not versions:
             continue
+        bornes = (idx.get("bornes") or idx.get("existence")
+                  or d.get("bornes") or d.get("existence"))
+        absences = [[a, b] for a, b, *_ in idx.get("absences") or []]
+        if debut:
+            bornes = [max(bornes[0], debut), bornes[1]]
+            absences = [[1815, debut - 1]] + [x for x in absences if x[0] >= debut]
         deps[code] = {"nom": d["nom"], "noms": d.get("noms"),
                       # `existence` avant le repli : Mayotte n'a aucune année
                       # servie, et sans elle le médaillon la montrait dès 1870
                       # (21 décembre 2026). Pour le médaillon c'est la période
                       # du département qui compte, pas celle des données.
-                      "bornes": (idx.get("bornes") or idx.get("existence")
-                                 or d.get("bornes") or d.get("existence")),
-                      "absences": [[a, b] for a, b, *_ in idx.get("absences") or []],
+                      "bornes": bornes,
+                      "absences": absences,
                       "outremer": dom,
                       "v": versions}
         print(f"  {code} {d['nom']:<28} {len(cont):>3} contours -> {len(versions)} version(s)",

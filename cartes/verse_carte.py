@@ -36,13 +36,14 @@ def controle(src, carte, dep):
     def rat(base, k, sig):
         cle = (base, k, sig)
         if cle not in vus:
-            vus[cle] = lire(f"{base}/{k}_{sig}.json")["rattachement"] if sig else None
+            # `x1` (1er collège, Algérie et Cameroun) : fichiers au préfixe `x`.
+            vus[cle] = lire(f"{base}/{k[0]}_{sig}.json")["rattachement"] if sig else None
         return vus[cle]
 
-    perdues, change = [], {"c": [], "x": []}
+    perdues, change = [], {"c": [], "x": [], "x1": []}
     for an in sorted(set(ni["annees"]) | set(oi["annees"])):
         a, b = oi["annees"].get(an, {}), ni["annees"].get(an, {})
-        for k in "cx":
+        for k in ("c", "x", "x1"):
             avant, apres = rat(o, k, a.get(k)), rat(n, k, b.get(k))
             if avant is not None and apres is None:
                 perdues.append(an + k)
@@ -64,7 +65,9 @@ def controle(src, carte, dep):
     noms = sum(1 for k in nc if k in oc
                and any(nc[k].get(z) != oc[k].get(z) for z in ("n", "nm", "ns")))
     print(f"{dep} : cantons changés {plages(change['c'])} ; circonscriptions changées "
-          f"{plages(change['x'])}\n     communes +{len(set(nc) - set(oc))} "
+          f"{plages(change['x'])}"
+          + (f" ; 1er collège {plages(change['x1'])}" if change["x1"] else "")
+          + f"\n     communes +{len(set(nc) - set(oc))} "
           f"-{len(set(oc) - set(nc))} ; tracés modifiés {traces} ; noms modifiés {noms}")
 
 
@@ -73,6 +76,8 @@ def main():
     p.add_argument("source")
     p.add_argument("deps", nargs="+")
     p.add_argument("--ecrire", action="store_true")
+    p.add_argument("--nouveau", action="append", default=[], metavar="DEP",
+                   help="territoire que la carte n'a pas encore (répétable)")
     p.add_argument("--carte", default=RACINE + "/cartes/web/donnees")
     p.add_argument("--anciens", default=RACINE + "/build/web_ancien")
     a = p.parse_args()
@@ -90,9 +95,18 @@ def main():
     neufs = {d["code"]: d for d in lire(src + "/index.json")["departements"]}
     servis = {d["code"] for d in lire(carte + "/index.json")["departements"]}
     for d in a.deps:
-        if d not in neufs or d not in servis:
-            sys.exit(f"{d} : absent de l'index de l'export ou de la carte.")
-        controle(src, carte, d)
+        if d not in neufs:
+            sys.exit(f"{d} : absent de l'index de l'export.")
+        if d in servis:
+            controle(src, carte, d)
+        elif d not in a.nouveau:
+            sys.exit(f"{d} : absent de la carte. Territoire nouveau : ajouter --nouveau {d}.")
+        elif os.path.exists(f"{carte}/dep/{d}"):
+            sys.exit(f"{carte}/dep/{d} existe sans être dans l'index : à regarder.")
+        else:
+            ni = lire(f"{src}/dep/{d}/index.json")
+            print(f"{d} : NOUVEAU sur la carte, années {ni.get('bornes')}, "
+                  f"{len(lire(f'{src}/dep/{d}/communes.json')['communes'])} communes")
     if not a.ecrire:
         print("À blanc : rien n'est écrit. Ajouter --ecrire pour verser.")
         return
@@ -108,11 +122,13 @@ def main():
     os.makedirs(garde + "/dep")
     shutil.copy2(carte + "/index.json", garde)
     for d in a.deps:
-        shutil.move(f"{carte}/dep/{d}", f"{garde}/dep/{d}")
+        if d in servis:
+            shutil.move(f"{carte}/dep/{d}", f"{garde}/dep/{d}")
         os.rename(f"{carte}/dep/.{d}.neuf", f"{carte}/dep/{d}")
     idx = lire(carte + "/index.json")
     idx["departements"] = [neufs[x["code"]] if x["code"] in a.deps else x
                            for x in idx["departements"]]
+    idx["departements"] += [neufs[d] for d in a.deps if d not in servis]
     with open(carte + "/.index.tmp", "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(carte + "/.index.tmp", carte + "/index.json")

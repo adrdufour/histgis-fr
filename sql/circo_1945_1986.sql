@@ -53,11 +53,13 @@
 --          (ancien 209_liste_1945_fin_de_chaine.sql)
 --   § 212  les départements divisés de 1945-1958
 --          (circo/liste_1945_divisions.csv)
+--   § 303  la Gironde en deux circonscriptions, 1951-1958
+--          (circo/liste_1951_divisions.csv)
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'circo_1945_1986.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (113, 122, 123, 141, 142, 146, 147, 149, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 172, 209, 212).'
+\warn 'circo_1945_1986.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (113, 122, 123, 141, 142, 146, 147, 149, 151, 153, 154, 155, 156, 158, 159, 160, 161, 163, 172, 209, 212, 303).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '113' AS _e113,
@@ -81,7 +83,8 @@ SELECT :'etape' = '113' AS _e113,
        :'etape' = '172' AS _e172,
        :'etape' = '209' AS _e209,
        :'etape' = '212' AS _e212,
-       :'etape' IN ('113', '122', '123', '141', '142', '146', '147', '149', '151', '153', '154', '155', '156', '158', '159', '160', '161', '163', '172', '209', '212') AS _etape_connue \gset
+       :'etape' = '303' AS _e303,
+       :'etape' IN ('113', '122', '123', '141', '142', '146', '147', '149', '151', '153', '154', '155', '156', '158', '159', '160', '161', '163', '172', '209', '212', '303') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans circo_1945_1986.sql :' :etape
@@ -900,16 +903,22 @@ SELECT * FROM (VALUES
     ('U67V1@1928', '67', '6701', 'Strasbourg-Ville-1', 1928, date '1928-01-01', date '1941-01-01'),
     ('U67V2@1928', '67', '6702', 'Strasbourg-Ville-2', 1928, date '1928-01-01', date '1941-01-01'),
     -- 23 décembre 2026 : la 1re de Rouen, que « Rouen (1-2) » cachait (loi du 21 juillet 1927)
-    ('U76V1@1928', '76', '7601', 'Rouen-1', 1928, date '1928-01-01', date '1941-01-01')
+    ('U76V1@1928', '76', '7601', 'Rouen-1', 1928, date '1928-01-01', date '1941-01-01'),
+    -- 25 décembre 2026 : Toulon-1 de 1914, que « Toulon (1-2) » cachait (l'unité de 1876 finit en 1914)
+    ('U83V1@1914', '83', '8303', 'Toulon-1', 1914, date '1914-01-01', date '1919-01-01')
 ) v(unit_id, dep, code, nom, segment, du, au);
 
 -- 23 décembre 2026 : deux unités « fusionnées » de 1928 ne contiennent que la
 -- ville, qui est entière dans la 1re ; seules les parties rurales de ses cantons
 -- vont dans la 2e (loi du 21 juillet 1927, JO du 22). Un nom à corriger, rien à
 -- couper. Liste fixe : défaire rend l'ancien nom.
+-- 25 décembre 2026 : même cas en 1898-1902 (note de l'atlas donnée par Adrien) :
+-- la ville forme Amiens-1, les autres communes de NO et NE vont dans Amiens-3,
+-- celles de SO et SE dans Amiens-2. Les rattachements étaient déjà justes.
 DROP TABLE IF EXISTS t123_nom;
 CREATE TEMP TABLE t123_nom AS
 SELECT * FROM (VALUES
+    ('U8080@1898', 'Amiens (1-2-3)', 'Amiens-1'),
     ('U8080@1928', 'Amiens (1-2)',   'Amiens-1'),
     ('U6804@1928', 'Mulhouse (1-2)', 'Mulhouse-1')
 ) v(unit_id, ancien, nouveau);
@@ -1197,8 +1206,8 @@ UPDATE unit_version v SET nom = n.nouveau FROM t123_nom n WHERE v.unit_id = n.un
 DO $$
 BEGIN
     IF (SELECT count(*) FROM t123_nom n JOIN unit u ON u.unit_id = n.unit_id AND u.nom = n.nouveau
-          JOIN unit_version v ON v.unit_id = n.unit_id AND v.nom = n.nouveau) <> 2 THEN
-        RAISE EXCEPTION '123 : Amiens-1 et Mulhouse-1 attendues.';
+          JOIN unit_version v ON v.unit_id = n.unit_id AND v.nom = n.nouveau) <> 3 THEN
+        RAISE EXCEPTION '123 : Amiens-1 (1898 et 1928) et Mulhouse-1 attendues.';
     END IF;
 END $$;
 
@@ -5052,3 +5061,164 @@ SELECT u.unit_id, v.nom, count(DISTINCT m.atom_id) AS atomes
 \endif
 \endif
 -- fin du § 212
+
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 303 — la Gironde en deux circonscriptions, 1951-1958
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e303
+-- ============================================================================
+-- histgis — circo_1945_1986.sql § 303 : les départements divisés par la loi
+--           électorale du 9 mai 1951 (législatives de 1951 et de 1956)
+--
+--   psql -d histgis -v etape=303 -f sql/circo_1945_1986.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=303 -f sql/circo_1945_1986.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=303 -f sql/circo_1945_1986.sql
+--   EN FIN DE CHAÎNE : après tout ce qui pose ou lit `L3301@1945`.
+--
+-- POURQUOI. La loi de 1946 (`212`) laisse la Gironde en une circonscription.
+-- Portée à dix sièges en 1951, elle dépasse le plafond de neuf : elle est
+-- coupée en deux (6 et 4 sièges). Relevé par Adrien le 25 décembre 2026.
+-- Elle est la seule ajoutée en métropole : 102 circonscriptions d'après la loi
+-- de 1946 (83 départements entiers, 19 pour les sept divisés), 103 en 1951.
+--
+-- LA TABLE `circo/liste_1951_divisions.csv` : 1re, arrondissements de Bordeaux
+-- et de Lesparre moins cinq cantons (Carbon-Blanc, Créon, Cadillac,
+-- Saint-André-de-Cubzac, Podensac) ; 2e, le reste. Arrondissement des cantons :
+-- `cog1954/communes_1954.csv`. SOURCE SECONDAIRE (Wikipédia) : le tableau de la
+-- loi, au JO du 10 mai 1951, reste à lire.
+--
+-- CE QUI EST FAIT. `L3301@1945` s'arrête au 1951-01-01 (bornes à l'année, comme
+-- 1945 et 1958) ; `L3301@1951` et `L3302@1951` prennent la suite, par canton.
+-- Réversible, rejouable : `p303_trace`.
+-- ============================================================================
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p303_trace (
+    quoi        text NOT NULL,   -- membership_maj | membership | unit | version_fin
+    cle         text NOT NULL,
+    ancien_unit text, ancien_from date, ancien_to date,
+    pose_le     timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+
+\if :{?retirer}
+DELETE FROM membership m
+ USING p303_trace t WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+UPDATE membership m
+   SET unit_id = t.ancien_unit, valid_from = t.ancien_from, valid_to = t.ancien_to
+  FROM p303_trace t WHERE t.quoi = 'membership_maj' AND t.cle = m.membership_id::text;
+DELETE FROM unit u USING p303_trace t WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+UPDATE unit_version v SET valid_to = t.ancien_to
+  FROM p303_trace t WHERE t.quoi = 'version_fin' AND t.cle = v.unit_version_id::text;
+DELETE FROM p303_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== Trace retirée. ==='
+\else
+
+DROP TABLE IF EXISTS t303_div;
+CREATE TEMP TABLE t303_div (dep text, num int, canton text, nom_canton text, source text);
+\copy t303_div FROM 'circo/liste_1951_divisions.csv' WITH (FORMAT csv, HEADER true)
+
+-- 1. Les morceaux : la liste départementale après 1951, coupée par canton
+DROP TABLE IF EXISTS t303_m;
+CREATE TEMP TABLE t303_m AS
+SELECT m.membership_id, m.atom_id, m.unit_id, m.valid_from, m.valid_to, d.dep,
+       m.periode * daterange('1951-01-01', '1958-01-01') AS p
+  FROM membership m
+  JOIN (SELECT DISTINCT dep FROM t303_div) d ON m.unit_id = 'L' || d.dep || '01@1945'
+ WHERE m.niveau = 'circo' AND m.periode && daterange('1951-01-01', '1958-01-01');
+
+DROP TABLE IF EXISTS t303_morceau;
+CREATE TEMP TABLE t303_morceau AS
+SELECT membership_id, atom_id, cible, unnest(range_agg(p)) AS p
+  FROM (SELECT r.membership_id, r.atom_id,
+               'L' || r.dep || lpad(d.num::text, 2, '0') || '@1951' AS cible, r.p * c.periode AS p
+          FROM t303_m r
+          JOIN membership c ON c.atom_id = r.atom_id AND c.niveau = 'canton' AND c.periode && r.p
+          JOIN t303_div d ON d.canton = c.unit_id AND d.dep = r.dep) z
+ GROUP BY 1, 2, 3;
+
+\echo ''
+\echo '=== 1. Parts sans canton de la table (attendu : zéro ligne) ==='
+DROP TABLE IF EXISTS t303_reste;
+CREATE TEMP TABLE t303_reste AS
+SELECT r.atom_id, r.p, datemultirange(r.p) - coalesce(
+         (SELECT range_agg(t.p) FROM t303_morceau t WHERE t.membership_id = r.membership_id),
+         '{}'::datemultirange) AS manque
+  FROM t303_m r;
+SELECT * FROM t303_reste WHERE NOT isempty(manque);
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM t303_reste WHERE NOT isempty(manque)) THEN
+        RAISE EXCEPTION 'REFUS : des parts sans canton de la table (§ 1).'; END IF;
+    IF NOT EXISTS (SELECT 1 FROM t303_m) THEN
+        RAISE EXCEPTION 'REFUS : aucune liste départementale à couper après 1951 (`303` déjà posé ?).'; END IF;
+    IF EXISTS (SELECT 1 FROM t303_div d LEFT JOIN unit u ON u.unit_id = d.canton AND u.niveau = 'canton'
+                WHERE u.unit_id IS NULL OR u.dep::text <> d.dep)
+       OR EXISTS (SELECT 1 FROM t303_div GROUP BY canton HAVING count(*) > 1) THEN
+        RAISE EXCEPTION 'REFUS : canton inconnu, hors département ou en double dans la table.'; END IF;
+END $$;
+
+\echo ''
+\echo '=== 2. Par circonscription ==='
+SELECT cible, count(*) AS morceaux, count(DISTINCT atom_id) AS atomes, min(lower(p)) AS du, max(upper(p)) AS au
+  FROM t303_morceau GROUP BY 1 ORDER BY 1;
+
+\if :{?appliquer}
+WITH ins AS (
+  INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+  SELECT 'L' || x.dep || lpad(x.num::text, 2, '0') || '@1951', 'circo', p.dep,
+         'L' || x.dep || lpad(x.num::text, 2, '0'), 'liste', 1951,
+         split_part(p.nom, ' — ', 1) || CASE x.num WHEN 1 THEN ' 1re' ELSE ' ' || x.num || 'e' END
+           || ' circonscription (1951-1958)', false
+    FROM (SELECT DISTINCT dep, num FROM t303_div) x
+    JOIN unit p ON p.unit_id = 'L' || x.dep || '01@1945'
+  RETURNING unit_id)
+INSERT INTO p303_trace (quoi, cle) SELECT 'unit', unit_id FROM ins;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT u.unit_id, replace(u.nom, ' (1951-1958)', ''), '1951-01-01', '1958-01-01'
+  FROM unit u JOIN p303_trace t ON t.quoi = 'unit' AND t.cle = u.unit_id;
+
+INSERT INTO p303_trace (quoi, cle, ancien_from, ancien_to)
+SELECT 'version_fin', v.unit_version_id::text, v.valid_from, v.valid_to
+  FROM unit_version v JOIN (SELECT DISTINCT dep FROM t303_div) d ON v.unit_id = 'L' || d.dep || '01@1945'
+ WHERE v.periode @> DATE '1951-01-01';
+UPDATE unit_version v SET valid_to = '1951-01-01'
+  FROM p303_trace t WHERE t.quoi = 'version_fin' AND t.cle = v.unit_version_id::text;
+
+-- les rattachements : modifiés en place, le reste inséré
+INSERT INTO p303_trace (quoi, cle, ancien_unit, ancien_from, ancien_to)
+SELECT 'membership_maj', membership_id::text, unit_id, valid_from, valid_to FROM t303_m;
+DROP TABLE IF EXISTS t303_rang;
+CREATE TEMP TABLE t303_rang AS
+SELECT t.*, r.valid_from < '1951-01-01' AS avant,
+       row_number() OVER (PARTITION BY t.membership_id ORDER BY lower(t.p)) AS k
+  FROM t303_morceau t JOIN t303_m r USING (membership_id);
+UPDATE membership m SET valid_to = '1951-01-01'
+  FROM t303_m r WHERE r.membership_id = m.membership_id AND r.valid_from < '1951-01-01';
+UPDATE membership m SET unit_id = r.cible, valid_from = lower(r.p), valid_to = upper(r.p)
+  FROM t303_rang r WHERE r.membership_id = m.membership_id AND NOT r.avant AND r.k = 1;
+WITH ins AS (
+  INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+  SELECT atom_id, cible, 'circo', lower(p), upper(p) FROM t303_rang WHERE avant OR k > 1
+  RETURNING membership_id)
+INSERT INTO p303_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+
+\echo ''
+\echo '=== Posé ==='
+SELECT quoi, count(*) FROM p303_trace GROUP BY 1 ORDER BY 1;
+\endif
+\endif
+\endif
+-- fin du § 303

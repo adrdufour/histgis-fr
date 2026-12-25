@@ -159,6 +159,8 @@ REGLES = [
     # Seine-Saint-Denis (photo 131, fond communal) ne divise que Saint-Denis,
     # et range Dugny et Le Bourget avec Le Blanc-Mesnil et Stains (4e), Drancy
     # avec Bobigny (5e). Lu le 24 octobre 2026.
+    # FAUX pour Le Bourget, relu le 25 décembre 2026 : trait fin avec La Courneuve,
+    # donc 3e, comme au tableau de 1986. Corrigé par circo_1986_correctifs.csv (§ 51).
     dict(canton='9309', label='Le Bourget', reste=None,
          nommees={'93-04': ['Le Bourget', 'Dugny'], '93-05': ['Drancy']},
          phrase="(carte 1986, pas de texte) dugny et le bourget 4eme, "

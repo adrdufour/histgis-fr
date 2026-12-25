@@ -996,6 +996,12 @@ PY
         $PSQL -P pager=off -1 -v atomes=1 \
               -v etape=285 -f "$ICI/avant_1945.sql" > "$RACINE/build/p285_atomes.log" 2>&1 \
             || { echo "  285 § 0 refusé — voir build/p285_atomes.log" >&2; exit 1; }
+        # `294` § 0 AVANT `98` : les trois fractions de circonscription de Toulon
+        # (1928-1940), dont les ancres ont une clé étrangère.
+        etape "294 § 0 — fractions de circonscription de Toulon 1928 (prérequis de 98)"
+        $PSQL -P pager=off -1 -v atomes=1 \
+              -v etape=294 -f "$ICI/avant_1945.sql" > "$RACINE/build/p294_atomes.log" 2>&1 \
+            || { echo "  294 § 0 refusé — voir build/p294_atomes.log" >&2; exit 1; }
 
         etape "98 — les villes multicantonales, découpées par leurs lignes"
         $PSQL -1 -v appliquer=1 -v etape=98 -f "$ICI/villes.sql"
@@ -2050,6 +2056,85 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=284 -f "$ICI/avant_1945.sql" > "$RACINE/build/p284.log" 2>&1 \
     || { echo "  284 refusé — voir build/p284.log" >&2; exit 1; }
 
+# Ajouté le 25 décembre 2026. `286` : le canton de Cologne, 1831-1848. Après `106`.
+etape "286 — Cologne dans la 4e du Gers, 1831-1848"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=286 -f "$ICI/avant_1945.sql" > "$RACINE/build/p286.log" 2>&1 \
+    || { echo "  286 refusé — voir build/p286.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `287` : Brie-Comte-Robert et Tournan-en-Brie, 1852-1863. Après `106`.
+etape "287 — Brie-Comte-Robert et Tournan-en-Brie dans la 1re de Seine-et-Marne, 1852-1863"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=287 -f "$ICI/avant_1945.sql" > "$RACINE/build/p287.log" 2>&1 \
+    || { echo "  287 refusé — voir build/p287.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `288` : le canton de Marly-le-Roi, 1815-1820. Après `106`.
+etape "288 — Marly-le-Roi dans le collège unique de Versailles, 1815-1820"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=288 -f "$ICI/avant_1945.sql" > "$RACINE/build/p288.log" 2>&1 \
+    || { echo "  288 refusé — voir build/p288.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `289` : Marly-le-Roi, 1820-1831 et 1831-1848. Après `106`.
+etape "289 — Marly-le-Roi dans la 4e de Seine-et-Oise (1820-1831), puis la 2e (1831-1848)"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=289 -f "$ICI/avant_1945.sql" > "$RACINE/build/p289.log" 2>&1 \
+    || { echo "  289 refusé — voir build/p289.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `292` : quatre cantons de la Somme, 1857-1863. Après `106`.
+etape "292 — Somme 1857-1863 : Gamaches, Hallencourt, Moyenneville (1re), Albert (5e)"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=292 -f "$ICI/avant_1945.sql" > "$RACINE/build/p292.log" 2>&1 \
+    || { echo "  292 refusé — voir build/p292.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `293` : cinq cantons de la Somme, 1863-1870. Après `106`.
+etape "293 — Somme 1863-1870 : Gamaches, Hallencourt, Moyenneville (1re), Albert (5e), Conty (4e)"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=293 -f "$ICI/avant_1945.sql" > "$RACINE/build/p293.log" 2>&1 \
+    || { echo "  293 refusé — voir build/p293.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `294` : Toulon 1928-1940, coupé en trois circonscriptions
+# (ses fractions sont créées avant `98`).
+etape "294 — Toulon 1928-1940 : le 1er canton partagé entre la 1re et la 2e"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=294 -f "$ICI/avant_1945.sql" > "$RACINE/build/p294.log" 2>&1 \
+    || { echo "  294 refusé — voir build/p294.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `295` : le Vaucluse de 1820-1831. Après `106`.
+etape "295 — Vaucluse 1820-1831 : la 1re au sud, la 2e au nord"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=295 -f "$ICI/avant_1945.sql" > "$RACINE/build/p295.log" 2>&1 \
+    || { echo "  295 refusé — voir build/p295.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `296` : deux cantons de la Vendée, 1815-1820. Après `106`.
+etape "296 — Vendée 1815 : Rocheservière et Le Poiré-sur-Vie dans Napoléon"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=296 -f "$ICI/avant_1945.sql" > "$RACINE/build/p296.log" 2>&1 \
+    || { echo "  296 refusé — voir build/p296.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `297` : cinq départements numérotés en 1831-1848. Après `106`.
+etape "297 — 1831-1848 : les numéros de l'atlas (77, 79, 84, 86, 89)"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=297 -f "$ICI/avant_1945.sql" > "$RACINE/build/p297.log" 2>&1 \
+    || { echo "  297 refusé — voir build/p297.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `298` : l'Yonne de 1820-1831. Après `106`.
+etape "298 — Yonne 1820-1831 : la 1re au nord, la 2e au milieu"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=298 -f "$ICI/avant_1945.sql" > "$RACINE/build/p298.log" 2>&1 \
+    || { echo "  298 refusé — voir build/p298.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `304` : Le Grand-Lemps dans la 3e de l'Isère, 1869-1870. Après `106`.
+etape "304 — Le Grand-Lemps dans la 3e de l'Isère, 1869-1870"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=304 -f "$ICI/avant_1945.sql" > "$RACINE/build/p304.log" 2>&1 \
+    || { echo "  304 refusé — voir build/p304.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `308` : Vaugneray dans la 3e du Rhône, 1869-1870. Après `106`.
+etape "308 — Vaugneray dans la 3e du Rhône, 1869-1870"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=308 -f "$ICI/avant_1945.sql" > "$RACINE/build/p308.log" 2>&1 \
+    || { echo "  308 refusé — voir build/p308.log" >&2; exit 1; }
+
 # Ajouté le 23 décembre 2026. `259` : la Loire, Saint-Héand en 1869 et Saint-Étienne-1 réduite à la ville, 1876-1893. Après `106`.
 etape "259 — la Loire : Saint-Héand en 1869, Saint-Étienne de 1876 à 1893"
 $PSQL -P pager=off -1 -v appliquer=1 \
@@ -2068,11 +2153,29 @@ $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=254 -f "$ICI/avant_1945.sql" > "$RACINE/build/p254.log" 2>&1 \
     || { echo "  254 refusé — voir build/p254.log" >&2; exit 1; }
 
+# Ajouté le 25 décembre 2026. `307` : le Mont-Blanc en 1815 (code MB) et la Savoie sarde de 1848 à 1860. Après `254`.
+etape "307 — le Mont-Blanc en 1815, la Savoie sarde 1848-1860"
+( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=307 -f "$ICI/avant_1945.sql" > "$RACINE/build/p307.log" 2>&1 ) \
+    || { echo "  307 refusé — voir build/p307.log" >&2; exit 1; }
+
 # Ajouté le 23 décembre 2026. `255` : 1815 montre le Nord et la Moselle avec leurs sept cantons cédés. Après `248`.
 etape "255 — le Nord et la Moselle de 1815"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=255 -f "$ICI/avant_1945.sql" > "$RACINE/build/p255.log" 2>&1 \
     || { echo "  255 refusé — voir build/p255.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `305` : Metz-2 dans la 1re de la Moselle, 1831-1848. Après `228`.
+etape "305 — Metz-2 dans la 1re de la Moselle, 1831-1848"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=305 -f "$ICI/avant_1945.sql" > "$RACINE/build/p305.log" 2>&1 \
+    || { echo "  305 refusé — voir build/p305.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `306` : Schiltigheim dans la 3e du Bas-Rhin, 1820-1831. Après `106`.
+etape "306 — Schiltigheim dans la 3e du Bas-Rhin, 1820-1831"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=306 -f "$ICI/avant_1945.sql" > "$RACINE/build/p306.log" 2>&1 \
+    || { echo "  306 refusé — voir build/p306.log" >&2; exit 1; }
 
 # Ajouté le 24 décembre 2026. `266` : les cantons cédés en 1815 par anciennes communes, au lieu du croquis. Après `248`, `250` et `255`.
 etape "266 — les cantons cédés en 1815, par anciennes communes"
@@ -2142,6 +2245,11 @@ $PSQL -P pager=off -1 -v appliquer=1 \
 # dans les tables `om_*` que `40` recrée : il passe après lui, et seulement
 # s'il est passé.
 if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; then
+    # `126` et `129` relisent toute la trame : les communes coupées par `301`
+    # sont d'abord recousues (sans effet si `40` vient de recréer les tables).
+    $PSQL -P pager=off -1 -v defaire=1 \
+          -v etape=301 -f "$ICI/outremer.sql" > "$RACINE/build/p301_defaire.log" 2>&1 \
+        || { echo "  301 (retrait) refusé — voir build/p301_defaire.log" >&2; exit 1; }
     etape "126 — circonscriptions d'outre-mer 1946-1986"
     $PSQL -P pager=off -1 -v appliquer=1 \
           -v etape=126 -f "$ICI/outremer.sql" > "$RACINE/build/p126.log" 2>&1 \
@@ -2162,6 +2270,22 @@ if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; t
     $PSQL -P pager=off -1 -v appliquer=1 \
           -v etape=291 -f "$ICI/outremer.sql" > "$RACINE/build/p291.log" 2>&1 \
         || { echo "  291 refusé — voir build/p291.log" >&2; exit 1; }
+    # `299` : la Guadeloupe et la Martinique avant 1946, deux circonscriptions.
+    etape "299 — Guadeloupe et Martinique, 1881-1946"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -v etape=299 -f "$ICI/outremer.sql" > "$RACINE/build/p299.log" 2>&1 \
+        || { echo "  299 refusé — voir build/p299.log" >&2; exit 1; }
+    # `300` : La Réunion avant 1946, même modèle.
+    etape "300 — La Réunion, 1881-1946"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -v etape=300 -f "$ICI/outremer.sql" > "$RACINE/build/p300.log" 2>&1 \
+        || { echo "  300 refusé — voir build/p300.log" >&2; exit 1; }
+    # `301` : Fort-de-France coupée en deux (1986-2012). Après `129`, dont elle
+    # retire un rattachement ; `126` et `129` refusent de passer par-dessus.
+    etape "301 — communes d'outre-mer coupées"
+    $PSQL -P pager=off -1 -v appliquer=1 \
+          -v etape=301 -f "$ICI/outremer.sql" > "$RACINE/build/p301.log" 2>&1 \
+        || { echo "  301 refusé — voir build/p301.log" >&2; exit 1; }
     # Ajouté le 25 octobre 2026. `135` : la Polynésie française et la
     # Nouvelle-Calédonie, atomes et circonscriptions 1945-2012. Il lit deux
     # trames que `charger_pacifique.sh` charge ; sans elles, il est sauté.
@@ -2176,7 +2300,7 @@ if $PSQL -Atc "SELECT to_regclass('histgis.om_atom') IS NOT NULL" | grep -q t; t
              "(bash sql/charger_pacifique.sh)." >&2
     fi
 else
-    echo "  om_atom absente — 126, 129, 135, 290 et 291 sautés." >&2
+    echo "  om_atom absente — 126, 129, 135, 290, 291, 299, 300 et 301 sautés." >&2
 fi
 
 # Ajouté le 22 décembre 2026. `243` : les circonscriptions de 2012 qui partagent un
@@ -2235,6 +2359,26 @@ etape "265 — Beauvais avant 1943 : le contour de l'ancienne commune"
 $PSQL -P pager=off -1 -v appliquer=1 \
       -v etape=265 -f "$ICI/anr.sql" > "$RACINE/build/p265.log" 2>&1 \
     || { echo "  265 refusé — voir build/p265.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `303` : la Gironde en deux circonscriptions de 1951
+# à 1958 (table `circo/liste_1951_divisions.csv`). Après tout ce qui pose ou lit
+# la liste départementale `L3301@1945` (`212`, `215`, `256`, `262`).
+etape "303 — la Gironde en deux circonscriptions, 1951-1958"
+( cd "$RACINE" && $PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=303 -f "$ICI/circo_1945_1986.sql" > "$RACINE/build/p303.log" 2>&1 ) \
+    || { echo "  303 refusé — voir build/p303.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `309` : la Savoie de 1860 garde ses mandements sardes, les cantons français partent de 1861. Après `254`, `307` et tout ce qui lit les cantons de 1860.
+etape "309 — la Savoie de 1860 dans ses mandements sardes"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=309 -f "$ICI/avant_1945.sql" > "$RACINE/build/p309.log" 2>&1 \
+    || { echo "  309 refusé — voir build/p309.log" >&2; exit 1; }
+
+# Ajouté le 25 décembre 2026. `310` : le canton de Saint-Symphorien-sur-Coise dans la 8e de Lyon, 1902-1919.
+etape "310 — Saint-Symphorien-sur-Coise dans la 8e de Lyon, 1902-1919"
+$PSQL -P pager=off -1 -v appliquer=1 \
+      -v etape=310 -f "$ICI/avant_1945.sql" > "$RACINE/build/p310.log" 2>&1 \
+    || { echo "  310 refusé — voir build/p310.log" >&2; exit 1; }
 
 # ============================================================================
 # LES DROITS DU RÔLE DE LA CARTE — ajouté le 22 septembre 2026

@@ -3266,3 +3266,421 @@ hachures grises, note, légende et infobulle « canton : sur la carte du Rhône 
   statoids.com disent 1994. **Aucun des deux décrets n'a été lu** : Légifrance refuse les lectures automatiques.
 - 52 rattachements, 2 unités ; rejeu identique, les autres territoires inchangés. `AN_DEBUT_DOM` et le motif de borne passent à 1977.
 - Export : `build/web_976_2026-12-25`, versé le 25 décembre à 10 h 07 sur accord d'Adrien ; version précédente dans `build/web_ancien/2026-12-25_10h07m16`.
+
+## 25 décembre 2026 — Oléron et Saujon, 1928-1940 : la loi est gardée, rien ne change
+
+- Adrien a proposé Oléron dans La Rochelle et Saujon dans Marennes. La loi du 21 juillet 1927 (JO du 22, p. 7552-7553, relue) met Le Château et
+  Saint-Pierre dans Marennes, Saujon dans Saintes. Les totaux imprimés de Marennes (55 718) et de La Rochelle (85 747) tombent juste sur cette composition.
+- La proposition est la composition de 1815 ; Wikipédia écrit « Même découpage qu'en 1815 » pour 1928-1940. Page 1928-1940 de l'atlas non vue ;
+  rectificatifs éventuels au JO non dépouillés. **Décision d'Adrien : garder la loi.** Les `§ 198` et `§ 253` restent ; aucune écriture en base.
+- **À faire par Adrien** : corriger cette phrase dans « Liste des circonscriptions législatives de la Charente-Maritime ».
+
+## 25 décembre 2026 — Cologne (Gers) dans la 4e, 1831-1848 (`avant_1945.sql § 286`)
+
+- Demande d'Adrien. Lève le doute écrit le 21 décembre : le canton était dans la 1re par héritage d'une lecture de 1815 corrigée depuis. Le découpage
+  de 1831 est celui de 1815 (Wikipédia, liste des circonscriptions du Gers) : Cologne suit Lombez. Page de l'atlas absente de `photos/`, non relue.
+- 13 rattachements de 32-01@1831 à 32-04@1831 ; les cinq circonscriptions sont d'un seul tenant. Règle, composition et `c15_composition` corrigées.
+  Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export `build/web_32_cologne_2026-12-25` (1831-1847, 13 communes, rien d'autre), versé le 25 décembre, accord d'Adrien. Version d'avant : `build/web_ancien/2026-12-25_11h06m15`.
+
+## 25 décembre 2026 — Brie-Comte-Robert et Tournan-en-Brie (Seine-et-Marne) dans la 1re, 1852-1863 (`avant_1945.sql § 287`)
+
+- Vérifié sur l'atlas (page qui suit la p. 598) : 1852-1863 a le découpage de 1820-1831, renuméroté : 1re de 1852 = 3e de 1820, 2e = 1re, 3e = 2e. Les deux
+  cantons vont donc avec Melun et Fontainebleau, dans la 1re. Remplace la décision du 24 décembre, qui les laissait dans la 3e (`§ 270`).
+- 30 rattachements de 77-03@1852 à 77-01@1852 ; les trois circonscriptions sont d'un seul tenant. Règle (`remonte_1815.py`), composition et
+  `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export commun avec Lagny (entrée suivante) : `build/web_77_2026-12-25`, ces 30 et 13 communes seules. **Versé le 25 décembre à 11 h 53** par la
+  session de coordination, accord d'Adrien. Version précédente : `build/web_ancien/2026-12-25_11h53m15`. `france.json` non refait.
+
+## 25 décembre 2026 — Canton de Lagny-sur-Marne : treize communes dans la 8e, 1986-2012 (`circo_1986_2012.sql § 51`)
+
+- Demande d'Adrien (« Lagny en 8e en 1986 »). Le tableau de 1986 partage le canton (Sénat, texte n° 6 du 24 octobre 1986, rangé dans `sources/circo_1986/` ;
+  Wikipédia concorde ; le JO de la loi 86-1197 lui-même n'a pas été lu) : Gouvernes, Lagny-sur-Marne, Pomponne et Saint-Thibault-des-Vignes à la 7e ;
+  Carnetin, Chalifert, Chanteloup, Chessy, Conches, Coupvray, Dampmart, Guermantes, Jablines, Jossigny, Lesches, Montévrain et Thorigny à la 8e.
+- La base avait ces treize communes dans la 5e : le tableau du ministère y met en bloc le futur canton de Thorigny (7743). Bailly-Romainvilliers,
+  Magny-le-Hongre et Serris, alors du canton de Crécy, restent dans la 5e. Les quatre de la 7e étaient justes.
+- Treize lignes dans `circo/circo_1986_correctifs.csv`, `§ 51` rejoué : 13 rattachements de 77-05@1986 à 77-08@1986, rien d'autre. 5e, 7e et 8e d'un seul
+  tenant. Essai annulé : rejeu identique, retrait exact. Chaîne complète non rejouée.
+
+## 25 décembre 2026 — Seine-et-Oise 1815-1820 : un seul collège de Versailles (`avant_1945.sql § 288`)
+
+- Signalé par Adrien. Le canton de Marly-le-Roi formait seul un « collège de Versailles-3 » inexistant. La règle reprend Versailles-1 de 1876, qui ne
+  contient pas Marly ; le canton oublié gardait son nom de 1876. L'atlas (planche de 1815, relue) le met dans l'unique collège de Versailles.
+- 16 rattachements de 78-Versailles-3@1815 à 78-Versailles@1815, d'un seul tenant. Règle (`remonte_1815.py`), composition et `c15_composition` corrigées.
+  Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée. L'unité Versailles-3@1815 reste, vide.
+- Même défaut en 1820-1831 et 1831-1848 : entrée suivante.
+
+## 25 décembre 2026 — Marly-le-Roi (Seine-et-Oise) dans la 4e, 1820-1831, et la 2e, 1831-1848 (`avant_1945.sql § 289`)
+
+- Trouvé en corrigeant 1815, posé sur décision d'Adrien. L'atlas (planches de 1820-1831 et 1831-1848, relues) : traits fins avec Poissy, Saint-Germain et
+  Sèvres. La règle de 1831 met maintenant Marly dans la 2e ; 1820 et 1815 en découlent. Plus aucun rattachement à « Versailles-3 » avant 1876.
+- 32 rattachements : 16 vers 78-04@1820, 16 vers 78-02@1831. La 2e de 1831 est en deux morceaux (Palaiseau à part), comme sur l'atlas. Composition et
+  `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export de `§ 288` et `§ 289` : `build/web_78_2026-12-25`, versé le 25 décembre à 12 h 22, accord d'Adrien, contrôlé aussi par la coordination (servi = export ; ancienne version `build/web_ancien/2026-12-25_12h22m17`).
+
+## 25 décembre 2026 — Somme 1857-1863 : Gamaches, Hallencourt, Moyenneville dans la 1re, Albert dans la 5e (`avant_1945.sql § 292`)
+
+- Demande d'Adrien, conforme à l'atlas (planche de 1857-1863, relue). La règle partait de celle de 1863 et ne déplaçait que Corbie.
+- 78 rattachements : 52 de 80-02@1857 à 80-01@1857, 26 de 80-04@1857 à 80-05@1857. La 1re est en deux morceaux (Amiens à part), comme sur l'atlas.
+  Règle (`remonte_1815.py`), composition et `c15_composition` corrigées ; 1852-1857 inchangé. Essai annulé : rejeu identique, retrait exact. Posé dans
+  `histgis`. Chaîne complète non rejouée.
+- Mêmes écarts en 1863-1869 et 1869-1870 : entrée suivante.
+
+## 25 décembre 2026 — Somme 1863-1870 : cinq cantons remis selon l'atlas (`avant_1945.sql § 293`)
+
+- Trouvé en contrôlant la correction de 1857, posé sur décision d'Adrien ; planches de 1863-1869 et 1869-1870 relues. Gamaches, Hallencourt et
+  Moyenneville dans la 1re (2e en base) aux deux périodes ; en 1863-1869, Albert dans la 5e (4e en base) et Conty dans la 4e (1re en base).
+- 157 rattachements : 52, 26 et 27 en 1863, 52 en 1869. La 1re (Amiens à part) et la 4e de 1863 (Villers-Bocage à part) sont en deux morceaux, comme
+  sur l'atlas. Règle corrigée à la source (1869, puis 1863) ; 1857 et 1852 en sortent inchangés. Composition et `c15_composition` corrigées. Essai
+  annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée.
+- Export de `§ 292` et `§ 293` : `build/web_80_2026-12-25`, versé le 25 décembre à 12 h 10.
+
+## 25 décembre 2026 — Toulon 1914-1919 et 1928-1940 (`circo_1945_1986.sql § 123`, `avant_1945.sql § 294`)
+
+- 1914-1919, demande d'Adrien : 2e et 3e cantons dans Toulon-1, 1er et 4e dans Toulon-2. La ville était dans l'unité fictive « Toulon (1-2) ». La base
+  nomme le 1er canton « Toulon-Est » (il est à l'ouest) et le 2e « Toulon-Ouest ». Quatre lignes dans `circo/partition_ville.csv`, unité `U83V1@1914`
+  créée. Pose ciblée, essayée puis annulée, puis posée : 1 rattachement retiré, 4 posés ; `§ 123` à blanc rend « deja ».
+  Journal : `build/p123_toulon_2026-12-25.log`.
+- 1928-1940, plan de Gaudillère photographié par Adrien (arrêté préfectoral du 2 avril 1928) : le 1er canton est coupé, l'est dans Toulon-1 avec les 2e et
+  3e, l'ouest dans Toulon-2 ; le 4e dans Toulon-3. Lignes `83137-c28-1` et `-2` (`cartes/coupes_ville_circo.csv`), trois fractions `37812#c28-*`, unité
+  `U83V1@1928`. Conforme : 1 681,8, 2 437,4 et 281,9 ha. Approché : raccords de 124 et 80 m (rue du Roi-René en impasse, rue Antoine réduite), 415 m par
+  les rues au bout du boulevard du Faron. Tableau de la loi de 1927 non relu pour le Var (pas de lecteur DjVu sur la machine).
+- `§ 98` joué le 25 décembre (0 erreur) : seules les deux lignes et les trois ancres `83137-c28` s'ajoutent. `§ 294` posé ensuite. Découpage réel en 1928
+  et 1939 : 1 685,2, 2 441,0 et 281,9 ha, soit toute la ville (4 408,1). La recette de `98` dit « LIGNE QUI NE FERME PAS » pour `83137 circo` :
+  elle passe avant `294` et juge 1945, où aucune ligne n'est en vigueur. Fausse alerte, qui reviendra à chaque rebuild. Export du 83 à faire.
+
+## 25 décembre 2026 — Vaucluse 1820-1831 : la 1re au sud, la 2e au nord (`avant_1945.sql § 295`)
+
+- Demande d'Adrien, conforme à l'atlas (p. 649, relue). La règle copiait 1869, avec un doute écrit. Maintenant : 1re = arrondissements d'Avignon
+  (Bédarrides compris) et d'Apt ; 2e = Orange et Carpentras, avec Pernes, Mormoiron et Sault. 125 rattachements changent (59 et 66).
+- Règle, composition et `c15_composition` corrigées. 71 et 80 communes ; la 2e est en deux morceaux (enclave de Valréas). Essai annulé : rejeu
+  identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée. Export à faire.
+
+## 25 décembre 2026 — Vendée 1815-1820 : Rocheservière et Le Poiré-sur-Vie dans Napoléon (`avant_1945.sql § 296`)
+
+- Demande d'Adrien, conforme à l'atlas (planche de 1815, relue). La règle prenait pour Les Sables-d'Olonne la 3e de 1869, avec ces deux cantons.
+  14 communes changent. Napoléon et Fontenay d'un seul tenant ; Les Sables, trois morceaux (Noirmoutier, L'Île-d'Yeu). Compatible avec `cantons.sql § 241`.
+- Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée. Export à faire.
+
+## 25 décembre 2026 — 1831-1848 : les numéros de l'atlas en 77, 79, 84, 86 et 89 (`avant_1945.sql § 297`)
+
+- Ces cinq départements gardaient les noms de 1815 (« collège d'Apt »), les 81 autres ont des numéros. Décision d'Adrien, d'après l'atlas :
+  77 Melun, Meaux, Fontainebleau, Provins, Coulommiers ; 79 Niort, Melle, Parthenay, Bressuire ; 84 Avignon, Orange, Carpentras, Apt ;
+  86 Poitiers, Châtellerault, Civray, Loudun, Montmorillon (l'atlas imprime « 2ème » : coquille) ; 89 Auxerre, Avallon, Joigny, Sens, Tonnerre.
+- 23 unités créées, 1 821 rattachements renommés, aucun territoire changé. Règles, composition et `c15_composition` corrigées. Essai annulé : rejeu
+  identique, retrait exact. Posé dans `histgis`. Chaîne complète non rejouée. Exports à faire (le 77 est à refaire).
+
+- **Somme (`§ 292`, `§ 293`) versée le 25 décembre 2026 à 12 h 10**, accord d'Adrien, contrôlée aussi par la coordination : circonscriptions de 1857 à 1869 seules changées, servi = export. Ancienne version : `build/web_ancien/2026-12-25_12h10m03`.
+
+## 25 décembre 2026 — Yonne 1820-1831 : la 1re au nord, la 2e au milieu, la 3e à l'est (`avant_1945.sql § 298`)
+
+- Demande d'Adrien, conforme à l'atlas (p. 675, relue). La règle gardait les numéros de 1852 : les cantons cités par l'atlas étaient dans la
+  bonne circonscription, mais Auxerre et Sens-Joigny étaient inversés. Les limites de la 1re et de la 2e changent donc aussi. 240 rattachements changent (94 et 146). Aillant, Charny, Bléneau, Saint-Fargeau (1re), Chablis, Vermenton,
+  Coulanges-sur-Yonne (2e) et toute la 3e gardent leur numéro.
+- Règle, composition et `c15_composition` corrigées. Trois circonscriptions d'un seul tenant. Essai annulé : rejeu identique, retrait exact. Posé
+  dans `histgis`. Chaîne complète non rejouée. Export à faire, avec les numéros de 1831-1848 (`§ 297`).
+
+## 25 décembre 2026 — Le Bourget (Seine-Saint-Denis) dans la 3e, 1986-2012 (`circo_1986_2012.sql § 51`)
+
+- Demande d'Adrien. Le tableau de 1986 (Sénat, texte n° 6 du 24 octobre 1986) nomme la « Commune du Bourget » à la 3e, avec Aubervilliers et La Courneuve ;
+  l'atlas (relu en gros plan) et Wikipédia concordent. Le JO de la loi 86-1197 n'a pas été lu. Dugny reste dans la 4e, Drancy dans la 5e.
+- La base l'avait dans la 4e : lecture fausse de la même carte de l'atlas, le 24 octobre (`resoudre_1986_partage.py`, annoté).
+- Une ligne dans `circo/circo_1986_correctifs.csv`, `§ 51` rejoué : un rattachement change, rien d'autre. 3e, 4e et 5e d'un seul tenant. Essai annulé,
+  puis posé. Chaîne complète non rejouée. Export du 93 à faire.
+
+## 25 décembre 2026 — Traits de circonscription qui dépassent (Val-de-Marne) : fentes d'arrondi à l'export
+
+- Signalé par Adrien sur la carte du 94, 1967-1986. En base les communes se touchent. L'arrondi à 25 m de l'export ouvre des fentes de quelques mètres
+  sur 0,8 à 2,4 km : une ligne de coupe de ville bute sur la limite d'une voisine en un point que celle-ci n'a pas. `sans_miettes` bouche les trous de
+  moins d'un hectare ; ceux-ci font de 1,03 à 1,29 ha (Ivry/Vitry, Créteil/Bonneuil/Saint-Maur, Alfortville/Vitry, Alfortville/Maisons-Alfort).
+- Remède : option `--points-communs` de `cartes/export_web.py` (chaque commune reçoit les points de ses voisines, à 5 cm près, avant l'arrondi). Essai à
+  cinq dates, 1970 à 2005 : plus aucune fente, moins de 0,2 m² d'écart par commune. En option : sans elle, l'export est inchangé.
+- Même défaut, de 1815 à 2012 selon le cas, sur la carte servie de 12 autres départements : 03, 21, 22, 28, 29, 32, 44, 55, 56, 57, 59, 64. À réexporter
+  avec l'option, si Adrien le veut. Export du 94 : `build/web_94_num_2026-12-25`.
+- **Départements à toujours exporter avec `--points-communs` : 94.** Sans l'option, les fentes se rouvrent. Liste tenue aussi dans
+  `cartes/web/LISEZMOI.md`. En faire le défaut est à décider après comparaison.
+
+- **Vaucluse, Vendée, Yonne et Seine-Saint-Denis (`§ 295` à `298`, `§ 51` pour Le Bourget) versés le 25 décembre 2026 vers 13 h 28**, accord d'Adrien, contrôlés aussi par la coordination ; servi = export. Anciennes versions dans `build/web_ancien/` : 84 `2026-12-25_13h27m57`, 85 `2026-12-25_13h28m00`, 89 `2026-12-25_13h28m02`, 93 `2026-12-25_13h28m30`. Les mentions « Export à faire » de ces quatre entrées sont donc closes ; restent 77, 79, 86 pour `§ 297`.
+
+## 25 décembre 2026 — Guadeloupe et Martinique avant 1946 (`outremer.sql § 299`)
+
+- Demande d'Adrien. Rien n'était posé avant 1946. Maintenant : Guadeloupe de 1881, Martinique de 1885, jusqu'à 1946 (vide de 1941 à octobre 1945, comme la
+  métropole). Deux circonscriptions, sauf 1885-1889 et 1919-1928 (scrutin de liste, la colonie entière). Aucun canton posé avant 1946.
+- 1928-1940 et 1945 : tableau de la loi du 21 juillet 1927 (JO du 22, p. 7579, vue 35 du djvu). Le djvu se lit par `libdjvulibre` appelée en `ctypes`,
+  texte compris : le « pas de lecteur DjVu » noté pour Toulon est levé, le tableau du Var peut être relu.
+- Guadeloupe 1881-1919 : même composition qu'en 1927, d'après les articles de Wikipédia par élection ; textes de 1881 et 1889 non lus.
+- Martinique 1889-1919 : page de l'atlas non photographiée, lue par transparence sur la photo 136. Nord (jusqu'à Case-Pilote et au Robert) dans la 2e, sud
+  dans la 1re ; Wikipédia (1906) concorde. Confirmé ensuite sur photo, voir plus bas. Martinique 1881-1885 : planche à part, illisible, non posée ce jour-là à midi ; posée le soir, voir plus bas.
+- 362 rattachements, 14 unités. Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`. `AN_DEBUT_DOM` : 1881 et 1885. Chaîne complète non rejouée.
+- `§ 126` fait commencer le scrutin de liste au 19 mars 1946 ; l'atlas garde les deux circonscriptions jusqu'en novembre 1946. Sans effet sur la carte (planche de décembre).
+- Export `build/web_971_972_2026-12-25`, vérifié dans la page, **non versé**. `france.json` non refait.
+- Photo de Fort-de-France 1986 envoyée par Adrien (2e et 3e circonscriptions, avec les rues) : `photos/1940_1995/fort_de_france_1986.jpg`. Découpe non
+  faite : les tables `om_*` ne savent pas couper une commune.
+
+## 25 décembre 2026 — La Réunion avant 1946 (`outremer.sql § 300`)
+
+- Demande d'Adrien. Même modèle que `§ 299` : deux circonscriptions de 1881 à 1946, sauf 1885-1889 et 1919-1928 (scrutin de liste, toute la colonie) ; vide de
+  1941 à octobre 1945. Aucun canton posé avant 1946. 144 rattachements, 8 unités. Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`.
+- **Sainte-Rose** : 2e avant 1919 (Wikipédia, d'après l'atlas ; l'article de 1906 le dit aussi), 1re par la loi de 1927 (JO, image relue). Wikipédia étend à tort
+  la première composition jusqu'à 1946.
+- 1928-1940 et 1945 : tableau de la loi du 21 juillet 1927, auquel renvoie le texte de 1945. 1881-1919 : Wikipédia citant l'atlas ; **page de l'atlas non vue**,
+  textes de 1881 et 1889 non lus. Les communes créées depuis suivent leur commune mère.
+- `AN_DEBUT_DOM` : 1881. Chaîne complète non rejouée.
+
+- **94, contrôle de l'export `--points-communs`** (moi et la coordination, 25 décembre) : plus de fente visible ; rattachements, cantons et noms inchangés ;
+  bords avec 75, 77, 91, 92 et 93 inchangés à partir de 1976. Réserve : 7,65 ha à Fontenay-sous-Bois vers (660700, 6862013), vides sur la carte du 94
+  en 1968-1975, y sont maintenant dessinés comme en base ; mais le 93 dessine la même bande dans Montreuil (`23806#9316`). Le chevauchement des
+  deux départements passe de 21,4 à 29,6 ha ; il existait déjà après 1976. À qui revient cette bande : non tranché. L'option n'y est pour rien.
+
+- **Val-de-Marne sans les traits en trop versé le 25 décembre 2026**, accord d'Adrien ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_13h44m10`.
+
+- **Toulon, export du 83** (`build/web_83_num_2026-12-25`, contrôlé aussi par la coordination) : en 1914-1918 et 1928-1940, la ville divisée prend le
+  contour déjà servi à partir de 1941. 51,5 ha passent aux voisines : La Valette 24, Ollioules 12,5, Le Revest 10, Évenos 4,6, La Garde 1,2. Ni trou ni perte.
+
+## 25 décembre 2026 — Algérie, Cameroun, Madagascar : chantier ouvert, rien de posé
+
+- Demande d'Adrien ; 1945-1962 d'abord. Trames actuelles OCHA (CC BY-IGO) chargées en tables de travail par `sql/charger_colonies.sh` :
+  `om_dza_src` 1 541, `om_cmr_src` 360, `om_mdg_src` 120, toutes valides. `om_atom` et l'export ne sont pas touchés.
+- `circo/circo_colonies_1945_1962.csv` : 49 lignes sourcées ; totaux de sièges conformes (Algérie 26, 30, 67). Les limites de plusieurs
+  circonscriptions restent à lire au JO : liste dans `docs/note_algerie_cameroun_madagascar.md`.
+- Madagascar 1946 : 1re Centre, 2e Est, 3e Ouest (JO du 8 octobre 1946, p. 8498) ; Wikipédia inverse l'Est et l'Ouest.
+- À trancher : quel collège montrer, `om_membership` n'admettant qu'une circonscription par commune et par date.
+
+- **Var (Toulon 1914-1919 et 1928-1940) versé le 25 décembre 2026**, accord d'Adrien ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_13h46m38`.
+
+## 25 décembre 2026 — Fort-de-France coupée, 1986-2012 (`outremer.sql § 301`)
+
+- Première commune d'outre-mer coupée. La ligne est dans `cartes/coupes_ville_outremer.csv` (avec sa note), les ancres dans `cartes/coupes_ville_outremer_ancres.csv` ;
+  `§ 301` en tire deux atomes, `97209#86-2` (2e, 2 589 ha) et `97209#86-3` (3e, 1 742 ha), rattachés au seul niveau circonscription. Une autre commune se coupe en
+  ajoutant des lignes aux deux CSV. Les dix cantons de Fort-de-France restent à tracer.
+- `om_atom.atom_id` et les deux tables qui le citent passent de `char(5)` à `text`. **Toute requête qui prend toute la trame `om_atom` doit écarter les `#`**.
+  `§ 126` et `§ 129` refusent de passer tant que `§ 301` est posé ; la chaîne le retire d'abord.
+- Tracé BD TOPO voie par voie, dans l'ordre du texte de l'atlas. Photo recalée sur le contour : 46 m d'écart médian, 106 m à 95 %. Approché : Fort Desaix (enceinte
+  actuelle, puis la droite du plan ; 20 ha en jeu), l'Arsenal, absent de la BD TOPO (cours d'eau jusqu'au Carénage). Scripts et image de contrôle :
+  `cartes/sorties/decoupes/97209_fort-de-france/`.
+- `index.html` : `groupes()` remplace la commune coupée par ses fractions. Export : une circonscription ne compte comme « partagée » que la commune qui l'est
+  à cette date ; l'avertissement « se recouvrent » s'affichait à tort.
+- Essai annulé : rejeu et retrait sans écart. Banc passé. Chaîne complète non rejouée.
+- Export des trois îles : `build/web_dom_2026-12-25` (remplace `web_971_972_2026-12-25`), vérifié dans la page, versement à blanc conforme, **non versé**.
+
+- **Guadeloupe, Martinique et La Réunion versées le 25 décembre 2026**, accord d'Adrien (`§ 299`, `300`, `301`) ; servi = export. Ancienne version :
+  `build/web_ancien/2026-12-25_13h57m59`.
+
+- **Seine-et-Marne, Vienne et Deux-Sèvres (`§ 297`, numéros de 1831-1848) versés le 25 décembre 2026**, accord d'Adrien, contrôlés aussi par la coordination ; servi = export. Anciennes versions dans `build/web_ancien/` : 77 (2026-12-25_13h59m02) 86 (2026-12-25_13h59m06) 79 (2026-12-25_13h59m10). Le `§ 297` est en ligne dans les cinq départements.
+
+- **Toulon 1928-1940, tableau de la loi du 21 juillet 1927 relu pour le Var** (vue 32 du djvu de `sources/circo_1927/`, page qui précède la 7577 ; texte
+  reconnu, chiffres parfois abîmés). 1re de Toulon : 2e et 3e cantons, et du 1er les bureaux de vote de Saint-Roch et de Claret (7 000 habitants). 2e :
+  Le Beausset, Ollioules, La Seyne et le reste du 1er (25 149). 3e : Collobrières, Cuers, Hyères, Solliès-Pont et le 4e. Conforme à la base, comme
+  Brignoles et Draguignan. La réserve « non relu » de l'entrée du § 294 est levée ; la ligne dans le 1er canton reste celle de l'atlas.
+
+## 25 décembre 2026 — Algérie 1945-1962 : pose prête, essayée et annulée (`colonies.sql § 302`)
+
+- Limites lues dans les JO déposés par Adrien (décrets 46-2199, 57-604 ; ordonnances 58-964 et 58-965). Wikipédia intervertit les sièges de Tiaret (3) et de Constantine (4).
+- `circo/rattacher_colonies.py` rattache les 1 541 communes actuelles ; 687 par leur nom, 631 par voisinage, 223 par règle. Repère retiré puis retrouvé : 95,3 %.
+  268 noms anciens écrits de mémoire et 144 communes de bordure à relire. Essai annulé : rejeu identique, retrait exact. **Rien n'est posé** : l'export prend tout `om_atom`.
+- 2e collège retenu pour 1945-1955, à confirmer. Cameroun : 1945-1946 seulement. Madagascar et la suite du Cameroun attendent le JO du 11 octobre 1946 (n° 238, p. 8622),
+  et non celui du 10, demandé par erreur, puis celui de mai 1951 (p. 5451).
+
+## 25 décembre 2026 — Algérie et Cameroun : 1er collège et sièges ajoutés à `colonies.sql § 302`, essai annulé
+
+- Adrien veut montrer les deux collèges. Niveau `circo_1er` ajouté aux CHECK de `om_unit` et `om_membership` (2e collège et collège unique restent en `circo`),
+  colonne `om_unit.sieges`. Cameroun, 1er collège : territoire entier jusqu'en 1958.
+- Essai annulé : 1 836 communes, 37 circonscriptions, 8 590 rattachements ; rejeu identique, retrait exact, contraintes et colonnes comprises. **Rien n'est posé.**
+- Le retrait ne vise que `DZA` et `CMR` : une trace périmée après un rejeu de `§ 40` ne peut plus toucher une autre île. Page et export non touchés ;
+  maquette : `docs/maquette_deux_colleges.png`.
+
+## 25 décembre 2026 — la Gironde en deux circonscriptions, 1951-1958 (`circo_1945_1986.sql § 303`)
+
+- Relevé par Adrien. La base gardait la liste départementale de 1945 à 1958 ; pour 1951 et 1956 le département, porté à dix sièges, est coupé en deux.
+  1re (6 sièges) : arrondissements de Bordeaux et de Lesparre, moins les cantons de Carbon-Blanc, Créon, Cadillac, Saint-André-de-Cubzac et Podensac.
+  2e (4 sièges) : le reste. Table `circo/liste_1951_divisions.csv` : 19 et 31 cantons, arrondissements du COG de 1954.
+- Source : Wikipédia (« Élections législatives de 1951 en Gironde »), sans référence. **Le tableau de la loi du 9 mai 1951 (JO du 10 mai) reste à lire.**
+  Recoupement : 102 circonscriptions en métropole d'après la loi de 1946, 103 en 1951 : la Gironde est la seule ajoutée.
+- `L3301@1945` s'arrête au 1951-01-01 ; `L3301@1951` (112 atomes) et `L3302@1951` (449) la suivent. Rejeu identique, retrait exact. Posé dans `histgis`,
+  inscrit en fin de chaîne ; chaîne complète non rejouée. Export : `build/web_33_2026-12-25`.
+
+## 25 décembre 2026 — les deux collèges dans l'export et la page
+
+- `export_web.py` : niveau `circo_1er` écrit sous la clé d'année `x1` (fichiers `x_<sig>.json`), sièges, fin d'existence (`AN_FIN_OM`), absences propres
+  au territoire (`ABSENCES_CIRCO_OM`). `index.html` : choix « collège », tirets pour l'autre collège, deux circonscriptions dans la fiche, adresse
+  `#DZA/1950/1er`, Commons. Banc complété (5 contrôles).
+- Essai sur une base à part (`om_*` copiées, `§ 302` posé), supprimée ensuite : les 67 fichiers de 971 à 988 sortent identiques avec l'ancien et le
+  nouveau code ; 12 cartes témoins identiques entre l'ancienne et la nouvelle page. **Rien n'est posé dans `histgis`, rien n'est versé.**
+
+## 25 décembre 2026 — Le Grand-Lemps (Isère) dans la 3e, 1869-1870 (`avant_1945.sql § 304`)
+
+- Demande d'Adrien. La règle laissait le canton (3811) dans la 4e avec le reste de l'arrondissement de La Tour-du-Pin. 13 rattachements passent
+  de 38-04@1869 à 38-03@1869 ; les périodes d'avant 1869 ne changent pas. Page de l'atlas (photos 64-67, première série) absente du disque : non relue.
+- Règle, ligne de `composition_1815_1870.csv` et `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact, 3e et 4e d'un seul
+  tenant. Posé dans `histgis`, inscrit dans la chaîne ; chaîne complète non rejouée. Export `build/web_38_grandlemps_2026-12-25`,
+  **versé** le 25 décembre à 15 h 55, accord d'Adrien, contrôlé aussi par la coordination ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_15h55m55`.
+- Remplacement différé, à la demande de la session de coordination (file d'exports `--points-communs` en cours) : `export_web.py`, `banc_export_web.py` et
+  `index.html` sont revenus à leur état d'avant ; la version à deux collèges attend dans `cartes/export_web_colonies.py`,
+  `cartes/banc_export_web_colonies.py` et `cartes/web/index_colonies.html`. Elle a été en place quelques minutes, jusqu'à 14 h 57 environ.
+  Département 90 avec `--partition` : identique octet pour octet entre les deux versions. 971, 972, 974 : identiques à `build/web_dom_2026-12-25`.
+
+## 25 décembre 2026 — Metz-2 (Moselle) dans la 1re, 1831-1848 (`avant_1945.sql § 305`)
+
+- Demande d'Adrien, qui lève un « DOUTE » de lecture : Metz II n'a pas de chiffre sur la carte, la règle l'avait rangé dans la 2e. 9 rattachements
+  passent de 57-02@1831 à 57-01@1831 ; les autres périodes ne changent pas. Page de l'atlas (photos 20-22, première série) absente du disque : non relue.
+- La 1re est d'un seul tenant. La 2e (Vigy, Metz-3) passe de deux à trois morceaux sur les tracés de 1840 ; le second « 2 » que la carte pose sur Metz III va dans ce sens.
+- Règle, composition, `c15_composition` et `verif_1815_1870.md` corrigés. Essai annulé : rejeu identique, retrait exact. Posé dans `histgis`, inscrit
+  dans la chaîne (après `228`) ; chaîne complète non rejouée. **Export du 57** : compris dans celui de la file `--points-communs`, `build/web_57_points_2026-12-25`, pas encore parti.
+
+## 25 décembre 2026 — Schiltigheim (Bas-Rhin) dans la 3e, 1820-1831 (`avant_1945.sql § 306`)
+
+- Demande d'Adrien, **vérifiée sur l'atlas** (p. 498, photo 62) : « Oberhausbergen » n'a de trait fin qu'avec Brumath, trait épais avec Strasbourg,
+  Truchtersheim, Molsheim et Geispolsheim. Première lecture fautive. 18 rattachements passent de 67-04@1820 à 67-03@1820 ; la 4e est la ville de Strasbourg seule.
+- Règle, ligne de `composition_1815_1870.csv` et `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact, 3e et 4e d'un seul
+  tenant. Posé dans `histgis`, inscrit dans la chaîne ; chaîne complète non rejouée. Export `build/web_67_schiltigheim_2026-12-25`,
+  **versé** le 25 décembre à 16 h 19, accord d'Adrien, contrôlé aussi par la coordination ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_16h19m34`.
+
+- **Gironde (`§ 303`, 1951-1958) versée le 25 décembre 2026**, accord d'Adrien, contrôlée aussi par la coordination ; servi = export. Ancienne version :
+  `build/web_ancien/2026-12-25_15h37m23`. `france.json` non refait.
+
+## 25 décembre 2026 — Villeurbanne et ses voisines retirées des cartes du Rhône, 1852-1856 (page seule)
+
+- Relevé par Adrien : depuis `§ 279` elles votent dans la 4e de l'Isère, mais leur canton les laissait sur la carte du Rhône. L'atlas ne les y met qu'en 1857.
+- `cartes/web/index.html` et `index_colonies.html` : table `VOTE_AILLEURS`, quatre communes ôtées de la couche cantonale à l'affichage, avec une note
+  dans le panneau. Le canton de Villeurbanne disparaît en 1852-1853 et se réduit à sa part de Lyon en 1854-1856. Base et export inchangés.
+- Vu à l'écran (`index.html`) : 0 commune sur 4 dessinée de 1852 à 1856, 4 en 1857, 4 en Isère en 1855 ; carte Commons 1852-1856 propre.
+  `index_colonies.html` non essayée. Les cartes de cantons du Rhône s'arrêtent désormais à 1856 et reprennent en 1857.
+
+## 25 décembre 2026 — le Mont-Blanc en 1815, la Savoie sarde de 1848 à 1860 (`avant_1945.sql § 307`)
+
+- Demande d'Adrien, « comme dans Gaudillère ». Atlas p. 544 (1815) et p. 545 (1848-1860), photos calées sur la trame communale. Lecture commune par
+  commune dans `circo/savoie_avant_1860.csv` (635 atomes), **pas encore relue par Adrien**.
+- 1815 : département à part, code `MB`, cette seule année : 3 collèges, 20 cantons, 280 atomes. 73 et 74 n'ont rien en 1815.
+  1848-1859 : 22 collèges et 51 mandements (posés comme cantons), en 73 et 74 ; Aix et Ugine coupés entre les deux, « (partie) », comme en 1860.
+- Écart avec le traité du 30 mai 1814 : l'atlas place Ugine, Marthod, Pers-Jussy, Cornier… dans le département, le traité les laisse dehors. Atlas suivi.
+  La Roche-sur-Foron est coupée par le trait (61 % dedans, ville dehors) : laissée dehors. Lectures serrées : Héry, Cohennoz, Saint-Sixt (dehors).
+- Partage des mandements de Chambéry et de Saint-Jean-de-Maurienne entre deux collèges : ligne arbitraire, l'atlas le dit. Barby et Pontamafrey, à
+  cheval, rangés à Chambéry et à La Chambre.
+- Posé dans `histgis` (1 830 rattachements, 99 unités, ajouts seulement) ; rejeu identique, retrait exact. Dans la chaîne, **après `254`** ; chaîne non rejouée.
+- Export et page : copies `cartes/export_web_mb.py` et `cartes/web/index_mb.html`, tirées des copies « colonies » ; écarts dans `build/diff_*_mb.txt`.
+
+- **Côtes-d'Armor retirées de la liste des départements à fente** : le trou de 617 m² (60 m de long, L93 280625 6836113) vient du contour source de
+  la commune (ANR, Yffiniac), non d'une ligne de coupe. `--points-communs` ne le ferme pas et n'avait pas à le faire ; l'export
+  `build/web_22_points_2026-12-25` ne change qu'un canton, 1815-1822, de 0,22 ha. Rien à verser d'utile.
+
+## 25 décembre 2026 — Amiens 1898-1902 : la ville est Amiens-1 (`circo_1945_1986.sql § 123`, liste `t123_nom`)
+
+- Note de l'atlas donnée par Adrien : la ville forme Amiens-1 ; les autres communes d'Amiens-NO et NE vont dans Amiens-3, celles de SO et SE dans
+  Amiens-2. Les rattachements de la base étaient déjà conformes (6 communes en Amiens-3, 5 en Amiens-2, la ville à part) ; seul le nom de l'unité
+  de la ville était faux, « Amiens (1-2-3) ». Même défaut et même remède qu'en 1928-1940.
+- `U8080@1898` renommée « Amiens-1 » dans `unit` et `unit_version` de `histgis`. `§ 123` essayé en entier sur `histgis_essai` (transaction annulée) : pose et
+  retrait exacts ; pas rejoué dans `histgis`, chaîne complète non rejouée. Aucun territoire changé. Export `build/web_80_amiens1898_2026-12-25`,
+  **versé** le 25 décembre à 18 h 00, accord d'Adrien, contrôlé aussi par la coordination ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_18h00m04`.
+
+- **Vides entre circonscriptions, 29, 44 et 59 (exports `--points-communs`)**, trous de plus de 300 m² de l'union des unités :
+  - 29 et 44 : aux circonscriptions, seulement des bras de mer (Trégunc 4,7 ha, Kerlouan 3,4 ha, La Turballe 1,1 ha). Aux cantons, de même, plus 0,03 ha près de Quimper avant 1973. Les trous de 1,31 ha au plus
+    que la coordination mesure au 29 sont au niveau des communes seul ; origine non cherchée.
+  - 59 : 306 ha à Escaufourt, normal (commune de l'Aisne enclavée dans le Nord, 02285, jusqu'en 1972).
+  - **59, défaut plus ancien, déjà en ligne, non corrigé** : blancs aux circonscriptions seules, bords de Roubaix 1893-1901 et 1893-1918 (8,7 + 6,1 + 4,1 + 1,3 + 0,35 ha)
+    et de Tourcoing 1902-1918 (15,3 + 0,2 ha, 61 m de large contre Wattrelos). Rien aux cantons. L'ANR met ce sol dans les deux villes : les
+    morceaux de circonscription ne le couvrent pas. Cause à trouver.
+- Export `build/web_savoie_2026-12-25` (MB, 73, 74) contrôlé : 73 et 74 ne changent qu'en 1848-1859, MB ne sert que 1815 ; page vue à l'écran dans un
+  dossier d'essai. Planches atlas / carte : `build/savoie_1815_atlas_carte.png`, `build/savoie_1850_atlas_carte.png`. La Roche laissée dehors coupe le canton
+  de Thorens en deux, ce que l'atlas ne montre pas. **Pas versé** : accord d'Adrien à demander, avec `index_mb.html` en même temps.
+- Relevé par la coordination, sans correction à faire : Archamps n'a pas de dessin propre en 1815, ANR n'en faisant qu'une commune avec Collonges-sous-Salève jusqu'en 1836
+  (1 681 ha, même canton et même collège). Les 2 539 ha comptés deux fois en MB sont les deux fractions d'Annecy (1 513) et de Chambéry (1 026).
+  Après 1860, trois dessins de communes du 74 bougent d'un arrondi (Montriond 1,24 ha, Saint-Gingolph 0,33 ha, Perrignier).
+- **Versé le 25 décembre 2026 à 17 h 10**, accord d'Adrien, La Roche-sur-Foron laissée hors du département : MB, 73, 74 ; servi = export. `index_mb.html` est devenue
+  `index.html` (elle contient aussi la page « colonies »). Vus à l'écran : 1815, 1850, 1860, 2012, et l'Isère de 1855. Anciennes versions :
+  `build/web_ancien/2026-12-25_17h10m26` et `build/index_avant_mb_2026-12-25.html`. `export_web.py` non remplacé : refaire MB, 73 ou 74 avec `export_web_mb.py`.
+
+## 25 décembre 2026 — Bandes blanches de Roubaix et de Tourcoing, 1893-1918 (`anr.sql § 99`)
+
+- Adrien : « oui cherche ». Cause : Wattrelos est entière dans sa circonscription, coupée en deux cantons. Ses fractions prennent le repli GEOFLA, qui
+  déborde de 44 ha, pour l'essentiel sur Roubaix et Tourcoing, connues par leurs seules fractions. Aux cantons ce sol allait à Wattrelos ; aux
+  circonscriptions, à personne.
+- `partition_coupe_un_dep` : les miettes d'une fraction dont la mère vit ne prennent plus le polygone ANR d'une voisine qui ne vit que par ses fractions.
+- Essai puis pose (seule la fonction est remplacée, `§ 99` non rejoué en entier) : 1905, +21 ha aux circonscriptions ; 1897, +19,4 ha ; aucun recouvrement ;
+  surface totale des cantons inchangée, mais la limite cantonale bouge un peu (Wattrelos rend 21 ha en 1905).
+- Autres villes touchées en France : Villeurbanne et Lyon 1964-1967 (14 ha rendus à Lyon), Saint-Maur et Maisons-Alfort 1968-1976 (0,2 ha). Le 69 et le 94
+  en ligne ont encore l'ancien dessin. Retour arrière : ancienne définition dans git (`sql/anr.sql`, 521f8bf).
+- Export du 59 à refaire : `build/web_59_roubaix_2026-12-25` (remplace `web_59_points_2026-12-25`).
+
+## 25 décembre 2026 — Algérie et Cameroun posés (`colonies.sql § 302`)
+
+- `cartes/export_web.py` remplacé vers 17 h 15, sur feu vert de la coordination, par une copie de `export_web_mb.py` (sha256 `01389ac890bf8361`), qui contient
+  la version à deux collèges : y remettre `export_web_colonies.py` effacerait le Mont-Blanc. Banc à deux collèges en place, passé. La page l'était déjà (17 h 10).
+- `§ 302` posé dans `histgis`, accord d'Adrien : 1 836 communes, 37 unités, 8 590 rattachements. Unités, rattachements, communes et contours de 971, 972, 973,
+  974, 976, 987 et 988 identiques avant et après (empreintes). Sauvegarde des tables `om_*`, anciens fichiers et relevés : `build/avant_remplacement_302_2026-12-25/`.
+- **Pas exporté, pas versé.** `§ 302` n'est pas dans `rejouer_apres_rebuild.sh` : un rebuild l'effacerait sans le reposer.
+
+## 25 décembre 2026 — Martinique 1881-1885 (`outremer.sql § 299`)
+
+- Page de l'atlas photographiée par Adrien : deux circonscriptions, 2e au nord, 1re au sud. Superposée à la trame communale (moins de 100 m d'écart médian) :
+  même composition qu'en 1889. Superposition et mesure : `cartes/sorties/decoupes/lot_martinique_1881/` (hors dépôt).
+- **Approché, à la commune entière** : l'ouest de Schœlcher (588 ha, 28 %) était dans la 2e, le sud de Fonds-Saint-Denis (203 ha, 9 %) dans la 1re.
+- Posé dans `histgis` : 34 rattachements et 2 unités de plus, aucun autre changé. `AN_DEBUT_DOM` 972 : 1885 → 1881 dans `export_web.py` ;
+  la copie `export_web_mb.py` garde 1885, ne pas la remettre par-dessus. Chaîne complète non rejouée.
+- 1889-1919 **confirmé** le même jour sur une vraie photo de la planche : composition posée exacte, rien à changer (Case-Navire = Schœlcher, dans la 1re).
+- **Versé le 25 décembre 2026 à 17 h 59**, accord d'Adrien, depuis `build/web_972_1881b_2026-12-25` (note de la fiche corrigée) ; servi = export.
+  Ancienne version : `build/web_ancien/2026-12-25_17h59m50`.
+- Export `build/web_colonies_2026-12-25` (DZA, CMR) fait à 17 h 24 avec `export_web.py` `ec81bec7f3bd519f`. 58 comparaisons année × collège avec la base : 0 écart,
+  sièges compris. Versement à blanc : deux territoires nouveaux, rien d'écrit. Planches pour l'atlas : `docs/planche_dza_*.png`, `docs/planche_cmr.png`. **Pas versé.**
+
+- **Strasbourg 1831-1848, atlas p. 502** (photo d'Adrien, `photos/1815_1870/strasbourg_1831-1848_p502.jpg`) comparé à la base : même composition (Nord et Est en 1re,
+  Ouest et Sud en 2e), mêmes limites, sauf au nord-ouest de la vieille ville. L'atlas passe par la rue du Noyer jusqu'au fossé du Faux-Rempart ; la base (`67482-1801-tete`)
+  par Thomann et Marbach, d'après l'index des rues des recensements 1836-1866. Environ 0,8 ha. Rien d'écrit. Même page, 1986 : Innenheim en 4e, le reste du canton d'Obernai en 5e, conforme.
+
+## 25 décembre 2026 — Vaugneray (Rhône) dans la 3e, 1869-1870 (`avant_1945.sql § 308`)
+
+- Demande d'Adrien, vérifiée sur l'atlas (p. 514, photo `PXL_20261004_132459966`) : trait fin avec L'Arbresle et Limonest, trait épais avec Lyon, Saint-Genis-Laval,
+  Mornant et Saint-Laurent-de-Chamousset. Première lecture fautive. 16 rattachements passent de 69-01@1869 à 69-03@1869 ; 1863-1869 inchangé (2e, trait épais avec L'Arbresle).
+- Règle, `composition_1815_1870.csv` et `c15_composition` corrigées. Essai annulé : rejeu identique, retrait exact, cinq circonscriptions d'un seul tenant.
+  Posé, inscrit dans la chaîne ; chaîne complète non rejouée.
+- Export à faire : `build/web_69_vaugneray_2026-12-25`. Il portera aussi les 14 ha rendus à Lyon par Villeurbanne en 1964-1967 (`anr.sql § 99`).
+- **Versé le 25 décembre 2026 à 17 h 57**, accord d'Adrien : DZA et CMR ; servi = export, les autres départements inchangés (empreintes). Ancienne version :
+  `build/web_ancien/2026-12-25_17h57m24`. Vus à l'écran : DZA 1945, 1950, 1956, 1958 ; CMR 1945, 1950, 1958 ; 971 en 1950. Défaut vu, non corrigé : l'adresse
+  `#DZA/1956` ouvre 1955 (`plusProcheServie`) ; au curseur, 1956 s'affiche bien avec « Aucun député ».
+- **JO de 1945, 1946, 1951 et 1958 lus** : limites du 2e collège du Cameroun et de Madagascar trouvées ; Maison-Blanche confirmée. **Erreur trouvée dans la
+  carte versée** : en 1945, les régions proprement sahariennes ne votent pas (décret du 17 août 1945, art. 4). À corriger. Fichiers de travail seulement.
+- **Correction préparée, ni posée ni versée** (demande d'Adrien) : `§ 302` modifié en place, 105 communes sahariennes retirées en 1945, 2e collège du Cameroun
+  ajouté (2 circonscriptions en 1946, 3 en 1951). Essai dans `histgis` annulé : 8 970 rattachements, 42 unités, autres territoires identiques, retrait exact.
+- Export d'essai contrôlé : seuls changent l'Algérie de 1945 (deux collèges) et le 2e collège du Cameroun (1946-1958). `#DZA/1956` ouvre enfin 1956.
+- Atlas de Gaudillère, p. 701-710 (Algérie 1881-1940) reçues et lues : `docs/gaudillere/algerie_1881_1940.md`.
+- **§ 302, nouvelle version, posé dans `histgis` puis versé sur la carte à 18 h 10** (accord d'Adrien, contrôle de la coordination). Sauvegarde :
+  `build/avant_pose_302b_2026-12-25/`. Les 6 740 autres fichiers de la carte sont identiques. Restent à vérifier : Tindouf en 1945, limites du Cameroun.
+- **Madagascar préparé, ni posé ni versé** (demande d'Adrien) : § 302 étendu, essai annulé, export et page d'essai contrôlés. Limites de 1945 supposées.
+- Atlas p. 712 et 830-831 reçues : Territoires du Sud, arrêtés composant les cantons d'Algérie (`docs/gaudillere/algerie_1881_1940.md`).
+- **Madagascar posé dans `histgis` puis versé à 18 h 21** (accord d'Adrien, contrôle de la coordination). Seul `index.json` change à côté.
+- **À savoir** : § 302 n'est toujours pas dans `sql/rejouer_apres_rebuild.sh`. À une reconstruction de la base, l'Algérie, le Cameroun et Madagascar
+  disparaîtraient : rejouer `sql/charger_colonies.sh`, puis `psql -d histgis -1 -v appliquer=1 -v etape=302 -f sql/colonies.sql`.
+
+- **Nord réexporté** (`build/web_59_roubaix_2026-12-25`, `--points-communs`, fini à 19 h 33), conforme à la base, **non versé**. Bandes de Roubaix et de Tourcoing comblées : seul
+  vide restant aux circonscriptions, Escaufourt (Aisne). Contre l'export d'avant la correction : cantons 5933, 5952-5954, 5963 et circonscriptions de Roubaix et Tourcoing, 1893-1918
+  seulement. Aucune fente fermée ; aucun rattachement changé.
+
+- **Rhône (Vaugneray en 3e, 1869-1870 ; 14 ha rendus à Lyon, 1964-1967) versé le 25 décembre 2026**, accord d'Adrien, contrôlé aussi par la coordination ; servi = export. Ancienne version : `build/web_ancien/2026-12-25_19h37m50`.
+
+## 25 décembre 2026 — Savoie en 1860 : mandements sardes (`avant_1945.sql § 309`)
+
+- Demande d'Adrien, d'après l'atlas (p. 546, mars 1860) : la carte de 1860 dessinait les cantons français sous les collèges sardes. Elle dessine maintenant les
+  mandements, comme en 1848-1859 ; les cantons français partent de 1861. Note de 1860 corrigée dans `export_web.py`.
+- Base : 635 communes, chacune dans un seul mandement en 1860, aucun mandement à cheval sur deux collèges. Rejeu identique, retrait exact, reposé.
+  Inscrit dans la chaîne ; chaîne complète non rejouée. Pour rejouer § 254 ou § 307, défaire § 309 d'abord.
+- **Versé le 25 décembre 2026 à 19 h 43** (73 et 74, `build/web_savoie1860_2026-12-25b`), contrôlé aussi par la coordination ; servi = export. Seuls les cantons
+  de 1860 changent. Ancienne version : `build/web_ancien/2026-12-25_19h43m05`.
+
+## 25 décembre 2026 — Algérie 1928-1940 : l'arrêté de 1934 est lu
+
+- Adrien a déposé le JO de l'Algérie du 21 septembre 1934 (deux parties) et le n° 2741 du Bulletin de 1925 (inutile : arrêtés de personnel). Tableau des
+  99 circonscriptions de conseiller général lu à l'image : `circo/algerie_cantons_1934.csv`, notes dans `docs/gaudillere/algerie_1881_1940.md`.
+- Seule la ville d'Alger est coupée entre deux circonscriptions. Reste à rattacher les communes actuelles ; ni base ni carte touchées.
+
+- **Série `--points-communs` finie à 20 h 00 : onze départements prêts**, 03, 21, 28, 29, 32, 44, 55, 56, 57, 64 (`build/web_NN_points_2026-12-25`) et 59 (`build/web_59_roubaix_2026-12-25`).
+  Tous conformes à la base ; aucune fente fermée (sauf Pénestin au 56, contour source de l'ANR, comme Yffiniac au 22) ; seul rattachement changé, Metz-2 (`§ 305`). Non versés.
+  À exporter désormais toujours avec cette option, avec le 94.
+
+- **Versement du 25 décembre 2026, accord d'Adrien (« Oui, verser les onze »)**, 11 départements, servi = export. Anciennes versions dans `build/web_ancien/` : 03 (2026-12-25_20h15m40) 21 (2026-12-25_20h15m43) 28 (2026-12-25_20h15m46) 29 (2026-12-25_20h15m53) 32 (2026-12-25_20h15m57) 44 (2026-12-25_20h16m01) 55 (2026-12-25_20h16m04) 56 (2026-12-25_20h16m09) 57 (2026-12-25_20h16m13) 59 (2026-12-25_20h16m19) 64 (2026-12-25_20h16m23).
+
+## 25 décembre 2026 — Saint-Symphorien-sur-Coise (Rhône) dans la 8e de Lyon, 1902-1919 (`avant_1945.sql § 310`)
+
+- Demande d'Adrien. TRF-GIS laissait le canton dans la 9e, comme en 1889-1902 ; aucune pièce du dépôt ne couvre le Rhône de 1902, la correction
+  repose donc sur cette demande. 1889-1902 (9e) et 1928-1940 (10e) inchangés.
+- 20 rattachements (10 communes, 1902-1914 et 1914-1919) passent de U6910 à U6909. Essai annulé : rejeu identique, retrait exact ; les deux
+  circonscriptions sont d'un seul tenant. Posé dans `histgis`, inscrit dans la chaîne après `309` ; chaîne complète non rejouée.
+- Export lancé : `build/web_69_symphorien_2026-12-25`. **Pas versé.**

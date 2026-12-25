@@ -262,22 +262,32 @@ class FauxCurseur:
     pas une ligne de `om_membership`.
     """
 
-    def __init__(self, communes, rattache=True):
+    def __init__(self, communes, rattache=True, premier_college=False):
         self.communes = communes
+        self.premier_college = premier_college
         self.rattache = rattache
         self.reponse = []
 
     def execute(self, sql, params=None):
         p = params or {}
-        if "string_agg(DISTINCT g.source" in sql:              # SQL_OM_TRAME
+        if p.get("niveau") == "circo_1er" and not self.premier_college:
+            self.reponse = ([(None, 0)] if sql.lstrip().startswith("SELECT md5")
+                            else [])
+        elif "string_agg(DISTINCT g.source" in sql:              # SQL_OM_TRAME
             # Ajouté le 7 décembre 2026 : l'export lit la trame du territoire
             # (`geofla2015`, `ispf2021`, `gnc2024`) au lieu de la supposer.
             # Sans cette branche, le mannequin rendait une géométrie, et le
             # banc échouait sur « la trame GEOFLA 2015 » depuis novembre.
             self.reponse = [("geofla2015",)]
         elif "FROM   om_atom a\nWHERE  a.dep" in sql:          # SQL_OM_ATOMES
-            self.reponse = [(c, c, None, False, c.endswith("9"), f"Commune {c}",
-                             False) for c in self.communes]
+            self.reponse = [(c, c.split("#")[0], None, "#" in c,
+                             c.endswith("9"), f"Commune {c}", False)
+                            for c in self.communes]
+        elif "f.dep = %(dep)s" in sql:                         # SQL_OM_FRACTIONS
+            import datetime
+            self.reponse = [(c, datetime.date(1986, 11, 24),
+                             datetime.date(2012, 6, 10))
+                            for c in self.communes if "#" in c]
         elif "om_atom_geom g" in sql and "ST_PointOnSurface" in sql:
             self.reponse = [(c, CARRE, POINT) for c in self.communes]
         elif "SELECT DISTINCT d FROM" in sql:                  # SQL_OM_BORNES
@@ -305,7 +315,7 @@ class FauxCurseur:
                                  len(self.communes))]
         elif "array_agg(m.atom_id" in sql:                     # SQL_OM_UNITES
             self.reponse = [(f"{p['dep']}01", "Canton d'essai", "01", None,
-                             False, len(self.communes), 0, 1, 0,
+                             5 if self.premier_college else None, False, len(self.communes), 0, 1, 0,
                              len(self.communes), 0, list(self.communes), CARRE)]
         else:                                                  # SQL_OM_CONTOUR
             self.reponse = [(CARRE,)]
@@ -317,9 +327,10 @@ class FauxCurseur:
         return self.reponse[0] if self.reponse else None
 
 
-def joue_om(dep, communes, rattache=True):
+def joue_om(dep, communes, rattache=True, premier_college=False):
     d = Path(tempfile.mkdtemp())
-    r = E.exporte_departement_om(FauxCurseur(communes, rattache), dep,
+    r = E.exporte_departement_om(FauxCurseur(communes, rattache,
+                                             premier_college), dep,
                                  25.0, 5, d)
     lu = {f.name: _json.loads(f.read_text(encoding="utf-8"))
           for f in (d / "dep" / dep).glob("*.json")}
@@ -339,9 +350,10 @@ verifie("une version par commune, et elle part de la départementalisation",
 # dessiner la Guadeloupe de 2015 sur une planche de la Restauration, sans
 # qu'aucun message ne l'annonce : la forme serait là, plausible, et fausse de
 # cent trente ans.
-verifie("aucune version ne commence avant le département",
+# Depuis `outremer.sql § 299`, la borne est la première circonscription posée.
+verifie("aucune version ne commence avant la borne du territoire",
         min(v["a"] for c in f["communes.json"]["communes"].values()
-            for v in c["v"]) >= 1946, True)
+            for v in c["v"]) >= 1881, True)
 
 # `r: 1` sur TOUTES les communes. Ce n'est pas un défaut à corriger un jour :
 # la trame d'outre-mer est un instantané GEOFLA 2015, et une carte qui ne dit
@@ -375,6 +387,26 @@ verifie("les bornes commencent à la départementalisation",
         idx["bornes"][0], 1946)
 verifie("un contour de référence est écrit", len(f["contours.json"]), 1)
 
+verifie("un territoire à un seul collège n'écrit ni `x1` ni `sieges`",
+        (any("x1" in v for v in idx["annees"].values()),
+         any("sieges" in u for n in noms for u in f[n + ".json"]["unites"]),
+         "absences_circo" in idx), (False, False, False))
+
+# --- deux collèges à la même date : l'Algérie, `colonies.sql § 302` --------
+r, f = joue_om("DZA", ["A0001", "A0002"], premier_college=True)
+an = f["index.json"]["annees"]["1950"]
+verifie("l'année porte les deux collèges, dans deux fichiers distincts",
+        (an["x"] != an["x1"], f"x_{an['x']}.json" in f, f"x_{an['x1']}.json" in f),
+        (True, True, True))
+verifie("chaque fichier dit son collège",
+        (f[f"x_{an['x']}.json"]["niveau"], f[f"x_{an['x1']}.json"]["niveau"]),
+        ("circo", "circo_1er"))
+verifie("les sièges sortent avec l'unité",
+        f[f"x_{an['x1']}.json"]["unites"][0]["sieges"], 5)
+verifie("l'Algérie s'arrête en 1961 et dit son absence de députés",
+        (f["index.json"]["existence"], f["index.json"]["absences_circo"][0][:2]),
+        ([1945, 1961], [1956, 1957]))
+
 # --- le cas Mayotte : des communes, aucun rattachement --------------------
 # C'est le paragraphe qui justifie que `exporte_departement_om` ne rende jamais
 # `None`. La fonction métropolitaine rendrait ici « aucune unité, ignoré », et
@@ -399,6 +431,21 @@ verifie("l'existence du département est déclarée, faute de bornes servies",
 verifie("et ses formes ne commencent pas avant",
         {v["a"] for c in f["communes.json"]["communes"].values()
          for v in c["v"]}, {1977})
+
+# --- une commune coupée : Fort-de-France, 1986-2012 ------------------------
+r, f = joue_om("972", ["97209", "97209#86-2", "97209#86-3"])
+com = f["communes.json"]["communes"]
+verifie("les fractions vivent de 1986 à 2011",
+        [(v["a"], bool(v["g"])) for v in com["97209#86-2"]["v"]],
+        [(1986, True), (2012, False)])
+verifie("la commune entière garde une forme à toutes les dates",
+        [(v["a"], bool(v["g"])) for v in com["97209"]["v"]],
+        [(E.AN_DEBUT_DOM["972"], True)])
+verifie("une fraction porte le code de sa commune et le drapeau `f`",
+        (com["97209#86-3"]["i"], com["97209#86-3"]["f"], com["97209"]["f"]),
+        ("97209", 1, 0))
+verifie("le contour du département ignore les fractions",
+        "position('#' in g.atom_id) = 0" in E.SQL_OM_CONTOUR, True)
 
 # --- la grille, et ce qu'elle garantit ------------------------------------
 # Même contrôle qu'au § 7, transposé : c'est la MÊME expression d'accrochage

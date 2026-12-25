@@ -1,7 +1,7 @@
 -- ============================================================================
 -- histgis — outremer.sql : l'outre-mer : espace séparé om_*
 --
--- 6 étapes réunies dans un fichier. Chacune se joue SEULE,
+-- 9 étapes réunies dans un fichier. Chacune se joue SEULE,
 -- avec les mêmes drapeaux qu'avant la fusion, en la nommant :
 --
 --   psql -d histgis [-1] [-v appliquer=1] -v etape=40 -f sql/outremer.sql
@@ -21,11 +21,14 @@
 --          (ancien 135_pacifique.sql)
 --   § 290  Mayotte, 2011-2012
 --   § 291  Mayotte, 1977-2011
+--   § 299  Guadeloupe et Martinique, 1881-1946
+--   § 300  La Réunion, 1881-1946
+--   § 301  Fort-de-France coupée entre deux circonscriptions, 1986-2012
 -- ============================================================================
 \set ON_ERROR_STOP on
 \if :{?etape}
 \else
-\warn 'outremer.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (40, 126, 129, 135, 290, 291).'
+\warn 'outremer.sql regroupe plusieurs étapes : en choisir une avec -v etape=N (40, 126, 129, 135, 290, 291, 299, 300, 301).'
 DO $$ BEGIN RAISE EXCEPTION 'étape non choisie (-v etape=N)'; END $$;
 \endif
 SELECT :'etape' = '40' AS _e40,
@@ -34,11 +37,31 @@ SELECT :'etape' = '40' AS _e40,
        :'etape' = '135' AS _e135,
        :'etape' = '290' AS _e290,
        :'etape' = '291' AS _e291,
-       :'etape' IN ('40', '126', '129', '135', '290', '291') AS _etape_connue \gset
+       :'etape' = '299' AS _e299,
+       :'etape' = '300' AS _e300,
+       :'etape' = '301' AS _e301,
+       :'etape' IN ('40', '126', '129', '135', '290', '291', '299', '300', '301') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans outremer.sql :' :etape
 DO $$ BEGIN RAISE EXCEPTION 'étape inconnue'; END $$;
+\endif
+
+-- `301` ajoute des fractions de commune (« 97209#86-2 ») et retire un
+-- rattachement de `129`. `126` et `129` relisent toute la trame : les rejouer
+-- par-dessus mêlerait les deux. `40` recrée les tables, donc ne craint rien.
+SELECT :'etape' IN ('126', '129') AS _avant_fractions \gset
+\if :_avant_fractions
+DO $$
+DECLARE n bigint := 0;
+BEGIN
+    IF to_regclass('histgis.om_atom') IS NOT NULL THEN
+        SELECT count(*) INTO n FROM histgis.om_atom WHERE position('#' in atom_id) > 0;
+    END IF;
+    IF n > 0 THEN
+        RAISE EXCEPTION '% fraction(s) de commune en base : retirer d''abord 301 (-1 -v defaire=1 -v etape=301).', n;
+    END IF;
+END $$;
 \endif
 
 -- ════════════════════════════════════════════════════════════════════════════
@@ -224,7 +247,7 @@ DROP TABLE IF EXISTS om_unit;
 DROP TABLE IF EXISTS om_atom;
 
 CREATE TABLE om_atom (
-    atom_id  char(5) PRIMARY KEY,          -- code INSEE
+    atom_id  text PRIMARY KEY,             -- code INSEE ; « INSEE#… » : fraction, posée par § 301
     dep      char(3) NOT NULL,
     nom      text    NOT NULL,
     -- vrai si la commune relève de plusieurs cantons : GEOFLA ne la découpe
@@ -241,7 +264,7 @@ FROM   om_commune_src;
 INSERT INTO om_trace (quoi, cle) SELECT 'atom', atom_id FROM om_atom;
 
 CREATE TABLE om_atom_geom (
-    atom_id char(5) PRIMARY KEY REFERENCES om_atom(atom_id) ON DELETE CASCADE,
+    atom_id text PRIMARY KEY REFERENCES om_atom(atom_id) ON DELETE CASCADE,
     geom    geometry(MultiPolygon, 4326) NOT NULL,
     source  text NOT NULL CHECK (source IN ('geofla2015'))
 );
@@ -288,7 +311,7 @@ CREATE TABLE om_unit_version (
 -- un instant donné, et les périodes d'une même unité ne se chevauchent pas.
 CREATE TABLE om_membership (
     om_membership_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    atom_id    char(5) NOT NULL REFERENCES om_atom(atom_id) ON DELETE CASCADE,
+    atom_id    text NOT NULL REFERENCES om_atom(atom_id) ON DELETE CASCADE,
     unit_id    text NOT NULL,
     niveau     text NOT NULL CHECK (niveau IN ('canton', 'circo')),
     valid_from date NOT NULL,
@@ -1757,4 +1780,562 @@ SELECT d, count(*) FILTER (WHERE m.niveau = 'canton') AS avec_canton,
 \endif
 \endif
 -- fin du § 291
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 299 — Guadeloupe et Martinique, 1881-1946
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e299
+-- ============================================================================
+-- histgis — outremer.sql § 299 : la Guadeloupe et la Martinique, colonies,
+--           de leurs premières circonscriptions à la départementalisation
+--
+--   psql -d histgis -v etape=299 -f sql/outremer.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=299 -f sql/outremer.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=299 -f sql/outremer.sql
+--
+-- Demande d'Adrien (25 décembre 2026). Deux députés par colonie depuis 1881.
+-- Circonscriptions seules : aucun canton n'est posé avant 1946.
+--
+-- SOURCES
+-- * 1928-1940 et 1945 : tableau annexé à la loi du 21 juillet 1927, JO du 22,
+--   p. 7579 (`sources/circo_1927/`, vue 35), commune par commune ; repris en
+--   1945 (ordonnance citée par la Digithèque MJP, « 1945outremer »).
+-- * Guadeloupe, 1881-1885 et 1889-1919 : même composition qu'en 1927, d'après
+--   Wikipédia (un article par élection, de 1881 à 1914). Texte de 1881 et
+--   tableau de 1889 NON LUS.
+-- * Martinique, 1889-1919 : atlas de Gaudillère, planche photographiée par
+--   Adrien (même dossier que la suivante), lue commune par commune : 16 dans la
+--   1re, 16 dans la 2e (plus Le Morne-Vert et Bellefontaine, nées ensuite).
+--   « Case-Navire », dans la 1re, est Schœlcher. Wikipédia (1906) concorde.
+-- * Martinique, 1881-1885 : atlas de Gaudillère, planche photographiée par
+--   Adrien (`cartes/sorties/decoupes/lot_martinique_1881/`, hors dépôt),
+--   superposée à la trame : même composition qu'en 1889. Les communes nées
+--   ensuite suivent leur sol. Deux ne suivent pas le trait en entier et vont à
+--   leur plus grande part : Schœlcher (1re ; 588 ha de l'ouest, 28 %, étaient
+--   dans la 2e) et Fonds-Saint-Denis (2e ; 203 ha du sud, 9 %, dans la 1re).
+-- * 1885-1889 et 1919-1928 : scrutin de liste, la colonie entière.
+--
+-- FENÊTRES : 28 juillet 1881 (loi), puis les bornes de la métropole (1885,
+-- 1889, 1919, 1928, 1941) ; vide de 1941 au 21 octobre 1945, comme elle.
+-- La borne haute est celle de `126`, le 19 mars 1946 ; en fait les deux
+-- circonscriptions ont encore servi le 2 juin 1946 (l'atlas écrit
+-- « 1945-Nov. 1946 »). La planche de décembre 1946 est juste.
+--
+-- Le Morne-Vert (1949) et Bellefontaine (1950) suivent leurs communes mères,
+-- Le Carbet et Case-Pilote. Saint-Martin et Saint-Barthélemy (1re de la
+-- Guadeloupe) ne sont pas dans la trame.
+--
+-- Réversible, rejouable. Après `40`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS om_antilles_1881_trace (
+    quoi text NOT NULL, cle text NOT NULL,
+    pose_le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+\if :{?retirer}
+DELETE FROM om_membership m USING om_antilles_1881_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.om_membership_id::text;
+DELETE FROM om_unit_version v USING om_antilles_1881_trace t
+ WHERE t.quoi = 'unit' AND t.cle = v.unit_id;
+DELETE FROM om_unit u USING om_antilles_1881_trace t
+ WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+DELETE FROM om_antilles_1881_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== Guadeloupe et Martinique, 1881-1946 : retirées. ==='
+\else
+-- Les communes de la 1re circonscription ; toutes les autres sont dans la 2e.
+DROP TABLE IF EXISTS t299_une;
+CREATE TEMP TABLE t299_une (dep text, decoupage int, insee text);
+INSERT INTO t299_une
+SELECT '971', 1927, unnest(ARRAY[
+    '97105','97124','97109','97133','97104','97134','97107','97132','97114',
+    '97131','97130','97121','97111','97106','97112','97108','97126'])
+UNION ALL
+SELECT '972', 1927, unnest(ARRAY[
+    '97209','97229','97204','97205','97219','97225','97218','97208','97213',
+    '97224','97206','97202','97231','97227','97223','97207','97221',
+    '97233','97234'])
+UNION ALL
+SELECT '972', 1889, unnest(ARRAY[
+    '97209','97229','97224','97213','97210','97207','97223','97232','97220',
+    '97217','97226','97227','97221','97206','97231','97202']);
+
+-- La 2e, telle que les sources la nomment : contrôle de « toutes les autres »
+DROP TABLE IF EXISTS t299_deux;
+CREATE TEMP TABLE t299_deux (dep text, decoupage int, insee text);
+INSERT INTO t299_deux
+SELECT '971', 1927, unnest(ARRAY[
+    '97120','97101','97113','97116','97115','97103','97118','97129','97122',
+    '97119','97102','97117','97128','97125','97110'])
+UNION ALL
+SELECT '972', 1927, unnest(ARRAY[
+    '97203','97211','97215','97214','97216','97201','97230','97228','97212',
+    '97222','97210','97217','97232','97220','97226'])
+UNION ALL
+SELECT '972', 1889, unnest(ARRAY[
+    '97225','97219','97218','97208','97204','97233','97234','97205','97211',
+    '97215','97203','97201','97214','97216','97228','97230','97212','97222']);
+
+DROP TABLE IF EXISTS t299_periode;
+CREATE TEMP TABLE t299_periode (dep text, seg int, decoupage int, du date, au date);
+INSERT INTO t299_periode VALUES
+('971', 1881, 1927, '1881-07-28', '1885-01-01'),
+('971', 1885, NULL, '1885-01-01', '1889-01-01'),
+('971', 1889, 1927, '1889-01-01', '1919-01-01'),
+('971', 1919, NULL, '1919-01-01', '1928-01-01'),
+('971', 1928, 1927, '1928-01-01', '1941-01-01'),
+('971', 1928, 1927, '1945-10-21', '1946-03-19'),
+('972', 1881, 1889, '1881-07-28', '1885-01-01'),
+('972', 1885, NULL, '1885-01-01', '1889-01-01'),
+('972', 1889, 1889, '1889-01-01', '1919-01-01'),
+('972', 1919, NULL, '1919-01-01', '1928-01-01'),
+('972', 1928, 1927, '1928-01-01', '1941-01-01'),
+('972', 1928, 1927, '1945-10-21', '1946-03-19');
+
+DROP TABLE IF EXISTS t299_pose;
+CREATE TEMP TABLE t299_pose AS
+SELECT a.atom_id, p.dep, p.seg, l.circo, p.du, p.au,
+       p.dep || CASE WHEN p.decoupage IS NULL THEN '-L' ELSE '-0' || l.circo END
+             || '@' || p.seg AS unit_id
+  FROM t299_periode p
+  JOIN om_atom a ON a.dep = p.dep AND position('#' in a.atom_id) = 0
+  LEFT JOIN (SELECT *, 1 AS circo FROM t299_une
+             UNION ALL SELECT *, 2 FROM t299_deux) l
+    ON l.dep = p.dep AND l.decoupage = p.decoupage AND l.insee = a.atom_id;
+
+\echo '=== 1. Ce qui sera posé (attendu : 32 communes en 971, 34 en 972, à chaque période) ==='
+SELECT dep, seg, du, au, count(DISTINCT unit_id) AS unites, count(*) AS communes,
+       count(*) FILTER (WHERE circo = 1) AS une, count(*) FILTER (WHERE circo = 2) AS deux
+  FROM t299_pose GROUP BY 1, 2, 3, 4 ORDER BY 1, 3;
+
+DO $$
+DECLARE n bigint;
+BEGIN
+    SELECT count(*) INTO n FROM (
+        SELECT dep, decoupage, insee FROM (SELECT * FROM t299_une
+               UNION ALL SELECT * FROM t299_deux) x
+         GROUP BY 1, 2, 3 HAVING count(*) > 1) d;
+    IF n > 0 THEN RAISE EXCEPTION '% commune(s) dans les deux circonscriptions.', n; END IF;
+    SELECT count(*) INTO n FROM t299_pose WHERE unit_id IS NULL;
+    IF n > 0 THEN RAISE EXCEPTION '% commune(s) sans circonscription.', n; END IF;
+    SELECT count(*) INTO n FROM (SELECT insee FROM t299_une UNION SELECT insee FROM t299_deux) x
+     WHERE NOT EXISTS (SELECT 1 FROM om_atom a WHERE a.atom_id = x.insee);
+    IF n > 0 THEN RAISE EXCEPTION '% code(s) inconnu(s) de la trame.', n; END IF;
+    SELECT count(*) INTO n FROM t299_pose p JOIN om_membership m
+        ON m.atom_id = p.atom_id AND m.niveau = 'circo'
+       AND m.periode && daterange(p.du, p.au, '[)')
+     WHERE NOT EXISTS (SELECT 1 FROM om_antilles_1881_trace t
+                        WHERE t.quoi = 'membership' AND t.cle = m.om_membership_id::text);
+    IF n > 0 THEN RAISE EXCEPTION '% rattachement(s) existent déjà.', n; END IF;
+END $$;
+
+\if :{?appliquer}
+WITH u AS (
+    SELECT DISTINCT p.unit_id, p.dep, p.seg, p.circo, d.nom AS colonie
+      FROM t299_pose p JOIN (VALUES ('971', 'Guadeloupe'), ('972', 'Martinique')) d(dep, nom)
+        USING (dep)
+), iu AS (
+    INSERT INTO om_unit (unit_id, niveau, dep, code, regime, segment_depuis, nom)
+    SELECT unit_id, 'circo', dep, split_part(unit_id, '@', 1),
+           CASE WHEN circo IS NULL THEN 'liste' ELSE 'uninominal' END, seg,
+           CASE circo WHEN 1 THEN '1re circonscription' WHEN 2 THEN '2e circonscription'
+                      ELSE colonie || ' — scrutin de liste' END
+      FROM u
+    RETURNING unit_id, nom
+), iv AS (
+    INSERT INTO om_unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT DISTINCT iu.unit_id, iu.nom, p.du, p.au FROM iu JOIN t299_pose p USING (unit_id)
+    RETURNING unit_id
+)
+INSERT INTO om_antilles_1881_trace (quoi, cle) SELECT 'unit', unit_id FROM iu;
+
+WITH ins AS (
+    INSERT INTO om_membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', du, au FROM t299_pose
+    RETURNING om_membership_id
+)
+INSERT INTO om_antilles_1881_trace (quoi, cle)
+SELECT 'membership', om_membership_id::text FROM ins;
+ANALYZE om_unit; ANALYZE om_membership;
+
+\echo '=== 2. Posé (attendu : 396 rattachements, 16 unités) ==='
+SELECT quoi, count(*) FROM om_antilles_1881_trace GROUP BY 1 ORDER BY 1;
+\else
+\echo '=== À blanc — relancer avec -1 -v appliquer=1 ==='
+\endif
+\endif
+-- fin du § 299
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 300 — La Réunion, 1881-1946
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e300
+-- ============================================================================
+-- histgis — outremer.sql § 300 : La Réunion, colonie, de ses premières
+--           circonscriptions à la départementalisation
+--
+--   psql -d histgis -v etape=300 -f sql/outremer.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=300 -f sql/outremer.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=300 -f sql/outremer.sql
+--
+-- Demande d'Adrien (25 décembre 2026). Même modèle que `299` : deux députés
+-- depuis 1881, circonscriptions seules, aucun canton avant 1946.
+--
+-- SOURCES
+-- * 1928-1940 et 1945 : tableau annexé à la loi du 21 juillet 1927, JO du 22,
+--   p. 7579 (`sources/circo_1927/`, vue 35, image relue). En 1945, le texte
+--   sur la première Constituante renvoie à ce tableau pour les trois colonies.
+-- * 1881-1885 et 1889-1919 : Wikipédia (« Première » et « Deuxième
+--   circonscription de La Réunion »), qui cite l'atlas de Gaudillère. PAGE DE
+--   L'ATLAS NON VUE, textes de 1881 et 1889 NON LUS.
+-- * 1885-1889 et 1919-1928 : scrutin de liste, la colonie entière.
+--
+-- SAINTE-ROSE CHANGE DE CÔTÉ. Dans la 2e avant 1919 (Wikipédia le dit aussi
+-- dans l'article sur l'élection de 1906), dans la 1re par la loi de 1927.
+-- Wikipédia étend à tort la première composition jusqu'à 1946 : le JO tranche.
+--
+-- Les communes que les sources ne nomment pas suivent leur commune mère :
+-- Bras-Panon (Saint-Benoît), La Possession et Le Port (Saint-Paul),
+-- Les Trois-Bassins (Saint-Leu), Les Avirons, L'Étang-Salé et Cilaos
+-- (Saint-Louis), Entre-Deux, Le Tampon et Petite-Île (Saint-Pierre). En 1927
+-- seules Cilaos et Petite-Île manquent au tableau.
+--
+-- FENÊTRES : celles de `299`. Réversible, rejouable. Après `40`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS om_reunion_1881_trace (
+    quoi text NOT NULL, cle text NOT NULL,
+    pose_le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+\if :{?retirer}
+DELETE FROM om_membership m USING om_reunion_1881_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.om_membership_id::text;
+DELETE FROM om_unit_version v USING om_reunion_1881_trace t
+ WHERE t.quoi = 'unit' AND t.cle = v.unit_id;
+DELETE FROM om_unit u USING om_reunion_1881_trace t
+ WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+DELETE FROM om_reunion_1881_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== La Réunion, 1881-1946 : retirée. ==='
+\else
+-- La 1re et la 2e sont écrites toutes les deux : le contrôle vérifie qu'elles
+-- couvrent l'île sans se recouvrir. Sainte-Rose est 97419.
+DROP TABLE IF EXISTS t300_circo;
+CREATE TEMP TABLE t300_circo (decoupage int, circo int, insee text);
+INSERT INTO t300_circo
+SELECT d, 1, unnest(ARRAY['97411','97418','97420','97409','97421','97402','97410','97406'])
+  FROM (VALUES (1881), (1927)) v(d)
+UNION ALL
+SELECT d, 2, unnest(ARRAY['97408','97407','97415','97423','97413','97404','97414','97401',
+                          '97403','97416','97422','97412','97417','97405','97424'])
+  FROM (VALUES (1881), (1927)) v(d)
+UNION ALL VALUES (1881, 2, '97419'), (1927, 1, '97419');
+
+DROP TABLE IF EXISTS t300_periode;
+CREATE TEMP TABLE t300_periode (seg int, decoupage int, du date, au date);
+INSERT INTO t300_periode VALUES
+(1881, 1881, '1881-07-28', '1885-01-01'),
+(1885, NULL, '1885-01-01', '1889-01-01'),
+(1889, 1881, '1889-01-01', '1919-01-01'),
+(1919, NULL, '1919-01-01', '1928-01-01'),
+(1928, 1927, '1928-01-01', '1941-01-01'),
+(1928, 1927, '1945-10-21', '1946-03-19');
+
+DROP TABLE IF EXISTS t300_pose;
+CREATE TEMP TABLE t300_pose AS
+SELECT a.atom_id, p.seg, l.circo, p.du, p.au,
+       CASE WHEN p.decoupage IS NULL THEN '974-L' ELSE '974-0' || l.circo END
+             || '@' || p.seg AS unit_id
+  FROM t300_periode p
+  JOIN om_atom a ON a.dep = '974' AND position('#' in a.atom_id) = 0
+  LEFT JOIN t300_circo l ON l.decoupage = p.decoupage AND l.insee = a.atom_id;
+
+\echo '=== 1. Ce qui sera posé (attendu : 24 communes par période ; 8 et 16, puis 9 et 15) ==='
+SELECT seg, du, au, count(DISTINCT unit_id) AS unites, count(*) AS communes,
+       count(*) FILTER (WHERE circo = 1) AS une, count(*) FILTER (WHERE circo = 2) AS deux
+  FROM t300_pose GROUP BY 1, 2, 3 ORDER BY 2;
+
+DO $$
+DECLARE n bigint;
+BEGIN
+    SELECT count(*) INTO n FROM (SELECT 1 FROM t300_circo
+         GROUP BY decoupage, insee HAVING count(*) > 1) d;
+    IF n > 0 THEN RAISE EXCEPTION '% commune(s) dans les deux circonscriptions.', n; END IF;
+    SELECT count(*) INTO n FROM t300_pose WHERE unit_id IS NULL;
+    IF n > 0 THEN RAISE EXCEPTION '% commune(s) sans circonscription.', n; END IF;
+    SELECT count(*) INTO n FROM t300_circo x
+     WHERE NOT EXISTS (SELECT 1 FROM om_atom a WHERE a.atom_id = x.insee AND a.dep = '974');
+    IF n > 0 THEN RAISE EXCEPTION '% code(s) inconnu(s) de la trame.', n; END IF;
+    SELECT count(*) INTO n FROM t300_pose p JOIN om_membership m
+        ON m.atom_id = p.atom_id AND m.niveau = 'circo'
+       AND m.periode && daterange(p.du, p.au, '[)')
+     WHERE NOT EXISTS (SELECT 1 FROM om_reunion_1881_trace t
+                        WHERE t.quoi = 'membership' AND t.cle = m.om_membership_id::text);
+    IF n > 0 THEN RAISE EXCEPTION '% rattachement(s) existent déjà.', n; END IF;
+END $$;
+
+\if :{?appliquer}
+WITH iu AS (
+    INSERT INTO om_unit (unit_id, niveau, dep, code, regime, segment_depuis, nom)
+    SELECT DISTINCT unit_id, 'circo', '974', split_part(unit_id, '@', 1),
+           CASE WHEN circo IS NULL THEN 'liste' ELSE 'uninominal' END, seg,
+           CASE circo WHEN 1 THEN '1re circonscription' WHEN 2 THEN '2e circonscription'
+                      ELSE 'La Réunion — scrutin de liste' END
+      FROM t300_pose
+    RETURNING unit_id, nom
+), iv AS (
+    INSERT INTO om_unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT DISTINCT iu.unit_id, iu.nom, p.du, p.au FROM iu JOIN t300_pose p USING (unit_id)
+    RETURNING unit_id
+)
+INSERT INTO om_reunion_1881_trace (quoi, cle) SELECT 'unit', unit_id FROM iu;
+
+WITH ins AS (
+    INSERT INTO om_membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', du, au FROM t300_pose
+    RETURNING om_membership_id
+)
+INSERT INTO om_reunion_1881_trace (quoi, cle)
+SELECT 'membership', om_membership_id::text FROM ins;
+ANALYZE om_unit; ANALYZE om_membership;
+
+\echo '=== 2. Posé (attendu : 144 rattachements, 8 unités) ==='
+SELECT quoi, count(*) FROM om_reunion_1881_trace GROUP BY 1 ORDER BY 1;
+\else
+\echo '=== À blanc — relancer avec -1 -v appliquer=1 ==='
+\endif
+\endif
+-- fin du § 300
+\endif
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- § 301 — Fort-de-France coupée entre deux circonscriptions, 1986-2012
+-- ════════════════════════════════════════════════════════════════════════════
+\if :_e301
+-- ============================================================================
+-- histgis — outremer.sql § 301 : les communes d'outre-mer coupées
+--
+--   psql -d histgis -v etape=301 -f sql/outremer.sql                -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=301 -f sql/outremer.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=301 -f sql/outremer.sql
+--   (depuis la racine du dépôt : les deux CSV sont lus par \copy)
+--
+-- `98` ne sait couper que la métropole (`atom`, Lambert-93). Ici le même
+-- principe, réduit : LA LIGNE EST LA DONNÉE, le polygone en est tiré.
+-- * `cartes/coupes_ville_outremer.csv` : la ligne, en 4326, avec sa note ;
+-- * `cartes/coupes_ville_outremer_ancres.csv` : une ancre par fraction, qui dit
+--   aussi l'unité et la période.
+-- Chaque fraction devient un atome « INSEE#régime-n » (`97209#86-2`), rattaché
+-- au SEUL niveau de la ligne : les cantons restent sur la commune entière.
+-- La page déplie d'elle-même une commune en ses fractions (`deplieMeres`).
+-- Une autre commune se coupe en ajoutant des lignes aux deux CSV.
+--
+-- Le rattachement de la commune entière à l'unité « partagée » de `129` est
+-- retiré sur la même période, gardé ici pour `defaire`, sous son numéro.
+-- `atom_id` passe de char(5) à text. Rejouable. Après `40` et `129`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS om_coupe_trace (
+    quoi text NOT NULL, cle text NOT NULL,
+    atom_id text, unit_id text, niveau text, valid_from date, valid_to date,
+    pose_le timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (quoi, cle)
+);
+
+\if :{?defaire}
+\set retirer 1
+\endif
+\if :{?appliquer}
+\set retirer 1
+\endif
+\if :{?retirer}
+-- Les fractions emportent forme et rattachement (ON DELETE CASCADE).
+DELETE FROM om_atom a USING om_coupe_trace t
+ WHERE t.quoi = 'atom' AND t.cle = a.atom_id;
+-- Sauf si `40` ou `129` a été rejoué entre-temps et l'a déjà reposé.
+INSERT INTO om_membership (om_membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT t.cle::bigint, t.atom_id, t.unit_id, t.niveau, t.valid_from, t.valid_to
+  FROM om_coupe_trace t
+ WHERE t.quoi = 'retire'
+   AND EXISTS (SELECT 1 FROM om_unit u WHERE u.unit_id = t.unit_id)
+   AND EXISTS (SELECT 1 FROM om_atom a WHERE a.atom_id = t.atom_id)
+   AND NOT EXISTS (SELECT 1 FROM om_membership m
+                    WHERE m.atom_id = t.atom_id AND m.niveau = t.niveau
+                      AND m.periode && daterange(t.valid_from, t.valid_to, '[)'));
+DELETE FROM om_coupe_trace;
+\endif
+
+\if :{?defaire}
+\echo '=== Communes d''outre-mer coupées : retirées. ==='
+\else
+DROP TABLE IF EXISTS t301_ligne, t301_ancre, t301_morceau, t301_pose;
+CREATE TEMP TABLE t301_ligne (insee text, coupe_id text, niveau text, valid_from date,
+                              valid_to date, source text, note text, wkt text);
+CREATE TEMP TABLE t301_ancre (fraction_id text, insee text, niveau text, unit_id text,
+                              valid_from date, valid_to date, note text, wkt text);
+\copy t301_ligne FROM 'cartes/coupes_ville_outremer.csv' WITH (FORMAT csv, HEADER true)
+\copy t301_ancre FROM 'cartes/coupes_ville_outremer_ancres.csv' WITH (FORMAT csv, HEADER true)
+
+-- Chaque bout est prolongé jusqu'au bord de la commune, au plus court (300 m au
+-- plus, contrôlé), puis dépassé d'un dix-millième de degré : une ligne qui
+-- s'arrête sur le bord à l'arrondi près ne coupe pas.
+CREATE TEMP TABLE t301_morceau AS
+WITH l AS (
+    SELECT x.insee, x.niveau, x.valid_from, x.valid_to, g.geom AS commune,
+           ST_Boundary(g.geom) AS bord, ST_GeomFromText(x.wkt, 4326) AS ligne
+      FROM t301_ligne x JOIN om_atom_geom g ON g.atom_id = x.insee
+), b AS (
+    SELECT l.*, ST_StartPoint(ligne) AS p0, ST_EndPoint(ligne) AS p1,
+           ST_ClosestPoint(bord, ST_StartPoint(ligne)) AS q0,
+           ST_ClosestPoint(bord, ST_EndPoint(ligne)) AS q1 FROM l
+), m AS (
+    SELECT insee, niveau, valid_from, valid_to, commune,
+           GREATEST(ST_Distance(p0::geography, q0::geography),
+                    ST_Distance(p1::geography, q1::geography)) AS raccord_m,
+           ST_Collect(ARRAY[
+             ligne,
+             ST_MakeLine(p0, ST_Translate(q0,
+               CASE WHEN ST_Equals(p0, q0) THEN 0 ELSE 1e-4 * sin(ST_Azimuth(p0, q0)) END,
+               CASE WHEN ST_Equals(p0, q0) THEN 0 ELSE 1e-4 * cos(ST_Azimuth(p0, q0)) END)),
+             ST_MakeLine(p1, ST_Translate(q1,
+               CASE WHEN ST_Equals(p1, q1) THEN 0 ELSE 1e-4 * sin(ST_Azimuth(p1, q1)) END,
+               CASE WHEN ST_Equals(p1, q1) THEN 0 ELSE 1e-4 * cos(ST_Azimuth(p1, q1)) END))]) AS traits
+      FROM b
+), r AS (
+    SELECT insee, niveau, valid_from, valid_to, commune, max(raccord_m) AS raccord_m,
+           ST_UnaryUnion(ST_Collect(traits)) AS traits
+      FROM m GROUP BY 1, 2, 3, 4, 5
+)
+SELECT r.insee, r.niveau, r.valid_from, r.valid_to, r.raccord_m, r.commune, d.geom
+  FROM r, LATERAL ST_Dump(ST_CollectionExtract(ST_Split(r.commune, r.traits), 3)) d;
+
+-- Un morceau sans ancre rejoint la fraction la plus proche ; seules des miettes
+-- (moins d'un hectare) ont ce droit, le contrôle le vérifie.
+CREATE TEMP TABLE t301_pose AS
+SELECT a.fraction_id, a.insee, a.niveau, a.unit_id, a.valid_from, a.valid_to,
+       m.commune, max(m.raccord_m) AS raccord_m,
+       ST_Multi(ST_UnaryUnion(ST_Collect(m.geom))) AS geom,
+       sum(ST_Area(m.geom::geography)) FILTER (
+           WHERE NOT ST_Contains(m.geom, ST_GeomFromText(a.wkt, 4326))) / 1e4 AS miettes_ha,
+       count(*) FILTER (WHERE ST_Contains(m.geom, ST_GeomFromText(a.wkt, 4326))) AS ancres
+  FROM t301_morceau m
+  JOIN LATERAL (
+        SELECT * FROM t301_ancre x
+         WHERE x.insee = m.insee AND x.niveau = m.niveau AND x.valid_from = m.valid_from
+         ORDER BY ST_Contains(m.geom, ST_GeomFromText(x.wkt, 4326)) DESC,
+                  ST_Distance(m.geom, ST_GeomFromText(x.wkt, 4326)) LIMIT 1) a ON true
+ GROUP BY 1, 2, 3, 4, 5, 6, 7;
+
+\echo '=== 1. Les fractions (attendu pour Fort-de-France : environ 2 590 et 1 740 ha) ==='
+SELECT fraction_id, unit_id, valid_from, valid_to,
+       round((ST_Area(geom::geography) / 1e4)::numeric, 1) AS ha,
+       round(coalesce(miettes_ha, 0)::numeric, 2) AS miettes_ha,
+       round(raccord_m::numeric) AS raccord_m, ST_NumGeometries(geom) AS morceaux
+  FROM t301_pose ORDER BY 1;
+
+DO $$
+DECLARE n bigint; v text;
+BEGIN
+    SELECT count(*) INTO n FROM t301_ancre x
+     WHERE NOT EXISTS (SELECT 1 FROM t301_pose p WHERE p.fraction_id = x.fraction_id AND p.ancres = 1);
+    IF n > 0 THEN RAISE EXCEPTION '% ancre(s) sans morceau à elle : la ligne ne ferme pas.', n; END IF;
+    SELECT count(*) INTO n FROM t301_pose WHERE coalesce(miettes_ha, 0) > 1;
+    IF n > 0 THEN RAISE EXCEPTION '% fraction(s) ramassent plus d''un hectare sans ancre.', n; END IF;
+    SELECT count(*) INTO n FROM t301_pose WHERE raccord_m > 300;
+    IF n > 0 THEN RAISE EXCEPTION '% ligne(s) s''arrêtent à plus de 300 m du bord.', n; END IF;
+    SELECT string_agg(insee, ', ') INTO v FROM (
+        SELECT insee, niveau, valid_from FROM t301_pose GROUP BY 1, 2, 3, commune
+        HAVING abs(sum(ST_Area(geom::geography)) - ST_Area(commune::geography)) > 100
+            OR sum(ST_Area(geom::geography)) - ST_Area(ST_Union(geom)::geography) > 100) d;
+    IF v IS NOT NULL THEN RAISE EXCEPTION 'Aire perdue ou en double : %.', v; END IF;
+    SELECT count(*) INTO n FROM t301_pose p
+     WHERE NOT EXISTS (SELECT 1 FROM om_unit u WHERE u.unit_id = p.unit_id AND u.niveau = p.niveau);
+    IF n > 0 THEN RAISE EXCEPTION '% unité(s) absentes de om_unit.', n; END IF;
+    -- Seule une unité « partagée » de `129` peut céder la place, et sur la
+    -- période exacte : autre chose serait un rattachement établi.
+    SELECT count(*) INTO n FROM t301_pose p JOIN om_membership m
+        ON m.atom_id = p.insee AND m.niveau = p.niveau
+       AND m.periode && daterange(p.valid_from, p.valid_to, '[)')
+     WHERE m.unit_id NOT LIKE left(p.insee, 3) || '-V' || p.insee || '%'
+        OR m.valid_from <> p.valid_from OR m.valid_to <> p.valid_to;
+    IF n > 0 THEN RAISE EXCEPTION '% rattachement(s) de commune entière ne sont pas ceux de 129.', n; END IF;
+END $$;
+
+\if :{?appliquer}
+-- Une base bâtie avant le 25 décembre 2026 a encore `atom_id` en char(5).
+SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                WHERE table_schema = 'histgis' AND table_name = 'om_atom'
+                  AND column_name = 'atom_id' AND data_type = 'character') AS _etroit \gset
+\if :_etroit
+ALTER TABLE om_atom_geom  DROP CONSTRAINT om_atom_geom_atom_id_fkey;
+ALTER TABLE om_membership DROP CONSTRAINT om_membership_atom_id_fkey;
+ALTER TABLE om_atom       ALTER COLUMN atom_id TYPE text;
+ALTER TABLE om_atom_geom  ALTER COLUMN atom_id TYPE text;
+ALTER TABLE om_membership ALTER COLUMN atom_id TYPE text;
+ALTER TABLE om_atom_geom  ADD CONSTRAINT om_atom_geom_atom_id_fkey
+    FOREIGN KEY (atom_id) REFERENCES om_atom(atom_id) ON DELETE CASCADE;
+ALTER TABLE om_membership ADD CONSTRAINT om_membership_atom_id_fkey
+    FOREIGN KEY (atom_id) REFERENCES om_atom(atom_id) ON DELETE CASCADE;
+\endif
+
+WITH r AS (
+    DELETE FROM om_membership m
+     USING (SELECT DISTINCT insee, niveau, valid_from, valid_to FROM t301_pose) p
+     WHERE m.atom_id = p.insee AND m.niveau = p.niveau
+       AND m.valid_from = p.valid_from AND m.valid_to = p.valid_to
+    RETURNING m.*
+)
+INSERT INTO om_coupe_trace (quoi, cle, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT 'retire', om_membership_id::text, atom_id, unit_id, niveau, valid_from, valid_to FROM r;
+
+WITH ia AS (
+    INSERT INTO om_atom (atom_id, dep, nom, multi)
+    SELECT p.fraction_id, a.dep, a.nom, false
+      FROM t301_pose p JOIN om_atom a ON a.atom_id = p.insee
+    RETURNING atom_id
+)
+INSERT INTO om_coupe_trace (quoi, cle) SELECT 'atom', atom_id FROM ia;
+INSERT INTO om_atom_geom (atom_id, geom, source)
+SELECT p.fraction_id, p.geom, g.source
+  FROM t301_pose p JOIN om_atom_geom g ON g.atom_id = p.insee;
+INSERT INTO om_membership (atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT fraction_id, unit_id, niveau, valid_from, valid_to FROM t301_pose;
+ANALYZE om_atom; ANALYZE om_atom_geom; ANALYZE om_membership;
+
+\echo '=== 2. Posé (attendu : 2 atomes, 1 rattachement retiré) ==='
+SELECT quoi, count(*) FROM om_coupe_trace GROUP BY 1 ORDER BY 1;
+\else
+\echo '=== À blanc — relancer avec -1 -v appliquer=1 ==='
+\endif
+\endif
+-- fin du § 301
 \endif

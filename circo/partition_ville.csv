@@ -738,3 +738,7 @@ dep,insee,ville,canton_id,canton,circonscription,depuis,jusqu,etat,note,circo_vi
 79,79191,Niort,7921,Niort-2,2,1889,1919,123,"Adrien, 24 décembre 2026",
 79,79191,Niort,7920,Niort-1,1,1928,1940,123,loi du 21 juillet 1927 (JO du 22),
 79,79191,Niort,7921,Niort-2,2,1928,1940,123,loi du 21 juillet 1927 (JO du 22),
+83,83137,Toulon,8327,Toulon-Est,2,1914,1919,123,"Adrien, 25 décembre 2026",
+83,83137,Toulon,8328,Toulon-Ouest,1,1914,1919,123,"Adrien, 25 décembre 2026",
+83,83137,Toulon,8329,Toulon-3,1,1914,1919,123,"Adrien, 25 décembre 2026",
+83,83137,Toulon,8330,Toulon-4,2,1914,1919,123,"Adrien, 25 décembre 2026",

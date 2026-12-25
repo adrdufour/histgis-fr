@@ -39,6 +39,7 @@ Options utiles :
 |---|---|
 | `export_web.py 01 13 69` | n'exporte que ces départements |
 | `export_web.py --grille 50` | quantification plus grossière, fichiers plus légers |
+| `export_web.py 94 --partition --points-communs` | partage les points entre communes voisines avant l'arrondi : évite les traits de circonscription qui dépassent. À garder pour tout réexport des départements déjà faits ainsi : **03, 21, 28, 29, 32, 44, 55, 56, 57, 59, 64, 94** (exportés le 25 décembre 2026) |
 | `export_web.py --dsn "dbname=histgis host=…"` | base autre que la locale |
 | `servir.py 9000 --sans-navigateur` | autre port, sans ouvrir de fenêtre |
 
@@ -468,7 +469,8 @@ donnees/index.json                  départements, noms d'époque, années servi
 donnees/dep/NN/index.json           année → signature de configuration
 donnees/dep/NN/communes.json        atomes, chacun avec sa LISTE DE VERSIONS
 donnees/dep/NN/c_<sig>.json         une configuration cantonale
-donnees/dep/NN/x_<sig>.json         une configuration électorale
+donnees/dep/NN/x_<sig>.json         une configuration électorale (outre-mer à deux
+                                    collèges : `x` de l'année désigne le 2e, `x1` le 1er)
 donnees/dep/NN/contours.json        emprises de référence, pour les années vides
 donnees/noms_cog.json               code INSEE → nom typographié (noms_cog.py)
 donnees/cog_actuel.json             communes 2025 → codes 2012 (fonds_communes.py)

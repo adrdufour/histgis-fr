@@ -294,8 +294,8 @@ NOMS_DEP = {
     # parce que c'est un fait de calendrier et non un fait de nom.
     #
     # Pas de `975` : Saint-Pierre-et-Miquelon n'est pas dans les cinq lots que
-    # `outremer.sql § 40` charge. L'Algérie est bloquée par la licence de ses
-    # sources (`ETAT.md`, § 2.7) ; le Pacifique ne l'est plus depuis `135`.
+    # `outremer.sql § 40` charge. Le Pacifique vient de `135`, l'Algérie et le
+    # Cameroun de `colonies.sql § 302` (trames OCHA, CC BY-IGO et ODbL).
     "971": "Guadeloupe", "972": "Martinique", "973": "Guyane",
     "974": "La Réunion", "976": "Mayotte",
     # Les Établissements français de l'Océanie prennent le nom de Polynésie
@@ -304,6 +304,10 @@ NOMS_DEP = {
     "987": [(AN_MIN, 1956, "Établissements français de l'Océanie"),
             (1957, AN_MAX, "Polynésie française")],
     "988": "Nouvelle-Calédonie",
+    # `colonies.sql § 302` ; codes ISO à trois lettres, faute de code INSEE.
+    "DZA": "Algérie", "CMR": "Cameroun", "MDG": "Madagascar",
+    # `avant_1945.sql § 307` : 1815 seulement (`FENETRE_DEP`).
+    "MB": "Mont-Blanc",
 }
 
 
@@ -322,11 +326,15 @@ ABSENCES = {
     # Ajouté le 23 décembre 2026 (`avant_1945.sql § 247`).
     "06": [(1815, 1859, "niçoise — province de Nice, États de la maison de "
                         "Savoie jusqu'au traité de Turin (24 mars 1860)")],
-    # Ajoutés le 4 octobre 2026, avec les découpages 1815-1870 (`106`).
-    "73": [(1815, 1859, "savoyarde — États de la maison de Savoie jusqu'au "
-                        "traité de Turin (24 mars 1860)")],
-    "74": [(1815, 1859, "savoyarde — États de la maison de Savoie jusqu'au "
-                        "traité de Turin (24 mars 1860)")],
+    # Du 4 octobre 2026 (`106`) ; 1815 et 1848-1859 sont servis par `§ 307`.
+    "73": [(1815, 1815, "partagée entre la France et le royaume de Sardaigne ; la "
+                        "part française est sur la carte du Mont-Blanc (MB)"),
+           (1816, 1847, "savoyarde — royaume de Sardaigne, sans députés avant "
+                        "le Statut de 1848")],
+    "74": [(1815, 1815, "partagée entre la France et le royaume de Sardaigne ; la "
+                        "part française est sur la carte du Mont-Blanc (MB)"),
+           (1816, 1847, "savoyarde — royaume de Sardaigne, sans députés avant "
+                        "le Statut de 1848")],
     "57": [(1871, 1918, "annexée à l'Empire allemand — traité de Francfort "
                         "(10 mai 1871) à l'armistice du 11 novembre 1918")],
     "67": [(1871, 1918, "annexé à l'Empire allemand — traité de Francfort "
@@ -465,8 +473,16 @@ CIRCO_NOTES = {
          "d'Audincourt (collège de Belfort), passés ensuite au Doubs"),
     ],
 }
-for _d in ("73", "74"):    # `avant_1945.sql § 254`.
+for _d in ("73", "74"):    # `avant_1945.sql § 254` et `§ 307`.
     CIRCO_NOTES[_d] = [
+        (1848, 1859, "La Savoie sarde",
+         "la Savoie n'est pas française : ces collèges élisent les députés du "
+         "Parlement de Turin, vingt-deux pour les deux départements actuels "
+         "(atlas de Gaudillère, p. 545). Les cantons dessinés sont les "
+         "mandements sardes. Les collèges d'Ugine et d'Aix s'étendaient sur "
+         "les deux départements : chaque carte n'en montre que sa partie. "
+         "L'atlas donne pour arbitraire la ligne qui partage les mandements "
+         "de Chambéry et de Saint-Jean-de-Maurienne"),
         (1860, 1860, "La Savoie en mars 1860",
          "la carte montre la dernière élection au Parlement de Turin : les deux "
          "départements actuels élisent ensemble dix-huit députés (loi sarde de "
@@ -474,8 +490,49 @@ for _d in ("73", "74"):    # `avant_1945.sql § 254`.
          "circonscriptions françaises, créées par le décret du 14 novembre, "
          "sont dessinées à partir de 1861. Les collèges d'Ugine et d'Aix "
          "s'étendaient sur les deux départements : chaque carte n'en montre "
-         "que sa partie. Les cantons sont les cantons français"),
+         "que sa partie. Les cantons dessinés sont les mandements sardes ; "
+         "les cantons français partent de 1861"),
     ]
+
+CIRCO_NOTES["MB"] = [    # `avant_1945.sql § 307`.
+    (1815, 1815, "Le Mont-Blanc en 1815",
+     "le traité du 30 mai 1814 laisse à la France l'ouest de la Savoie, qui "
+     "revient au royaume de Sardaigne par celui du 20 novembre 1815. Limites, "
+     "collèges et cantons de l'atlas de Gaudillère (p. 544). À l'est, l'atlas "
+     "place dans le département des communes que le traité laisse au-dehors, "
+     "comme Ugine et Marthod"),
+]
+
+# Algérie, Cameroun et Madagascar, `colonies.sql § 302`.
+CIRCO_NOTES["DZA"] = [
+    (1945, 1945, "Élection de 1945",
+     "le décret du 17 août 1945 laisse les régions proprement sahariennes hors "
+     "des circonscriptions ; elles n'y entrent qu'en 1946. Leur liste est "
+     "reprise du décret de 1946"),
+    (1945, 1961, "Limites approchées",
+     "la carte range les communes d'aujourd'hui dans les circonscriptions "
+     "d'alors. Moins de la moitié portent le nom d'une commune de 1957 ou "
+     "d'avant 1962 ; les autres suivent leurs voisines"),
+]
+CIRCO_NOTES["CMR"] = [
+    (1946, 1958, "Limites approchées",
+     "les décrets composent les circonscriptions du 2e collège en régions "
+     "d'alors, traduites ici en arrondissements d'aujourd'hui sans source qui "
+     "donne la correspondance"),
+]
+CIRCO_NOTES["MDG"] = [
+    (1945, 1945, "Limites supposées",
+     "le décret qui délimite les deux circonscriptions de 1945 n'a pas été "
+     "trouvé. Ce sont ici celles du 1er collège de 1946, « Centre et Est » et "
+     "« Ouest et Sud »"),
+    (1946, 1958, "Limites approchées",
+     "le décret du 10 octobre 1946 compose les circonscriptions en régions et "
+     "en districts d'alors, traduits ici en districts d'aujourd'hui sans "
+     "source qui donne la correspondance"),
+    (1945, 1958, "Districts, sans les Comores",
+     "les communes affichées sont les 120 districts d'aujourd'hui. Les "
+     "Comores, qui élisent leur propre député, ne sont pas dessinées"),
+]
 
 # Territoires cédés en 1815 : `C1815-<canton>` (`§ 248`), puis `C1815-<canton>/<commune>` (`§ 272`).
 PREFIXE_ATLAS = "C1815-"
@@ -504,12 +561,13 @@ BORNES_MOTIF = {
                  "78 désigne ensuite les Yvelines"),
     # Outre-mer. Comme partout dans cette table, chaque entrée est une
     # affirmation historique datée, à contredire si elle est fausse.
-    "971": ("département par la loi de départementalisation du 19 mars 1946 — "
-            "colonie auparavant, avec des députés mais pas de cantons au sens "
-            "métropolitain", None),
-    "972": ("département par la loi du 19 mars 1946", None),
+    "971": ("deux circonscriptions à partir de 1881 ; colonie jusqu'à la loi "
+            "du 19 mars 1946, sans cantons posés avant cette date", None),
+    "972": ("deux circonscriptions à partir de 1881 ; colonie jusqu'à la loi "
+            "du 19 mars 1946, sans cantons posés avant cette date", None),
     "973": ("département par la loi du 19 mars 1946", None),
-    "974": ("département par la loi du 19 mars 1946", None),
+    "974": ("deux circonscriptions à partir de 1881 ; colonie jusqu'à la loi "
+            "du 19 mars 1946, sans cantons posés avant cette date", None),
     "976": ("premier député élu le 13 mars 1977 ; auparavant dans le "
             "territoire des Comores. Collectivité territoriale, puis "
             "département depuis le 31 mars 2011", None),
@@ -522,6 +580,19 @@ BORNES_MOTIF = {
     "988": ("premier député élu le 21 octobre 1945, à la première "
             "Constituante — pas de siège auparavant. Territoire sans cantons",
             None),
+    "DZA": ("premières circonscriptions posées, élection du 21 octobre 1945 ; "
+            "les élections de 1848 à 1936 restent à faire",
+            "l'Algérie est indépendante le 3 juillet 1962"),
+    "CMR": ("premiers députés élus le 21 octobre 1945 ; sans le Cameroun "
+            "britannique", "l'Assemblée nationale élue en 1956 prend fin "
+            "le 8 décembre 1958"),
+    "MDG": ("premiers députés élus le 21 octobre 1945 ; sans les Comores",
+            "l'Assemblée nationale élue en 1956 prend fin le 8 décembre 1958"),
+    "MB": ("carte de 1815 seulement ; le département, créé en 1792, était plus "
+           "étendu avant 1814",
+           "rendu au royaume de Sardaigne par le traité du 20 novembre 1815"),
+    "73": ("premiers députés au Parlement de Turin, 1848", None),
+    "74": ("premiers députés au Parlement de Turin, 1848", None),
 }
 
 # Première année où chaque territoire d'outre-mer est un DÉPARTEMENT.
@@ -543,7 +614,9 @@ AN_DEBUT_DOM = {
     # Loi de départementalisation du 19 mars 1946. Avant, ce sont des colonies
     # avec des députés mais pas de cantons au sens métropolitain — `40` s'en
     # explique et refuse de poser 1870-1946.
-    "971": 1946, "972": 1946, "973": 1946, "974": 1946,
+    # La Guadeloupe, la Martinique et La Réunion remontent à leurs premières
+    # circonscriptions posées (`outremer.sql § 299` et `§ 300`).
+    "971": 1881, "972": 1881, "973": 1946, "974": 1881,
     # Mayotte ne devient département que le 31 mars 2011, mais elle a son
     # député et ses cantons depuis 1977 (`outremer.sql § 291`) : même règle
     # que le Pacifique ci-dessous, la borne est le premier député.
@@ -552,6 +625,16 @@ AN_DEBUT_DOM = {
     # premier député, le 21 octobre 1945 (`135`). La planche de décembre 1945
     # le montre donc déjà.
     "987": 1945, "988": 1945,
+    "DZA": 1945, "CMR": 1945, "MDG": 1945,
+}
+# Dernière année montrée, pour un territoire qui cesse d'élire des députés.
+AN_FIN_OM = {"DZA": 1961, "CMR": 1958, "MDG": 1958}
+
+# Pas de député à ces dates : un fait, non une lacune. Propre au territoire,
+# contrairement à `ABSENCES_CIRCO`, qui vaut pour toute la France.
+ABSENCES_CIRCO_OM = {
+    "DZA": [(1956, 1957, "l'Assemblée est dissoute le 2 décembre 1955 et les "
+                         "élections de janvier 1956 n'ont pas lieu en Algérie")],
 }
 AN_DOM = 1946        # repli, pour un code d'outre-mer que la table ignore
 
@@ -911,6 +994,34 @@ WHERE  NOT EXISTS (SELECT 1 FROM part_dep p
 """
 
 
+# LES POINTS COMMUNS (`--points-communs`, 25 décembre 2026). Une ligne de coupe
+# de ville bute sur la limite d'une commune voisine en un point que la voisine
+# n'a pas. En base les deux se touchent ; mais `ST_SnapToGrid` arrondit ce point
+# d'un seul côté, et il s'ouvre entre elles une fente de quelques mètres sur un
+# ou deux kilomètres. `sans_miettes` ne bouche que les trous de moins d'un
+# hectare : au-delà, la carte montre un trait de circonscription qui dépasse
+# (Val-de-Marne, 1968-2011, signalé par Adrien). On donne donc à chaque atome
+# les points de ses voisins posés sur son contour, à 5 cm près. En option tant
+# que les autres départements n'ont pas été comparés.
+SQL_PART_POINTS = """
+CREATE TEMP TABLE part_pts ON COMMIT DROP AS
+SELECT an, atom_id, (ST_DumpPoints(geom)).geom AS p FROM part_dep WHERE geom IS NOT NULL;
+CREATE INDEX ON part_pts USING gist (p);
+ANALYZE part_pts;
+UPDATE part_dep a SET geom = n.g
+FROM (SELECT b.an, b.atom_id, ST_Multi(ST_CollectionExtract(ST_MakeValid(
+                 ST_Snap(b.geom, v.pts, 0.05)), 3)) AS g
+        FROM part_dep b,
+             LATERAL (SELECT ST_Collect(DISTINCT t.p) AS pts FROM part_pts t
+                       WHERE t.an = b.an AND t.atom_id <> b.atom_id AND t.p && b.geom
+                         AND ST_DWithin(t.p, ST_Boundary(b.geom), 0.05)) v
+       WHERE b.geom IS NOT NULL AND v.pts IS NOT NULL) n
+WHERE  a.an = n.an AND a.atom_id = n.atom_id AND NOT ST_IsEmpty(n.g)
+  AND  abs(ST_Area(n.g) - ST_Area(a.geom)) < 100;
+DROP TABLE part_pts
+"""
+
+
 def prepare_partition(cur, dep, annees_geom):
     """Calcule la partition une fois par année géométrique. Rend an -> an_geom.
 
@@ -934,6 +1045,8 @@ def prepare_partition(cur, dep, annees_geom):
             cur.execute(SQL_PART_RENDUS,
                         {"an": an, "d": date_ref(an), "dep": dep})
     cur.execute("CREATE INDEX ON part_dep (an, atom_id)")
+    if os.environ.get("HISTGIS_POINTS_COMMUNS"):
+        cur.execute(SQL_PART_POINTS)
     cur.execute("ANALYZE part_dep")
 
     gouverne, courante = {}, None
@@ -1525,15 +1638,25 @@ PAS_TRAME_M = {"ispf2021": 1.0, "gnc2024": 1.0}
 # trame IRIS — `iris_om` est en base, c'est le chantier ouvert, pas un défaut.
 SQL_OM_ATOMES = """
 SELECT a.atom_id,
-       a.atom_id            AS insee_geofla,
-       NULL::text           AS cassini,
-       false                AS fraction,
+       split_part(a.atom_id, '#', 1)      AS insee_geofla,
+       NULL::text                         AS cassini,
+       position('#' in a.atom_id) > 0     AS fraction,
        a.multi              AS partagee,
        a.nom                AS nom,
        false                AS disparue
 FROM   om_atom a
 WHERE  a.dep = %(dep)s
 ORDER  BY a.atom_id
+"""
+
+
+# Les fractions d'une commune coupée (`outremer.sql § 301`) ne vivent que le
+# temps de leur rattachement.
+SQL_OM_FRACTIONS = """
+SELECT m.atom_id, min(m.valid_from), max(m.valid_to)
+FROM   om_membership m JOIN om_atom f ON f.atom_id = m.atom_id
+WHERE  f.dep = %(dep)s AND position('#' in f.atom_id) > 0
+GROUP  BY m.atom_id
 """
 
 
@@ -1617,10 +1740,17 @@ SELECT u.unit_id,
        coalesce(uv.nom, u.nom, u.unit_id)                AS nom,
        u.code,
        u.regime,
+       -- `om_unit.sieges` n'existe que si `colonies.sql § 302` est posé : lue
+       -- par le JSON de la ligne, une colonne absente vaut NULL.
+       min((to_jsonb(u) ->> 'sieges')::int)              AS sieges,
        false                                             AS provisoire,
        count(*)                                          AS n_atomes,
        count(*) FILTER (WHERE g.atom_id IS NULL)         AS n_sans_geom,
-       count(*) FILTER (WHERE a.multi)                   AS n_partagees,
+       -- `multi` dit « plusieurs cantons ». Pour une circonscription, ne compte
+       -- que la commune posée dans l'unité « partagée » de `129` : les autres
+       -- sont entières d'un seul côté, ou coupées par `301`.
+       count(*) FILTER (WHERE a.multi AND (m.niveau = 'canton'
+                              OR u.unit_id LIKE '%%-V%%'))   AS n_partagees,
        0                                                 AS n_anr,
        count(*) FILTER (WHERE g.atom_id IS NOT NULL)     AS n_repli,
        0                                                 AS n_repris,
@@ -1661,6 +1791,7 @@ SELECT ST_AsGeoJSON(
 FROM   om_atom_geom g
 JOIN   om_atom a ON a.atom_id = g.atom_id
 WHERE  a.dep = %(dep)s
+  AND  position('#' in g.atom_id) = 0
 """
 
 
@@ -1883,6 +2014,7 @@ FENETRE_DEP = {
     "20": (None, 1975),
     "2A": (1976, None),
     "2B": (1976, None),
+    "MB": (1815, 1815),
 }
 
 
@@ -2143,6 +2275,7 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
     params = {"dep": dep, "pas": max(pas_m * DEG_PAR_M, 10.0 ** -prec),
               "prec": prec}
     an_debut = AN_DEBUT_DOM.get(dep, AN_DOM)
+    an_fin = AN_FIN_OM.get(dep, AN_MAX)
 
     def par_annee_signature(niveau):
         """année -> signature, et signature -> année de référence.
@@ -2176,6 +2309,9 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
 
     cfg_canton, sig_canton = par_annee_signature("canton")
     cfg_circo, sig_circo = par_annee_signature("circo")
+    # Le 1er collège, quand deux collèges votent à la même date (Algérie,
+    # Cameroun, 1945-1958). Niveau à part : `circo` tient le 2e collège.
+    cfg_1er, sig_1er = par_annee_signature("circo_1er")
 
     poids = 0
 
@@ -2189,8 +2325,19 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
     cur.execute(SQL_OM_VERSION, params)
     formes = {atom_id: (gj, pt) for atom_id, gj, pt in cur.fetchall() if gj}
 
+    # Années de vie des fractions. La commune entière garde sa forme : la page
+    # la remplace elle-même par ses morceaux (`deplieMeres`, `groupes`), et s'en
+    # sert pour le fond communal des images.
+    vie = {}
+    if any(l[3] for l in lignes):
+        cur.execute(SQL_OM_FRACTIONS, {"dep": dep})
+        for f, du, au in cur.fetchall():
+            vie[f] = (annee_de_borne(du), annee_de_borne(au))
+
     communes = {}
     for atom_id, insee, cassini, fraction, partagee, nom, disparue in lignes:
+        if fraction and atom_id not in vie:
+            continue
         paire = formes.get(atom_id)
         if not paire:
             # Sans polygone, l'atome n'est pas exporté — comme en métropole.
@@ -2203,7 +2350,7 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
             "i": insee,
             "s": None,                      # pas de code Cassini outre-mer
             "n": nom,
-            "f": 0,                         # pas d'atome-fraction
+            "f": 1 if fraction else 0,
             "p": 1 if partagee else 0,      # multicantonale, tracé à faire
             "d": 0,                         # trame contemporaine de la période
             # UNE SEULE VERSION, ET `r: 1`. La forme ne change jamais : elle
@@ -2224,6 +2371,11 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
                    "c": [round(p[0], 5), round(p[1], 5)] if p else None,
                    "g": json.loads(gj), "r": 1}],
         }
+        if fraction:
+            du, au = vie[atom_id]
+            communes[atom_id]["v"][0]["a"] = du
+            communes[atom_id]["v"].append(
+                {"a": au, "k": None, "c": None, "g": None, "r": 1})
     poids += ecrit(base / "communes.json", {"dep": dep, "communes": communes})
 
     # --- configurations -----------------------------------------------------
@@ -2235,7 +2387,7 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
             cur.execute(SQL_OM_UNITES,
                         dict(params, d=date_ref(annee), niveau=niveau))
             unites, rattach = [], {}
-            for (uid, nom, code, regime, provisoire, n_at, n_sg,
+            for (uid, nom, code, regime, sieges, provisoire, n_at, n_sg,
                  n_part, n_anr, n_repli, n_repris, atomes, gj) in cur.fetchall():
                 unites.append({
                     "id": uid, "nom": nom, "code": code, "regime": regime,
@@ -2244,6 +2396,10 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
                     "anr": n_anr, "repli": n_repli, "repris": n_repris,
                     "g": json.loads(gj) if gj else None,
                 })
+                # Clé absente quand la base ne dit rien : les fichiers des autres
+                # territoires restent identiques.
+                if sieges is not None:
+                    unites[-1]["sieges"] = sieges
                 for a in atomes:
                     rattach[a] = uid
             corps = {"dep": dep, "niveau": niveau,
@@ -2259,13 +2415,16 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
 
     p_c, renom_c, n_fic_c = exporte_configs(sig_canton, "canton", "c")
     p_x, renom_x, n_fic_x = exporte_configs(sig_circo, "circo", "x")
-    poids += p_c + p_x
+    # Même préfixe `x` : ce sont des circonscriptions, et tout ce qui lit,
+    # nettoie ou sert ces fichiers les connaît déjà. L'empreinte les distingue.
+    p_1, renom_1, n_fic_1 = exporte_configs(sig_1er, "circo_1er", "x")
+    poids += p_c + p_x + p_1
 
     # --- contour de référence, une seule entrée ----------------------------
     annees = {}
     for a in range(AN_MIN, AN_MAX + 1):
-        c, x = cfg_canton[a], cfg_circo[a]
-        if c or x:
+        c, x, x1 = cfg_canton[a], cfg_circo[a], cfg_1er[a]
+        if c or x or x1:
             if c and c not in renom_c:
                 raise RuntimeError(f"{dep}/canton : signature calculée mais "
                                    f"jamais écrite — l'index pointerait dans le vide.")
@@ -2274,6 +2433,11 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
                                    f"jamais écrite — l'index pointerait dans le vide.")
             annees[str(a)] = {"c": renom_c[c] if c else "",
                               "x": renom_x[x] if x else ""}
+            if x1:
+                if x1 not in renom_1:
+                    raise RuntimeError(f"{dep}/circo_1er : signature calculée "
+                                       f"mais jamais écrite.")
+                annees[str(a)]["x1"] = renom_1[x1]
     servies = sorted(int(a) for a in annees)
 
     contours = {}
@@ -2283,6 +2447,9 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
         contours[str(servies[0] if servies else an_debut)] = json.loads(r[0])
     poids += ecrit(base / "contours.json", contours)
 
+    # Clé écrite seulement si le territoire en a : les autres ne changent pas.
+    propres = ({"absences_circo": [list(x) for x in ABSENCES_CIRCO_OM[dep]]}
+               if dep in ABSENCES_CIRCO_OM else {})
     poids += ecrit(base / "index.json", {
         "dep": dep,
         "annees": annees,
@@ -2305,7 +2472,8 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
         # sert quelque chose. `bornes` dit ce que la base tient ; `existence`
         # dit ce que l'histoire tient. Les confondre donnerait à Mayotte, dont
         # `bornes` est nul, le curseur par défaut de la page — 1815-2012.
-        "existence": [an_debut, AN_MAX],
+        "existence": [an_debut, an_fin],
+        **propres,
     })
 
     return {
@@ -2313,13 +2481,13 @@ def exporte_departement_om(cur, dep, grille, prec, sortie):
         "bornes": [servies[0], servies[-1]] if servies else None,
         # Remonte à l'index racine : voir `existence` ci-dessus et la boucle
         # qui l'écrit dans `main()`.
-        "existence": [an_debut, AN_MAX],
-        "communes": len(communes),
+        "existence": [an_debut, an_fin],
+        "communes": sum(not c["f"] for c in communes.values()),
         "versions": len(communes),
         "repli": len(communes),
         "cfg_canton": n_fic_c,
-        "cfg_circo": n_fic_x,
-        "calculs": len(sig_canton) + len(sig_circo),
+        "cfg_circo": n_fic_x + n_fic_1,
+        "calculs": len(sig_canton) + len(sig_circo) + len(sig_1er),
         "annees": len(annees),
         "octets": poids,
         "secondes": round(time.time() - t0, 1),
@@ -2461,12 +2629,19 @@ def main():
                          "trou ni superposition hors fractions. Quatre fois "
                          "plus lent ; à comparer à l'export ordinaire avant "
                          "de le remplacer (voir --sortie)")
+    ap.add_argument("--points-communs", action="store_true",
+                    help="avec --partition : donner à chaque commune les "
+                         "points de ses voisines avant l'arrondi, pour ne pas "
+                         "ouvrir de fentes (voir SQL_PART_POINTS)")
     ap.add_argument("--outremer", action="store_true",
                     help="exporter l'outre-mer (tables om_*, EPSG:4326) au "
                          "lieu de la métropole. S'AJOUTE à un export "
                          "métropolitain existant sans l'effacer : les deux "
                          "espaces cohabitent dans le même dossier")
     args = ap.parse_args()
+    # Par l'environnement : les workers l'héritent, fork ou spawn.
+    if args.points_communs:
+        os.environ["HISTGIS_POINTS_COMMUNS"] = "1"
 
     cx = connecte(args.dsn, role=args.role)
     cur = cx.cursor()
@@ -2552,7 +2727,8 @@ def main():
         print(f"Trame ANR-COMMUNES : {n_poly} polygones datés sur {n_at} atomes "
               f"(repli sur atom_geom ailleurs).")
     if args.outremer:
-        cur.execute("SELECT count(*) FROM om_atom")
+        cur.execute("SELECT count(*) FROM om_atom "
+                    "WHERE position('#' in atom_id) = 0")
         n_com = cur.fetchone()[0]
         cur.execute("SELECT count(*) FROM om_membership")
         n_rat = cur.fetchone()[0]
@@ -2562,7 +2738,7 @@ def main():
                     "(SELECT 1 FROM om_membership m WHERE m.atom_id = a.atom_id)")
         n_orph = cur.fetchone()[0]
         print(f"ESPACE OUTRE-MER : {n_com} communes, {n_rat} rattachements, "
-              f"trame GEOFLA 2015 en EPSG:4326, sans épaisseur temporelle.")
+              f"trames actuelles en EPSG:4326, sans épaisseur temporelle.")
         print(f"  {n_multi} communes multicantonales que GEOFLA ne découpe pas "
               f"(hachurées, tracé à faire sur la trame IRIS `iris_om`).")
         if n_orph:
@@ -2793,7 +2969,7 @@ def main():
           f"(×{cumul/ecoule:.1f} sur {jobs} processus).")
     if args.outremer and n_com:
         vides = [r["dep"] for r in rapport if not r["bornes"]]
-        print(f"Trames GEOFLA 2015, ISPF et data.gouv.nc : les {n_com} "
+        print(f"Trames GEOFLA 2015, ISPF, data.gouv.nc et OCHA : les {n_com} "
               f"communes d'outre-mer sont "
               f"dessinées par un instantané sans épaisseur temporelle — toutes "
               f"portent `r: 1`, et c'est exact.")

@@ -2386,9 +2386,28 @@ BEGIN
     --      2,24 ha au lieu de 1 521, Wattrelos 23 au lieu de 1 373, Le Havre 445
     --      au lieu de 2 012. Elles n'étaient pas « absentes », la première règle
     --      ne les voyait pas. Même cas, même remède : mère ∪ miettes.
+    --
+    --      LES MIETTES NE SE PRENNENT PAS AU VOISIN — 25 décembre 2026. Wattrelos
+    --      1893-1918 est entière dans sa circo, coupée en deux cantons : ses
+    --      fractions débordent (repli GEOFLA) sur Roubaix et Tourcoing, qui ne
+    --      vivent, elles, que par leurs fractions. Ce sol manquait alors à la
+    --      carte des circonscriptions (21 ha blancs en 1905), et `mere_anr`,
+    --      plus bas, ne le rendait pas : il paraissait pris. On retire donc des
+    --      miettes le polygone ANR des mères absentes de la sortie qui ont des
+    --      fractions. Même cas : Villeurbanne et Lyon 1964-1967, Tourcoing et
+    --      Roubaix 1893-1901, Saint-Maur et Maisons-Alfort 1968-1976.
     UPDATE t99_part t
-       SET geom  = ST_Multi(ST_CollectionExtract(
-                       ST_UnaryUnion(ST_Collect(t.geom, mo.geom)), 3)),
+       SET geom  = ST_Multi(ST_CollectionExtract(ST_UnaryUnion(ST_Collect(
+                       ST_Difference(t.geom, coalesce(
+                           (SELECT ST_UnaryUnion(ST_Collect(gv.geom))
+                              FROM atom_geom_anr gv
+                             WHERE gv.periode @> p_date AND gv.geom && t.geom
+                               AND gv.atom_id <> f.cassini
+                               AND NOT EXISTS (SELECT 1 FROM t99_part o WHERE o.atom_id = gv.atom_id)
+                               AND EXISTS (SELECT 1 FROM t99_part o
+                                            WHERE o.atom_id LIKE gv.atom_id || '#%')),
+                           ST_SetSRID('GEOMETRYCOLLECTION EMPTY'::geometry, 2154))),
+                       mo.geom)), 3)),
            motif = 'mere_vivante'
       FROM atom f, t99_part mo
      WHERE f.atom_id = t.atom_id

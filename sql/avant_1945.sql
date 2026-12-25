@@ -89,7 +89,25 @@ SELECT :'etape' = '39' AS _e39,
        :'etape' = '283' AS _e283,
        :'etape' = '284' AS _e284,
        :'etape' = '285' AS _e285,
-       :'etape' IN ('39', '64', '92', '105', '106', '107', '165', '168', '192', '198', '233', '239', '240', '242', '247', '248', '249', '250', '251', '252', '253', '254', '258', '259', '255', '257', '261', '260', '264', '266', '267', '268', '269', '270', '271', '272', '273', '274', '275', '276', '277', '278', '279', '280', '281', '282', '283', '284', '285') AS _etape_connue \gset
+       :'etape' = '286' AS _e286,
+       :'etape' = '287' AS _e287,
+       :'etape' = '288' AS _e288,
+       :'etape' = '289' AS _e289,
+       :'etape' = '292' AS _e292,
+       :'etape' = '293' AS _e293,
+       :'etape' = '294' AS _e294,
+       :'etape' = '295' AS _e295,
+       :'etape' = '296' AS _e296,
+       :'etape' = '297' AS _e297,
+       :'etape' = '298' AS _e298,
+       :'etape' = '304' AS _e304,
+       :'etape' = '305' AS _e305,
+       :'etape' = '306' AS _e306,
+       :'etape' = '307' AS _e307,
+       :'etape' = '308' AS _e308,
+       :'etape' = '309' AS _e309,
+       :'etape' = '310' AS _e310,
+       :'etape' IN ('39', '64', '92', '105', '106', '107', '165', '168', '192', '198', '233', '239', '240', '242', '247', '248', '249', '250', '251', '252', '253', '254', '258', '259', '255', '257', '261', '260', '264', '266', '267', '268', '269', '270', '271', '272', '273', '274', '275', '276', '277', '278', '279', '280', '281', '282', '283', '284', '285', '286', '287', '288', '289', '292', '293', '294', '295', '296', '297', '298', '304', '305', '306', '307', '308', '309', '310') AS _etape_connue \gset
 \if :_etape_connue
 \else
 \warn 'étape inconnue dans avant_1945.sql :' :etape
@@ -4460,7 +4478,7 @@ SELECT unit_id, count(*) FROM membership
 -- DEUX COLLÈGES À CHEVAL sur les deux départements : Ugine (Faverges est en
 -- Haute-Savoie) et Aix (cinq communes d'Alby). La base range une unité par
 -- département : deux unités chacun, « (partie) ».
--- LIMITE : les CANTONS dessinés en 1860 restent les cantons français.
+-- Les cantons français dessinés en 1860 cèdent la place aux mandements sardes : `309`.
 --
 -- Réversible : `p254_trace`. Rejouable. Après `106` (73 et 74) ; pour rejouer
 -- `106` sur eux, défaire `254` d'abord.
@@ -7597,4 +7615,1872 @@ SELECT m.atom_id, m.unit_id, u.nom FROM membership m JOIN atom a USING (atom_id)
 \endif
 \endif
 -- fin du § 285
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 286 — Cologne dans la 4e du Gers, 1831-1848
+-- ═══════════════════════════════════════════════════════════
+\if :_e286
+-- ============================================================================
+-- histgis — avant_1945.sql § 286 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=286 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=286 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=286 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien, 25 décembre 2026) : Cologne dans la 4e en 1831-1848.
+--
+-- LE DÉFAUT. Le canton (3205) était dans la 1re, celle d'Auch, par héritage de
+-- la lecture « Auch » de 1815, corrigée le 21 décembre 2026 ; la règle portait
+-- un doute écrit. Le découpage de 1831 est celui de 1815 (Wikipédia, liste des
+-- circonscriptions du Gers), où Cologne suit Lombez, devenu la 4e. La page de
+-- l'atlas n'est plus dans photos/ : non relue.
+--
+-- CE QUI EST POSÉ. 13 rattachements changent d'unité, sur place (pas `106`) :
+-- 32-01@1831 → 32-04@1831. Après un rebuild, `106` lit la composition corrigée
+-- et il n'y a rien à reclasser.
+--
+-- Réversible : `p286_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p286_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p286_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p286_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t286;
+CREATE TEMP TABLE t286 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.unit_id IN ('32-01@1831', '32-04@1831')
+   AND EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = '3205' AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t286) <> 13
+       OR EXISTS (SELECT 1 FROM t286 WHERE valid_from <> DATE '1831-01-01'
+                                        OR valid_to <> DATE '1848-01-01') THEN
+        RAISE EXCEPTION '286 : 13 rattachements de 1831 à 1848 attendus, trouvé %',
+            (SELECT count(*) FROM t286);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé dans la 4e (13, ou 0 si c''est déjà fait)'
+SELECT atom_id, actuel, valid_from, valid_to
+  FROM t286 WHERE actuel = '32-01@1831' ORDER BY atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = '32-04@1831'
+      FROM t286 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = '32-01@1831'
+    RETURNING m.membership_id, m.atom_id)
+INSERT INTO p286_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, '32-01@1831', '32-04@1831' FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p286_trace;
+\endif
+
+\echo '=== Recette : circonscription de Cologne en 1840 (32-04@1831, 13 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.periode @> DATE '1840-01-01'
+   AND m.atom_id IN (SELECT atom_id FROM t286)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 286
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 287 — Brie-Comte-Robert et Tournan-en-Brie dans la 1re de Seine-et-Marne, 1852-1863
+-- ═══════════════════════════════════════════════════════════
+\if :_e287
+-- ============================================================================
+-- histgis — avant_1945.sql § 287 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=287 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=287 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=287 -f sql/avant_1945.sql
+--
+-- LA DÉCISION (Adrien, 25 décembre 2026) : ces deux cantons dans la 1re en 1852-1863.
+--
+-- LE DÉFAUT. Les deux cantons (7702, 7728) étaient dans la 3e. L'atlas (page qui
+-- suit la p. 598, relue) : « Même découpage que de 1820 à 1831 », et la 1re de
+-- 1852 est la 3e de 1820, où ils sont avec Melun et Fontainebleau. Le `§ 270`
+-- avait laissé 1852 tel quel ; cette décision-ci la remplace.
+--
+-- CE QUI EST POSÉ. 30 rattachements changent d'unité, sur place (pas `106`) :
+-- 77-03@1852 → 77-01@1852. Après un rebuild, `106` lit la composition corrigée
+-- et il n'y a rien à reclasser.
+--
+-- Réversible : `p287_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p287_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p287_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p287_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t287;
+CREATE TEMP TABLE t287 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.unit_id IN ('77-03@1852', '77-01@1852')
+   AND EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id IN ('7702', '7728') AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t287) <> 30
+       OR EXISTS (SELECT 1 FROM t287 WHERE valid_from <> DATE '1852-01-01'
+                                        OR valid_to <> DATE '1863-01-01') THEN
+        RAISE EXCEPTION '287 : 30 rattachements de 1852 à 1863 attendus, trouvé %',
+            (SELECT count(*) FROM t287);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé dans la 1re (30, ou 0 si c''est déjà fait)'
+SELECT atom_id, actuel, valid_from, valid_to
+  FROM t287 WHERE actuel = '77-03@1852' ORDER BY atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = '77-01@1852'
+      FROM t287 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = '77-03@1852'
+    RETURNING m.membership_id, m.atom_id)
+INSERT INTO p287_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, '77-03@1852', '77-01@1852' FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p287_trace;
+\endif
+
+\echo '=== Recette : circonscription des deux cantons en 1857 (77-01@1852, 30 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.periode @> DATE '1857-01-01'
+   AND m.atom_id IN (SELECT atom_id FROM t287)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 287
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 288 — Marly-le-Roi dans le collège unique de Versailles, 1815-1820
+-- ═══════════════════════════════════════════════════════════
+\if :_e288
+-- ============================================================================
+-- histgis — avant_1945.sql § 288 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=288 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=288 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=288 -f sql/avant_1945.sql
+--
+-- LA DEMANDE (Adrien, 25 décembre 2026) : une seule circonscription de Versailles en 1815.
+--
+-- LE DÉFAUT. Le canton de Marly-le-Roi (7824) formait seul un « collège de
+-- Versailles-3 » qui n'a pas existé : la règle reprend Versailles-1 de 1876, sans
+-- Marly, alors dans Versailles-3, et le canton oublié gardait ce nom. L'atlas
+-- (planche de 1815, relue) n'a qu'un collège de Versailles, Marly compris, par
+-- des traits fins.
+--
+-- CE QUI EST POSÉ. 16 rattachements changent d'unité, sur place (pas `106`) :
+-- 78-Versailles-3@1815 → 78-Versailles@1815. Après un rebuild, `106` lit la composition corrigée
+-- et il n'y a rien à reclasser.
+--
+-- L'unité 78-Versailles-3@1815 reste, vide : `defaire` en a besoin.
+--
+-- Réversible : `p288_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p288_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p288_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p288_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t288;
+CREATE TEMP TABLE t288 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.unit_id IN ('78-Versailles-3@1815', '78-Versailles@1815')
+   AND EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = '7824' AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t288) <> 16
+       OR EXISTS (SELECT 1 FROM t288 WHERE valid_from <> DATE '1815-01-01'
+                                        OR valid_to <> DATE '1820-01-01') THEN
+        RAISE EXCEPTION '288 : 16 rattachements de 1815 à 1820 attendus, trouvé %',
+            (SELECT count(*) FROM t288);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé dans Versailles (16, ou 0 si c''est déjà fait)'
+SELECT atom_id, actuel, valid_from, valid_to
+  FROM t288 WHERE actuel = '78-Versailles-3@1815' ORDER BY atom_id;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = '78-Versailles@1815'
+      FROM t288 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = '78-Versailles-3@1815'
+    RETURNING m.membership_id, m.atom_id)
+INSERT INTO p288_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, '78-Versailles-3@1815', '78-Versailles@1815' FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p288_trace;
+\endif
+
+\echo '=== Recette : circonscription de Marly-le-Roi en 1817 (78-Versailles@1815, 16 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m
+ WHERE m.niveau = 'circo' AND m.periode @> DATE '1817-01-01'
+   AND m.atom_id IN (SELECT atom_id FROM t288)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 288
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 289 — Marly-le-Roi dans la 4e de Seine-et-Oise, 1820-1831, et dans la 2e, 1831-1848
+-- ═══════════════════════════════════════════════════════════
+\if :_e289
+-- ============================================================================
+-- histgis — avant_1945.sql § 289 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=289 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=289 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=289 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. Le même qu'au § 288 : le canton de Marly-le-Roi (7824) formait seul
+-- une circonscription « Versailles-3 » qui n'a pas existé. Atlas (planches de
+-- 1820-1831 et 1831-1848, relues) : traits fins avec Poissy, Saint-Germain et
+-- Sèvres, dans la 4e puis dans la 2e. Décision d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 32 rattachements changent d'unité, sur place (pas `106`) :
+-- 78-Versailles-3@1820 → 78-04@1820 (16), 78-Versailles-3@1831 → 78-02@1831 (16).
+-- Après un rebuild, `106` lit la composition corrigée et il n'y a rien à
+-- reclasser. Les deux unités Versailles-3 restent, vides : `defaire` en a besoin.
+--
+-- Réversible : `p289_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p289_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p289_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p289_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t289;
+CREATE TEMP TABLE t289 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('78-Versailles-3@1820', '78-04@1820', DATE '1820-01-01', DATE '1831-01-01'),
+        ('78-Versailles-3@1831', '78-02@1831', DATE '1831-01-01', DATE '1848-01-01')
+       ) AS r(ancien, nouveau, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = '7824' AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t289 WHERE nouveau = '78-04@1820') <> 16
+       OR (SELECT count(*) FROM t289 WHERE nouveau = '78-02@1831') <> 16
+       OR EXISTS (SELECT 1 FROM t289 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '289 : 16 rattachements par période attendus, trouvé % en tout',
+            (SELECT count(*) FROM t289);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (16 et 16, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t289 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t289 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p289_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p289_trace;
+\endif
+
+\echo '=== Recette : circonscriptions de Marly-le-Roi (78-02@1831 et 78-04@1820, 16 et 16 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t289 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 289
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 292 — Somme, 1857-1863 : Gamaches, Hallencourt et Moyenneville dans la 1re, Albert dans la 5e
+-- ═══════════════════════════════════════════════════════════
+\if :_e292
+-- ============================================================================
+-- histgis — avant_1945.sql § 292 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=292 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=292 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=292 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1857 partait de celle de 1863 et n'y déplaçait que
+-- Corbie. Gamaches (8022), Hallencourt (8023) et Moyenneville (8029) restaient
+-- dans la 2e, Albert (8006) dans la 4e. Atlas (planche de 1857-1863, relue) :
+-- les trois premiers dans la 1re, Albert dans la 5e. Demande d'Adrien, 25
+-- décembre 2026.
+--
+-- CE QUI EST POSÉ. 78 rattachements changent d'unité, sur place (pas `106`) :
+-- 80-02@1857 → 80-01@1857 (52), 80-04@1857 → 80-05@1857 (26). Après un rebuild,
+-- `106` lit la composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p292_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p292_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p292_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p292_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t292;
+CREATE TEMP TABLE t292 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('80-02@1857', '80-01@1857', ARRAY['8022', '8023', '8029'], DATE '1857-01-01', DATE '1863-01-01'),
+        ('80-04@1857', '80-05@1857', ARRAY['8006'], DATE '1857-01-01', DATE '1863-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t292 WHERE nouveau = '80-01@1857') <> 52
+       OR (SELECT count(*) FROM t292 WHERE nouveau = '80-05@1857') <> 26
+       OR EXISTS (SELECT 1 FROM t292 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '292 : 52 et 26 rattachements attendus, trouvé % en tout',
+            (SELECT count(*) FROM t292);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (52 et 26, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t292 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t292 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p292_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p292_trace;
+\endif
+
+\echo '=== Recette : circonscriptions des quatre cantons (80-01@1857 et 80-05@1857, 52 et 26 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t292 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 292
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 293 — Somme, 1863-1870 : Gamaches, Hallencourt et Moyenneville dans la 1re ; Albert (5e) et Conty (4e), 1863-1869
+-- ═══════════════════════════════════════════════════════════
+\if :_e293
+-- ============================================================================
+-- histgis — avant_1945.sql § 293 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=293 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=293 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=293 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. Le même qu'au § 292, à sa source : la règle de 1869 laissait à la 2e
+-- Gamaches (8022), Hallencourt (8023) et Moyenneville (8029), pris avec
+-- l'Abbeville-2 de 1876, et celle de 1863 en héritait, avec Albert (8006) dans
+-- la 4e et Conty (8017) dans la 1re. Atlas (planches de 1863-1869 et de
+-- 1869-1870, relues) : les trois premiers dans la 1re aux deux périodes ; en
+-- 1863-1869, Albert dans la 5e et Conty dans la 4e. Décision d'Adrien, 25
+-- décembre 2026.
+--
+-- CE QUI EST POSÉ. 157 rattachements changent d'unité, sur place (pas `106`) :
+-- 80-02@1863 → 80-01@1863 (52), 80-04@1863 → 80-05@1863 (26),
+-- 80-01@1863 → 80-04@1863 (27), 80-02@1869 → 80-01@1869 (52). Après un rebuild,
+-- `106` lit la composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p293_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p293_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p293_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p293_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t293;
+CREATE TEMP TABLE t293 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('80-02@1863', '80-01@1863', ARRAY['8022', '8023', '8029'], DATE '1863-01-01', DATE '1869-01-01'),
+        ('80-04@1863', '80-05@1863', ARRAY['8006'], DATE '1863-01-01', DATE '1869-01-01'),
+        ('80-01@1863', '80-04@1863', ARRAY['8017'], DATE '1863-01-01', DATE '1869-01-01'),
+        ('80-02@1869', '80-01@1869', ARRAY['8022', '8023', '8029'], DATE '1869-01-01', DATE '1870-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t293 WHERE nouveau = '80-01@1863') <> 52
+       OR (SELECT count(*) FROM t293 WHERE nouveau = '80-04@1863') <> 27
+       OR (SELECT count(*) FROM t293 WHERE nouveau = '80-01@1869') <> 52
+       OR (SELECT count(*) FROM t293 WHERE nouveau = '80-05@1863') <> 26
+       OR EXISTS (SELECT 1 FROM t293 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '293 : 52, 26, 27 et 52 rattachements attendus, trouvé % en tout',
+            (SELECT count(*) FROM t293);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (157 en tout, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t293 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1, 2;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t293 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p293_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p293_trace;
+\endif
+
+\echo '=== Recette : circonscriptions des cinq cantons (une fois posé : 80-01@1863 52, 80-04@1863 27, 80-05@1863 26, 80-01@1869 52)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t293 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 293
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 294 — Toulon 1928-1940 : le 1er canton partagé entre la 1re et la 2e
+-- ═══════════════════════════════════════════════════════════
+\if :_e294
+-- ============================================================================
+-- histgis — avant_1945.sql § 294 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=294 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v atomes=1 -v etape=294 -f sql/avant_1945.sql    -- fractions seules, AVANT 98
+--   psql -d histgis -1 -v appliquer=1 -v etape=294 -f sql/avant_1945.sql  -- pose
+--   psql -d histgis -1 -v defaire=1 -v etape=294 -f sql/avant_1945.sql    -- puis rejouer 98
+--
+-- LA SOURCE. Gaudillère, plan « 1928-1940 » de Toulon (photo d'Adrien, 25 décembre
+-- 2026), qui renvoie à l'arrêté préfectoral du 2 avril 1928 :
+--   Toulon-1 : 2e et 3e cantons, et l'est du 1er ;
+--   Toulon-2 : l'ouest du 1er canton ; Toulon-3 : le 4e canton.
+-- Le 1er canton est coupé par : avenue du Maréchal-Lyautey, rue du Roi-René,
+-- avenue de l'Élysée, rue Thiers, boulevard L.-Picon, rue Janvier, route de
+-- Plaisance, voie ferrée, rues A.-Mabily, Tourville, Antoine, boulevard du Faron.
+-- 1er et 2e cantons : unités 8327 et 8328, nommées « Toulon-Est » et « -Ouest ».
+--
+-- LE DÉFAUT. La ville entière était dans une unité fictive, « Toulon (1-2-3) ».
+--
+-- CE QUI EST POSÉ. Le modèle du Havre (`§ 285`) : l'unité Toulon-1, qui manquait ;
+-- une fraction par circonscription (`37812#c28-1` à `-3`), au seul niveau circo ;
+-- deux lignes (`83137-c28-1`, `-2`, `cartes/coupes_ville_circo.csv`). La commune
+-- perd « Toulon (1-2-3) » (gardé dans `p294_retire`). Les cantons ne changent
+-- pas. 1914-1919, par cantons entiers, est dans `circo_1945_1986.sql § 123`.
+--
+-- Réversible, rejouable : `p294_trace`, `p294_retire`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+CREATE TABLE IF NOT EXISTS p294_trace (
+    quoi text NOT NULL CHECK (quoi IN ('atom', 'membership', 'unit')),
+    cle  text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS p294_retire (
+    membership_id bigint PRIMARY KEY, atom_id text NOT NULL, unit_id text NOT NULL,
+    niveau text NOT NULL, valid_from date NOT NULL, valid_to date NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+
+DROP TABLE IF EXISTS t294;
+CREATE TEMP TABLE t294 (atom_id text, unit_id text, nom text);
+INSERT INTO t294 VALUES
+    ('37812#c28-1', 'U83V1@1928', 'Toulon-1'),
+    ('37812#c28-2', 'U8304@1928', 'Toulon-2'),
+    ('37812#c28-3', 'U8305@1928', 'Toulon-3');
+
+\if :{?defaire}
+\set rendre 1
+\elif :{?atomes}
+\elif :{?appliquer}
+\set rendre 1
+\endif
+
+\if :{?rendre}
+DELETE FROM membership m USING p294_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text;
+DELETE FROM unit_version v USING p294_trace t WHERE t.quoi = 'unit' AND t.cle = v.unit_id;
+DELETE FROM unit u USING p294_trace t WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+DELETE FROM p294_trace WHERE quoi IN ('membership', 'unit');
+INSERT INTO membership (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+OVERRIDING SYSTEM VALUE
+SELECT membership_id, atom_id, unit_id, niveau, valid_from, valid_to FROM p294_retire;
+DELETE FROM p294_retire;
+\echo '=== Passage précédent rendu.'
+\endif
+
+\if :{?defaire}
+DELETE FROM atom a USING p294_trace t WHERE t.quoi = 'atom' AND t.cle = a.atom_id;
+DELETE FROM p294_trace;
+\echo '=== Défait. Rejouer 98 sous appliquer.'
+\else
+
+-- Les fractions, avant `98` : leurs ancres ont une clé étrangère. Un rejeu ne
+-- les retire pas, leurs ancres partiraient avec.
+\if :{?appliquer}
+\set creer 1
+\elif :{?atomes}
+\set creer 1
+\endif
+\if :{?creer}
+WITH ins AS (
+    INSERT INTO atom (atom_id, cassini, fraction, insee_geofla)
+    SELECT f.atom_id, a.cassini, true, a.insee_geofla
+      FROM t294 f JOIN atom a ON a.atom_id = '37812#8329'
+     WHERE NOT EXISTS (SELECT 1 FROM atom x WHERE x.atom_id = f.atom_id)
+    RETURNING atom_id)
+INSERT INTO p294_trace (quoi, cle) SELECT 'atom', atom_id FROM ins;
+INSERT INTO atom_geom (atom_id, geom, source, partagee)
+SELECT f.atom_id, g.geom, g.source, true
+  FROM t294 f JOIN atom_geom g ON g.atom_id = '37812#8329'
+ WHERE NOT EXISTS (SELECT 1 FROM atom_geom x WHERE x.atom_id = f.atom_id);
+\endif
+
+\if :{?atomes}
+\echo '=== Fractions seules (attendu : 3)'
+SELECT count(*) FROM atom WHERE atom_id IN (SELECT atom_id FROM t294);
+\else
+
+\echo '=== Circonscription à retirer à la commune (attendu : 1 ; 0 à blanc si c''est déjà fait)'
+SELECT m.atom_id, m.unit_id, m.valid_from, m.valid_to
+  FROM membership m
+ WHERE m.atom_id = '37812' AND m.niveau = 'circo'
+   AND m.periode && daterange('1928-01-01', '1941-01-01');
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM unit WHERE (unit_id, nom) IN (('U8304@1928', 'Toulon-2'), ('U8305@1928', 'Toulon-3'))) <> 2 THEN
+        RAISE EXCEPTION '294 : Toulon-2 et Toulon-3 attendues sous U8304@1928 et U8305@1928';
+    END IF;
+    IF (SELECT array_agg(m.atom_id || ' ' || m.unit_id || ' ' || m.valid_from || ' ' || m.valid_to)
+          FROM membership m JOIN atom a USING (atom_id)
+         WHERE a.cassini = '37812' AND m.niveau = 'circo'
+           AND m.periode && daterange('1928-01-01', '1941-01-01'))
+       IS DISTINCT FROM ARRAY['37812 U8380@1928 1928-01-01 1941-01-01'] THEN
+        RAISE EXCEPTION '294 : Toulon (1-2-3) attendue seule sur la commune en 1928-1941';
+    END IF;
+END $$;
+WITH ins AS (
+    INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom)
+    VALUES ('U83V1@1928', 'circo', '83', '8303', 'uninominal', 1928, 'Toulon-1')
+    RETURNING unit_id)
+INSERT INTO p294_trace (quoi, cle) SELECT 'unit', unit_id FROM ins;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+VALUES ('U83V1@1928', 'Toulon-1', DATE '1928-01-01', DATE '1941-01-01');
+WITH del AS (
+    DELETE FROM membership m
+     WHERE m.atom_id = '37812' AND m.niveau = 'circo'
+       AND m.periode && daterange('1928-01-01', '1941-01-01')
+    RETURNING m.membership_id, m.atom_id, m.unit_id, m.niveau, m.valid_from, m.valid_to)
+INSERT INTO p294_retire (membership_id, atom_id, unit_id, niveau, valid_from, valid_to)
+SELECT * FROM del;
+WITH ins AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'circo', DATE '1928-01-01', DATE '1941-01-01' FROM t294
+    RETURNING membership_id)
+INSERT INTO p294_trace (quoi, cle) SELECT 'membership', membership_id::text FROM ins;
+\echo '=== Trace (attendu : 3 atom, 3 membership, 1 unit)'
+SELECT quoi, count(*) FROM p294_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\echo '=== Toulon en 1935, niveau circo'
+SELECT m.atom_id, m.unit_id, u.nom FROM membership m JOIN atom a USING (atom_id) JOIN unit u USING (unit_id)
+ WHERE a.cassini = '37812' AND m.niveau = 'circo' AND m.periode @> DATE '1935-01-01' ORDER BY 1;
+\endif
+\endif
+-- fin du § 294
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 295 — Vaucluse, 1820-1831 : la 1re au sud, la 2e au nord
+-- ═══════════════════════════════════════════════════════════
+\if :_e295
+-- ============================================================================
+-- histgis — avant_1945.sql § 295 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=295 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=295 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=295 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1820 copiait celle de 1869 : la 1re au nord et la 2e au
+-- sud. Atlas (planche de 1820-1831, relue) : la 1re au sud, arrondissements
+-- d'Avignon et d'Apt ; la 2e au nord, ceux d'Orange et de Carpentras, Pernes,
+-- Mormoiron et Sault compris. Demande d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 125 rattachements changent d'unité, sur place (pas `106`) :
+-- 84-01@1820 → 84-02@1820 (59), 84-02@1820 → 84-01@1820 (66). Avignon-Nord,
+-- Bédarrides, Pernes, Mormoiron et Sault gardent leur numéro. Après un rebuild,
+-- `106` lit la composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p295_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p295_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p295_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p295_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t295;
+CREATE TEMP TABLE t295 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('84-01@1820', '84-02@1820', ARRAY['8404', '8406', '8409', '8410', '8414', '8416', '8417', '8421', '8422'], DATE '1820-01-01', DATE '1831-01-01'),
+        ('84-02@1820', '84-01@1820', ARRAY['8401', '8403', '8407', '8408', '8411', '8412', '8413', '8419'], DATE '1820-01-01', DATE '1831-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t295 WHERE nouveau = '84-02@1820') <> 59
+       OR (SELECT count(*) FROM t295 WHERE nouveau = '84-01@1820') <> 66
+       OR EXISTS (SELECT 1 FROM t295 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '295 : 59 et 66 rattachements attendus, trouvé % en tout',
+            (SELECT count(*) FROM t295);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (59 et 66, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t295 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t295 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p295_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p295_trace;
+\endif
+
+\echo '=== Recette : circonscriptions des dix-sept cantons (84-01@1820 66 et 84-02@1820 59 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t295 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 295
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 296 — Vendée, 1815-1820 : Rocheservière et Le Poiré-sur-Vie dans Napoléon
+-- ═══════════════════════════════════════════════════════════
+\if :_e296
+-- ============================================================================
+-- histgis — avant_1945.sql § 296 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=296 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=296 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=296 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1815 reprenait pour Les Sables-d'Olonne la 3e de 1869, avec
+-- Rocheservière (8522) et Le Poiré-sur-Vie (8520). Atlas (planche de 1815, relue) :
+-- les deux cantons dans Napoléon. Demande d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 14 rattachements changent d'unité, sur place (pas `106`) :
+-- 85-Les Sables-d'Olonne@1815 → 85-Napoléon@1815. Après un rebuild, `106` lit la
+-- composition corrigée et il n'y a rien à reclasser. `cantons.sql § 241`, qui
+-- corrige aussi 1815, ne touche pas ces communes.
+--
+-- Réversible : `p296_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p296_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p296_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p296_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t296;
+CREATE TEMP TABLE t296 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('85-Les Sables-d''Olonne@1815', '85-Napoléon@1815', ARRAY['8520', '8522'], DATE '1815-01-01', DATE '1820-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t296 WHERE nouveau = '85-Napoléon@1815') <> 14
+       OR EXISTS (SELECT 1 FROM t296 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '296 : 14 rattachements attendus, trouvé % en tout',
+            (SELECT count(*) FROM t296);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (14, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t296 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t296 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p296_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p296_trace;
+\endif
+
+\echo '=== Recette : collège des deux cantons (85-Napoléon@1815, 14 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t296 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 296
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 297 — 1831-1848 : les numéros de l'atlas dans cinq départements
+-- ═══════════════════════════════════════════════════════════
+\if :_e297
+-- ============================================================================
+-- histgis — avant_1945.sql § 297 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=297 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=297 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=297 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. En Seine-et-Marne, Deux-Sèvres, Vaucluse, Vienne et Yonne, les
+-- circonscriptions de 1831-1848 gardaient le nom du collège de 1815, « même
+-- découpage qu'en 1815 ». L'atlas les numérote, comme les 81 autres départements.
+-- Pour Montmorillon il imprime « 2ème » : coquille pour la 5e, la 2e étant
+-- Châtellerault. Décision d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 23 unités numérotées, et tous les rattachements des 23 unités
+-- nommées passent à elles ; aucun territoire ne change. Les unités nommées restent,
+-- vides : `defaire` en a besoin. Après un rebuild, `106` lit la composition
+-- corrigée, crée lui-même les unités numérotées, et il n'y a rien à faire.
+--
+-- Réversible : `p297_trace`. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+DROP TABLE IF EXISTS t297;
+CREATE TEMP TABLE t297 (ancien text, nouveau text, dep text, nom text);
+INSERT INTO t297 VALUES
+        ('77-Melun@1831', '77-01@1831', '77', 'Seine-et-Marne 1re circonscription'),
+        ('77-Meaux@1831', '77-02@1831', '77', 'Seine-et-Marne 2e circonscription'),
+        ('77-Fontainebleau@1831', '77-03@1831', '77', 'Seine-et-Marne 3e circonscription'),
+        ('77-Provins@1831', '77-04@1831', '77', 'Seine-et-Marne 4e circonscription'),
+        ('77-Coulommiers@1831', '77-05@1831', '77', 'Seine-et-Marne 5e circonscription'),
+        ('79-Niort@1831', '79-01@1831', '79', 'Deux-Sèvres 1re circonscription'),
+        ('79-Melle@1831', '79-02@1831', '79', 'Deux-Sèvres 2e circonscription'),
+        ('79-Parthenay@1831', '79-03@1831', '79', 'Deux-Sèvres 3e circonscription'),
+        ('79-Bressuire@1831', '79-04@1831', '79', 'Deux-Sèvres 4e circonscription'),
+        ('84-Avignon@1831', '84-01@1831', '84', 'Vaucluse 1re circonscription'),
+        ('84-Orange@1831', '84-02@1831', '84', 'Vaucluse 2e circonscription'),
+        ('84-Carpentras@1831', '84-03@1831', '84', 'Vaucluse 3e circonscription'),
+        ('84-Apt@1831', '84-04@1831', '84', 'Vaucluse 4e circonscription'),
+        ('86-Poitiers@1831', '86-01@1831', '86', 'Vienne 1re circonscription'),
+        ('86-Châtellerault@1831', '86-02@1831', '86', 'Vienne 2e circonscription'),
+        ('86-Civray@1831', '86-03@1831', '86', 'Vienne 3e circonscription'),
+        ('86-Loudun@1831', '86-04@1831', '86', 'Vienne 4e circonscription'),
+        ('86-Montmorillon@1831', '86-05@1831', '86', 'Vienne 5e circonscription'),
+        ('89-Auxerre@1831', '89-01@1831', '89', 'Yonne 1re circonscription'),
+        ('89-Avallon@1831', '89-02@1831', '89', 'Yonne 2e circonscription'),
+        ('89-Joigny@1831', '89-03@1831', '89', 'Yonne 3e circonscription'),
+        ('89-Sens@1831', '89-04@1831', '89', 'Yonne 4e circonscription'),
+        ('89-Tonnerre@1831', '89-05@1831', '89', 'Yonne 5e circonscription');
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p297_trace (
+    quoi text NOT NULL CHECK (quoi IN ('unit', 'membership')),
+    cle text NOT NULL, ancien text, nouveau text,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p297_trace t
+ WHERE t.quoi = 'membership' AND t.cle = m.membership_id::text AND m.unit_id = t.nouveau;
+DELETE FROM unit_version v USING p297_trace t WHERE t.quoi = 'unit' AND t.cle = v.unit_id;
+DELETE FROM unit u USING p297_trace t WHERE t.quoi = 'unit' AND t.cle = u.unit_id;
+DELETE FROM p297_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DO $$
+DECLARE l text;
+BEGIN
+    SELECT string_agg(t.nouveau, ', ') INTO l FROM t297 t
+     WHERE NOT EXISTS (SELECT 1 FROM membership m WHERE m.niveau = 'circo' AND m.unit_id IN (t.ancien, t.nouveau));
+    IF l IS NOT NULL THEN RAISE EXCEPTION '297 : ni nom ni numéro pour %', l; END IF;
+    IF EXISTS (SELECT 1 FROM t297 t JOIN membership m ON m.unit_id IN (t.ancien, t.nouveau)
+                WHERE m.valid_from < DATE '1831-01-01' OR m.valid_to > DATE '1848-01-01') THEN
+        RAISE EXCEPTION '297 : rattachement hors de 1831-1848';
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera renuméroté (23 lignes, ou rien si c''est déjà fait)'
+SELECT t.ancien, t.nouveau, count(*) FROM t297 t JOIN membership m ON m.unit_id = t.ancien GROUP BY 1, 2 ORDER BY 2;
+
+\if :{?appliquer}
+WITH ins AS (
+    INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+    SELECT t.nouveau, 'circo', t.dep, split_part(t.nouveau, '@', 1), 'uninominal', 1831, t.nom, true
+      FROM t297 t WHERE NOT EXISTS (SELECT 1 FROM unit u WHERE u.unit_id = t.nouveau)
+    RETURNING unit_id)
+INSERT INTO p297_trace (quoi, cle) SELECT 'unit', unit_id FROM ins;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT t.nouveau, t.nom, DATE '1831-01-01', DATE '1848-01-01'
+  FROM t297 t JOIN p297_trace p ON p.quoi = 'unit' AND p.cle = t.nouveau;
+WITH up AS (
+    UPDATE membership m SET unit_id = t.nouveau
+      FROM t297 t WHERE m.niveau = 'circo' AND m.unit_id = t.ancien
+    RETURNING m.membership_id, t.ancien, t.nouveau)
+INSERT INTO p297_trace (quoi, cle, ancien, nouveau)
+SELECT 'membership', membership_id::text, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p297_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\echo '=== Recette : circonscriptions encore nommées en 1831-1848 (attendu : aucune une fois posé)'
+SELECT m.unit_id, count(*) FROM membership m
+ WHERE m.niveau = 'circo' AND m.unit_id ~ '@1831$' AND m.unit_id !~ '^..-[0-9]+@'
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 297
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 298 — Yonne, 1820-1831 : la 1re au nord, la 2e au milieu, la 3e à l'est
+-- ═══════════════════════════════════════════════════════════
+\if :_e298
+-- ============================================================================
+-- histgis — avant_1945.sql § 298 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=298 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=298 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=298 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1820 gardait les numéros de 1852. Atlas (planche de
+-- 1820-1831, p. 675, relue) : la 1re au nord (Sens, Joigny, avec Aillant, Charny,
+-- Bléneau et Saint-Fargeau), la 2e au milieu (Auxerre, avec Chablis, Vermenton et
+-- Coulanges-sur-Yonne), la 3e à l'est. Demande d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 240 rattachements changent d'unité, sur place (pas `106`) :
+-- 89-01@1820 → 89-02@1820 (94), 89-02@1820 → 89-01@1820 (146). Les sept cantons
+-- nommés ci-dessus et toute la 3e gardent leur numéro. Après un rebuild, `106` lit
+-- la composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p298_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p298_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p298_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p298_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t298;
+CREATE TEMP TABLE t298 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('89-01@1820', '89-02@1820', ARRAY['8903', '8904', '8912', '8914', '8920', '8925', '8927', '8928', '8933'], DATE '1820-01-01', DATE '1831-01-01'),
+        ('89-02@1820', '89-01@1820', ARRAY['8907', '8908', '8911', '8919', '8922', '8926', '8929', '8930', '8931', '8936', '8937'], DATE '1820-01-01', DATE '1831-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t298 WHERE nouveau = '89-02@1820') <> 94
+       OR (SELECT count(*) FROM t298 WHERE nouveau = '89-01@1820') <> 146
+       OR EXISTS (SELECT 1 FROM t298 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '298 : 94 et 146 rattachements attendus, trouvé % en tout',
+            (SELECT count(*) FROM t298);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (94 et 146, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t298 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t298 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p298_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p298_trace;
+\endif
+
+\echo '=== Recette : circonscriptions des vingt cantons (89-01@1820 146 et 89-02@1820 94 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t298 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 298
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 304 — Le Grand-Lemps dans la 3e de l'Isère, 1869-1870
+-- ═══════════════════════════════════════════════════════════
+\if :_e304
+-- ============================================================================
+-- histgis — avant_1945.sql § 304 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=304 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=304 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=304 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1869 prenait pour la 4e tout l'arrondissement de La
+-- Tour-du-Pin, moins La Verpillière : Le Grand-Lemps (3811) y restait. Il est dans
+-- la 3e, avec Rives, Voiron et Saint-Étienne-de-Saint-Geoirs. Demande d'Adrien,
+-- 25 décembre 2026. Page de l'atlas (photos 64-67) absente du disque, non relue.
+--
+-- CE QUI EST POSÉ. 13 rattachements passent de 38-04@1869 à 38-03@1869, sur place
+-- (pas `106`). Avant 1869, rien ne change. Après un rebuild, `106` lit la
+-- composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p304_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p304_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p304_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p304_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t304;
+CREATE TEMP TABLE t304 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('38-04@1869', '38-03@1869', ARRAY['3811'], DATE '1869-01-01', DATE '1870-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t304) <> 13
+       OR EXISTS (SELECT 1 FROM t304 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '304 : 13 rattachements attendus, trouvé %',
+            (SELECT count(*) FROM t304);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (13, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t304 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t304 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p304_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p304_trace;
+\endif
+
+\echo '=== Recette : circonscription du canton du Grand-Lemps (38-03@1869, 13 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t304 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 304
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 305 — Metz-2 dans la 1re de la Moselle, 1831-1848
+-- ═══════════════════════════════════════════════════════════
+\if :_e305
+-- ============================================================================
+-- histgis — avant_1945.sql § 305 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=305 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=305 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=305 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. Doute de lecture de la carte de 1831-1848 : Metz II, sans chiffre
+-- propre, avait été rangé dans la 2e avec Metz III et Vigy. Tranché par Adrien,
+-- 25 décembre 2026 : Metz-2 (5718) est dans la 1re, avec Metz-1. Page de l'atlas
+-- (photos 20-22) absente du disque, non relue.
+--
+-- CE QUI EST POSÉ. 9 rattachements passent de 57-02@1831 à 57-01@1831, sur place.
+-- Après un rebuild, `cantons.sql § 228` lit la composition corrigée et il n'y a
+-- rien à reclasser.
+--
+-- Réversible : `p305_trace` garde l'unité d'avant. Rejouable. Après `228`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p305_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p305_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p305_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t305;
+CREATE TEMP TABLE t305 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('57-02@1831', '57-01@1831', ARRAY['5718'], DATE '1831-01-01', DATE '1848-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t305) <> 9
+       OR EXISTS (SELECT 1 FROM t305 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '305 : 9 rattachements attendus, trouvé %',
+            (SELECT count(*) FROM t305);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (9, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t305 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t305 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p305_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p305_trace;
+\endif
+
+\echo '=== Recette : circonscription du canton de Metz-2 (57-01@1831, 9 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t305 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 305
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 306 — Schiltigheim dans la 3e du Bas-Rhin, 1820-1831
+-- ═══════════════════════════════════════════════════════════
+\if :_e306
+-- ============================================================================
+-- histgis — avant_1945.sql § 306 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=306 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=306 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=306 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. Schiltigheim (6722), « Oberhausbergen » sur l'atlas, avait été rangé
+-- dans la 4e avec Strasbourg. Demande d'Adrien, 25 décembre 2026, conforme à la
+-- planche de 1820-1831 (p. 498, photo 62, relue) : trait fin avec Brumath seul,
+-- trait épais avec Strasbourg, Truchtersheim, Molsheim et Geispolsheim. Il est
+-- dans la 3e ; la 4e est la ville de Strasbourg seule.
+--
+-- CE QUI EST POSÉ. 18 rattachements passent de 67-04@1820 à 67-03@1820, sur place
+-- (pas `106`). Après un rebuild, `106` lit la composition corrigée et il n'y a
+-- rien à reclasser.
+--
+-- Réversible : `p306_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p306_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p306_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p306_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t306;
+CREATE TEMP TABLE t306 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('67-04@1820', '67-03@1820', ARRAY['6722'], DATE '1820-01-01', DATE '1831-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t306) <> 18
+       OR EXISTS (SELECT 1 FROM t306 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '306 : 18 rattachements attendus, trouvé %',
+            (SELECT count(*) FROM t306);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (18, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t306 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t306 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p306_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p306_trace;
+\endif
+
+\echo '=== Recette : circonscription du canton de Schiltigheim (67-03@1820, 18 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t306 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 306
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 307 — le Mont-Blanc en 1815, la Savoie sarde de 1848 à 1860
+-- ═══════════════════════════════════════════════════════════
+\if :_e307
+-- ============================================================================
+-- histgis — avant_1945.sql § 307 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=307 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=307 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=307 -f sql/avant_1945.sql
+--   (depuis la racine du projet : lit circo/savoie_avant_1860.csv)
+--
+-- Demande d'Adrien, 25 décembre 2026 : « le département du Mont-Blanc en 1815,
+-- précurseur de la Savoie, et le découpage de la Savoie en 1848-1860 comme dans
+-- Gaudillère ».
+--
+-- LA SOURCE. Gaudillère, p. 544 (1815 : 3 collèges, 20 cantons) et p. 545
+-- (1848-1860 : 22 collèges). Photos calées sur la trame communale ; chaque commune
+-- prend le collège et le canton que le trait enferme. Le tableau relu est dans
+-- `circo/savoie_avant_1860.csv`, une ligne par atome.
+--
+-- 1815. Département à part, code « MB », pour la seule année 1815 : 73 et 74 n'y
+-- ont rien. Le reste de la Savoie est au roi de Sardaigne (cases vides du
+-- tableau). L'atlas place Ugine, Marthod, Pers-Jussy, Cornier… dans le
+-- département, quand le traité du 30 mai 1814 les laisse dehors : l'atlas est
+-- suivi. La Roche-sur-Foron est coupée par son trait ; la ville est au-dehors, la
+-- commune aussi.
+--
+-- 1848-1860. Bornes 1848 et 1860 : `254` tient déjà 1860 (loi de 1859). Les
+-- mandements sardes sont posés comme cantons (51). Deux collèges, Aix et Ugine,
+-- et un mandement, Albens, sont à cheval sur 73 et 74 : une unité par
+-- département, « (partie) ». Les mandements de Chambéry et de
+-- Saint-Jean-de-Maurienne sont partagés entre deux collèges : l'atlas donne cette
+-- ligne pour arbitraire. Annecy et Chambéry : les deux fractions vont ensemble.
+--
+-- Réversible : `p307_trace`. Rejouable. Après `254`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p307_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'unit')),
+    cle text NOT NULL, pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+DELETE FROM membership m USING p307_trace t
+ WHERE t.quoi = 'pose' AND m.membership_id = t.cle::bigint;
+DELETE FROM unit u USING p307_trace t WHERE t.quoi = 'unit' AND u.unit_id = t.cle;
+DELETE FROM p307_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t307_csv, t307_com, t307_unit;
+CREATE TEMP TABLE t307_csv (atom_id text PRIMARY KEY, insee text, nom text,
+    canton_1815 text, college_1815 text, mandement_1848 text NOT NULL, college_1848 text NOT NULL);
+\copy t307_csv FROM 'circo/savoie_avant_1860.csv' WITH (FORMAT csv, HEADER true)
+
+-- Quatre rattachements possibles par atome : canton et collège, 1815 et 1848.
+CREATE TEMP TABLE t307_com AS
+SELECT c.atom_id, c.insee, v.niveau, v.dep, v.lieu, v.debut, v.fin,
+       CASE v.niveau WHEN 'canton' THEN 'C' ELSE '' END || v.dep || '-'
+         || replace(translate(v.lieu, 'ÉÈÂâéèû', 'EEAaeeu'), ' ', '-') || '@' || extract(year FROM v.debut) AS unit_id
+  FROM t307_csv c
+ CROSS JOIN LATERAL (VALUES
+        ('canton', 'MB', c.canton_1815, DATE '1815-01-01', DATE '1816-01-01'),
+        ('circo',  'MB', c.college_1815, DATE '1815-01-01', DATE '1816-01-01'),
+        ('canton', left(c.insee, 2), c.mandement_1848, DATE '1848-01-01', DATE '1860-01-01'),
+        ('circo',  left(c.insee, 2), c.college_1848, DATE '1848-01-01', DATE '1860-01-01')
+       ) AS v(niveau, dep, lieu, debut, fin)
+ WHERE v.lieu IS NOT NULL;
+
+CREATE TEMP TABLE t307_unit AS
+SELECT u.*,
+       CASE WHEN niveau = 'canton' THEN lieu
+            ELSE CASE dep WHEN 'MB' THEN 'Mont-Blanc' ELSE 'Savoie sarde' END || ' — collège '
+              || CASE WHEN lieu ~ '^[AÉU]' THEN 'd''' || lieu
+                      WHEN lieu ~ '^Le ' THEN 'du ' || substr(lieu, 4)
+                      WHEN lieu = 'Pont-de-Beauvoisin' THEN 'du ' || lieu
+                      ELSE 'de ' || lieu END END
+       || CASE WHEN n_dep > 1 THEN ' (partie)' ELSE '' END AS nom
+  FROM (SELECT unit_id, niveau, dep, lieu, debut, fin, count(*) AS atomes,
+               (SELECT count(DISTINCT y.dep) FROM t307_com y
+                 WHERE y.niveau = x.niveau AND y.lieu = x.lieu AND y.debut = x.debut) AS n_dep
+          FROM t307_com x GROUP BY 1, 2, 3, 4, 5, 6) u;
+
+\echo '=== Les collèges'
+SELECT unit_id, nom, atomes FROM t307_unit WHERE niveau = 'circo' ORDER BY debut, unit_id;
+\echo '=== Le compte (attendu : 1815, 20 cantons et 3 collèges ; 1848, 51 et 22)'
+SELECT debut, niveau, count(DISTINCT lieu) AS lieux, count(*) AS unites, sum(atomes) AS atomes
+  FROM t307_unit GROUP BY 1, 2 ORDER BY 1, 2;
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t307_csv) <> 635
+       OR EXISTS (SELECT 1 FROM t307_csv c LEFT JOIN atom a USING (atom_id) WHERE a.atom_id IS NULL)
+       OR EXISTS (SELECT 1 FROM t307_csv WHERE (canton_1815 IS NULL) <> (college_1815 IS NULL)) THEN
+        RAISE EXCEPTION '307 : 635 atomes connus attendus, canton et collège de 1815 ensemble.';
+    END IF;
+    -- Mêmes atomes que `254` : la Savoie de 1848 est celle de 1860.
+    IF EXISTS (SELECT atom_id FROM t307_csv
+               EXCEPT SELECT m.atom_id FROM membership m JOIN unit u USING (unit_id)
+                       WHERE u.dep IN ('73', '74') AND m.niveau = 'circo' AND m.periode @> DATE '1860-06-01')
+       OR EXISTS (SELECT m.atom_id FROM membership m JOIN unit u USING (unit_id)
+                   WHERE u.dep IN ('73', '74') AND m.niveau = 'circo' AND m.periode @> DATE '1860-06-01'
+                  EXCEPT SELECT atom_id FROM t307_csv) THEN
+        RAISE EXCEPTION '307 : le tableau ne couvre pas les atomes de 1860 (254).';
+    END IF;
+    IF (SELECT array_agg(n ORDER BY debut, niveau) FROM
+          (SELECT debut, niveau, count(DISTINCT lieu) AS n FROM t307_unit GROUP BY 1, 2) q)
+       <> ARRAY[20, 3, 51, 22]::bigint[] THEN
+        RAISE EXCEPTION '307 : 20 cantons et 3 collèges en 1815, 51 et 22 en 1848 attendus.';
+    END IF;
+END $$;
+
+\if :{?appliquer}
+INSERT INTO unit (unit_id, niveau, dep, code, regime, segment_depuis, nom, provisoire)
+SELECT unit_id, niveau, dep,
+       CASE niveau WHEN 'circo' THEN split_part(unit_id, '@', 1) END,
+       CASE niveau WHEN 'circo' THEN 'uninominal' END,
+       CASE niveau WHEN 'circo' THEN extract(year FROM debut)::smallint END, nom, false
+  FROM t307_unit;
+INSERT INTO p307_trace (quoi, cle) SELECT 'unit', unit_id FROM t307_unit;
+INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+SELECT unit_id, nom, debut, fin FROM t307_unit;
+WITH i AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, niveau, debut, fin FROM t307_com
+    RETURNING membership_id)
+INSERT INTO p307_trace (quoi, cle) SELECT 'pose', membership_id::text FROM i;
+\echo '=== Trace'
+SELECT quoi, count(*) FROM p307_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 307
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 308 — Vaugneray dans la 3e du Rhône, 1869-1870
+-- ═══════════════════════════════════════════════════════════
+\if :_e308
+-- ============================================================================
+-- histgis — avant_1945.sql § 308 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=308 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=308 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=308 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. La règle de 1869 rangeait Vaugneray (6931) dans la 1re avec Lyon et
+-- Villeurbanne, qu'il ne touche pas. Atlas (p. 514, relu) : trait fin avec
+-- L'Arbresle et Limonest, trait épais avec Lyon, Saint-Genis-Laval et Mornant,
+-- donc 3e. Demande d'Adrien, 25 décembre 2026.
+--
+-- CE QUI EST POSÉ. 16 rattachements passent de 69-01@1869 à 69-03@1869, sur place
+-- (pas `106`). Avant 1869, rien ne change. Après un rebuild, `106` lit la
+-- composition corrigée et il n'y a rien à reclasser.
+--
+-- Réversible : `p308_trace` garde l'unité d'avant. Rejouable. Après `106`.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p308_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p308_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p308_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t308;
+CREATE TEMP TABLE t308 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('69-01@1869', '69-03@1869', ARRAY['6931'], DATE '1869-01-01', DATE '1870-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t308) <> 16
+       OR EXISTS (SELECT 1 FROM t308 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '308 : 16 rattachements attendus, trouvé %',
+            (SELECT count(*) FROM t308);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (16, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t308 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t308 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p308_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p308_trace;
+\endif
+
+\echo '=== Recette : circonscription du canton de Vaugneray (69-03@1869, 16 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t308 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 308
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 309 — la Savoie en 1860 : les mandements sardes au lieu des cantons
+-- ═══════════════════════════════════════════════════════════
+\if :_e309
+-- ============================================================================
+-- histgis — avant_1945.sql § 309 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=309 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=309 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=309 -f sql/avant_1945.sql
+--
+-- Demande d'Adrien, 25 décembre 2026 : la planche de mars 1860 (Gaudillère,
+-- p. 546) dessine encore les mandements sardes. `254` laissait les cantons
+-- français sous les collèges sardes ; ils partent maintenant de 1861, comme les
+-- circonscriptions françaises.
+--
+-- CE QUI EST POSÉ. Les 51 mandements de `307` (52 unités, Albens à cheval) valent
+-- aussi pour 1860. Chaque mandement tient dans un seul collège de 1860.
+--
+-- Réversible : `p309_trace`. Rejouable. Après `254` et `307`, en fin de chaîne ;
+-- pour rejouer l'un des deux, défaire `309` d'abord (`254` lit les cantons
+-- français de 1860, `307` ne peut retirer un mandement encore servi).
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p309_trace (
+    quoi text NOT NULL CHECK (quoi IN ('pose', 'version', 'borne_membership', 'borne_version')),
+    cle bigint NOT NULL, pose timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (quoi, cle)
+);
+DELETE FROM membership m USING p309_trace t WHERE t.quoi = 'pose' AND m.membership_id = t.cle;
+DELETE FROM unit_version v USING p309_trace t WHERE t.quoi = 'version' AND v.unit_version_id = t.cle;
+UPDATE membership m SET valid_from = DATE '1860-01-01' FROM p309_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle;
+UPDATE unit_version v SET valid_from = DATE '1860-01-01' FROM p309_trace t
+ WHERE t.quoi = 'borne_version' AND v.unit_version_id = t.cle;
+DELETE FROM p309_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t309_fr, t309_sa;
+CREATE TEMP TABLE t309_fr AS
+SELECT m.membership_id, m.atom_id, m.unit_id
+  FROM membership m JOIN unit u USING (unit_id, niveau)
+ WHERE u.dep IN ('73', '74') AND m.niveau = 'canton' AND m.valid_from = DATE '1860-01-01'
+   AND m.unit_id !~ '@1848$';
+CREATE TEMP TABLE t309_sa AS
+SELECT m.atom_id, m.unit_id
+  FROM membership m JOIN unit u USING (unit_id, niveau)
+ WHERE u.dep IN ('73', '74') AND m.niveau = 'canton' AND m.unit_id ~ '@1848$'
+   AND m.valid_from = DATE '1848-01-01' AND m.valid_to = DATE '1860-01-01';
+
+\echo '=== Attendu : 635 et 635 lignes, 57 cantons français, 52 unités de mandement (0 français à blanc si déjà fait)'
+SELECT (SELECT count(*) FROM t309_fr) AS francais, (SELECT count(*) FROM t309_sa) AS sardes,
+       (SELECT count(DISTINCT unit_id) FROM t309_fr) AS cantons, (SELECT count(DISTINCT unit_id) FROM t309_sa) AS mandements;
+
+\if :{?appliquer}
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t309_fr) <> 635 OR (SELECT count(*) FROM t309_sa) <> 635
+       OR (SELECT count(DISTINCT unit_id) FROM t309_fr) <> 57
+       OR (SELECT count(DISTINCT unit_id) FROM t309_sa) <> 52
+       OR EXISTS (SELECT 1 FROM t309_fr f FULL JOIN t309_sa s USING (atom_id)
+                   WHERE f.unit_id IS NULL OR s.unit_id IS NULL) THEN
+        RAISE EXCEPTION '309 : 635 communes attendues, chacune avec un canton français et un mandement.';
+    END IF;
+END $$;
+INSERT INTO p309_trace (quoi, cle) SELECT 'borne_membership', membership_id FROM t309_fr;
+INSERT INTO p309_trace (quoi, cle)
+SELECT 'borne_version', unit_version_id FROM unit_version
+ WHERE valid_from = DATE '1860-01-01' AND unit_id IN (SELECT unit_id FROM t309_fr);
+UPDATE membership m SET valid_from = DATE '1861-01-01' FROM p309_trace t
+ WHERE t.quoi = 'borne_membership' AND m.membership_id = t.cle;
+UPDATE unit_version v SET valid_from = DATE '1861-01-01' FROM p309_trace t
+ WHERE t.quoi = 'borne_version' AND v.unit_version_id = t.cle;
+WITH i AS (
+    INSERT INTO unit_version (unit_id, nom, valid_from, valid_to)
+    SELECT u.unit_id, u.nom, DATE '1860-01-01', DATE '1861-01-01'
+      FROM unit u WHERE u.unit_id IN (SELECT unit_id FROM t309_sa)
+    RETURNING unit_version_id)
+INSERT INTO p309_trace (quoi, cle) SELECT 'version', unit_version_id FROM i;
+WITH i AS (
+    INSERT INTO membership (atom_id, unit_id, niveau, valid_from, valid_to)
+    SELECT atom_id, unit_id, 'canton', DATE '1860-01-01', DATE '1861-01-01' FROM t309_sa
+    RETURNING membership_id)
+INSERT INTO p309_trace (quoi, cle) SELECT 'pose', membership_id FROM i;
+\echo '=== Trace (attendu : 635 poses, 52 versions, 635 et 57 bornes)'
+SELECT quoi, count(*) FROM p309_trace GROUP BY 1 ORDER BY 1;
+\endif
+
+\endif
+-- fin du § 309
+\endif
+
+-- ═══════════════════════════════════════════════════════════
+-- § 310 — Saint-Symphorien-sur-Coise dans la 8e de Lyon, 1902-1919
+-- ═══════════════════════════════════════════════════════════
+\if :_e310
+-- ============================================================================
+-- histgis — avant_1945.sql § 310 (25 décembre 2026)
+--
+--   psql -d histgis -v etape=310 -f sql/avant_1945.sql                    -- à blanc
+--   psql -d histgis -1 -v appliquer=1 -v etape=310 -f sql/avant_1945.sql
+--   psql -d histgis -1 -v defaire=1 -v etape=310 -f sql/avant_1945.sql
+--
+-- LE DÉFAUT. TRF-GIS laisse le canton (6928) dans la 9e de Lyon après 1902, comme
+-- en 1889-1902. Demande d'Adrien, 25 décembre 2026 : il est dans la 8e de 1902 à
+-- 1919. Aucune pièce du dépôt ne couvre le Rhône de 1902 : la correction repose
+-- sur cette demande.
+--
+-- CE QUI EST POSÉ. 20 rattachements (10 communes, 2 segments) passent de U6910 à
+-- U6909, @1902 et @1914. 1889-1902 (Lyon-9) et 1928-1940 (Lyon-10) inchangés.
+--
+-- Réversible : `p310_trace` garde l'unité d'avant. Rejouable. En fin de chaîne.
+-- ============================================================================
+\set ON_ERROR_STOP on
+SET search_path TO histgis, public;
+
+\if :{?appliquer}
+\set rembobiner 1
+\elif :{?defaire}
+\set rembobiner 1
+\endif
+
+\if :{?rembobiner}
+CREATE TABLE IF NOT EXISTS p310_trace (
+    membership_id bigint NOT NULL, atom_id text NOT NULL,
+    ancien text NOT NULL, nouveau text NOT NULL,
+    pose timestamptz NOT NULL DEFAULT now()
+);
+UPDATE membership m SET unit_id = t.ancien
+  FROM p310_trace t
+ WHERE m.membership_id = t.membership_id AND m.unit_id = t.nouveau;
+DELETE FROM p310_trace;
+\echo '=== Trace rembobinée.'
+\endif
+
+\if :{?defaire}
+\echo '=== Défait.'
+\else
+
+DROP TABLE IF EXISTS t310;
+CREATE TEMP TABLE t310 AS
+SELECT m.membership_id, m.atom_id, m.unit_id AS actuel, r.ancien, r.nouveau,
+       m.valid_from = r.debut AND m.valid_to = r.fin AS dates_justes
+  FROM (VALUES
+        ('U6910@1902', 'U6909@1902', ARRAY['6928'], DATE '1902-01-01', DATE '1914-01-01'),
+        ('U6910@1914', 'U6909@1914', ARRAY['6928'], DATE '1914-01-01', DATE '1919-01-01')
+       ) AS r(ancien, nouveau, cantons, debut, fin)
+  JOIN membership m ON m.niveau = 'circo' AND m.unit_id IN (r.ancien, r.nouveau)
+ WHERE EXISTS (SELECT 1 FROM membership c
+                WHERE c.atom_id = m.atom_id AND c.niveau = 'canton'
+                  AND c.unit_id = ANY (r.cantons) AND c.periode && m.periode);
+
+DO $$
+BEGIN
+    IF (SELECT count(*) FROM t310) <> 20
+       OR EXISTS (SELECT 1 FROM t310 WHERE NOT dates_justes) THEN
+        RAISE EXCEPTION '310 : 20 rattachements attendus, trouvé %',
+            (SELECT count(*) FROM t310);
+    END IF;
+END $$;
+
+\echo '=== Ce qui sera reclassé (20, ou rien si c''est déjà fait)'
+SELECT ancien, nouveau, count(*) FROM t310 WHERE actuel = ancien GROUP BY 1, 2 ORDER BY 1;
+
+\if :{?appliquer}
+WITH up AS (
+    UPDATE membership m SET unit_id = p.nouveau
+      FROM t310 p
+     WHERE m.membership_id = p.membership_id AND p.actuel = p.ancien
+    RETURNING m.membership_id, m.atom_id, p.ancien, p.nouveau)
+INSERT INTO p310_trace (membership_id, atom_id, ancien, nouveau)
+SELECT membership_id, atom_id, ancien, nouveau FROM up;
+\echo '=== Trace'
+SELECT count(*) FROM p310_trace;
+\endif
+
+\echo '=== Recette : circonscription du canton (U6909@1902 et U6909@1914, 10 et 10 une fois posé)'
+SELECT m.unit_id, count(*)
+  FROM membership m JOIN t310 p USING (membership_id)
+ GROUP BY 1 ORDER BY 1;
+
+\endif
+-- fin du § 310
 \endif

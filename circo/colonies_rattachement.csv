@@ -1,0 +1,1957 @@
+atom_id,dep,pcode,nom,division_actuelle,nom_1957,arrondissement_1957,mode,departement,circo_1945,circo_1946,circo_1951,circo_1958
+A0001,DZA,DZA.001.001,Besbes,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0002,DZA,DZA.001.002,Doucen,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0003,DZA,DZA.001.003,Ech Chaiba,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0004,DZA,DZA.001.004,Ouled Djellal,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0005,DZA,DZA.001.005,Ras El Miaad,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0006,DZA,DZA.001.006,Sidi Khaled,Ouled Djellal,,Ouled-Djellal,regle_sud,Constantine,Constantine,Constantine-1,,4
+A0007,DZA,DZA.002.001,Abadla,Bashar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0008,DZA,DZA.002.002,Bechar,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0009,DZA,DZA.002.003,Beni Ounif,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0010,DZA,DZA.002.004,Boukais,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0011,DZA,DZA.002.005,Erg Ferradj,Bashar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0012,DZA,DZA.002.006,Kenadsa,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0013,DZA,DZA.002.007,Lahmar,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0014,DZA,DZA.002.008,Mechraa Houari Boumediene,Bashar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0015,DZA,DZA.002.009,Meridja,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0016,DZA,DZA.002.010,Mougheul,Bashar,,Saoura,regle_sud,Oran,Oran,Oran,,SAO
+A0017,DZA,DZA.002.011,Taghit,Bashar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0018,DZA,DZA.003.001,Ain Ben Khelil,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0019,DZA,DZA.003.002,Ain Sefra,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0020,DZA,DZA.003.003,Asla,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0021,DZA,DZA.003.004,Djenien Bourezg,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0022,DZA,DZA.003.005,El Biod,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0023,DZA,DZA.003.006,Kasdir,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0024,DZA,DZA.003.007,Mechria,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0025,DZA,DZA.003.008,Mekmen Ben Amar,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0026,DZA,DZA.003.009,Moghrar,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0027,DZA,DZA.003.010,Naama,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0028,DZA,DZA.003.011,Sfissifa,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0029,DZA,DZA.003.012,Tiout,Naâma,,Méchéria/Aïn-Séfra,regle_sud,Oran,Oran,Oran,,8
+A0030,DZA,DZA.004.001,Ain El Orak,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0031,DZA,DZA.004.002,Arbaouat,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0032,DZA,DZA.004.003,Bougtoub,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0033,DZA,DZA.004.004,Boussemghoun,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0034,DZA,DZA.004.005,Brezina,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0035,DZA,DZA.004.006,Cheguig,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0036,DZA,DZA.004.007,Chellala,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0037,DZA,DZA.004.008,El Abiodh Sidi Cheikh,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0038,DZA,DZA.004.009,El Bayadh,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0039,DZA,DZA.004.010,El Bnoud,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0040,DZA,DZA.004.011,El Kheither,El Bayadh,Kreidcr,Saïda,nom_ancien,Oran,Oran,Oran,,12
+A0041,DZA,DZA.004.012,El Mehara,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0042,DZA,DZA.004.013,Ghassoul,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0043,DZA,DZA.004.014,Hadj Mechri Boualem,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0044,DZA,DZA.004.015,Kef El Ahmar,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0045,DZA,DZA.004.016,Krakda,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0046,DZA,DZA.004.017,Rogassa,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0047,DZA,DZA.004.018,Sidi Ameur,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0048,DZA,DZA.004.019,Sidi Slimane,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0049,DZA,DZA.004.020,Sidi Tifour,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0050,DZA,DZA.004.021,Stitten,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0051,DZA,DZA.004.022,Tousmouline,El Bayadh,,Géryville,regle_sud,Oran,Oran,Oran,,8
+A0052,DZA,DZA.005.001,Adrar,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0053,DZA,DZA.005.002,Akabili,Adrar,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0054,DZA,DZA.005.003,Aoulef,Adrar,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0055,DZA,DZA.005.004,Bouda,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0056,DZA,DZA.005.005,Fenoughil,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0057,DZA,DZA.005.006,Inzegmir,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0058,DZA,DZA.005.007,Ouled Ahmed Timi,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0059,DZA,DZA.005.008,Reggane,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0060,DZA,DZA.005.009,Sali,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0061,DZA,DZA.005.010,Sebaa,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0062,DZA,DZA.005.011,Tamentit,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0063,DZA,DZA.005.012,Tamest,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0064,DZA,DZA.005.013,Timokten,Adrar,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0065,DZA,DZA.005.014,Tit,Adrar,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0066,DZA,DZA.005.015,Tsabit,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0067,DZA,DZA.005.016,Zaouiet Kounta,Adrar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0068,DZA,DZA.006.001,Oum El Assel,Tinduf,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0069,DZA,DZA.006.002,Tindouf,Tinduf,,Saoura,regle_sud,Oran,,Oran,,SAO
+A0070,DZA,DZA.007.001,Ain  Biya,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0071,DZA,DZA.007.002,Ain Kerma,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0072,DZA,DZA.007.003,Ain Turk,Oran,Ain-el-Turk,Oran,meme_nom,Oran,Oran,Oran,,8
+A0073,DZA,DZA.007.004,Arzew,Oran,Arzew,Oran,meme_nom,Oran,Oran,Oran,,8
+A0074,DZA,DZA.007.005,Ben Freha,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0075,DZA,DZA.007.006,Bethioua,Oran,Saint-Leu,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0076,DZA,DZA.007.007,Bir El Djir,Oran,Arcole,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0077,DZA,DZA.007.008,Boufatis,Oran,Saint-Louis,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0078,DZA,DZA.007.009,Bousfer,Oran,Bou-Sfer,Oran,meme_nom,Oran,Oran,Oran,,8
+A0079,DZA,DZA.007.010,Boutlelis,Oran,Bou-Tlelis,Oran,meme_nom,Oran,Oran,Oran,,8
+A0080,DZA,DZA.007.011,El Ancor,Oran,El Ançor,Oran,meme_nom,Oran,Oran,Oran,,8
+A0081,DZA,DZA.007.012,El Braya,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0082,DZA,DZA.007.013,El Karma,Oran,Valmy,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0083,DZA,DZA.007.014,Es Senia,Oran,La Senia,Oran,meme_nom,Oran,Oran,Oran,,8
+A0084,DZA,DZA.007.015,Gdyel,Oran,Saint-Cloud,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0085,DZA,DZA.007.016,Hassi Ben Okba,Oran,Assi-Ben-Okba,Oran,meme_nom,Oran,Oran,Oran,,8
+A0086,DZA,DZA.007.017,Hassi Bounif,Oran,Assi-Bou-Nif,Oran,meme_nom,Oran,Oran,Oran,,8
+A0087,DZA,DZA.007.018,Hassi Mefsoukh,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0088,DZA,DZA.007.019,Marsat El Hadjadj,Oran,Port-aux-Poules,Perrégaux,nom_ancien,Oran,Oran,Oran,,8
+A0089,DZA,DZA.007.020,Mers El Kebir,Oran,Mers-el-Kebir,Oran,meme_nom,Oran,Oran,Oran,,8
+A0090,DZA,DZA.007.021,Misserghin,Oran,Misserghin,Oran,meme_nom,Oran,Oran,Oran,,8
+A0091,DZA,DZA.007.022,Oran,Oran,,Oran-ville,regle_ville,Oran,Oran,Oran,,7
+A0092,DZA,DZA.007.023,Oued Tlelat,Oran,Tlelat,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0093,DZA,DZA.007.024,Sidi Ben Yabka,Oran,Kleber,Oran,nom_ancien,Oran,Oran,Oran,,8
+A0094,DZA,DZA.007.025,Sidi Chami,Oran,Sidi-Chami,Oran,meme_nom,Oran,Oran,Oran,,8
+A0095,DZA,DZA.007.026,Tafraoui,Oran,,Oran,voisinage,Oran,Oran,Oran,,8
+A0096,DZA,DZA.008.001,Aghlal,Aïn Témouchent,De Malherbe,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0097,DZA,DZA.008.002,Ain El Arbaa,Aïn Témouchent,Ain-el-Arba,Aïn-Témouchent,meme_nom,Oran,Oran,Oran,,8
+A0098,DZA,DZA.008.003,Ain Kihel,Aïn Témouchent,Ain-Khial,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0099,DZA,DZA.008.004,Ain Tolba,Aïn Témouchent,Guiard,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0100,DZA,DZA.008.005,Ain-Temouchent,Aïn Témouchent,Ain-Témouchent,Aïn-Témouchent,meme_nom,Oran,Oran,Oran,,8
+A0101,DZA,DZA.008.006,Beni Saf,Aïn Témouchent,Beni-Saf,Béni-Saf,meme_nom,Oran,Oran,Oran,,9
+A0102,DZA,DZA.008.007,Bouzedjar,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0103,DZA,DZA.008.008,Chaabet El Ham,Aïn Témouchent,La ferriere,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0104,DZA,DZA.008.009,Chentouf,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0105,DZA,DZA.008.010,El Amria,Aïn Témouchent,Lourmel,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0106,DZA,DZA.008.011,El Emir Abdelkader,Aïn Témouchent,,Béni-Saf,voisinage_bordure,Oran,Oran,Oran,,9
+A0107,DZA,DZA.008.012,El M'Said,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0108,DZA,DZA.008.013,El Malah,Aïn Témouchent,Rio-Salado,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0109,DZA,DZA.008.014,Hammam Bouhadjar,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0110,DZA,DZA.008.015,Hassasna,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0111,DZA,DZA.008.016,Hassi El Ghella,Aïn Témouchent,Er-Rahel,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0112,DZA,DZA.008.017,Oued Berkeche,Aïn Témouchent,Oued-Berkeches,Aïn-Témouchent,meme_nom,Oran,Oran,Oran,,8
+A0113,DZA,DZA.008.018,Oued Sebbah,Aïn Témouchent,Oued-Sebbah,Aïn-Témouchent,meme_nom,Oran,Oran,Oran,,8
+A0114,DZA,DZA.008.019,Ougbellil,Aïn Témouchent,,Aïn-Témouchent,voisinage_bordure,Oran,Oran,Oran,,8
+A0115,DZA,DZA.008.020,Ouled Boudjemaa,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0116,DZA,DZA.008.021,Ouled Kihal,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0117,DZA,DZA.008.022,Oulhaca Gherraba,Aïn Témouchent,Oulhaca-Gheraba,Béni-Saf,meme_nom,Oran,Oran,Oran,,9
+A0118,DZA,DZA.008.023,Sidi Ben Adda,Aïn Témouchent,Trois-Marabouts,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0119,DZA,DZA.008.024,Sidi Boumediene,Aïn Témouchent,,Aïn-Témouchent,voisinage,Oran,Oran,Oran,,8
+A0120,DZA,DZA.008.025,Sidi Safi,Aïn Témouchent,,Aïn-Témouchent,voisinage_bordure,Oran,Oran,Oran,,8
+A0121,DZA,DZA.008.026,Tadmaya,Aïn Témouchent,,Béni-Saf,voisinage,Oran,Oran,Oran,,9
+A0122,DZA,DZA.008.027,Tamzougha,Aïn Témouchent,Saint-Maur,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0123,DZA,DZA.008.028,Terga,Aïn Témouchent,Turgot,Aïn-Témouchent,nom_ancien,Oran,Oran,Oran,,8
+A0124,DZA,DZA.009.001,Ain Adden,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0125,DZA,DZA.009.002,Ain El Berd,Sidi Bel Abbès,Oued-Imbert,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0126,DZA,DZA.009.003,Ain Kada,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0127,DZA,DZA.009.004,Ain Thrid,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0128,DZA,DZA.009.005,Ain Tindamine,Sidi Bel Abbès,,Le Télagh,voisinage,Oran,Oran,Oran,,8
+A0129,DZA,DZA.009.006,Amarnas,Sidi Bel Abbès,Amarnas,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0130,DZA,DZA.009.007,Bedrabine El Mokrani,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0131,DZA,DZA.009.008,Belarbi,Sidi Bel Abbès,Baudens,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0132,DZA,DZA.009.009,Ben Badis,Sidi Bel Abbès,Descaries,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0133,DZA,DZA.009.010,Benachiba Chelia,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0134,DZA,DZA.009.011,Bir El H'Mam,Sidi Bel Abbès,,Le Télagh,voisinage,Oran,Oran,Oran,,8
+A0135,DZA,DZA.009.012,Boudjebaa El Bordj,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0136,DZA,DZA.009.013,Boukanefis,Sidi Bel Abbès,Boukanefis,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0137,DZA,DZA.009.014,Chetouane Belaila,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0138,DZA,DZA.009.015,Dhaya,Sidi Bel Abbès,Bossuet,Le Télagh,nom_ancien,Oran,Oran,Oran,,8
+A0139,DZA,DZA.009.016,El Hacaiba,Sidi Bel Abbès,Magenta,Le Télagh,nom_ancien,Oran,Oran,Oran,,8
+A0140,DZA,DZA.009.017,Hassi Daho,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0141,DZA,DZA.009.018,Hassi Zahana,Sidi Bel Abbès,Tassin,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0142,DZA,DZA.009.019,Lamtar,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0143,DZA,DZA.009.020,M'Cid,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage_bordure,Oran,Oran,Oran,,8
+A0144,DZA,DZA.009.021,Makedra,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0145,DZA,DZA.009.022,Marhoum,Sidi Bel Abbès,Marhoum,Le Télagh,meme_nom,Oran,Oran,Oran,,8
+A0146,DZA,DZA.009.023,Merine,Sidi Bel Abbès,,Le Télagh,voisinage_bordure,Oran,Oran,Oran,,8
+A0147,DZA,DZA.009.024,Mezaourou,Sidi Bel Abbès,,Le Télagh,voisinage,Oran,Oran,Oran,,8
+A0148,DZA,DZA.009.025,Mostefa Ben Brahim,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0149,DZA,DZA.009.026,Moulay Slissen,Sidi Bel Abbès,Slissen,Le Télagh,nom_ancien,Oran,Oran,Oran,,8
+A0150,DZA,DZA.009.027,Oued Sbaa,Sidi Bel Abbès,,Le Télagh,voisinage_bordure,Oran,Oran,Oran,,8
+A0151,DZA,DZA.009.028,Oued Sefioun,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage_bordure,Oran,Oran,Oran,,8
+A0152,DZA,DZA.009.029,Oued Taourira,Sidi Bel Abbès,,Le Télagh,voisinage,Oran,Oran,Oran,,8
+A0153,DZA,DZA.009.030,Ras El Ma,Sidi Bel Abbès,Bedeau,Le Télagh,nom_ancien,Oran,Oran,Oran,,8
+A0154,DZA,DZA.009.031,Redjem Demmouche,Sidi Bel Abbès,,Le Télagh,voisinage_bordure,Oran,Oran,Oran,,8
+A0155,DZA,DZA.009.032,Sehala Thaoura,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0156,DZA,DZA.009.033,Sfisef,Sidi Bel Abbès,Sfisef,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0157,DZA,DZA.009.034,Sidi Ali Benyoub,Sidi Bel Abbès,Chanzy,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0158,DZA,DZA.009.035,Sidi Ali Boussidi,Sidi Bel Abbès,Parmentier,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0159,DZA,DZA.009.036,Sidi Bel Abbes,Sidi Bel Abbès,Sidi-Bel-Abbès,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0160,DZA,DZA.009.037,Sidi Brahim,Sidi Bel Abbès,Prudon,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0161,DZA,DZA.009.038,Sidi Chaib,Sidi Bel Abbès,,Le Télagh,voisinage,Oran,Oran,Oran,,8
+A0162,DZA,DZA.009.039,Sidi Daho,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0163,DZA,DZA.009.040,Sidi Hamadouche,Sidi Bel Abbès,Les Trembles,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0164,DZA,DZA.009.041,Sidi Khaled,Sidi Bel Abbès,Palissy,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0165,DZA,DZA.009.042,Sidi Lahcene,Sidi Bel Abbès,De trie,Sidi-Bel-Abbès,nom_ancien,Oran,Oran,Oran,,8
+A0166,DZA,DZA.009.043,Sidi Yacoub,Sidi Bel Abbès,Sidi-Yacoub,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0167,DZA,DZA.009.044,Tabia,Sidi Bel Abbès,Tabia,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0168,DZA,DZA.009.045,Tafissour,Sidi Bel Abbès,,Le Télagh,voisinage_bordure,Oran,Oran,Oran,,8
+A0169,DZA,DZA.009.046,Taoudmout,Sidi Bel Abbès,,Le Télagh,voisinage_bordure,Oran,Oran,Oran,,8
+A0170,DZA,DZA.009.047,Teghalimet,Sidi Bel Abbès,Tirman,Le Télagh,nom_ancien,Oran,Oran,Oran,,8
+A0171,DZA,DZA.009.048,Telagh,Sidi Bel Abbès,Telagh,Le Télagh,meme_nom,Oran,Oran,Oran,,8
+A0172,DZA,DZA.009.049,Tenira,Sidi Bel Abbès,Tenira,Sidi-Bel-Abbès,meme_nom,Oran,Oran,Oran,,8
+A0173,DZA,DZA.009.050,Tessala,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0174,DZA,DZA.009.051,Tilmouni,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0175,DZA,DZA.009.052,Zerouala,Sidi Bel Abbès,,Sidi-Bel-Abbès,voisinage,Oran,Oran,Oran,,8
+A0176,DZA,DZA.010.001,Ain Fares,Mascara,Ain-Fares,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0177,DZA,DZA.010.002,Ain Fekan,Mascara,Ain-Fekan,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0178,DZA,DZA.010.003,Ain Ferah,Mascara,,Palikao,voisinage_bordure,Oran,Oran,Oran,,11
+A0179,DZA,DZA.010.004,Ain Frass,Mascara,Ain-Frass,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0180,DZA,DZA.010.005,Alaimia,Mascara,Alaimia,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0181,DZA,DZA.010.006,Aouf,Mascara,,Mascara,voisinage,Oran,Oran,Oran,,11
+A0182,DZA,DZA.010.007,Benian,Mascara,Benian,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0183,DZA,DZA.010.008,Bouhanifia,Mascara,,Mascara,voisinage_bordure,Oran,Oran,Oran,,11
+A0184,DZA,DZA.010.009,Bouhenni,Mascara,,Mascara,voisinage_bordure,Oran,Oran,Oran,,11
+A0185,DZA,DZA.010.010,Chorfa,Mascara,,Perrégaux,voisinage,Oran,Oran,Oran,,8
+A0186,DZA,DZA.010.011,El Bordj,Mascara,El-Bordj,Palikao,meme_nom,Oran,Oran,Oran,,11
+A0187,DZA,DZA.010.012,El Gaada,Mascara,El-Gada,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0188,DZA,DZA.010.013,El Ghomri,Mascara,,Perrégaux,voisinage_bordure,Oran,Oran,Oran,,8
+A0189,DZA,DZA.010.014,El Gueitna,Mascara,,Mascara,voisinage,Oran,Oran,Oran,,11
+A0190,DZA,DZA.010.015,El Hachem,Mascara,Dombasle,Palikao,nom_ancien,Oran,Oran,Oran,,11
+A0191,DZA,DZA.010.016,El Keurt,Mascara,,Mascara,voisinage,Oran,Oran,Oran,,11
+A0192,DZA,DZA.010.017,El Mamounia,Mascara,,Mascara,voisinage_bordure,Oran,Oran,Oran,,11
+A0193,DZA,DZA.010.018,El Menaouer,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0194,DZA,DZA.010.019,Ferraguig,Mascara,Ferraguig,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0195,DZA,DZA.010.020,Froha,Mascara,Fr oh a,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0196,DZA,DZA.010.021,Gharrous,Mascara,,Mascara,voisinage,Oran,Oran,Oran,,11
+A0197,DZA,DZA.010.022,Ghriss,Mascara,Thiersville,Mascara,nom_ancien,Oran,Oran,Oran,,11
+A0198,DZA,DZA.010.023,Guerdjoum,Mascara,Guerdjoum,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0199,DZA,DZA.010.024,Hacine,Mascara,Dublineau,Mascara,nom_ancien,Oran,Oran,Oran,,11
+A0200,DZA,DZA.010.025,Khalouia,Mascara,,Mascara,voisinage,Oran,Oran,Oran,,11
+A0201,DZA,DZA.010.026,Makda,Mascara,Makda,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0202,DZA,DZA.010.027,Maoussa,Mascara,Maoussa,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0203,DZA,DZA.010.028,Mascara,Mascara,Mascara,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0204,DZA,DZA.010.029,Matmore,Mascara,Matemore,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0205,DZA,DZA.010.030,Moctadouz,Mascara,Mocta-Douz,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0206,DZA,DZA.010.031,Mohammadia,Mascara,Perregaux,Perrégaux,nom_ancien,Oran,Oran,Oran,,8
+A0207,DZA,DZA.010.032,Nesmoth,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0208,DZA,DZA.010.033,Oggaz,Mascara,Oggaz,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0209,DZA,DZA.010.034,Oued El Abtal,Mascara,Uzes-le-Duc,Palikao,nom_ancien,Oran,Oran,Oran,,11
+A0210,DZA,DZA.010.035,Oued Taghia,Mascara,,Mascara,voisinage_bordure,Oran,Oran,Oran,,11
+A0211,DZA,DZA.010.036,Ras El Ain Amirouche,Mascara,,Perrégaux,voisinage,Oran,Oran,Oran,,8
+A0212,DZA,DZA.010.037,Sedjerara,Mascara,Sedjerara,Perrégaux,meme_nom,Oran,Oran,Oran,,8
+A0213,DZA,DZA.010.038,Sehailia,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0214,DZA,DZA.010.039,Sidi Abdeldjabar,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0215,DZA,DZA.010.040,Sidi Abdelmoumene,Mascara,,Perrégaux,voisinage_bordure,Oran,Oran,Oran,,8
+A0216,DZA,DZA.010.041,Sidi Boussaid,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0217,DZA,DZA.010.042,Sidi Kada,Mascara,Cachcrou,Palikao,nom_ancien,Oran,Oran,Oran,,11
+A0218,DZA,DZA.010.043,Sig,Mascara,Saint-Denis-du-Sig,Perrégaux,nom_ancien,Oran,Oran,Oran,,8
+A0219,DZA,DZA.010.044,Tighennif,Mascara,Palikao,Palikao,nom_ancien,Oran,Oran,Oran,,11
+A0220,DZA,DZA.010.045,Tizi,Mascara,Tizi,Mascara,meme_nom,Oran,Oran,Oran,,11
+A0221,DZA,DZA.010.046,Zahana,Mascara,Saint-Lucien,Perrégaux,nom_ancien,Oran,Oran,Oran,,8
+A0222,DZA,DZA.010.047,Zelmata,Mascara,,Palikao,voisinage,Oran,Oran,Oran,,11
+A0223,DZA,DZA.011.001,Abdelmalek Ramdane,Mostaganem,Ouillis,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0224,DZA,DZA.011.002,Achaacha,Mostaganem,,Cassaigne,voisinage_bordure,Oran,Oran,Oran,,10
+A0225,DZA,DZA.011.003,Ain Boudinar,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0226,DZA,DZA.011.004,Ain Nouissi,Mostaganem,Noisy-les-Bains,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0227,DZA,DZA.011.005,Ain Sidi Cherif,Mostaganem,Ain-Sidi-Cherif,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0228,DZA,DZA.011.006,Ain Tedles,Mostaganem,Ain-Tedeles,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0229,DZA,DZA.011.007,Bouguirat,Mostaganem,Bouguirat,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0230,DZA,DZA.011.008,El Hessiane,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0231,DZA,DZA.011.009,Fornaka,Mostaganem,Fornaka,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0232,DZA,DZA.011.010,Hadjadj,Mostaganem,Bosquet,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0233,DZA,DZA.011.011,Hassi Maameche,Mostaganem,Rivoli,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0234,DZA,DZA.011.012,Khadra,Mostaganem,Picard,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0235,DZA,DZA.011.013,Kheir Eddine,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0236,DZA,DZA.011.014,Mansourah,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0237,DZA,DZA.011.015,Mesra,Mostaganem,Aboukir,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0238,DZA,DZA.011.016,Mezaghrane,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0239,DZA,DZA.011.017,Mostaganem,Mostaganem,Mostaganem,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0240,DZA,DZA.011.018,Nekmaria,Mostaganem,Nekmaria,Cassaigne,meme_nom,Oran,Oran,Oran,,10
+A0241,DZA,DZA.011.019,Oued El Kheir,Mostaganem,,Mostaganem,voisinage_bordure,Oran,Oran,Oran,,10
+A0242,DZA,DZA.011.020,Ouled Boughalem,Mostaganem,,Cassaigne,voisinage_bordure,Oran,Oran,Oran,,10
+A0243,DZA,DZA.011.021,Ouled Maalah,Mostaganem,Ouled-Maalah,Cassaigne,meme_nom,Oran,Oran,Oran,,10
+A0244,DZA,DZA.011.022,Safsaf,Mostaganem,Saf-Saf,Relizane,meme_nom,Oran,Oran,Oran,,11
+A0245,DZA,DZA.011.023,Sayada,Mostaganem,Pelissier,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0246,DZA,DZA.011.024,Sidi Ali,Mostaganem,Cassaigne,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0247,DZA,DZA.011.025,Sidi Belattar,Mostaganem,Pont-du-Cheliff,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0248,DZA,DZA.011.026,Sidi Lakhdar,Mostaganem,Lapasset,Cassaigne,nom_ancien,Oran,Oran,Oran,,10
+A0249,DZA,DZA.011.027,Sirat,Mostaganem,Sirat,Mostaganem,meme_nom,Oran,Oran,Oran,,10
+A0250,DZA,DZA.011.028,Souaflia,Mostaganem,,Relizane,voisinage_bordure,Oran,Oran,Oran,,11
+A0251,DZA,DZA.011.029,Sour,Mostaganem,Bellevue,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0252,DZA,DZA.011.030,Stidia,Mostaganem,Georges-Clemenceau,Mostaganem,nom_ancien,Oran,Oran,Oran,,10
+A0253,DZA,DZA.011.031,Tazgait,Mostaganem,Tazgait,Cassaigne,meme_nom,Oran,Oran,Oran,,10
+A0254,DZA,DZA.011.032,Touahria,Mostaganem,,Mostaganem,voisinage,Oran,Oran,Oran,,10
+A0255,DZA,DZA.012.001,Ain Abid,Constantine,Ain-Abid,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0256,DZA,DZA.012.002,Ain Smara,Constantine,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0257,DZA,DZA.012.003,Ben Badis,Constantine,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0258,DZA,DZA.012.004,Beni Hamidene,Constantine,,Constantine,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0259,DZA,DZA.012.005,Constantine,Constantine,Constantine,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0260,DZA,DZA.012.006,Didouche Mourad,Constantine,Bizot,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0261,DZA,DZA.012.007,El Khroub,Constantine,Le Khroub,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0262,DZA,DZA.012.008,Hamma Bouziane,Constantine,Haiuraa-Plaisance,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0263,DZA,DZA.012.009,Ibn Ziad,Constantine,Rouffach,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0264,DZA,DZA.012.010,Mesaoud Boudjeriou,Constantine,Ain-Kerma,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0265,DZA,DZA.012.011,Ouled Rahmoun,Constantine,Ouled-Rahmoun,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0266,DZA,DZA.012.012,Zighoud Youcef,Constantine,Condé-Smendou,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0267,DZA,DZA.013.001,Ain Ben Beida,Guelma,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A0268,DZA,DZA.013.002,Ain Larbi,Guelma,Gounod,Guelma,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0269,DZA,DZA.013.003,Ain Makhlouf,Guelma,Renier,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0270,DZA,DZA.013.004,Ain Reggada,Guelma,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0271,DZA,DZA.013.005,Ain Sandel,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0272,DZA,DZA.013.006,Belkheir,Guelma,Milleslmo,Guelma,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0273,DZA,DZA.013.007,Bendjerrah,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0274,DZA,DZA.013.008,Beni Mezline,Guelma,Beni-Mezzeline,Guelma,meme_nom,Constantine,Constantine,Constantine-2,,16
+A0275,DZA,DZA.013.009,Bordj Sabath,Guelma,,Guelma,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A0276,DZA,DZA.013.010,Bouati Mahmoud,Guelma,,Guelma,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A0277,DZA,DZA.013.011,Bouchegouf,Guelma,Duvivier,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0278,DZA,DZA.013.012,Bouhachana,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0279,DZA,DZA.013.013,Bouhamdane,Guelma,Bou-Hamdane,Guelma,meme_nom,Constantine,Constantine,Constantine-2,,16
+A0280,DZA,DZA.013.014,Boumahra Ahmed,Guelma,Pelit,Guelma,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0281,DZA,DZA.013.015,Dahouara,Guelma,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A0282,DZA,DZA.013.016,Djeballah Khemissi,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0283,DZA,DZA.013.017,El Fedjoudj,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0284,DZA,DZA.013.018,Guelaat Bousbaa,Guelma,Guelaat-Bou-Sba,Guelma,meme_nom,Constantine,Constantine,Constantine-2,,16
+A0285,DZA,DZA.013.019,Guelma,Guelma,G uelma,Guelma,meme_nom,Constantine,Constantine,Constantine-2,,16
+A0286,DZA,DZA.013.020,Hammam Debagh,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0287,DZA,DZA.013.021,Hammam N'Bail,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0288,DZA,DZA.013.022,Heliopolis,Guelma,Iïeüopolis,Guelma,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0289,DZA,DZA.013.023,Houari Boumediene,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0290,DZA,DZA.013.024,Khezara,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0291,DZA,DZA.013.025,Medjez Amar,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0292,DZA,DZA.013.026,Medjez Sfa,Guelma,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A0293,DZA,DZA.013.027,Nechmaya,Guelma,,Guelma,voisinage,Constantine,Constantine,Constantine-2,,16
+A0294,DZA,DZA.013.028,Oued Cheham,Guelma,Villars,Souk-Ahras,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A0295,DZA,DZA.013.029,Oued Fragha,Guelma,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A0296,DZA,DZA.013.030,Oued Zenati,Guelma,Oued-Zenati,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0297,DZA,DZA.013.031,Ras El Agba,Guelma,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0298,DZA,DZA.013.032,Roknia,Guelma,,Guelma,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A0299,DZA,DZA.013.033,Seliaoua Announa,Guelma,,Guelma,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A0300,DZA,DZA.013.034,Tamlouka,Guelma,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0301,DZA,DZA.014.001,Ahmed Rachdi,Mila,,Constantine,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0302,DZA,DZA.014.002,Ain Beida Harriche,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0303,DZA,DZA.014.003,Ain Mellouk,Mila,Ain-Melouk,Constantine,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0304,DZA,DZA.014.004,Ain Tine,Mila,Ain-Tinn,Mila,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0305,DZA,DZA.014.005,Amira Arres,Mila,Arres,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0306,DZA,DZA.014.006,Benyahia Abderrahmane,Mila,,Mila,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0307,DZA,DZA.014.007,Bouhatem,Mila,Houhatem,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0308,DZA,DZA.014.008,Chelghoum Laid,Mila,Châteaudun-du-,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0309,DZA,DZA.014.009,Cheraga,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0310,DZA,DZA.014.010,Derradji Bousselah,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0311,DZA,DZA.014.011,El Ayadi Barbes,Mila,,Mila,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0312,DZA,DZA.014.012,El M'Chira,Mila,M'Ch ira,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0313,DZA,DZA.014.013,Ferdjioua,Mila,Fedj-M'Zala,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0314,DZA,DZA.014.014,Grarem Gouga,Mila,Grarem,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0315,DZA,DZA.014.015,Hamala,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0316,DZA,DZA.014.016,Mila,Mila,Mila,Mila,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0317,DZA,DZA.014.017,Minar Zarza,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0318,DZA,DZA.014.018,Oued Athmania,Mila,Oued-Athmenia,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0319,DZA,DZA.014.019,Oued Endja,Mila,Zeraia,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0320,DZA,DZA.014.020,Oued Seguen,Mila,,Constantine,voisinage,Constantine,Constantine,Constantine-2,,13
+A0321,DZA,DZA.014.021,Ouled Khellouf,Mila,Ouled-Khellouf,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0322,DZA,DZA.014.022,Rouached,Mila,Rouached,Mila,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0323,DZA,DZA.014.023,Sidi Khelifa,Mila,,Mila,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0324,DZA,DZA.014.024,Sidi Merouane,Mila,Sidi-Merouane,Mila,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0325,DZA,DZA.014.025,Tadjenanet,Mila,Sainl-Donat,Constantine,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0326,DZA,DZA.014.026,Tassadane Haddada,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0327,DZA,DZA.014.027,Tassala Lemtai,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0328,DZA,DZA.014.028,Telaghma,Mila,,Ain-M'Lila,voisinage,Constantine,Constantine,Constantine-2,,13
+A0329,DZA,DZA.014.029,Terrai Bainem,Mila,Beinem,Mila,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0330,DZA,DZA.014.030,Tiberguent,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0331,DZA,DZA.014.031,Yahia Beni Guecha,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0332,DZA,DZA.014.032,Zeghaia,Mila,,Mila,voisinage,Constantine,Constantine,Constantine-2,,14
+A0333,DZA,DZA.015.001,Ain Bouziane,Skikda,Col-des-Oliviers,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0334,DZA,DZA.015.002,Ain Cherchar,Skikda,Auribeau,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0335,DZA,DZA.015.003,Ain Kechra,Skikda,,Collo,voisinage,Constantine,Constantine,Constantine-2,,14
+A0336,DZA,DZA.015.004,Ain Zouit,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0337,DZA,DZA.015.005,Azzaba,Skikda,Jemmapes,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0338,DZA,DZA.015.006,Bekkouche Lakhdar,Skikda,Gaslu,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0339,DZA,DZA.015.007,Ben Azzouz,Skikda,,Philippeville,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0340,DZA,DZA.015.008,Beni Bachir,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0341,DZA,DZA.015.009,Beni Oulbane,Skikda,Beni-Ouelbàne,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0342,DZA,DZA.015.010,Beni Zid,Skikda,Beni-Zid,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0343,DZA,DZA.015.011,Bir El Ouiden,Skikda,,Collo,voisinage,Constantine,Constantine,Constantine-2,,14
+A0344,DZA,DZA.015.012,Bouchtata,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0345,DZA,DZA.015.013,Cheraia,Skikda,Cheraia,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0346,DZA,DZA.015.014,Collo,Skikda,Collo,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0347,DZA,DZA.015.015,Djendel Saadi Mohamed,Skikda,Lannoy,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0348,DZA,DZA.015.016,El Ghedir,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0349,DZA,DZA.015.017,El Hadaiek,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0350,DZA,DZA.015.018,El Harrouch,Skikda,El-Arrouch,Philippeville,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0351,DZA,DZA.015.019,El Marsa,Skikda,,Philippeville,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0352,DZA,DZA.015.020,Emdjez Edchich,Skikda,Robertville,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0353,DZA,DZA.015.021,Es Sebt,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0354,DZA,DZA.015.022,Fil Fila,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0355,DZA,DZA.015.023,Hamadi Krouma,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0356,DZA,DZA.015.024,Kanoua,Skikda,,Collo,voisinage,Constantine,Constantine,Constantine-2,,14
+A0357,DZA,DZA.015.025,Kerkera,Skikda,Kcrkera,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0358,DZA,DZA.015.026,Kheng Mayoum,Skikda,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0359,DZA,DZA.015.027,Oued Zhour,Skikda,Oued-Zhour,El-Milia,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0360,DZA,DZA.015.028,Ouldja Boulbellout,Skikda,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0361,DZA,DZA.015.029,Ouled Attia,Skikda,,Collo,voisinage,Constantine,Constantine,Constantine-2,,14
+A0362,DZA,DZA.015.030,Ouled Hebaba,Skikda,,Philippeville,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0363,DZA,DZA.015.031,Oum Toub,Skikda,Oum-Toub,Collo,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0364,DZA,DZA.015.032,Ramdane Djamel,Skikda,Saint-Charles,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0365,DZA,DZA.015.033,Salah Bouchaour,Skikda,Gaslonville,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0366,DZA,DZA.015.034,Sidi Mezghiche,Skikda,,Philippeville,voisinage,Constantine,Constantine,Constantine-2,,14
+A0367,DZA,DZA.015.035,Skikda,Skikda,Philippeville,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0368,DZA,DZA.015.036,Tamalous,Skikda,,Collo,voisinage,Constantine,Constantine,Constantine-2,,14
+A0369,DZA,DZA.015.037,Zerdezas,Skikda,Les Zardezas,Philippeville,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0370,DZA,DZA.015.038,Zitouna,Skikda,Bessombourg,Collo,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0371,DZA,DZA.016.001,Bordj Taher,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0372,DZA,DZA.016.002,Boudria Beni Yadjis,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0373,DZA,DZA.016.003,Bouraoui Belhadef,Jijel,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0374,DZA,DZA.016.004,Boussif Ouled Akseur,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0375,DZA,DZA.016.005,Chahna,Jijel,Chahana,Djidjelli,meme_nom,Constantine,Constantine,Constantine-3,,14
+A0376,DZA,DZA.016.006,Chebbala Milat,Jijel,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0377,DZA,DZA.016.007,Chekfa,Jijel,Chekfa,Djidjelli,meme_nom,Constantine,Constantine,Constantine-3,,14
+A0378,DZA,DZA.016.008,Djemaa Beni Habibi,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0379,DZA,DZA.016.009,Djmila,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0380,DZA,DZA.016.010,El Ancer,Jijel,Ei-Anser,El-Milia,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0381,DZA,DZA.016.011,El Aouana,Jijel,Cavallo-el-Aouana,Djidjelli,nom_ancien,Constantine,Constantine,Constantine-3,,14
+A0382,DZA,DZA.016.012,El Kennar Nouchfi,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0383,DZA,DZA.016.013,El Milia,Jijel,EI-Milia,El-Milia,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0384,DZA,DZA.016.014,Emir Abdelkader,Jijel,Strasbourg,Djidjelli,nom_ancien,Constantine,Constantine,Constantine-3,,14
+A0385,DZA,DZA.016.015,Erraguene,Jijel,,Djidjelli,voisinage_bordure,Constantine,Constantine,Constantine-3,,14
+A0386,DZA,DZA.016.016,Jijel,Jijel,Djidjelli,Djidjelli,nom_ancien,Constantine,Constantine,Constantine-3,,14
+A0387,DZA,DZA.016.017,Kaous,Jijel,Duquesne,Djidjelli,nom_ancien,Constantine,Constantine,Constantine-3,,14
+A0388,DZA,DZA.016.018,Kimir Oued Adjoul,Jijel,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0389,DZA,DZA.016.019,Oudjana,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0390,DZA,DZA.016.020,Ouled Rabah,Jijel,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0391,DZA,DZA.016.021,Ouled Yahia Khadrouche,Jijel,,El-Milia,voisinage,Constantine,Constantine,Constantine-2,,14
+A0392,DZA,DZA.016.022,Selma Ben Ziada,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0393,DZA,DZA.016.023,Settara,Jijel,Catinat,El-Milia,nom_ancien,Constantine,Constantine,Constantine-2,,14
+A0394,DZA,DZA.016.024,Sidi Abdelaziz,Jijel,Sidi-Abdelaziz,Djidjelli,meme_nom,Constantine,Constantine,Constantine-3,,14
+A0395,DZA,DZA.016.025,Sidi Maarouf,Jijel,Sidi-Marouf,El-Milia,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0396,DZA,DZA.016.026,Taher,Jijel,Taher,Djidjelli,meme_nom,Constantine,Constantine,Constantine-3,,14
+A0397,DZA,DZA.016.027,Texenna,Jijel,,Djidjelli,voisinage,Constantine,Constantine,Constantine-3,,14
+A0398,DZA,DZA.016.028,Ziama Mansouria,Jijel,Ziama-Mansouria,Djidjelli,meme_nom,Constantine,Constantine,Constantine-3,,14
+A0399,DZA,DZA.017.001,Ain Abessa,Setif,Ain-Abessa,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0400,DZA,DZA.017.002,Ain Arnat,Setif,,Sétif,voisinage,Constantine,Constantine,Constantine-3,,17
+A0401,DZA,DZA.017.003,Ain Azal,Setif,Ampère,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0402,DZA,DZA.017.004,Ain El Kebira,Setif,Perigolviîle,Sétif,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0403,DZA,DZA.017.005,Ain Lagradj,Setif,,Lafayette,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0404,DZA,DZA.017.006,Ain Lahdjar,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0405,DZA,DZA.017.007,Ain Oulmane,Setif,Colbert,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0406,DZA,DZA.017.008,Ain Roua,Setif,,Sétif,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0407,DZA,DZA.017.009,Ain Sebt,Setif,,Sétif,voisinage,Constantine,Constantine,Constantine-3,,17
+A0408,DZA,DZA.017.010,Ait Tizi,Setif,Ait-Tizi,Bougie,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0409,DZA,DZA.017.011,Amoucha,Setif,Amoucha,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0410,DZA,DZA.017.012,Babor,Setif,Babor,Kerrata,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0411,DZA,DZA.017.013,Bazer Sakra,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0412,DZA,DZA.017.014,Beidha Bordj,Setif,Beidà-Bordj,Saint-Arnaud,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0413,DZA,DZA.017.015,Bellaa,Setif,,Mila,voisinage_bordure,Constantine,Constantine,Constantine-2,,14
+A0414,DZA,DZA.017.016,Beni Aziz,Setif,Cbevreul,Sétif,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0415,DZA,DZA.017.017,Beni Chebana,Setif,,Lafayette,voisinage,Constantine,Constantine,Constantine-3,,18
+A0416,DZA,DZA.017.018,Beni Fouda,Setif,Sillegue,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0417,DZA,DZA.017.019,Beni Hocine,Setif,,Lafayette,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0418,DZA,DZA.017.020,Beni Mouhli,Setif,,Lafayette,voisinage,Constantine,Constantine,Constantine-3,,18
+A0419,DZA,DZA.017.021,Beni Ouartilane,Setif,,Lafayette,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0420,DZA,DZA.017.022,Bir El Arch,Setif,Navarin,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0421,DZA,DZA.017.023,Bir Haddada,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0422,DZA,DZA.017.024,Bouandas,Setif,,Lafayette,voisinage,Constantine,Constantine,Constantine-3,,18
+A0423,DZA,DZA.017.025,Bougaa,Setif,Lafayette,Lafayette,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0424,DZA,DZA.017.026,Bousselam,Setif,Bousselam,Lafayette,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0425,DZA,DZA.017.027,Boutaleb,Setif,Bouthaleb,Saint-Arnaud,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0426,DZA,DZA.017.028,Dehamcha,Setif,,Sétif,voisinage,Constantine,Constantine,Constantine-3,,17
+A0427,DZA,DZA.017.029,Djemila,Setif,,Sétif,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0428,DZA,DZA.017.030,Draa Kebila,Setif,Dra-Kebila,Lafayette,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0429,DZA,DZA.017.031,El Eulma,Setif,Saint-Arnaud,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0430,DZA,DZA.017.032,El Oueldja,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0431,DZA,DZA.017.033,El Ouricia,Setif,El-Ouricia,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0432,DZA,DZA.017.034,Guellal,Setif,Guellal,Saint-Arnaud,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0433,DZA,DZA.017.035,Guelta Zerga,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0434,DZA,DZA.017.036,Guenzet Tassameurt,Setif,,Lafayette,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0435,DZA,DZA.017.037,Guidjel,Setif,,Sétif,voisinage,Constantine,Constantine,Constantine-3,,17
+A0436,DZA,DZA.017.038,Hamma,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0437,DZA,DZA.017.039,Hammam Guergour,Setif,,Lafayette,voisinage,Constantine,Constantine,Constantine-3,,18
+A0438,DZA,DZA.017.040,Hammam Skhouna,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0439,DZA,DZA.017.041,Harbil,Setif,Harbil,Lafayette,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0440,DZA,DZA.017.042,Ksar El Abtal,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0441,DZA,DZA.017.043,M'Zada,Setif,,Bougie,voisinage,Constantine,Constantine,Constantine-3,,18
+A0442,DZA,DZA.017.044,Maaouia,Setif,Maouia,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0443,DZA,DZA.017.045,Maouklane,Setif,,Lafayette,voisinage,Constantine,Constantine,Constantine-3,,18
+A0444,DZA,DZA.017.046,Mezloug,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0445,DZA,DZA.017.047,Oued El Bared,Setif,,Kerrata,voisinage,Constantine,Constantine,Constantine-3,,17
+A0446,DZA,DZA.017.048,Ouled Addouane,Setif,Ouled-Adouane,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0447,DZA,DZA.017.049,Ouled Sabor,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0448,DZA,DZA.017.050,Ouled Sidi Ahmed,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0449,DZA,DZA.017.051,Ouled Tebben,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0450,DZA,DZA.017.052,Rosfa,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0451,DZA,DZA.017.053,Salah Bey,Setif,Pascal,Saint-Arnaud,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0452,DZA,DZA.017.054,Serdj El Ghoul,Setif,,Kerrata,voisinage,Constantine,Constantine,Constantine-3,,17
+A0453,DZA,DZA.017.055,Setif,Setif,Sétif,Sétif,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0454,DZA,DZA.017.056,Tachouda,Setif,Tachouda,Mila,meme_nom,Constantine,Constantine,Constantine-2,,14
+A0455,DZA,DZA.017.057,Tala Ifacene,Setif,Tala-Ifacene,Lafayette,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0456,DZA,DZA.017.058,Taya,Setif,,Saint-Arnaud,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0457,DZA,DZA.017.059,Tella,Setif,,Saint-Arnaud,voisinage,Constantine,Constantine,Constantine-3,,17
+A0458,DZA,DZA.017.060,Tizi N'Bechar,Setif,Tizi-N'Bechar,Kerrata,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0459,DZA,DZA.018.001,Ain Djasser,Batna,Ain-Djasser,Corneille,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0460,DZA,DZA.018.002,Ain Touta,Batna,Mac-Mahon,Batna,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0461,DZA,DZA.018.003,Ain Yagout,Batna,Ain-Yagoût,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0462,DZA,DZA.018.004,Arris,Batna,Arris,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0463,DZA,DZA.018.005,Barika,Batna,Bnrika,Barika,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0464,DZA,DZA.018.006,Batna,Batna,Balna,Batna,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0465,DZA,DZA.018.007,Beni Foudhala El Hakania,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0466,DZA,DZA.018.008,Bitam,Batna,Bilam,Barika,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0467,DZA,DZA.018.009,Boulehilet,Batna,,Batna,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0468,DZA,DZA.018.010,Boumaguer,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0469,DZA,DZA.018.011,Boumia,Batna,Boumia,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0470,DZA,DZA.018.012,Bouzina,Batna,Bouzina,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0471,DZA,DZA.018.013,Chemora,Batna,Chemora,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0472,DZA,DZA.018.014,Chir,Batna,Chir,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0473,DZA,DZA.018.015,Djerma,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0474,DZA,DZA.018.016,Djezzar,Batna,Djezzar,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0475,DZA,DZA.018.017,El Hassi,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0476,DZA,DZA.018.018,El Madher,Batna,El-Madher,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0477,DZA,DZA.018.019,Fesdis,Batna,,Batna,voisinage,Constantine,Constantine,Constantine-1,,15
+A0478,DZA,DZA.018.020,Foum Toub,Batna,Foum-Toub,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0479,DZA,DZA.018.021,Ghassira,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0480,DZA,DZA.018.022,Gosbat,Batna,Cosbate,Barika,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0481,DZA,DZA.018.023,Guigba,Batna,Guigba,Corneille,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0482,DZA,DZA.018.024,Hidoussa,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0483,DZA,DZA.018.025,Ichemoul,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0484,DZA,DZA.018.026,Inoughissene,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0485,DZA,DZA.018.027,Kimmel,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0486,DZA,DZA.018.028,Ksar Belezma,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0487,DZA,DZA.018.029,Larbaa,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0488,DZA,DZA.018.030,Lazrou,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0489,DZA,DZA.018.031,Lemcen,Batna,,Corneille,voisinage,Constantine,Constantine,Constantine-1,,15
+A0490,DZA,DZA.018.032,M'Doukal,Batna,M'Boukal,Barika,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0491,DZA,DZA.018.033,Maafa,Batna,Maafa,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0492,DZA,DZA.018.034,Menaa,Batna,Menaa,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0493,DZA,DZA.018.035,Merouana,Batna,Corneille,Corneille,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0494,DZA,DZA.018.036,Metkaouak,Batna,Metkaouak,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0495,DZA,DZA.018.037,N'Gaous,Batna,N'Gaous,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0496,DZA,DZA.018.038,Oued Chaaba,Batna,,Batna,voisinage,Constantine,Constantine,Constantine-1,,15
+A0497,DZA,DZA.018.039,Oued El Ma,Batna,Oued-el-Ma,Corneille,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0498,DZA,DZA.018.040,Oued Taga,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0499,DZA,DZA.018.041,Ouled Ammar,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0500,DZA,DZA.018.042,Ouled Aouf,Batna,Ouled-Aouf,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0501,DZA,DZA.018.043,Ouled Fadel,Batna,Ouled-Fadhel,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0502,DZA,DZA.018.044,Ouled Sellam,Batna,,Corneille,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0503,DZA,DZA.018.045,Ouled Si Slimane,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0504,DZA,DZA.018.046,Ouyoun El Assafir,Batna,,Batna,voisinage,Constantine,Constantine,Constantine-1,,15
+A0505,DZA,DZA.018.047,Rahbat,Batna,Rahbat,Corneille,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0506,DZA,DZA.018.048,Ras El Aioun,Batna,Ras-el-Aioun,Corneille,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0507,DZA,DZA.018.049,Sefiane,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0508,DZA,DZA.018.050,Seggana,Batna,Seggana,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0509,DZA,DZA.018.051,Seriana,Batna,Pasteur,Corneille,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0510,DZA,DZA.018.052,T'Kout,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0511,DZA,DZA.018.053,Talkhemt,Batna,,Corneille,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0512,DZA,DZA.018.054,Taxlent,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0513,DZA,DZA.018.055,Tazoult,Batna,Lambese,Batna,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0514,DZA,DZA.018.056,Theniet El Abed,Batna,Teniet-el-Abed,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0515,DZA,DZA.018.057,Tighanimine,Batna,Tighanimine,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0516,DZA,DZA.018.058,Tigharghar,Batna,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0517,DZA,DZA.018.059,Tilatou,Batna,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0518,DZA,DZA.018.060,Timgad,Batna,Timgad,Batna,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0519,DZA,DZA.018.061,Zana El Beida,Batna,,Corneille,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0520,DZA,DZA.019.001,Ain Babouche,Oum El Bouaghi,Ain-Babouche,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0521,DZA,DZA.019.002,Ain Beida,Oum El Bouaghi,Ain-Beida,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0522,DZA,DZA.019.003,Ain Diss,Oum El Bouaghi,Ain-Diss,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0523,DZA,DZA.019.004,Ain Fakroun,Oum El Bouaghi,Ain-Fakroun,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0524,DZA,DZA.019.005,Ain Kercha,Oum El Bouaghi,Ain-Kercha,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0525,DZA,DZA.019.006,Ain M'Lila,Oum El Bouaghi,Ain-M'Lila,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0526,DZA,DZA.019.007,Ain Zitoun,Oum El Bouaghi,Ain-Zitoun,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0527,DZA,DZA.019.008,Behir Chergui,Oum El Bouaghi,Behair-Chergui,Aïn-Beïda,nom_ancien,Constantine,Constantine,Constantine-1,,13
+A0528,DZA,DZA.019.009,Berriche,Oum El Bouaghi,,Aïn-Beïda,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0529,DZA,DZA.019.010,Bir Chouhada,Oum El Bouaghi,,Ain-M'Lila,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0530,DZA,DZA.019.011,Dhalaa,Oum El Bouaghi,Dalaa,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-1,,13
+A0531,DZA,DZA.019.012,El Amiria,Oum El Bouaghi,,Aïn-Beïda,voisinage,Constantine,Constantine,Constantine-2,,13
+A0532,DZA,DZA.019.013,El Belala,Oum El Bouaghi,Blalla,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-1,,13
+A0533,DZA,DZA.019.014,El Djezia,Oum El Bouaghi,,Aïn-Beïda,voisinage,Constantine,Constantine,Constantine-2,,13
+A0534,DZA,DZA.019.015,El Fedjoudj Boughrara Sao,Oum El Bouaghi,,Ain-M'Lila,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0535,DZA,DZA.019.016,El Harmilia,Oum El Bouaghi,,Ain-M'Lila,voisinage,Constantine,Constantine,Constantine-2,,13
+A0536,DZA,DZA.019.017,El Zorg,Oum El Bouaghi,,Aïn-Beïda,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0537,DZA,DZA.019.018,Fkirina,Oum El Bouaghi,,Aïn-Beïda,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0538,DZA,DZA.019.019,Hanchir Toumghani,Oum El Bouaghi,,Ain-M'Lila,voisinage,Constantine,Constantine,Constantine-2,,13
+A0539,DZA,DZA.019.020,Ksar Sbahi,Oum El Bouaghi,Ksar-Sbahi,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0540,DZA,DZA.019.021,Meskiana,Oum El Bouaghi,La Meskiana,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-1,,13
+A0541,DZA,DZA.019.022,Oued Nini,Oum El Bouaghi,Oued-Nini,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0542,DZA,DZA.019.023,Ouled Gacem,Oum El Bouaghi,,Ain-M'Lila,voisinage,Constantine,Constantine,Constantine-2,,13
+A0543,DZA,DZA.019.024,Ouled Hamla,Oum El Bouaghi,,Ain-M'Lila,voisinage,Constantine,Constantine,Constantine-2,,13
+A0544,DZA,DZA.019.025,Ouled Zouai,Oum El Bouaghi,,Ain-M'Lila,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0545,DZA,DZA.019.026,Oum El Bouaghi,Oum El Bouaghi,Canrobert,Aïn-Beïda,nom_ancien,Constantine,Constantine,Constantine-2,,13
+A0546,DZA,DZA.019.027,Rehia,Oum El Bouaghi,,Aïn-Beïda,voisinage_bordure,Constantine,Constantine,Constantine-1,,13
+A0547,DZA,DZA.019.028,Sigus,Oum El Bouaghi,Si gus,Ain-M'Lila,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0548,DZA,DZA.019.029,Souk Naamane,Oum El Bouaghi,,Ain-M'Lila,voisinage_bordure,Constantine,Constantine,Constantine-2,,13
+A0549,DZA,DZA.020.001,Adekar,Bejaia,Adekar-Kebouche,Sidi-Aich,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0550,DZA,DZA.020.002,Ait R_Zine,Bejaia,,Akbou,voisinage,Constantine,Constantine,Constantine-3,,18
+A0551,DZA,DZA.020.003,Ait Smail,Bejaia,Ait-Smail,Kerrata,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0552,DZA,DZA.020.004,Akbou,Bejaia,Akbou,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0553,DZA,DZA.020.005,Akfadou,Bejaia,,Sidi-Aich,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0554,DZA,DZA.020.006,Amalou,Bejaia,,Akbou,voisinage,Constantine,Constantine,Constantine-3,,18
+A0555,DZA,DZA.020.007,Amizour,Bejaia,Oued-Amizour,Bougie,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0556,DZA,DZA.020.008,Aokas,Bejaia,Cap-Aokas,Bougie,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0557,DZA,DZA.020.009,Barbacha,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0558,DZA,DZA.020.010,Bejaia,Bejaia,Bougie,Bougie,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0559,DZA,DZA.020.011,Beni Djellil,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0560,DZA,DZA.020.012,Beni Ksila,Bejaia,,Bougie,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0561,DZA,DZA.020.013,Beni Maouche,Bejaia,Beni-Maouche,Lafayette,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0562,DZA,DZA.020.014,Beni Melikech,Bejaia,,Akbou,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0563,DZA,DZA.020.015,Boudjellil,Bejaia,,Akbou,voisinage,Constantine,Constantine,Constantine-3,,18
+A0564,DZA,DZA.020.016,Bouhamza,Bejaia,,Akbou,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0565,DZA,DZA.020.017,Boukhelifa,Bejaia,Boukhelifa,Bougie,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0566,DZA,DZA.020.018,Chelata,Bejaia,Chellata,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0567,DZA,DZA.020.019,Chemini,Bejaia,,Akbou,voisinage,Constantine,Constantine,Constantine-3,,18
+A0568,DZA,DZA.020.020,Darguina,Bejaia,Darguinah,Kerrata,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0569,DZA,DZA.020.021,Draa El Kaid,Bejaia,,Kerrata,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0570,DZA,DZA.020.022,El Kseur,Bejaia,El-Kseur,Bougie,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0571,DZA,DZA.020.023,Ferraoun,Bejaia,Feraoun,Sidi-Aich,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0572,DZA,DZA.020.024,Ifelain Ilmathen,Bejaia,,Bougie,voisinage,Constantine,Constantine,Constantine-3,,18
+A0573,DZA,DZA.020.025,Ighil Ali,Bejaia,,Akbou,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0574,DZA,DZA.020.026,Ighram,Bejaia,,Akbou,voisinage_bordure,Constantine,Constantine,Constantine-3,,18
+A0575,DZA,DZA.020.027,Kendira,Bejaia,,Bougie,voisinage,Constantine,Constantine,Constantine-3,,18
+A0576,DZA,DZA.020.028,Kherrata,Bejaia,Kerrala,Kerrata,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0577,DZA,DZA.020.029,Leflaye,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0578,DZA,DZA.020.030,Melbou,Bejaia,,Kerrata,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0579,DZA,DZA.020.031,Oued Ghir,Bejaia,La Réunion,Bougie,nom_ancien,Constantine,Constantine,Constantine-3,,18
+A0580,DZA,DZA.020.032,Ouzellaguen,Bejaia,Ouzellaguen,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0581,DZA,DZA.020.033,Seddouk,Bejaia,Seddouk,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0582,DZA,DZA.020.034,Semaoune,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0583,DZA,DZA.020.035,Sidi Aich,Bejaia,Sidi-Aich,Sidi-Aich,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0584,DZA,DZA.020.036,Sidi Ayad,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0585,DZA,DZA.020.037,Sidi Said,Bejaia,,Akbou,voisinage,Constantine,Constantine,Constantine-3,,18
+A0586,DZA,DZA.020.038,Souk El Thenine,Bejaia,Souk-el-Tenine,Kerrata,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0587,DZA,DZA.020.039,Souk Oufella,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0588,DZA,DZA.020.040,Tala Hamza,Bejaia,,Bougie,voisinage,Constantine,Constantine,Constantine-3,,18
+A0589,DZA,DZA.020.041,Tamokra,Bejaia,Tamokra,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0590,DZA,DZA.020.042,Tamridjet,Bejaia,,Kerrata,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0591,DZA,DZA.020.043,Taourirt Ighil,Bejaia,,Bougie,voisinage,Constantine,Constantine,Constantine-3,,18
+A0592,DZA,DZA.020.044,Taskriout,Bejaia,,Kerrata,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0593,DZA,DZA.020.045,Tazmalt,Bejaia,Tazmalt,Akbou,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0594,DZA,DZA.020.046,Tibane,Bejaia,Tibane,Sidi-Aich,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0595,DZA,DZA.020.047,Tichi,Bejaia,Tichy,Bougie,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0596,DZA,DZA.020.048,Tifra,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0597,DZA,DZA.020.049,Timzrit,Bejaia,,Sidi-Aich,voisinage,Constantine,Constantine,Constantine-3,,18
+A0598,DZA,DZA.020.050,Tinebdar,Bejaia,Tinebdar,Sidi-Aich,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0599,DZA,DZA.020.051,Tizi N'Berber,Bejaia,,Kerrata,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0600,DZA,DZA.020.052,Toudja,Bejaia,Toudja,Bougie,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0601,DZA,DZA.021.001,Ain Taghrout,Bordj Bou Arreridj,Ain-Tagrout,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0602,DZA,DZA.021.002,Ain Tassera,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0603,DZA,DZA.021.003,Belimour,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0604,DZA,DZA.021.004,Bendaoud,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0605,DZA,DZA.021.005,Bir Kasdali,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0606,DZA,DZA.021.006,Bordj Bou Arreridj,Bordj Bou Arreridj,Bordj-Bou-Arrcridj,Bordj-Bou-Arréridj,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0607,DZA,DZA.021.007,Bordj Ghdir,Bordj Bou Arreridj,Bordj-Redir,Bordj-Bou-Arréridj,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0608,DZA,DZA.021.008,Bordj Zemoura,Bordj Bou Arreridj,Zemoura,Bordj-Bou-Arréridj,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0609,DZA,DZA.021.009,Colla,Bordj Bou Arreridj,Colla,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0610,DZA,DZA.021.010,Djaafra,Bordj Bou Arreridj,Bjaafra,Bordj-Bou-Arréridj,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0611,DZA,DZA.021.011,El Achir,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0612,DZA,DZA.021.012,El Anseur,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0613,DZA,DZA.021.013,El Euch,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0614,DZA,DZA.021.014,El Hammadia,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0615,DZA,DZA.021.015,El M'Hir,Bordj Bou Arreridj,El-Mehir,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0616,DZA,DZA.021.016,El Main,Bordj Bou Arreridj,El-Main,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0617,DZA,DZA.021.017,Ghilassa,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0618,DZA,DZA.021.018,Haraza,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0619,DZA,DZA.021.019,Hasnaoua,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0620,DZA,DZA.021.020,Khelil,Bordj Bou Arreridj,Khelil,Sidi-Aich,meme_nom,Constantine,Constantine,Constantine-3,,18
+A0621,DZA,DZA.021.021,Ksour,Bordj Bou Arreridj,ksour,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0622,DZA,DZA.021.022,Mansoura,Bordj Bou Arreridj,Mansourah,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0623,DZA,DZA.021.023,Medjana,Bordj Bou Arreridj,Medjana,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0624,DZA,DZA.021.024,Ouled Brahem,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0625,DZA,DZA.021.025,Ouled Dahmane,Bordj Bou Arreridj,Ouled-Dahmane,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0626,DZA,DZA.021.026,Ouled Sidi Brahim,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0627,DZA,DZA.021.027,Rabta,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0628,DZA,DZA.021.028,Ras El Oued,Bordj Bou Arreridj,Tocqueville,Bordj-Bou-Arréridj,nom_ancien,Constantine,Constantine,Constantine-3,,17
+A0629,DZA,DZA.021.029,Sidi Embarek,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage_bordure,Constantine,Constantine,Constantine-3,,17
+A0630,DZA,DZA.021.030,Tafreg,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0631,DZA,DZA.021.031,Taglait,Bordj Bou Arreridj,Tâglait,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0632,DZA,DZA.021.032,Tesmart,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0633,DZA,DZA.021.033,Theniet El Anseur,Bordj Bou Arreridj,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0634,DZA,DZA.021.034,Tixter,Bordj Bou Arreridj,Tixter,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0635,DZA,DZA.022.001,Ain El Hadjel,M'Sila,,Aumale,voisinage,Alger,Alger,Alger,,4
+A0636,DZA,DZA.022.002,Ain El Melh,M'Sila,El Hamel,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0637,DZA,DZA.022.003,Ain Errich,M'Sila,Ain-Rich,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0638,DZA,DZA.022.004,Ain Fares,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0639,DZA,DZA.022.005,Ain Khadra,M'Sila,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0640,DZA,DZA.022.006,Belaiba,M'Sila,,Barika,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0641,DZA,DZA.022.007,Ben Srour,M'Sila,Ben-S'Rour,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0642,DZA,DZA.022.008,Beni Ilmene,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0643,DZA,DZA.022.009,Benzouh,M'Sila,,Bou-Saada,voisinage_bordure,Alger,Alger,Alger,,4
+A0644,DZA,DZA.022.010,Berhoum,M'Sila,,Barika,voisinage,Constantine,Constantine,Constantine-1,,15
+A0645,DZA,DZA.022.011,Bir Fodda,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0646,DZA,DZA.022.012,Bousaada,M'Sila,Bou-Saada,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0647,DZA,DZA.022.013,Bouti Sayeh,M'Sila,,Aumale,voisinage,Alger,Alger,Alger,,4
+A0648,DZA,DZA.022.014,Chellal,M'Sila,Chellal,M'Sila,meme_nom,Constantine,Constantine,Constantine-1,,17
+A0649,DZA,DZA.022.015,Dehahna,M'Sila,,Barika,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0650,DZA,DZA.022.016,Djebel Messaad,M'Sila,Djebel-Messaad,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0651,DZA,DZA.022.017,El Hamel,M'Sila,El Hamel,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0652,DZA,DZA.022.018,El Houamed,M'Sila,,Bou-Saada,voisinage_bordure,Alger,Alger,Alger,,4
+A0653,DZA,DZA.022.019,Hammam Dhalaa,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0654,DZA,DZA.022.020,Khettouti Sed El Djir,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0655,DZA,DZA.022.021,Khoubana,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0656,DZA,DZA.022.022,M'Cif,M'Sila,M'Cif,M'Sila,meme_nom,Constantine,Constantine,Constantine-1,,17
+A0657,DZA,DZA.022.023,M'Sila,M'Sila,M'Sila,M'Sila,meme_nom,Constantine,Constantine,Constantine-1,,17
+A0658,DZA,DZA.022.024,M'Tarfa,M'Sila,M'Tarfa,M'Sila,meme_nom,Constantine,Constantine,Constantine-1,,17
+A0659,DZA,DZA.022.025,Maadid,M'Sila,Maadid,Bordj-Bou-Arréridj,meme_nom,Constantine,Constantine,Constantine-3,,17
+A0660,DZA,DZA.022.026,Maarif,M'Sila,,Bou-Saada,voisinage_bordure,Alger,Alger,Alger,,4
+A0661,DZA,DZA.022.027,Magra,M'Sila,Magra,Barika,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0662,DZA,DZA.022.028,Medjedel,M'Sila,Medjedel,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0663,DZA,DZA.022.029,Menaa,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0664,DZA,DZA.022.030,Mohamed Boudiaf,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0665,DZA,DZA.022.031,Ouenougha,M'Sila,Melouza,M'Sila,nom_ancien,Constantine,Constantine,Constantine-1,,17
+A0666,DZA,DZA.022.032,Ouled Addi Guebala,M'Sila,,Bordj-Bou-Arréridj,voisinage,Constantine,Constantine,Constantine-3,,17
+A0667,DZA,DZA.022.033,Ouled Derradj,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0668,DZA,DZA.022.034,Ouled Madhi,M'Sila,Ouied Mahdi,M'Sila,nom_ancien,Constantine,Constantine,Constantine-1,,17
+A0669,DZA,DZA.022.035,Ouled Mansour,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0670,DZA,DZA.022.036,Ouled Sidi Brahim,M'Sila,Ouled-Sidi-Brahim,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0671,DZA,DZA.022.037,Ouled Slimane,M'Sila,Ouled-Slimane,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0672,DZA,DZA.022.038,Oultene,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0673,DZA,DZA.022.039,Sidi Aissa,M'Sila,Sid-Aissa,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A0674,DZA,DZA.022.040,Sidi Ameur,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0675,DZA,DZA.022.041,Sidi Hadjeres,M'Sila,,Aumale,voisinage_bordure,Alger,Alger,Alger,,4
+A0676,DZA,DZA.022.042,Sidi M'Hamed,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0677,DZA,DZA.022.043,Slim,M'Sila,Slim,Bou-Saada,meme_nom,Alger,Alger,Alger,,4
+A0678,DZA,DZA.022.044,Soumaa,M'Sila,,M'Sila,voisinage_bordure,Constantine,Constantine,Constantine-1,,17
+A0679,DZA,DZA.022.045,Tamsa,M'Sila,,Bou-Saada,voisinage,Alger,Alger,Alger,,4
+A0680,DZA,DZA.022.046,Tarmount,M'Sila,,M'Sila,voisinage,Constantine,Constantine,Constantine-1,,17
+A0681,DZA,DZA.022.047,Zerzour,M'Sila,,Bou-Saada,voisinage_bordure,Alger,Alger,Alger,,4
+A0682,DZA,DZA.023.001,Berriane,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0683,DZA,DZA.023.002,Bounoura,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0684,DZA,DZA.023.003,Dhayet Bendahoua,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0685,DZA,DZA.023.004,El Atteuf,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0686,DZA,DZA.023.005,El Guerrara,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0687,DZA,DZA.023.006,Ghardaia,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0688,DZA,DZA.023.007,Metlili,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0689,DZA,DZA.023.008,Sebseb,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0690,DZA,DZA.023.009,Zelfana,Ghardaia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A0691,DZA,DZA.024.001,Abalessa,Tamanrasset,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0692,DZA,DZA.024.002,Idles,Tamanrasset,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0693,DZA,DZA.024.003,In Amguel,Tamanrasset,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0694,DZA,DZA.024.004,Tamanrasset,Tamanrasset,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0695,DZA,DZA.024.005,Tazrouk,Tamanrasset,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0696,DZA,DZA.025.001,Ain Beida,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0697,DZA,DZA.025.002,El Allia,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0698,DZA,DZA.025.003,El Borma,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0699,DZA,DZA.025.004,El Hadjira,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0700,DZA,DZA.025.005,Hassi Ben Abdellah,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0701,DZA,DZA.025.006,Hassi Messaoud,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0702,DZA,DZA.025.007,N'Goussa,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0703,DZA,DZA.025.008,Ouargla,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0704,DZA,DZA.025.009,Rouissat,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0705,DZA,DZA.025.010,Sidi Khouiled,Ouargla,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0706,DZA,DZA.026.001,Bordj Omar Driss,Illizi,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0707,DZA,DZA.026.002,Debdeb,Illizi,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0708,DZA,DZA.026.003,Illizi,Illizi,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0709,DZA,DZA.026.004,In Amenas,Illizi,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0710,DZA,DZA.027.001,Bayadha,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0711,DZA,DZA.027.002,Beni Guecha,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0712,DZA,DZA.027.003,Djebila,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0713,DZA,DZA.027.004,Douar El Ma,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0714,DZA,DZA.027.005,El Ogla,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0715,DZA,DZA.027.006,El Oued,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0716,DZA,DZA.027.007,Guemar,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0717,DZA,DZA.027.008,Hamraia,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0718,DZA,DZA.027.009,Hassani Abdelkrim,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0719,DZA,DZA.027.010,Hassi Khelifa,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0720,DZA,DZA.027.011,Kouinine,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0721,DZA,DZA.027.012,Magrane,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0722,DZA,DZA.027.013,Mih Ouensa,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0723,DZA,DZA.027.014,Nakhla,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0724,DZA,DZA.027.015,Oued El Alenda,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0725,DZA,DZA.027.016,Ourmes,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0726,DZA,DZA.027.017,Reguiba,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0727,DZA,DZA.027.018,Robbah,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0728,DZA,DZA.027.019,Sidi Aoun,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0729,DZA,DZA.027.020,Taghzout,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0730,DZA,DZA.027.021,Taleb Larbi,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0731,DZA,DZA.027.022,Trifaou,El Oued,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A0732,DZA,DZA.028.001,Ain Naga,Biskra,Ain-Naga,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0733,DZA,DZA.028.002,Ain Zaatout,Biskra,Ain-Zatout,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0734,DZA,DZA.028.003,Biskra,Biskra,Biskra,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0735,DZA,DZA.028.004,Bordj Ben Azzouz,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0736,DZA,DZA.028.005,Bouchagroun,Biskra,Bou-Chagroun,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0737,DZA,DZA.028.006,Branis,Biskra,Branis,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0738,DZA,DZA.028.007,Chetma,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0739,DZA,DZA.028.008,Djemorah,Biskra,Djemmorah,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0740,DZA,DZA.028.009,El Feidh,Biskra,El-Feid,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0741,DZA,DZA.028.010,El Ghrous,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0742,DZA,DZA.028.011,El Hadjeb,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0743,DZA,DZA.028.012,El Haouch,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0744,DZA,DZA.028.013,El Kantara,Biskra,El-Kanlara,Biskra,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0745,DZA,DZA.028.014,El Outaya,Biskra,El-Outaya,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0746,DZA,DZA.028.015,Foughala,Biskra,Foughala,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0747,DZA,DZA.028.016,Khangat Sidi Nadji,Biskra,Klianga-Sidi-Nadji,Khenchela,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0748,DZA,DZA.028.017,Lichana,Biskra,Lichana,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0749,DZA,DZA.028.018,Lioua,Biskra,Lioua,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0750,DZA,DZA.028.019,M_Chouneche,Biskra,M'Chouneche,Arris,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0751,DZA,DZA.028.020,M_Ziraa,Biskra,,Arris,voisinage,Constantine,Constantine,Constantine-1,,15
+A0752,DZA,DZA.028.021,Mekhadma,Biskra,Mekhadma,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0753,DZA,DZA.028.022,Mlili,Biskra,M'Lili,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0754,DZA,DZA.028.023,Oughlal,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0755,DZA,DZA.028.024,Oumache,Biskra,Oumach,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0756,DZA,DZA.028.025,Sidi Okba,Biskra,Sidi-Okba,Biskra,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0757,DZA,DZA.028.026,Tolga,Biskra,ToJga,Biskra,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0758,DZA,DZA.028.027,Zeribet El Oued,Biskra,,Biskra,voisinage,Constantine,Constantine,Constantine-1,,15
+A0759,DZA,DZA.029.001,Ain Chouhada,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0760,DZA,DZA.029.002,Ain El Ibel,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0761,DZA,DZA.029.003,Ain Fekka,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0762,DZA,DZA.029.004,Ain Maabed,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0763,DZA,DZA.029.005,Ain Ouessara,Djelfa,Oussera,Paul-Cazelles,nom_ancien,Alger,Alger,Alger,,4
+A0764,DZA,DZA.029.006,Amoura,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0765,DZA,DZA.029.007,Benhar,Djelfa,Benhar,Paul-Cazelles,meme_nom,Alger,Alger,Alger,,4
+A0766,DZA,DZA.029.008,Beni Yagoub,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0767,DZA,DZA.029.009,Birine,Djelfa,Birine,Paul-Cazelles,meme_nom,Alger,Alger,Alger,,4
+A0768,DZA,DZA.029.010,Bouira Lahdab,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0769,DZA,DZA.029.011,Charef,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0770,DZA,DZA.029.012,Dar Chioukh,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0771,DZA,DZA.029.013,Deldoul,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0772,DZA,DZA.029.014,Djelfa,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0773,DZA,DZA.029.015,Douis,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0774,DZA,DZA.029.016,El Gueddid,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0775,DZA,DZA.029.017,El Idrissia,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0776,DZA,DZA.029.018,El Khemis,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0777,DZA,DZA.029.019,Feidh El Botma,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0778,DZA,DZA.029.020,Guernini,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0779,DZA,DZA.029.021,Guettara,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0780,DZA,DZA.029.022,Had Sahary,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0781,DZA,DZA.029.023,Hassi Bahbah,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0782,DZA,DZA.029.024,Hassi El Euch,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0783,DZA,DZA.029.025,Hassi Fdoul,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0784,DZA,DZA.029.026,Messaad,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0785,DZA,DZA.029.027,Mliliha,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0786,DZA,DZA.029.028,Mouadjebar,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0787,DZA,DZA.029.029,Oum Laadham,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0788,DZA,DZA.029.030,Sed Rahal,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0789,DZA,DZA.029.031,Selmana,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0790,DZA,DZA.029.032,Sidi Baizid,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0791,DZA,DZA.029.033,Sidi Laadjel,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0792,DZA,DZA.029.034,Tadmit,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0793,DZA,DZA.029.035,Zaafrane,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0794,DZA,DZA.029.036,Zakkar,Djelfa,,Djelfa,regle_sud,Alger,Alger,Alger,,4
+A0795,DZA,DZA.030.001,Aflou,Laghouat,Afiou,Aflou,nom_ancien,Oran,Oran,Oran,,12
+A0796,DZA,DZA.030.002,Ain Madhi,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0797,DZA,DZA.030.003,Ain Sidi Ali,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0798,DZA,DZA.030.004,Beidha,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0799,DZA,DZA.030.005,Brida,Laghouat,Brida,Aflou,meme_nom,Oran,Oran,Oran,,12
+A0800,DZA,DZA.030.006,El Assafia,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0801,DZA,DZA.030.007,El Ghicha,Laghouat,El-Rie lia,Aflou,nom_ancien,Oran,Oran,Oran,,12
+A0802,DZA,DZA.030.008,El Haouaita,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0803,DZA,DZA.030.009,Gueltat Sidi Saad,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0804,DZA,DZA.030.010,Hadj Mechri,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0805,DZA,DZA.030.011,Hassi Dhelaa,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0806,DZA,DZA.030.012,Hassi R'Mel,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0807,DZA,DZA.030.013,Kheneg,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0808,DZA,DZA.030.014,Ksar El Hirane,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0809,DZA,DZA.030.015,Laghouat,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0810,DZA,DZA.030.016,Mekhareg,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0811,DZA,DZA.030.017,Oued M'Zi,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0812,DZA,DZA.030.018,Oued Morra,Laghouat,Ouled-Morra,Aflou,nom_ancien,Oran,Oran,Oran,,12
+A0813,DZA,DZA.030.019,Sebgag,Laghouat,Sebgag,Aflou,meme_nom,Oran,Oran,Oran,,12
+A0814,DZA,DZA.030.020,Sidi Bouzid,Laghouat,Sidi-Bouzid,Aflou,meme_nom,Oran,Oran,Oran,,12
+A0815,DZA,DZA.030.021,Sidi Makhlouf,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0816,DZA,DZA.030.022,Tadjemout,Laghouat,,Aflou,voisinage,Oran,Oran,Oran,,12
+A0817,DZA,DZA.030.023,Tadjrouna,Laghouat,,Oasis,regle_sud,Alger,Alger,Alger,,OAS
+A0818,DZA,DZA.030.024,Taouila,Laghouat,Taouiala,Aflou,nom_ancien,Oran,Oran,Oran,,12
+A0819,DZA,DZA.031.001,Ain Zerga,Tébessa,Ain-Zerga,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0820,DZA,DZA.031.002,Bedjene,Tébessa,Bedjen,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0821,DZA,DZA.031.003,Bekkaria,Tébessa,Bckkaria,Tébessa,nom_ancien,Constantine,Constantine,Constantine-1,,16
+A0822,DZA,DZA.031.004,Bir Dheheb,Tébessa,,Tébessa,voisinage_bordure,Constantine,Constantine,Constantine-1,,16
+A0823,DZA,DZA.031.005,Bir El Ater,Tébessa,Bir-el-Ater,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0824,DZA,DZA.031.006,Bir Mokadem,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0825,DZA,DZA.031.007,Boukhadra,Tébessa,Bou-Khadra,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0826,DZA,DZA.031.008,Boulhaf Dyr,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0827,DZA,DZA.031.009,Cheria,Tébessa,Cheria,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0828,DZA,DZA.031.010,El Aouinet,Tébessa,Clairlontaine,Clairfontaine,nom_ancien,Constantine,Constantine,Constantine-1,,16
+A0829,DZA,DZA.031.011,El Houidjbet,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0830,DZA,DZA.031.012,El Kouif,Tébessa,Le Kouif,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0831,DZA,DZA.031.013,El Ma Labiod,Tébessa,EI-Mael-Abiod,Tébessa,nom_ancien,Constantine,Constantine,Constantine-1,,16
+A0832,DZA,DZA.031.014,El Mazeraa,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0833,DZA,DZA.031.015,El Meridj,Tébessa,El-Meridj,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0834,DZA,DZA.031.016,El Ogla,Tébessa,,Tébessa,voisinage_bordure,Constantine,Constantine,Constantine-1,,16
+A0835,DZA,DZA.031.017,El Ogla El Malha,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0836,DZA,DZA.031.018,El Ouenza,Tébessa,Ouenza,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0837,DZA,DZA.031.019,Ferkane,Tébessa,Ferkane,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0838,DZA,DZA.031.020,Gourigueur,Tébessa,Gourigueur,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0839,DZA,DZA.031.021,Hammamet,Tébessa,Youks-les-bains,Tébessa,nom_ancien,Constantine,Constantine,Constantine-1,,16
+A0840,DZA,DZA.031.022,Morsot,Tébessa,Morsott,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0841,DZA,DZA.031.023,Negrine,Tébessa,Negrine,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0842,DZA,DZA.031.024,Oum Ali,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0843,DZA,DZA.031.025,Safsaf El Ouesra,Tébessa,,Tébessa,voisinage,Constantine,Constantine,Constantine-1,,16
+A0844,DZA,DZA.031.026,Stah Guentis,Tébessa,,Tébessa,voisinage_bordure,Constantine,Constantine,Constantine-1,,16
+A0845,DZA,DZA.031.027,Tebessa,Tébessa,Tebessa,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0846,DZA,DZA.031.028,Thlidjene,Tébessa,Tlidjen,Tébessa,meme_nom,Constantine,Constantine,Constantine-1,,16
+A0847,DZA,DZA.032.001,Ain Touila,Khenchela,Ain-Touila,Aïn-Beïda,meme_nom,Constantine,Constantine,Constantine-2,,13
+A0848,DZA,DZA.032.002,Babar,Khenchela,Babar,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0849,DZA,DZA.032.003,Baghai,Khenchela,,Khenchela,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0850,DZA,DZA.032.004,Bouhmama,Khenchela,,Khenchela,voisinage,Constantine,Constantine,Constantine-1,,15
+A0851,DZA,DZA.032.005,Chelia,Khenchela,Chelia,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0852,DZA,DZA.032.006,Cherchar,Khenchela,,Khenchela,voisinage,Constantine,Constantine,Constantine-1,,15
+A0853,DZA,DZA.032.007,Djellal,Khenchela,Djellal,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0854,DZA,DZA.032.008,El Hamma,Khenchela,,Khenchela,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0855,DZA,DZA.032.009,El Mahmal,Khenchela,,Khenchela,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0856,DZA,DZA.032.010,El Oueldja,Khenchela,Ouldja,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0857,DZA,DZA.032.011,Ensigha,Khenchela,,Khenchela,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0858,DZA,DZA.032.012,Kais,Khenchela,Edgar-Quinet,Khenchela,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0859,DZA,DZA.032.013,Khenchela,Khenchela,Khenchela,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0860,DZA,DZA.032.014,Khirane,Khenchela,Kheirane,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0861,DZA,DZA.032.015,M'Sara,Khenchela,,Khenchela,voisinage,Constantine,Constantine,Constantine-1,,15
+A0862,DZA,DZA.032.016,M'Toussa,Khenchela,M'Toussa,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0863,DZA,DZA.032.017,Ouled Rechache,Khenchela,Zoui,Khenchela,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0864,DZA,DZA.032.018,Remila,Khenchela,,Khenchela,voisinage_bordure,Constantine,Constantine,Constantine-1,,15
+A0865,DZA,DZA.032.019,Tamza,Khenchela,Oued-Tamza,Khenchela,nom_ancien,Constantine,Constantine,Constantine-1,,15
+A0866,DZA,DZA.032.020,Taouzianat,Khenchela,,Khenchela,voisinage,Constantine,Constantine,Constantine-1,,15
+A0867,DZA,DZA.032.021,Yabous,Khenchela,Yabous,Khenchela,meme_nom,Constantine,Constantine,Constantine-1,,15
+A0868,DZA,DZA.033.001,Ain Fetah,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0869,DZA,DZA.033.002,Ain Fezza,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0870,DZA,DZA.033.003,Ain Ghoraba,Tilimsen,Ain-Ghoraba,Sebdou,meme_nom,Oran,Oran,Oran,,9
+A0871,DZA,DZA.033.004,Ain Kebira,Tilimsen,Ain-Kebira,Nemours,meme_nom,Oran,Oran,Oran,,9
+A0872,DZA,DZA.033.005,Ain Nehala,Tilimsen,,Tlemcen,voisinage_bordure,Oran,Oran,Oran,,9
+A0873,DZA,DZA.033.006,Ain Tallout,Tilimsen,Ain-Tellout,Sebdou,nom_ancien,Oran,Oran,Oran,,9
+A0874,DZA,DZA.033.007,Ain Youcef,Tilimsen,,Béni-Saf,voisinage,Oran,Oran,Oran,,9
+A0875,DZA,DZA.033.008,Amieur,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0876,DZA,DZA.033.009,Azails,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0877,DZA,DZA.033.010,Bab El Assa,Tilimsen,,Marnia,voisinage,Oran,Oran,Oran,,9
+A0878,DZA,DZA.033.011,Beni Bahdel,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0879,DZA,DZA.033.012,Beni Boussaid,Tilimsen,Beni-Bou-Said,Marnia,meme_nom,Oran,Oran,Oran,,9
+A0880,DZA,DZA.033.013,Beni Khellad,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0881,DZA,DZA.033.014,Beni Mester,Tilimsen,Beni-Mester,Tlemcen,meme_nom,Oran,Oran,Oran,,9
+A0882,DZA,DZA.033.015,Beni Ouarsous,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0883,DZA,DZA.033.016,Beni Semiel,Tilimsen,Beni-Smiel,Sebdou,meme_nom,Oran,Oran,Oran,,9
+A0884,DZA,DZA.033.017,Beni Snous,Tilimsen,,Marnia,voisinage,Oran,Oran,Oran,,9
+A0885,DZA,DZA.033.018,Bensekrane,Tilimsen,Ponl-de-l'lsser,Tlemcen,nom_ancien,Oran,Oran,Oran,,9
+A0886,DZA,DZA.033.019,Bouhlou,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0887,DZA,DZA.033.020,Chetouane,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0888,DZA,DZA.033.021,Dar Yaghmourassene,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0889,DZA,DZA.033.022,Djebala,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0890,DZA,DZA.033.023,El Aricha,Tilimsen,El-Aricha,Sebdou,meme_nom,Oran,Oran,Oran,,9
+A0891,DZA,DZA.033.024,El Bouihi,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0892,DZA,DZA.033.025,El Fehoul,Tilimsen,El-Fehoul,Béni-Saf,meme_nom,Oran,Oran,Oran,,9
+A0893,DZA,DZA.033.026,El Gor,Tilimsen,El-Gor,Le Télagh,meme_nom,Oran,Oran,Oran,,8
+A0894,DZA,DZA.033.027,Fellaoucene,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0895,DZA,DZA.033.028,Ghazaouet,Tilimsen,Nemours,Nemours,nom_ancien,Oran,Oran,Oran,,9
+A0896,DZA,DZA.033.029,Hammam Boughrara,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0897,DZA,DZA.033.030,Henaya,Tilimsen,Eugène-Etienne,Tlemcen,nom_ancien,Oran,Oran,Oran,,9
+A0898,DZA,DZA.033.031,Honaine,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0899,DZA,DZA.033.032,M'Sirda Fouaga,Tilimsen,M'Sirda-Fouaga,Marnia,meme_nom,Oran,Oran,Oran,,9
+A0900,DZA,DZA.033.033,Maghnia,Tilimsen,Marnia,Marnia,nom_ancien,Oran,Oran,Oran,,9
+A0901,DZA,DZA.033.034,Mansourah,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0902,DZA,DZA.033.035,Mersa Ben M'Hidi,Tilimsen,Port-Say,Marnia,nom_ancien,Oran,Oran,Oran,,9
+A0903,DZA,DZA.033.036,Nedroma,Tilimsen,Nedroma,Nemours,meme_nom,Oran,Oran,Oran,,9
+A0904,DZA,DZA.033.037,Oued Chouly,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0905,DZA,DZA.033.038,Ouled Mimoun,Tilimsen,Ouled-Mimoun,Sebdou,meme_nom,Oran,Oran,Oran,,9
+A0906,DZA,DZA.033.039,Ouled Riah,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0907,DZA,DZA.033.040,Remchi,Tilimsen,Montagnac,Béni-Saf,nom_ancien,Oran,Oran,Oran,,9
+A0908,DZA,DZA.033.041,Sabra,Tilimsen,Turenne,Tlemcen,nom_ancien,Oran,Oran,Oran,,9
+A0909,DZA,DZA.033.042,Sebaa Chioukh,Tilimsen,Sbaa-Chioukh,Béni-Saf,meme_nom,Oran,Oran,Oran,,9
+A0910,DZA,DZA.033.043,Sebdou,Tilimsen,Sebdou,Sebdou,meme_nom,Oran,Oran,Oran,,9
+A0911,DZA,DZA.033.044,Sidi Abdelli,Tilimsen,Les Abdellys,Tlemcen,nom_ancien,Oran,Oran,Oran,,9
+A0912,DZA,DZA.033.045,Sidi Djillali,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0913,DZA,DZA.033.046,Sidi Medjahed,Tilimsen,,Tlemcen,voisinage,Oran,Oran,Oran,,9
+A0914,DZA,DZA.033.047,Souahlia,Tilimsen,,Nemours,voisinage,Oran,Oran,Oran,,9
+A0915,DZA,DZA.033.048,Souani,Tilimsen,,Marnia,voisinage,Oran,Oran,Oran,,9
+A0916,DZA,DZA.033.049,Souk Thlata,Tilimsen,,Marnia,voisinage,Oran,Oran,Oran,,9
+A0917,DZA,DZA.033.050,Terni Beni Hediel,Tilimsen,,Sebdou,voisinage,Oran,Oran,Oran,,9
+A0918,DZA,DZA.033.051,Tienet,Tilimsen,Tient,Nemours,meme_nom,Oran,Oran,Oran,,9
+A0919,DZA,DZA.033.052,Tlemcen,Tilimsen,Tlemcen,Tlemcen,meme_nom,Oran,Oran,Oran,,9
+A0920,DZA,DZA.033.053,Zenata,Tilimsen,Zenata,Tlemcen,meme_nom,Oran,Oran,Oran,,9
+A0921,DZA,DZA.034.001,Ain El Hadjar,Saïda,Ain-el-Hadjar,Saïda,meme_nom,Oran,Oran,Oran,,12
+A0922,DZA,DZA.034.002,Ain Skhouna,Saïda,,Saïda,voisinage,Oran,Oran,Oran,,12
+A0923,DZA,DZA.034.003,Ain Soltane,Saïda,,Saïda,voisinage_bordure,Oran,Oran,Oran,,12
+A0924,DZA,DZA.034.004,Doui Thabet,Saïda,Doui-Thabet,Saïda,meme_nom,Oran,Oran,Oran,,12
+A0925,DZA,DZA.034.005,El Hassasna,Saïda,,Saïda,voisinage,Oran,Oran,Oran,,12
+A0926,DZA,DZA.034.006,Hounet,Saïda,Hounet,Saïda,meme_nom,Oran,Oran,Oran,,12
+A0927,DZA,DZA.034.007,Maamora,Saïda,,Saïda,voisinage,Oran,Oran,Oran,,12
+A0928,DZA,DZA.034.008,Moulay Larbi,Saïda,,Saïda,voisinage_bordure,Oran,Oran,Oran,,12
+A0929,DZA,DZA.034.009,Ouled Brahim,Saïda,,Saïda,voisinage,Oran,Oran,Oran,,12
+A0930,DZA,DZA.034.010,Ouled Khaled,Saïda,,Saïda,voisinage_bordure,Oran,Oran,Oran,,12
+A0931,DZA,DZA.034.011,Saida,Saïda,Saida,Saïda,meme_nom,Oran,Oran,Oran,,12
+A0932,DZA,DZA.034.012,Sidi Ahmed,Saïda,,Saïda,voisinage_bordure,Oran,Oran,Oran,,12
+A0933,DZA,DZA.034.013,Sidi Amar,Saïda,Charrier,Saïda,nom_ancien,Oran,Oran,Oran,,12
+A0934,DZA,DZA.034.014,Sidi Boubekeur,Saïda,Franchetti,Saïda,nom_ancien,Oran,Oran,Oran,,12
+A0935,DZA,DZA.034.015,Tircine,Saïda,Tircine,Saïda,meme_nom,Oran,Oran,Oran,,12
+A0936,DZA,DZA.034.016,Youb,Saïda,Bertheiot,Saïda,nom_ancien,Oran,Oran,Oran,,12
+A0937,DZA,DZA.035.001,Ain Bouchekif,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0938,DZA,DZA.035.002,Ain Deheb,Tiaret,Dominique-Luciani,Frenda,nom_ancien,Oran,Oran,Oran,,12
+A0939,DZA,DZA.035.003,Ain El Hadid,Tiaret,Martimprey,Frenda,nom_ancien,Oran,Oran,Oran,,12
+A0940,DZA,DZA.035.004,Ain Kermes,Tiaret,Ain-Kermes,Frenda,meme_nom,Oran,Oran,Oran,,12
+A0941,DZA,DZA.035.005,Ain Zarit,Tiaret,Ain-Dzarit,Vialar,nom_ancien,Alger,Alger,Alger,,12
+A0942,DZA,DZA.035.006,Bougara,Tiaret,,Vialar,voisinage_bordure,Alger,Alger,Alger,,12
+A0943,DZA,DZA.035.007,Chehaima,Tiaret,,Frenda,voisinage,Oran,Oran,Oran,,12
+A0944,DZA,DZA.035.008,Dahmouni,Tiaret,Trurnelet,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0945,DZA,DZA.035.009,Djebilet Rosfa,Tiaret,,Frenda,voisinage,Oran,Oran,Oran,,12
+A0946,DZA,DZA.035.010,Djillali Ben Amar,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0947,DZA,DZA.035.011,Faidja,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0948,DZA,DZA.035.012,Frenda,Tiaret,Frenda,Frenda,meme_nom,Oran,Oran,Oran,,12
+A0949,DZA,DZA.035.013,Guertoufa,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0950,DZA,DZA.035.014,Hamadia,Tiaret,Victor-Hugo,Vialar,nom_ancien,Alger,Alger,Alger,,12
+A0951,DZA,DZA.035.015,Ksar Chellala,Tiaret,Ksar-Chellala,Paul-Cazelles,meme_nom,Alger,Alger,Alger,,4
+A0952,DZA,DZA.035.016,Machraa Sfa,Tiaret,Prevost-Paradol,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0953,DZA,DZA.035.017,Madna,Tiaret,,Frenda,voisinage,Oran,Oran,Oran,,12
+A0954,DZA,DZA.035.018,Mahdia,Tiaret,Burdeau,Vialar,nom_ancien,Alger,Alger,Alger,,12
+A0955,DZA,DZA.035.019,Medrissa,Tiaret,Medrissa,Frenda,meme_nom,Oran,Oran,Oran,,12
+A0956,DZA,DZA.035.020,Medroussa,Tiaret,Medroussa,Frenda,meme_nom,Oran,Oran,Oran,,12
+A0957,DZA,DZA.035.021,Meghila,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0958,DZA,DZA.035.022,Mellakou,Tiaret,Palat,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0959,DZA,DZA.035.023,Nadorah,Tiaret,,Paul-Cazelles,voisinage_bordure,Alger,Alger,Alger,,4
+A0960,DZA,DZA.035.024,Naima,Tiaret,Naima,Tiaret,meme_nom,Oran,Oran,Oran,,12
+A0961,DZA,DZA.035.025,Oued Lilli,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0962,DZA,DZA.035.026,Rahouia,Tiaret,Montgolfier,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0963,DZA,DZA.035.027,Rechaiga,Tiaret,Rechaiga,Paul-Cazelles,meme_nom,Alger,Alger,Alger,,4
+A0964,DZA,DZA.035.028,Sebaine,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0965,DZA,DZA.035.029,Sebt,Tiaret,,Tiaret,voisinage_bordure,Oran,Oran,Oran,,12
+A0966,DZA,DZA.035.030,Serghine,Tiaret,,Paul-Cazelles,voisinage,Alger,Alger,Alger,,4
+A0967,DZA,DZA.035.031,Sidi  Abdelghani,Tiaret,,Vialar,voisinage,Alger,Alger,Alger,,12
+A0968,DZA,DZA.035.032,Sidi Abderrahmane,Tiaret,,Frenda,voisinage,Oran,Oran,Oran,,12
+A0969,DZA,DZA.035.033,Sidi Ali Mellal,Tiaret,,Tiaret,voisinage_bordure,Oran,Oran,Oran,,12
+A0970,DZA,DZA.035.034,Sidi Bakhti,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0971,DZA,DZA.035.035,Sidi Hosni,Tiaret,LWaldeck-Rousseau,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0972,DZA,DZA.035.036,Sougueur,Tiaret,Trezel,Tiaret,nom_ancien,Oran,Oran,Oran,,12
+A0973,DZA,DZA.035.037,Tagdemt,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0974,DZA,DZA.035.038,Takhmaret,Tiaret,,Frenda,voisinage_bordure,Oran,Oran,Oran,,12
+A0975,DZA,DZA.035.039,Tiaret,Tiaret,Tiaret,Tiaret,meme_nom,Oran,Oran,Oran,,12
+A0976,DZA,DZA.035.040,Tidda,Tiaret,Tidda,Tiaret,meme_nom,Oran,Oran,Oran,,12
+A0977,DZA,DZA.035.041,Tousnina,Tiaret,,Tiaret,voisinage,Oran,Oran,Oran,,12
+A0978,DZA,DZA.035.042,Zmalet Emir Abdelkader,Tiaret,,Paul-Cazelles,voisinage,Alger,Alger,Alger,,4
+A0979,DZA,DZA.036.001,Ammari,Tissemsilt,Ammari,Vialar,meme_nom,Alger,Alger,Alger,,12
+A0980,DZA,DZA.036.002,Beni Chaib,Tissemsilt,Beni-Chaib,Teniet-el-Haad,meme_nom,Alger,Alger,Alger,,5
+A0981,DZA,DZA.036.003,Beni Lahcene,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0982,DZA,DZA.036.004,Bordj Bounaama,Tissemsilt,Moliere-Bou-Caid,Teniet-el-Haad,nom_ancien,Alger,Alger,Alger,,5
+A0983,DZA,DZA.036.005,Bordj El Emir Abdelkader,Tissemsilt,Trolard-Taza,Teniet-el-Haad,nom_ancien,Alger,Alger,Alger,,5
+A0984,DZA,DZA.036.006,Boucaid,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0985,DZA,DZA.036.007,Khemisti,Tissemsilt,Bourbaki,Teniet-el-Haad,nom_ancien,Alger,Alger,Alger,,5
+A0986,DZA,DZA.036.008,Larbaa,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0987,DZA,DZA.036.009,Lardjem,Tissemsilt,Lardjem,Teniet-el-Haad,meme_nom,Alger,Alger,Alger,,5
+A0988,DZA,DZA.036.010,Layoune,Tissemsilt,,Teniet-el-Haad,voisinage_bordure,Alger,Alger,Alger,,5
+A0989,DZA,DZA.036.011,Lazharia,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0990,DZA,DZA.036.012,Maacem,Tissemsilt,Maacem,Tiaret,meme_nom,Oran,Oran,Oran,,12
+A0991,DZA,DZA.036.013,Melaab,Tissemsilt,Melaab,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A0992,DZA,DZA.036.014,Ouled Bessem,Tissemsilt,,Vialar,voisinage_bordure,Alger,Alger,Alger,,12
+A0993,DZA,DZA.036.015,Sidi Abed,Tissemsilt,,Vialar,voisinage_bordure,Alger,Alger,Alger,,12
+A0994,DZA,DZA.036.016,Sidi Boutouchent,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0995,DZA,DZA.036.017,Sidi Lantri,Tissemsilt,,Teniet-el-Haad,voisinage_bordure,Alger,Alger,Alger,,5
+A0996,DZA,DZA.036.018,Sidi Slimane,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0997,DZA,DZA.036.019,Tamalaht,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A0998,DZA,DZA.036.020,Theniet El Had,Tissemsilt,Teniet-el-Haad,Teniet-el-Haad,meme_nom,Alger,Alger,Alger,,5
+A0999,DZA,DZA.036.021,Tissemsilt,Tissemsilt,Vialar,Vialar,nom_ancien,Alger,Alger,Alger,,12
+A1000,DZA,DZA.036.022,Youssoufia,Tissemsilt,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A1001,DZA,DZA.037.001,Ain Rahma,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1002,DZA,DZA.037.002,Ain Tarek,Relizane,Guerouaou,Inkermann,nom_ancien,Oran,Oran,Oran,,11
+A1003,DZA,DZA.037.003,Ammi Moussa,Relizane,Ammi-Moussa,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A1004,DZA,DZA.037.004,Belaassel Bouzegza,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1005,DZA,DZA.037.005,Ben Daoud,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1006,DZA,DZA.037.006,Beni Dergoun,Relizane,Beni-Dergoun,Relizane,meme_nom,Oran,Oran,Oran,,11
+A1007,DZA,DZA.037.007,Beni Zentis,Relizane,Beni-Zenthis,Cassaigne,meme_nom,Oran,Oran,Oran,,10
+A1008,DZA,DZA.037.008,Dar Ben Abdellah,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1009,DZA,DZA.037.009,Djidiouia,Relizane,Saint-Aimé,Inkermann,nom_ancien,Oran,Oran,Oran,,11
+A1010,DZA,DZA.037.010,El Guettar,Relizane,,Inkermann,voisinage,Oran,Oran,Oran,,11
+A1011,DZA,DZA.037.011,El H'Madna,Relizane,Uamadena,Inkermann,nom_ancien,Oran,Oran,Oran,,11
+A1012,DZA,DZA.037.012,El Hamri,Relizane,El-IIamri,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A1013,DZA,DZA.037.013,El Hassi,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1014,DZA,DZA.037.014,El Matmar,Relizane,Clinchant,Relizane,nom_ancien,Oran,Oran,Oran,,11
+A1015,DZA,DZA.037.015,El Oueldja,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1016,DZA,DZA.037.016,Had Chekkala,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1017,DZA,DZA.037.017,Kalaa,Relizane,Kalaa,Relizane,meme_nom,Oran,Oran,Oran,,11
+A1018,DZA,DZA.037.018,Lahlef,Relizane,,Inkermann,voisinage,Oran,Oran,Oran,,11
+A1019,DZA,DZA.037.019,Mazouna,Relizane,Mazouna,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A1020,DZA,DZA.037.020,Mediouna,Relizane,Mediouna,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A1021,DZA,DZA.037.021,Mendes,Relizane,Mendez,Relizane,meme_nom,Oran,Oran,Oran,,11
+A1022,DZA,DZA.037.022,Merdjet Sidi Abed,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1023,DZA,DZA.037.023,Ouarizane,Relizane,Ouarizane,Inkermann,meme_nom,Oran,Oran,Oran,,11
+A1024,DZA,DZA.037.024,Oued El Djemaa,Relizane,,Inkermann,voisinage,Oran,Oran,Oran,,11
+A1025,DZA,DZA.037.025,Oued Essalem,Relizane,,Relizane,voisinage_bordure,Oran,Oran,Oran,,11
+A1026,DZA,DZA.037.026,Oued Rhiou,Relizane,Inkermann,Inkermann,nom_ancien,Oran,Oran,Oran,,11
+A1027,DZA,DZA.037.027,Ouled Sidi Mihoub,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1028,DZA,DZA.037.028,Ouled Yaich,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1029,DZA,DZA.037.029,Ramka,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1030,DZA,DZA.037.030,Relizane,Relizane,Relizane,Relizane,meme_nom,Oran,Oran,Oran,,11
+A1031,DZA,DZA.037.031,Sidi Khettab,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1032,DZA,DZA.037.032,Sidi Lazreg,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1033,DZA,DZA.037.033,Sidi M'Hamed Ben Ali,Relizane,Renault,Inkermann,nom_ancien,Oran,Oran,Oran,,11
+A1034,DZA,DZA.037.034,Sidi M'Hamed Benaouda,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1035,DZA,DZA.037.035,Sidi Saada,Relizane,Sidi-Saada,Relizane,meme_nom,Oran,Oran,Oran,,11
+A1036,DZA,DZA.037.036,Souk El Had,Relizane,,Inkermann,voisinage_bordure,Oran,Oran,Oran,,11
+A1037,DZA,DZA.037.037,Yellel,Relizane,LTIillil,Relizane,nom_ancien,Oran,Oran,Oran,,11
+A1038,DZA,DZA.037.038,Zemmoura,Relizane,,Relizane,voisinage,Oran,Oran,Oran,,11
+A1039,DZA,DZA.038.001,Ain Boucif,Médéa,Ain-Boucif,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1040,DZA,DZA.038.002,Ain Ouksir,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1041,DZA,DZA.038.003,Aissaouia,Médéa,,Tablat,voisinage_bordure,Alger,Alger,Alger,,4
+A1042,DZA,DZA.038.004,Aziz,Médéa,Aziz,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1043,DZA,DZA.038.005,Baata,Médéa,Bahata,Tablat,meme_nom,Alger,Alger,Alger,,4
+A1044,DZA,DZA.038.006,Ben Chicao,Médéa,Ben-Chicao,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1045,DZA,DZA.038.007,Beni Slimane,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1046,DZA,DZA.038.008,Berrouaghia,Médéa,Berrouaghia,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1047,DZA,DZA.038.009,Bir Ben Abed,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1048,DZA,DZA.038.010,Boghar,Médéa,Boghar,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1049,DZA,DZA.038.011,Bouaiche,Médéa,Bouaiche,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1050,DZA,DZA.038.012,Bouaichoune,Médéa,,Miliana,voisinage_bordure,Alger,Alger,Alger,,5
+A1051,DZA,DZA.038.013,Bouchrahil,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1052,DZA,DZA.038.014,Boughzoul,Médéa,Boughzoul,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1053,DZA,DZA.038.015,Bouskene,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1054,DZA,DZA.038.016,Chahbounia,Médéa,Chahbounia,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1055,DZA,DZA.038.017,Chellalat El Adhaoura,Médéa,Maginot,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A1056,DZA,DZA.038.018,Cheniguel,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1057,DZA,DZA.038.019,Derrag,Médéa,Letourncux,Boghari,nom_ancien,Alger,Alger,Alger,,4
+A1058,DZA,DZA.038.020,Deux Bassins,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1059,DZA,DZA.038.021,Djouab,Médéa,Djouab,Aumale,meme_nom,Alger,Alger,Alger,,4
+A1060,DZA,DZA.038.022,Draa Essmar,Médéa,Lodi,Médéa,nom_ancien,Alger,Alger,Alger,,4
+A1061,DZA,DZA.038.023,El Aouinet,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1062,DZA,DZA.038.024,El Azizia,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1063,DZA,DZA.038.025,El Guelbelkebir,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1064,DZA,DZA.038.026,El Hamdania,Médéa,,Médéa,voisinage_bordure,Alger,Alger,Alger,,4
+A1065,DZA,DZA.038.027,El Omaria,Médéa,Champlain,Médéa,nom_ancien,Alger,Alger,Alger,,4
+A1066,DZA,DZA.038.028,Hannacha,Médéa,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1067,DZA,DZA.038.029,Kef Lakhdar,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1068,DZA,DZA.038.030,Khams Djouamaa,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1069,DZA,DZA.038.031,Ksar El Boukhari,Médéa,Boghari,Boghari,nom_ancien,Alger,Alger,Alger,,4
+A1070,DZA,DZA.038.032,M'Fatha,Médéa,M'Fatah,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1071,DZA,DZA.038.033,Maghraoua,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1072,DZA,DZA.038.034,Medea,Médéa,Medea,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1073,DZA,DZA.038.035,Mezrenna,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1074,DZA,DZA.038.036,Mihoub,Médéa,,Tablat,voisinage_bordure,Alger,Alger,Alger,,4
+A1075,DZA,DZA.038.037,Moudjebeur,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1076,DZA,DZA.038.038,Ouamri,Médéa,Borely-la-Sapie,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1077,DZA,DZA.038.039,Oued Harbil,Médéa,,Médéa,voisinage_bordure,Alger,Alger,Alger,,4
+A1078,DZA,DZA.038.040,Ouled Antar,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1079,DZA,DZA.038.041,Ouled Bouachra,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1080,DZA,DZA.038.042,Ouled Brahim,Médéa,Ouled-Brahim,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1081,DZA,DZA.038.043,Ouled Deide,Médéa,Ouled-Deid,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1082,DZA,DZA.038.044,Ouled Hellal,Médéa,Ouled-Hellal,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1083,DZA,DZA.038.045,Ouled Maaref,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1084,DZA,DZA.038.046,Oum El Djalil,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1085,DZA,DZA.038.047,Ouzera,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1086,DZA,DZA.038.048,Rebaia,Médéa,Rebaia,Médéa,meme_nom,Alger,Alger,Alger,,4
+A1087,DZA,DZA.038.049,Saneg,Médéa,Saneg,Boghari,meme_nom,Alger,Alger,Alger,,4
+A1088,DZA,DZA.038.050,Sedraia,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1089,DZA,DZA.038.051,Seghouane,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1090,DZA,DZA.038.052,Si Mahdjoub,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1091,DZA,DZA.038.053,Sidi Damed,Médéa,,Boghari,voisinage,Alger,Alger,Alger,,4
+A1092,DZA,DZA.038.054,Sidi Errabia,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1093,DZA,DZA.038.055,Sidi Naamane,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1094,DZA,DZA.038.056,Sidi Zahar,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1095,DZA,DZA.038.057,Sidi Ziane,Médéa,,Tablat,voisinage,Alger,Alger,Alger,,4
+A1096,DZA,DZA.038.058,Souagui,Médéa,Souaghi,Tablat,nom_ancien,Alger,Alger,Alger,,4
+A1097,DZA,DZA.038.059,Tablat,Médéa,Tablat,Tablat,meme_nom,Alger,Alger,Alger,,4
+A1098,DZA,DZA.038.060,Tafraout,Médéa,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1099,DZA,DZA.038.061,Tamesguida,Médéa,,Médéa,voisinage_bordure,Alger,Alger,Alger,,4
+A1100,DZA,DZA.038.062,Tizi Mahdi,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1101,DZA,DZA.038.063,Tlatet Ed Douair,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1102,DZA,DZA.038.064,Zoubiria,Médéa,,Médéa,voisinage,Alger,Alger,Alger,,4
+A1103,DZA,DZA.039.001,Aghbalou,Bouira,Aghbalou,Bouira,meme_nom,Alger,Alger,Alger,,6
+A1104,DZA,DZA.039.002,Ahl El Ksar,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1105,DZA,DZA.039.003,Ain Bessam,Bouira,Ain-Bessem,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A1106,DZA,DZA.039.004,Ain El Hadjar,Bouira,,Bouira,voisinage_bordure,Alger,Alger,Alger,,6
+A1107,DZA,DZA.039.005,Ain Laloui,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1108,DZA,DZA.039.006,Ain Turk,Bouira,Ain-Turk,Bouira,meme_nom,Alger,Alger,Alger,,6
+A1109,DZA,DZA.039.007,Ait Laaziz,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1110,DZA,DZA.039.008,Aomar,Bouira,Aomar,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1111,DZA,DZA.039.009,Ath Mansour,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1112,DZA,DZA.039.010,Bechloul,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1113,DZA,DZA.039.011,Bir Ghbalou,Bouira,Bir-Rahalou,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A1114,DZA,DZA.039.012,Bordj Oukhriss,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1115,DZA,DZA.039.013,Bouderbala,Bouira,Bouderballa,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1116,DZA,DZA.039.014,Bouira,Bouira,Bouira,Bouira,meme_nom,Alger,Alger,Alger,,6
+A1117,DZA,DZA.039.015,Boukram,Bouira,,Palestro,voisinage_bordure,Alger,Alger,Alger,,6
+A1118,DZA,DZA.039.016,Chorfa,Bouira,,Bouira,voisinage_bordure,Alger,Alger,Alger,,6
+A1119,DZA,DZA.039.017,Dechmia,Bouira,Dechmya,Aumale,meme_nom,Alger,Alger,Alger,,4
+A1120,DZA,DZA.039.018,Dirah,Bouira,Dirah,Aumale,meme_nom,Alger,Alger,Alger,,4
+A1121,DZA,DZA.039.019,Djebahia,Bouira,,Palestro,voisinage_bordure,Alger,Alger,Alger,,6
+A1122,DZA,DZA.039.020,El Adjiba,Bouira,El-Adjiba,Bouira,meme_nom,Alger,Alger,Alger,,6
+A1123,DZA,DZA.039.021,El Asnam,Bouira,El-Esnam,Bouira,nom_ancien,Alger,Alger,Alger,,6
+A1124,DZA,DZA.039.022,El Hachimia,Bouira,Aboutville,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A1125,DZA,DZA.039.023,El Hakimia,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1126,DZA,DZA.039.024,El Khabouzia,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1127,DZA,DZA.039.025,El Mokrani,Bouira,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1128,DZA,DZA.039.026,Guerrouma,Bouira,Guerouma,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1129,DZA,DZA.039.027,Hadjera Zerga,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1130,DZA,DZA.039.028,Haizer,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1131,DZA,DZA.039.029,Hanif,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1132,DZA,DZA.039.030,Kadiria,Bouira,Thiers,Palestro,nom_ancien,Alger,Alger,Alger,,6
+A1133,DZA,DZA.039.031,Lakhdaria,Bouira,Palestro,Palestro,nom_ancien,Alger,Alger,Alger,,6
+A1134,DZA,DZA.039.032,M'Chedallah,Bouira,Maillot,Bouira,nom_ancien,Alger,Alger,Alger,,6
+A1135,DZA,DZA.039.033,Maala,Bouira,Maalla,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1136,DZA,DZA.039.034,Maamora,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1137,DZA,DZA.039.035,Mezdour,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1138,DZA,DZA.039.036,Oued El Berdi,Bouira,,Aumale,voisinage_bordure,Alger,Alger,Alger,,4
+A1139,DZA,DZA.039.037,Ouled Rached,Bouira,,Bouira,voisinage_bordure,Alger,Alger,Alger,,6
+A1140,DZA,DZA.039.038,Raouraoua,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1141,DZA,DZA.039.039,Ridane,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1142,DZA,DZA.039.040,Saharidj,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1143,DZA,DZA.039.041,Souk El Khemis,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1144,DZA,DZA.039.042,Sour El Ghozlane,Bouira,Aumale,Aumale,nom_ancien,Alger,Alger,Alger,,4
+A1145,DZA,DZA.039.043,Taghzout,Bouira,,Bouira,voisinage,Alger,Alger,Alger,,6
+A1146,DZA,DZA.039.044,Taguedit,Bouira,,Aumale,voisinage,Alger,Alger,Alger,,4
+A1147,DZA,DZA.039.045,Zbarbar,Bouira,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1148,DZA,DZA.040.001,Ain Soltane,Souk Ahras,,Clairfontaine,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A1149,DZA,DZA.040.002,Ain Zana,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1150,DZA,DZA.040.003,Bir Bou Haouch,Souk Ahras,Bir-Bou-IIaouch,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1151,DZA,DZA.040.004,Drea,Souk Ahras,,Clairfontaine,voisinage,Constantine,Constantine,Constantine-2,,16
+A1152,DZA,DZA.040.005,Haddada,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1153,DZA,DZA.040.006,Hanancha,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1154,DZA,DZA.040.007,Khedara,Souk Ahras,Khedara,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1155,DZA,DZA.040.008,Khemissa,Souk Ahras,,Clairfontaine,voisinage,Constantine,Constantine,Constantine-2,,16
+A1156,DZA,DZA.040.009,M'Daourouche,Souk Ahras,M'Daourouch,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1157,DZA,DZA.040.010,Mechroha,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1158,DZA,DZA.040.011,Merahna,Souk Ahras,Merahna,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1159,DZA,DZA.040.012,Oued Keberit,Souk Ahras,,Clairfontaine,voisinage,Constantine,Constantine,Constantine-2,,16
+A1160,DZA,DZA.040.013,Ouled Driss,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1161,DZA,DZA.040.014,Ouled Moumen,Souk Ahras,Ouled-Moumen,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1162,DZA,DZA.040.015,Oum El Adhaim,Souk Ahras,,Clairfontaine,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A1163,DZA,DZA.040.016,Quillen,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1164,DZA,DZA.040.017,Raggouba,Souk Ahras,Ragouba,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1165,DZA,DZA.040.018,Safel El Ouiden,Souk Ahras,,Clairfontaine,voisinage,Constantine,Constantine,Constantine-2,,16
+A1166,DZA,DZA.040.019,Sedrata,Souk Ahras,,Clairfontaine,voisinage,Constantine,Constantine,Constantine-2,,16
+A1167,DZA,DZA.040.020,Sidi Fredj,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1168,DZA,DZA.040.021,Souk-Ahras,Souk Ahras,Souk-Âhras,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1169,DZA,DZA.040.022,Taoura,Souk Ahras,,Souk-Ahras,voisinage,Constantine,Constantine,Constantine-2,,16
+A1170,DZA,DZA.040.023,Terraguelt,Souk Ahras,Terraguelt,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1171,DZA,DZA.040.024,Tiffech,Souk Ahras,Tiffech,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1172,DZA,DZA.040.025,Zaarouria,Souk Ahras,Zarouria,Souk-Ahras,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1173,DZA,DZA.040.026,Zouabi,Souk Ahras,Zouabi,Clairfontaine,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1174,DZA,DZA.041.001,Abi Youcef,Tizi Ouzou,Abi-Youcef,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1175,DZA,DZA.041.002,Aghni Goughran,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1176,DZA,DZA.041.003,Aghrib,Tizi Ouzou,,Azazga,voisinage,Alger,Alger,Alger,,6
+A1177,DZA,DZA.041.004,Ain El Hammam,Tizi Ouzou,Michelet,Fort-National,nom_ancien,Alger,Alger,Alger,,6
+A1178,DZA,DZA.041.005,Ain Zaouia,Tizi Ouzou,Ain-Zaouia,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1179,DZA,DZA.041.006,Ait Aggouacha,Tizi Ouzou,Ait-Aggouacha,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1180,DZA,DZA.041.007,Ait Aissa Mimoun,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1181,DZA,DZA.041.008,Ait Bouadou,Tizi Ouzou,Ait-Bouaddou,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1182,DZA,DZA.041.009,Ait Boumahdi,Tizi Ouzou,Ait-Boumahdi,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1183,DZA,DZA.041.010,Ait Chaffaa,Tizi Ouzou,Ait-Chaffa,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1184,DZA,DZA.041.011,Ait Khelili,Tizi Ouzou,Ait-Khelilli,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1185,DZA,DZA.041.012,Ait Mahmoud,Tizi Ouzou,Ait-Mahmoud,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1186,DZA,DZA.041.013,Ait Oumalou,Tizi Ouzou,Ait-Oumalou,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1187,DZA,DZA.041.014,Ait Toudert,Tizi Ouzou,Ait-Toudert,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1188,DZA,DZA.041.015,Ait Yahia,Tizi Ouzou,Ait-Yahia,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1189,DZA,DZA.041.016,Ait Yahia Moussa,Tizi Ouzou,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1190,DZA,DZA.041.017,Akbil,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1191,DZA,DZA.041.018,Akerrou,Tizi Ouzou,,Azazga,voisinage,Alger,Alger,Alger,,6
+A1192,DZA,DZA.041.019,Assi Youcef,Tizi Ouzou,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1193,DZA,DZA.041.020,Azazga,Tizi Ouzou,Azazga,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1194,DZA,DZA.041.021,Azeffoun,Tizi Ouzou,Porl-Gueydon,Azazga,nom_ancien,Alger,Alger,Alger,,6
+A1195,DZA,DZA.041.022,Beni Aissi,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1196,DZA,DZA.041.023,Beni Douala,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1197,DZA,DZA.041.024,Beni Yenni,Tizi Ouzou,Beni-Yenni,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1198,DZA,DZA.041.025,Beni Ziki,Tizi Ouzou,,Azazga,voisinage_bordure,Alger,Alger,Alger,,6
+A1199,DZA,DZA.041.026,Beni Zmenzer,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1200,DZA,DZA.041.027,Boghni,Tizi Ouzou,Boghni,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1201,DZA,DZA.041.028,Boudjima,Tizi Ouzou,Boudjima,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1202,DZA,DZA.041.029,Bounouh,Tizi Ouzou,Bou-Nouh,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1203,DZA,DZA.041.030,Bouzguen,Tizi Ouzou,,Azazga,voisinage_bordure,Alger,Alger,Alger,,6
+A1204,DZA,DZA.041.031,Draa Ben Khedda,Tizi Ouzou,Mirabeau,Tizi-Ouzou,nom_ancien,Alger,Alger,Alger,,6
+A1205,DZA,DZA.041.032,Draa El Mizan,Tizi Ouzou,Dra-el-Mizan,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1206,DZA,DZA.041.033,Freha,Tizi Ouzou,,Azazga,voisinage,Alger,Alger,Alger,,6
+A1207,DZA,DZA.041.034,Frikat,Tizi Ouzou,Frikat,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1208,DZA,DZA.041.035,Iboudraren,Tizi Ouzou,Iboudrarene,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1209,DZA,DZA.041.036,Idjeur,Tizi Ouzou,Idjeur,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1210,DZA,DZA.041.037,Iferhounene,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1211,DZA,DZA.041.038,Ifigha,Tizi Ouzou,Ifigha,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1212,DZA,DZA.041.039,Iflissen,Tizi Ouzou,,Azazga,voisinage,Alger,Alger,Alger,,6
+A1213,DZA,DZA.041.040,Illilten,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1214,DZA,DZA.041.041,Iloula Oumalou,Tizi Ouzou,Illoula-ou-Malou,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1215,DZA,DZA.041.042,Imsouhal,Tizi Ouzou,immessouhal,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1216,DZA,DZA.041.043,Irdjen,Tizi Ouzou,Irdjen,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1217,DZA,DZA.041.044,Larba Nait Irathen,Tizi Ouzou,Fort-National,Fort-National,nom_ancien,Alger,Alger,Alger,,6
+A1218,DZA,DZA.041.045,M'Kira,Tizi Ouzou,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1219,DZA,DZA.041.046,Maatka,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1220,DZA,DZA.041.047,Makouda,Tizi Ouzou,Makouda,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1221,DZA,DZA.041.048,Mechtrass,Tizi Ouzou,,Palestro,voisinage,Alger,Alger,Alger,,6
+A1222,DZA,DZA.041.049,Mekla,Tizi Ouzou,Mekla,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1223,DZA,DZA.041.050,Mizrana,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1224,DZA,DZA.041.051,Ouacif,Tizi Ouzou,Ouacif,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1225,DZA,DZA.041.052,Ouadhia,Tizi Ouzou,Ouadhia,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1226,DZA,DZA.041.053,Ouaguenoun,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1227,DZA,DZA.041.054,Sidi Naamane,Tizi Ouzou,Sidi-Namane,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1228,DZA,DZA.041.055,Souamaa,Tizi Ouzou,Souama,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1229,DZA,DZA.041.056,Souk El Tenine,Tizi Ouzou,Souk-el-T'nin,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1230,DZA,DZA.041.057,Tadmait,Tizi Ouzou,Camp-du-Maréchal,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1231,DZA,DZA.041.058,Tigzirt,Tizi Ouzou,,Tizi-Ouzou,voisinage,Alger,Alger,Alger,,6
+A1232,DZA,DZA.041.059,Timizart,Tizi Ouzou,Timizart,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1233,DZA,DZA.041.060,Tirmitine,Tizi Ouzou,Tirmitine,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1234,DZA,DZA.041.061,Tizi Ghenif,Tizi Ouzou,Tizi-Reniff,Palestro,nom_ancien,Alger,Alger,Alger,,6
+A1235,DZA,DZA.041.062,Tizi N'Thleta,Tizi Ouzou,Tizi-N'Tleta,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1236,DZA,DZA.041.063,Tizi Ouzou,Tizi Ouzou,Tizi-Ouzou,Tizi-Ouzou,meme_nom,Alger,Alger,Alger,,6
+A1237,DZA,DZA.041.064,Tizi Rached,Tizi Ouzou,,Fort-National,voisinage,Alger,Alger,Alger,,6
+A1238,DZA,DZA.041.065,Yakouren,Tizi Ouzou,Yakouren,Azazga,meme_nom,Alger,Alger,Alger,,6
+A1239,DZA,DZA.041.066,Yatafen,Tizi Ouzou,Yattafen,Fort-National,meme_nom,Alger,Alger,Alger,,6
+A1240,DZA,DZA.041.067,Zekri,Tizi Ouzou,,Azazga,voisinage_bordure,Alger,Alger,Alger,,6
+A1241,DZA,DZA.042.001,Afir,Boumerdès,Afir,Bordj-Menaiel,meme_nom,Alger,Alger,Alger,,6
+A1242,DZA,DZA.042.002,Ammal,Boumerdès,Ammal,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1243,DZA,DZA.042.003,Baghlia,Boumerdès,Rebeval,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1244,DZA,DZA.042.004,Ben Choud,Boumerdès,,Bordj-Menaiel,voisinage,Alger,Alger,Alger,,6
+A1245,DZA,DZA.042.005,Beni Amrane,Boumerdès,Beni-Amrane,Palestro,meme_nom,Alger,Alger,Alger,,6
+A1246,DZA,DZA.042.006,Bordj Menaiel,Boumerdès,Bordj-Menaiel,Bordj-Menaiel,meme_nom,Alger,Alger,Alger,,6
+A1247,DZA,DZA.042.007,Boudouaou,Boumerdès,Alma,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1248,DZA,DZA.042.008,Boudouaou El Bahri,Boumerdès,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1249,DZA,DZA.042.009,Boumerdes,Boumerdès,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1250,DZA,DZA.042.010,Bouzegza Keddara,Boumerdès,,Palestro,voisinage_bordure,Alger,Alger,Alger,,6
+A1251,DZA,DZA.042.011,Chabet El Ameur,Boumerdès,,Bordj-Menaiel,voisinage,Alger,Alger,Alger,,6
+A1252,DZA,DZA.042.012,Corso,Boumerdès,Corso,Maison-Blanche,meme_nom,Alger,Alger,Alger,,2
+A1253,DZA,DZA.042.013,Dellys,Boumerdès,Dellys,Bordj-Menaiel,meme_nom,Alger,Alger,Alger,,6
+A1254,DZA,DZA.042.014,Djinet,Boumerdès,Cap-Djinet,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1255,DZA,DZA.042.015,El Kharrouba,Boumerdès,,Maison-Blanche,voisinage_bordure,Alger,Alger,Alger,,2
+A1256,DZA,DZA.042.016,Hammedi,Boumerdès,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1257,DZA,DZA.042.017,Isser,Boumerdès,Les Issers,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1258,DZA,DZA.042.018,Khemis El Khechna,Boumerdès,Fondouk,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1259,DZA,DZA.042.019,Laghata,Boumerdès,,Bordj-Menaiel,voisinage_bordure,Alger,Alger,Alger,,6
+A1260,DZA,DZA.042.020,Larbatache,Boumerdès,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1261,DZA,DZA.042.021,Naciria,Boumerdès,llaussonvillers,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1262,DZA,DZA.042.022,Ouled Aissa,Boumerdès,Ouled-Aissa,Bordj-Menaiel,meme_nom,Alger,Alger,Alger,,6
+A1263,DZA,DZA.042.023,Ouled Hadjadj,Boumerdès,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1264,DZA,DZA.042.024,Ouled Moussa,Boumerdès,Saint-Pierre—Saint-,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1265,DZA,DZA.042.025,Si Mustapha,Boumerdès,Félix-Faure,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1266,DZA,DZA.042.026,Sidi Daoud,Boumerdès,Abbo,Bordj-Menaiel,nom_ancien,Alger,Alger,Alger,,6
+A1267,DZA,DZA.042.027,Souk El Had,Boumerdès,,Palestro,voisinage_bordure,Alger,Alger,Alger,,6
+A1268,DZA,DZA.042.028,Taourga,Boumerdès,,Bordj-Menaiel,voisinage,Alger,Alger,Alger,,6
+A1269,DZA,DZA.042.029,Thenia,Boumerdès,Menerville,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1270,DZA,DZA.042.030,Tidjelabine,Boumerdès,,Maison-Blanche,voisinage_bordure,Alger,Alger,Alger,,2
+A1271,DZA,DZA.042.031,Timezrit,Boumerdès,,Bordj-Menaiel,voisinage,Alger,Alger,Alger,,6
+A1272,DZA,DZA.042.032,Zemmouri,Boumerdès,Courbet,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1273,DZA,DZA.043.001,Ain Benian,Aïn Defla,Vesoul-Benian,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1274,DZA,DZA.043.002,Ain Bouyahia,Aïn Defla,Ain-Bou-Yahia,Duperré,meme_nom,Alger,Alger,Alger,,5
+A1275,DZA,DZA.043.003,Ain Lechiakh,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1276,DZA,DZA.043.004,Ain Soltane,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1277,DZA,DZA.043.005,Ain Torki,Aïn Defla,Margueritte,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1278,DZA,DZA.043.006,Ain-Defla,Aïn Defla,Duperre,Duperré,nom_ancien,Alger,Alger,Alger,,5
+A1279,DZA,DZA.043.007,Arib,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1280,DZA,DZA.043.008,Barbouche,Aïn Defla,,Miliana,voisinage_bordure,Alger,Alger,Alger,,5
+A1281,DZA,DZA.043.009,Bathia,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1282,DZA,DZA.043.010,Belaas,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1283,DZA,DZA.043.011,Ben Allal,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1284,DZA,DZA.043.012,Bir Ouled Khelifa,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1285,DZA,DZA.043.013,Bordj Emir Khaled,Aïn Defla,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A1286,DZA,DZA.043.014,Boumedfaa,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1287,DZA,DZA.043.015,Bourached,Aïn Defla,Bou-Rached,Duperré,meme_nom,Alger,Alger,Alger,,5
+A1288,DZA,DZA.043.016,Djelida,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1289,DZA,DZA.043.017,Djemaa Ouled Cheikh,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1290,DZA,DZA.043.018,Djendel,Aïn Defla,Lavigerie,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1291,DZA,DZA.043.019,El Abbadia,Aïn Defla,Carnot,Duperré,nom_ancien,Alger,Alger,Alger,,5
+A1292,DZA,DZA.043.020,El Amra,Aïn Defla,Kherba,Duperré,nom_ancien,Alger,Alger,Alger,,5
+A1293,DZA,DZA.043.021,El Attaf,Aïn Defla,Les Attafs,Duperré,nom_ancien,Alger,Alger,Alger,,5
+A1294,DZA,DZA.043.022,El Hassania,Aïn Defla,,Teniet-el-Haad,voisinage,Alger,Alger,Alger,,5
+A1295,DZA,DZA.043.023,El Hoceinia,Aïn Defla,,Miliana,voisinage,Alger,Alger,Alger,,5
+A1296,DZA,DZA.043.024,El Mayene,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1297,DZA,DZA.043.025,Hammam Righa,Aïn Defla,Hammam-'Righa,Miliana,meme_nom,Alger,Alger,Alger,,5
+A1298,DZA,DZA.043.026,Khemis Miliana,Aïn Defla,Affre ville,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1299,DZA,DZA.043.027,Mekhatria,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1300,DZA,DZA.043.028,Miliana,Aïn Defla,Miliana,Miliana,meme_nom,Alger,Alger,Alger,,5
+A1301,DZA,DZA.043.029,Oued Chorfa,Aïn Defla,,Miliana,voisinage_bordure,Alger,Alger,Alger,,5
+A1302,DZA,DZA.043.030,Oued Djemaa,Aïn Defla,Oued-Djemaa,Miliana,meme_nom,Alger,Alger,Alger,,5
+A1303,DZA,DZA.043.031,Rouina,Aïn Defla,Rouina,Duperré,meme_nom,Alger,Alger,Alger,,5
+A1304,DZA,DZA.043.032,Sidi Lakhdar,Aïn Defla,Lavarande,Miliana,nom_ancien,Alger,Alger,Alger,,5
+A1305,DZA,DZA.043.033,Tachta Zegarra,Aïn Defla,,Duperré,voisinage,Alger,Alger,Alger,,5
+A1306,DZA,DZA.043.034,Tarik Ibn Ziad,Aïn Defla,Marbot,Teniet-el-Haad,nom_ancien,Alger,Alger,Alger,,5
+A1307,DZA,DZA.043.035,Tiberkanine,Aïn Defla,Tiberkanine,Duperré,meme_nom,Alger,Alger,Alger,,5
+A1308,DZA,DZA.043.036,Zeddine,Aïn Defla,Zeddine,Duperré,meme_nom,Alger,Alger,Alger,,5
+A1309,DZA,DZA.044.001,Ain Romana,Blida,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1310,DZA,DZA.044.002,Ben Khelil,Blida,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1311,DZA,DZA.044.003,Beni Mered,Blida,Beni-Mered,Blida,meme_nom,Alger,Alger,Alger,,3
+A1312,DZA,DZA.044.004,Beni Tamou,Blida,,Blida,voisinage,Alger,Alger,Alger,,3
+A1313,DZA,DZA.044.005,Blida,Blida,Blida,Blida,meme_nom,Alger,Alger,Alger,,3
+A1314,DZA,DZA.044.006,Bouarfa,Blida,,Blida,voisinage,Alger,Alger,Alger,,3
+A1315,DZA,DZA.044.007,Boufarik,Blida,Boufarik,Blida,meme_nom,Alger,Alger,Alger,,3
+A1316,DZA,DZA.044.008,Bougara,Blida,Rovigo,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1317,DZA,DZA.044.009,Bouinan,Blida,Boui-Nan,Blida,meme_nom,Alger,Alger,Alger,,3
+A1318,DZA,DZA.044.010,Chebli,Blida,Chebli,Blida,meme_nom,Alger,Alger,Alger,,3
+A1319,DZA,DZA.044.011,Chiffa,Blida,La Chiffa,Blida,meme_nom,Alger,Alger,Alger,,3
+A1320,DZA,DZA.044.012,Chrea,Blida,,Blida,voisinage,Alger,Alger,Alger,,3
+A1321,DZA,DZA.044.013,Djebabra,Blida,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1322,DZA,DZA.044.014,El Affroun,Blida,El-Affroun,Blida,meme_nom,Alger,Alger,Alger,,3
+A1323,DZA,DZA.044.015,Guerrouaou,Blida,,Blida,voisinage,Alger,Alger,Alger,,3
+A1324,DZA,DZA.044.016,Hammam Melouane,Blida,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1325,DZA,DZA.044.017,Larbaa,Blida,Arba,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1326,DZA,DZA.044.018,Meftah,Blida,Rivet,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1327,DZA,DZA.044.019,Mouzaia,Blida,Mouzaiaville,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1328,DZA,DZA.044.020,Oued Djer,Blida,Oued-Djer,Miliana,meme_nom,Alger,Alger,Alger,,5
+A1329,DZA,DZA.044.021,Oued El Alleug,Blida,Oued-el-Alleug,Blida,meme_nom,Alger,Alger,Alger,,3
+A1330,DZA,DZA.044.022,Ouled Slama,Blida,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1331,DZA,DZA.044.023,Ouled Yaich,Blida,,Blida,voisinage,Alger,Alger,Alger,,3
+A1332,DZA,DZA.044.024,Souhane,Blida,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1333,DZA,DZA.044.025,Soumaa,Blida,Souma,Blida,meme_nom,Alger,Alger,Alger,,3
+A1334,DZA,DZA.045.001,Abou El Hassen,Chlef,Cavaignac,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1335,DZA,DZA.045.002,Ain Merane,Chlef,Rabelais,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1336,DZA,DZA.045.003,Benairia,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1337,DZA,DZA.045.004,Beni Bouattab,Chlef,Béni-Bouattab,Orléansville,meme_nom,Alger,Alger,Alger,,5
+A1338,DZA,DZA.045.005,Beni Haoua,Chlef,Francis-Garnier,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1339,DZA,DZA.045.006,Beni Rached,Chlef,Beni-Rached,Orléansville,meme_nom,Alger,Alger,Alger,,5
+A1340,DZA,DZA.045.007,Boukadir,Chlef,Charon,Orléansville,nom_ancien,Alger,Alger,Alger,,5
+A1341,DZA,DZA.045.008,Bouzeghaia,Chlef,Chasseriau,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1342,DZA,DZA.045.009,Breira,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1343,DZA,DZA.045.010,Chettia,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1344,DZA,DZA.045.011,Chlef,Chlef,Orleansville,Orléansville,nom_ancien,Alger,Alger,Alger,,5
+A1345,DZA,DZA.045.012,Dahra,Chlef,Dahra,Ténès,meme_nom,Alger,Alger,Alger,,5
+A1346,DZA,DZA.045.013,El Hadjadj,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1347,DZA,DZA.045.014,El Karimia,Chlef,Lamartine,Orléansville,nom_ancien,Alger,Alger,Alger,,5
+A1348,DZA,DZA.045.015,El Marsa,Chlef,El-Marsa,Ténès,meme_nom,Alger,Alger,Alger,,5
+A1349,DZA,DZA.045.016,Harchoun,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1350,DZA,DZA.045.017,Herenfa,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1351,DZA,DZA.045.018,Labiodh Medjadja,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1352,DZA,DZA.045.019,Moussadek,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1353,DZA,DZA.045.020,Oued Fodda,Chlef,Oued-Fodda,Orléansville,meme_nom,Alger,Alger,Alger,,5
+A1354,DZA,DZA.045.021,Oued Ghoussine,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1355,DZA,DZA.045.022,Oued Sly,Chlef,Malakoff,Orléansville,nom_ancien,Alger,Alger,Alger,,5
+A1356,DZA,DZA.045.023,Ouled Abbes,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1357,DZA,DZA.045.024,Ouled Ben Abdelkader,Chlef,Massena,Orléansville,nom_ancien,Alger,Alger,Alger,,5
+A1358,DZA,DZA.045.025,Ouled Fares,Chlef,Ouled-Fares,Orléansville,meme_nom,Alger,Alger,Alger,,5
+A1359,DZA,DZA.045.026,Oum Drou,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1360,DZA,DZA.045.027,Sendjas,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1361,DZA,DZA.045.028,Sidi Abderrahmane,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1362,DZA,DZA.045.029,Sidi Akkacha,Chlef,Montenotte,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1363,DZA,DZA.045.030,Sobha,Chlef,Sobha,Orléansville,meme_nom,Alger,Alger,Alger,,5
+A1364,DZA,DZA.045.031,Tadjena,Chlef,,Ténès,voisinage,Alger,Alger,Alger,,5
+A1365,DZA,DZA.045.032,Talassa,Chlef,Talassa,Ténès,meme_nom,Alger,Alger,Alger,,5
+A1366,DZA,DZA.045.033,Taougrite,Chlef,Paul-Robert,Ténès,nom_ancien,Alger,Alger,Alger,,5
+A1367,DZA,DZA.045.034,Tenes,Chlef,Tenes,Ténès,meme_nom,Alger,Alger,Alger,,5
+A1368,DZA,DZA.045.035,Zeboudja,Chlef,,Orléansville,voisinage,Alger,Alger,Alger,,5
+A1369,DZA,DZA.046.001,Aghbal,Tipaza,Aghbal,Cherchell,meme_nom,Alger,Alger,Alger,,5
+A1370,DZA,DZA.046.002,Ahmer El Ain,Tipaza,Ameur-el-Ain,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1371,DZA,DZA.046.003,Ain Tagourait,Tipaza,Berard,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1372,DZA,DZA.046.004,Beni Milleuk,Tipaza,Beni-Mileuk,Cherchell,meme_nom,Alger,Alger,Alger,,5
+A1373,DZA,DZA.046.005,Bou Ismail,Tipaza,Castiglione,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1374,DZA,DZA.046.006,Bouharoun,Tipaza,Bou-IIaroun,Blida,meme_nom,Alger,Alger,Alger,,3
+A1375,DZA,DZA.046.007,Bourkika,Tipaza,Bourkika,Blida,meme_nom,Alger,Alger,Alger,,3
+A1376,DZA,DZA.046.008,Chaiba,Tipaza,,Blida,voisinage,Alger,Alger,Alger,,3
+A1377,DZA,DZA.046.009,Cherchel,Tipaza,Cherchell,Cherchell,meme_nom,Alger,Alger,Alger,,5
+A1378,DZA,DZA.046.010,Damous,Tipaza,Dupleix,Cherchell,nom_ancien,Alger,Alger,Alger,,5
+A1379,DZA,DZA.046.011,Douaouda,Tipaza,Dou-Ouda,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1380,DZA,DZA.046.012,Fouka,Tipaza,Fouka,Blida,meme_nom,Alger,Alger,Alger,,3
+A1381,DZA,DZA.046.013,Gouraya,Tipaza,Gouraya,Cherchell,meme_nom,Alger,Alger,Alger,,5
+A1382,DZA,DZA.046.014,Hadjeret Ennous,Tipaza,,Cherchell,voisinage,Alger,Alger,Alger,,5
+A1383,DZA,DZA.046.015,Hadjout,Tipaza,Marengo,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1384,DZA,DZA.046.016,Hattatba,Tipaza,Attatba,Blida,meme_nom,Alger,Alger,Alger,,3
+A1385,DZA,DZA.046.017,Khemisti,Tipaza,Tefeschoun,Blida,nom_ancien,Alger,Alger,Alger,,3
+A1386,DZA,DZA.046.018,Kolea,Tipaza,Kolea,Blida,meme_nom,Alger,Alger,Alger,,3
+A1387,DZA,DZA.046.019,Larhat,Tipaza,Lahrat,Cherchell,meme_nom,Alger,Alger,Alger,,5
+A1388,DZA,DZA.046.020,Menaceur,Tipaza,,Cherchell,voisinage_bordure,Alger,Alger,Alger,,5
+A1389,DZA,DZA.046.021,Messelmoun,Tipaza,,Cherchell,voisinage,Alger,Alger,Alger,,5
+A1390,DZA,DZA.046.022,Meurad,Tipaza,Meurad,Blida,meme_nom,Alger,Alger,Alger,,3
+A1391,DZA,DZA.046.023,Nador,Tipaza,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1392,DZA,DZA.046.024,Sidi Amar,Tipaza,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1393,DZA,DZA.046.025,Sidi Ghiles,Tipaza,Novi,Cherchell,nom_ancien,Alger,Alger,Alger,,5
+A1394,DZA,DZA.046.026,Sidi Rached,Tipaza,,Blida,voisinage,Alger,Alger,Alger,,3
+A1395,DZA,DZA.046.027,Sidi Semiane,Tipaza,,Cherchell,voisinage,Alger,Alger,Alger,,5
+A1396,DZA,DZA.046.028,Tipaza,Tipaza,Tipasa,Blida,meme_nom,Alger,Alger,Alger,,3
+A1397,DZA,DZA.047.001,Ain Berda,Annaba,Penihièvre,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1398,DZA,DZA.047.002,Annaba,Annaba,Bône,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1399,DZA,DZA.047.003,Berrahel,Annaba,Ain-Mokra,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1400,DZA,DZA.047.004,Chetaibi,Annaba,Herbillon,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1401,DZA,DZA.047.005,Cheurfa,Annaba,Cheurfa,Bône,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1402,DZA,DZA.047.006,El Bouni,Annaba,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1403,DZA,DZA.047.007,El Hadjar,Annaba,Duzerville,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1404,DZA,DZA.047.008,Eulma,Annaba,,Bône,voisinage_bordure,Constantine,Constantine,Constantine-2,,16
+A1405,DZA,DZA.047.009,Oued El Aneb,Annaba,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1406,DZA,DZA.047.010,Seraidi,Annaba,Bugeaud,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1407,DZA,DZA.047.011,Sidi Amer,Annaba,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1408,DZA,DZA.047.012,Treat,Annaba,Treat,Bône,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1409,DZA,DZA.048.001,Ain El Assel,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1410,DZA,DZA.048.002,Ain Kerma,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1411,DZA,DZA.048.003,Asfour,El Tarf,Combes,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1412,DZA,DZA.048.004,Ben M'Hidi,El Tarf,Morris,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1413,DZA,DZA.048.005,Berrihane,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1414,DZA,DZA.048.006,Besbes,El Tarf,Randon,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1415,DZA,DZA.048.007,Bougous,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1416,DZA,DZA.048.008,Bouhadjar,El Tarf,Lamy,La Calle,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1417,DZA,DZA.048.009,Bouteldja,El Tarf,Blandan,La Calle,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1418,DZA,DZA.048.010,Chbaita Mokhtar,El Tarf,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1419,DZA,DZA.048.011,Chefia,El Tarf,Cheffia,La Calle,meme_nom,Constantine,Constantine,Constantine-2,,16
+A1420,DZA,DZA.048.012,Chihani,El Tarf,Barrai,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1421,DZA,DZA.048.013,Drean,El Tarf,Mondovi,Bône,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1422,DZA,DZA.048.014,Echatt,El Tarf,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1423,DZA,DZA.048.015,El Aioun,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1424,DZA,DZA.048.016,El Kala,El Tarf,La Calie,La Calle,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1425,DZA,DZA.048.017,El-Tarf,El Tarf,Le Tari,La Calle,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1426,DZA,DZA.048.018,Hammam Beni Salah,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1427,DZA,DZA.048.019,Lac Des Oiseaux,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1428,DZA,DZA.048.020,Oued Zitoun,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1429,DZA,DZA.048.021,Raml Souk,El Tarf,Rouma-el-Souk,La Calle,nom_ancien,Constantine,Constantine,Constantine-2,,16
+A1430,DZA,DZA.048.022,Souarekh,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1431,DZA,DZA.048.023,Zerizer,El Tarf,,Bône,voisinage,Constantine,Constantine,Constantine-2,,16
+A1432,DZA,DZA.048.024,Zitouna,El Tarf,,La Calle,voisinage,Constantine,Constantine,Constantine-2,,16
+A1433,DZA,DZA.049.001,Ain Benian,Algiers,Guyotville,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1434,DZA,DZA.049.002,Ain Taya,Algiers,Ain-Taya,Maison-Blanche,meme_nom,Alger,Alger,Alger,,2
+A1435,DZA,DZA.049.003,Alger,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1436,DZA,DZA.049.004,Bab El Oued,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1437,DZA,DZA.049.005,Baba Hassen,Algiers,Baba-IIassen,Alger,meme_nom,Alger,Alger,Alger,,2
+A1438,DZA,DZA.049.006,Bach Djerrah,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1439,DZA,DZA.049.007,Bains Romains,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1440,DZA,DZA.049.008,Baraki,Algiers,,Alger,voisinage_bordure,Alger,Alger,Alger,,2
+A1441,DZA,DZA.049.009,Bab Ezzouar,Algiers,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1442,DZA,DZA.049.010,Ben Aknoun,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1443,DZA,DZA.049.011,Beni Messous,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1444,DZA,DZA.049.012,Bir Khadem,Algiers,Birkadem,Alger,meme_nom,Alger,Alger,Alger,,2
+A1445,DZA,DZA.049.013,Bir Mourad Rais,Algiers,Birmandreis,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1446,DZA,DZA.049.014,Birtouta,Algiers,Birtouta,Blida,meme_nom,Alger,Alger,Alger,,3
+A1447,DZA,DZA.049.015,Bologhine Ibn Ziri,Algiers,Saint-Eugène,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1448,DZA,DZA.049.016,Bordj El Bahri,Algiers,Cap-Matifou,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1449,DZA,DZA.049.017,Bordj El Kiffan,Algiers,Fort-de-l'Eau,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1450,DZA,DZA.049.018,Bourouba,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1451,DZA,DZA.049.019,Bouzareah,Algiers,Bouzarea,Alger,meme_nom,Alger,Alger,Alger,,2
+A1452,DZA,DZA.049.020,Casbah,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1453,DZA,DZA.049.021,Cheraga,Algiers,Cheragas,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1454,DZA,DZA.049.022,Dar El Beida,Algiers,Maison-Blanche,Maison-Blanche,nom_ancien,Alger,Alger,Alger,,2
+A1455,DZA,DZA.049.023,Dely Brahim,Algiers,Dely-Ibrahim,Alger,meme_nom,Alger,Alger,Alger,,2
+A1456,DZA,DZA.049.024,Djisr Ksentina,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1457,DZA,DZA.049.025,Douera,Algiers,Douera,Alger,meme_nom,Alger,Alger,Alger,,2
+A1458,DZA,DZA.049.026,Draria,Algiers,Draria,Alger,meme_nom,Alger,Alger,Alger,,2
+A1459,DZA,DZA.049.027,El Achour,Algiers,El-Achour,Alger,meme_nom,Alger,Alger,Alger,,2
+A1460,DZA,DZA.049.028,El Biar,Algiers,El-Biar,Alger,meme_nom,Alger,Alger,Alger,,2
+A1461,DZA,DZA.049.029,El Harrach,Algiers,Maison-Carrée,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1462,DZA,DZA.049.030,El Madania,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1463,DZA,DZA.049.031,El Magharia,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1464,DZA,DZA.049.032,El Marsa,Algiers,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1465,DZA,DZA.049.033,El Mouradia,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1466,DZA,DZA.049.034,Hamma Anassers,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1467,DZA,DZA.049.035,Haraoua,Algiers,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1468,DZA,DZA.049.036,Hussein Dey,Algiers,Hussein-Dey,Alger,meme_nom,Alger,Alger,Alger,,2
+A1469,DZA,DZA.049.037,Hydra,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1470,DZA,DZA.049.038,Khraissia,Algiers,Crescia,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1471,DZA,DZA.049.039,Kouba,Algiers,Kouba,Alger,meme_nom,Alger,Alger,Alger,,2
+A1472,DZA,DZA.049.040,Les Eucalyptus,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1473,DZA,DZA.049.041,Mahelma,Algiers,Mahelma,Alger,meme_nom,Alger,Alger,Alger,,2
+A1474,DZA,DZA.049.042,Mohammadia,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1475,DZA,DZA.049.043,Oued Koriche,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1476,DZA,DZA.049.044,Oued Smar,Algiers,,Maison-Blanche,voisinage,Alger,Alger,Alger,,2
+A1477,DZA,DZA.049.045,Ouled Chebel,Algiers,,Blida,voisinage_bordure,Alger,Alger,Alger,,3
+A1478,DZA,DZA.049.046,Ouled Fayet,Algiers,Ouled-Fayet,Alger,meme_nom,Alger,Alger,Alger,,2
+A1479,DZA,DZA.049.047,Rahmania,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1480,DZA,DZA.049.048,Rais Hamidou,Algiers,,Alger,voisinage,Alger,Alger,Alger,,2
+A1481,DZA,DZA.049.049,Reghaia,Algiers,Reghaia,Maison-Blanche,meme_nom,Alger,Alger,Alger,,2
+A1482,DZA,DZA.049.050,Rouiba,Algiers,Rouiba,Maison-Blanche,meme_nom,Alger,Alger,Alger,,2
+A1483,DZA,DZA.049.051,Saoula,Algiers,Saoula,Alger,meme_nom,Alger,Alger,Alger,,2
+A1484,DZA,DZA.049.052,Sidi M'Hamed,Algiers,,Alger-ville,regle_ville,Alger,Alger,Alger,,1
+A1485,DZA,DZA.049.053,Sidi Moussa,Algiers,Sidi-Moussa,Maison-Blanche,meme_nom,Alger,Alger,Alger,,2
+A1486,DZA,DZA.049.054,Souidania,Algiers,Saint-Ferdinand,Alger,nom_ancien,Alger,Alger,Alger,,2
+A1487,DZA,DZA.049.055,Staoueli,Algiers,Staoueli,Alger,meme_nom,Alger,Alger,Alger,,2
+A1488,DZA,DZA.049.056,Tassala El Merdja,Algiers,,Alger,voisinage_bordure,Alger,Alger,Alger,,2
+A1489,DZA,DZA.049.057,Zeralda,Algiers,Zeralda,Alger,meme_nom,Alger,Alger,Alger,,2
+A1490,DZA,DZA.050.001,Bordj Badji Mokhtar,Bordj Badji Mokhtar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1491,DZA,DZA.050.002,Timiaouine,Bordj Badji Mokhtar,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1492,DZA,DZA.051.001,Aougrout,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1493,DZA,DZA.051.002,Deldoul,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1494,DZA,DZA.051.003,Gharouine,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1495,DZA,DZA.051.004,Ksar Kaddour,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1496,DZA,DZA.051.005,Metarfa,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1497,DZA,DZA.051.006,Ouled Aissa,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1498,DZA,DZA.051.007,Ouled Said,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1499,DZA,DZA.051.008,Talmine,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1500,DZA,DZA.051.009,Timimoun,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1501,DZA,DZA.051.010,Tinerkouk,Timimoune,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1502,DZA,DZA.052.001,Balidat Ameur,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1503,DZA,DZA.052.002,Benaceur,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1504,DZA,DZA.052.003,M'Naguer,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1505,DZA,DZA.052.004,Megarine,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1506,DZA,DZA.052.005,Nezla,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1507,DZA,DZA.052.006,Sidi Slimane,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1508,DZA,DZA.052.007,Taibet,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1509,DZA,DZA.052.008,Tamacine,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1510,DZA,DZA.052.009,Tebesbest,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1511,DZA,DZA.052.010,Touggourt,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1512,DZA,DZA.052.011,Zaouia El Abidia,Touggourt,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1513,DZA,DZA.053.001,Beni Abbes,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1514,DZA,DZA.053.002,Beni Ikhlef,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1515,DZA,DZA.053.003,El Ouata,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1516,DZA,DZA.053.004,Igli,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1517,DZA,DZA.053.005,Kerzaz,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1518,DZA,DZA.053.006,Ksabi,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1519,DZA,DZA.053.007,Ouled Khoudir,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1520,DZA,DZA.053.008,Tabelbala,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1521,DZA,DZA.053.009,Tamert,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1522,DZA,DZA.053.010,Timmoudi,Beni Abbes,,Saoura,regle_sud,Oran,,Oran,,SAO
+A1523,DZA,DZA.054.001,Fouggarat Ez Zouaia,In Salah,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1524,DZA,DZA.054.002,In Ghar,In Salah,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1525,DZA,DZA.054.003,In Salah,In Salah,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1526,DZA,DZA.055.001,Djamaa,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1527,DZA,DZA.055.002,El M'Ghair,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1528,DZA,DZA.055.003,M'Rara,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1529,DZA,DZA.055.004,Oum Tiour,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1530,DZA,DZA.055.005,Sidi Amrane,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1531,DZA,DZA.055.006,Sidi Khellil,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1532,DZA,DZA.055.007,Still,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1533,DZA,DZA.055.008,Tendla,El M'Ghair,,Oasis,regle_sud,Constantine,Constantine,Constantine-1,,OAS
+A1534,DZA,DZA.056.001,Bordj El Haoues,Djanet,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1535,DZA,DZA.056.002,Djanet,Djanet,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1536,DZA,DZA.057.001,In Guezzam,In Guezzam,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1537,DZA,DZA.057.002,Tin Zaouatine,In Guezzam,,Oasis,regle_sud,Constantine,,Constantine-1,,OAS
+A1538,DZA,DZA.058.001,El Mansoura,El Menia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A1539,DZA,DZA.058.002,Golea,El Menia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A1540,DZA,DZA.058.003,Hassi El Garaa,El Menia,,Oasis,regle_sud,Alger,,Alger,,OAS
+A1541,DZA,DZA.058.004,Hassi Lefhal,El Menia,,Oasis,regle_sud,Alger,,Alger,,OAS
+C0001,CMR,CMR.001.001.001,Ngaoundal,Djérem,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0002,CMR,CMR.001.001.002,Tibati,Djérem,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0003,CMR,CMR.001.002.001,Galim-Tignere,Faro-et-Déo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0004,CMR,CMR.001.002.002,Kontcha,Faro-et-Déo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0005,CMR,CMR.001.002.003,Mayo-Baleo,Faro-et-Déo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0006,CMR,CMR.001.002.004,Tignere,Faro-et-Déo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0007,CMR,CMR.001.003.001,Bankim,Mayo-Banyo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0008,CMR,CMR.001.003.002,Banyo,Mayo-Banyo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0009,CMR,CMR.001.003.003,Mayo-Darle,Mayo-Banyo,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0010,CMR,CMR.001.004.001,Dir,Mbéré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0011,CMR,CMR.001.004.002,Djohong,Mbéré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0012,CMR,CMR.001.004.003,Meiganga,Mbéré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0013,CMR,CMR.001.004.004,Ngaoui,Mbéré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0014,CMR,CMR.001.005.001,Belel,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0015,CMR,CMR.001.005.002,Martap,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0016,CMR,CMR.001.005.003,Mbe,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0017,CMR,CMR.001.005.004,Nganha,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0018,CMR,CMR.001.005.005,Ngaoundere 1er,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0019,CMR,CMR.001.005.006,Ngaoundere 2e,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0020,CMR,CMR.001.005.007,Ngaoundere 3e,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0021,CMR,CMR.001.005.008,Nyambaka,Vina,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0022,CMR,CMR.002.001.001,Bibey,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0023,CMR,CMR.002.001.002,Lembe Yezoum,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0024,CMR,CMR.002.001.003,Mbandjock,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0025,CMR,CMR.002.001.004,Minta,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0026,CMR,CMR.002.001.005,Nanga-Eboko,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0027,CMR,CMR.002.001.006,Nkoteng,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0028,CMR,CMR.002.001.007,Nsem,Haute-Sanaga,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0029,CMR,CMR.002.002.001,Batchenga,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0030,CMR,CMR.002.002.002,Ebebda,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0031,CMR,CMR.002.002.003,Elig-Mfomo,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0032,CMR,CMR.002.002.004,Evodoula,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0033,CMR,CMR.002.002.005,Lobo,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0034,CMR,CMR.002.002.006,Monatele,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0035,CMR,CMR.002.002.007,Obala,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0036,CMR,CMR.002.002.008,Okola,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0037,CMR,CMR.002.002.009,Saa,Lekié,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0038,CMR,CMR.002.003.001,Bafia,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0039,CMR,CMR.002.003.002,Bokito,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0040,CMR,CMR.002.003.003,Deuk,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0041,CMR,CMR.002.003.004,Kiiki,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0042,CMR,CMR.002.003.005,Kon Yambetta,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0043,CMR,CMR.002.003.006,Makenene,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0044,CMR,CMR.002.003.007,Ndikinimeki,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0045,CMR,CMR.002.003.008,Nitoukou,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0046,CMR,CMR.002.003.009,Ombessa,Mbam-et-Inoubou,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0047,CMR,CMR.002.004.001,Mbangassina,Mbam-et-Kim,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0048,CMR,CMR.002.004.002,Ngambe-Tikar,Mbam-et-Kim,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0049,CMR,CMR.002.004.003,Ngoro,Mbam-et-Kim,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0050,CMR,CMR.002.004.004,Ntui,Mbam-et-Kim,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0051,CMR,CMR.002.004.005,Yoko,Mbam-et-Kim,,,region_epoque,Cameroun,Cameroun,Nord,3,
+C0052,CMR,CMR.002.005.001,Afanloum,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0053,CMR,CMR.002.005.002,Assamba,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0054,CMR,CMR.002.005.003,Awae,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0055,CMR,CMR.002.005.004,Edzendouan,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0056,CMR,CMR.002.005.005,Esse,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0057,CMR,CMR.002.005.006,Mfou,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0058,CMR,CMR.002.005.007,Nkolafamba,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0059,CMR,CMR.002.005.008,Soa,Mefou-et-Afamba,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0060,CMR,CMR.002.006.001,Akono,Mefou-et-Akono,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0061,CMR,CMR.002.006.002,Bikok,Mefou-et-Akono,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0062,CMR,CMR.002.006.003,Mbankomo,Mefou-et-Akono,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0063,CMR,CMR.002.006.004,Ngoumou,Mefou-et-Akono,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0064,CMR,CMR.002.007.001,Yaounde 1er,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0065,CMR,CMR.002.007.002,Yaounde 2e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0066,CMR,CMR.002.007.003,Yaounde 3e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0067,CMR,CMR.002.007.004,Yaounde 4e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0068,CMR,CMR.002.007.005,Yaounde 5e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0069,CMR,CMR.002.007.006,Yaounde 6e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0070,CMR,CMR.002.007.007,Yaounde 7e,Mfoundi,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0071,CMR,CMR.002.008.001,Biyouha,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0072,CMR,CMR.002.008.002,Bondjock,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0073,CMR,CMR.002.008.003,Bot-Makak,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0074,CMR,CMR.002.008.004,Dibang,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0075,CMR,CMR.002.008.005,Eseka,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0076,CMR,CMR.002.008.006,Makak,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0077,CMR,CMR.002.008.007,Matomb,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0078,CMR,CMR.002.008.008,Messondo,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0079,CMR,CMR.002.008.009,Ngog-Mapubi,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0080,CMR,CMR.002.008.010,Nguibassal,Nyong-et-Kellé,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0081,CMR,CMR.002.009.001,Akonolinga,Nyong-et-Mfoumou,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0082,CMR,CMR.002.009.002,Ayos,Nyong-et-Mfoumou,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0083,CMR,CMR.002.009.003,Endom,Nyong-et-Mfoumou,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0084,CMR,CMR.002.009.004,Mengang,Nyong-et-Mfoumou,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0085,CMR,CMR.002.009.005,Nyakokombo,Nyong-et-Mfoumou,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0086,CMR,CMR.002.010.001,Akoeman,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0087,CMR,CMR.002.010.002,Dzeng,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0088,CMR,CMR.002.010.003,Mbalmayo,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0089,CMR,CMR.002.010.004,Mengueme,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0090,CMR,CMR.002.010.005,Ngomedzap,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0091,CMR,CMR.002.010.006,Nkolmetet,Nyong-et-So'o,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0092,CMR,CMR.003.001.001,Gari Gombo,Boumba-et-Ngoko,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0093,CMR,CMR.003.001.002,Moloundou,Boumba-et-Ngoko,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0094,CMR,CMR.003.001.003,Salapoumbe,Boumba-et-Ngoko,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0095,CMR,CMR.003.001.004,Yokadouma,Boumba-et-Ngoko,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0096,CMR,CMR.003.002.001,Abong-Mbang,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0097,CMR,CMR.003.002.002,Bebend,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0098,CMR,CMR.003.002.003,Dimako,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0099,CMR,CMR.003.002.004,Dja,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0100,CMR,CMR.003.002.005,Doumaintang,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0101,CMR,CMR.003.002.006,Doume,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0102,CMR,CMR.003.002.007,Lomie,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0103,CMR,CMR.003.002.008,Mboanz,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0104,CMR,CMR.003.002.009,Mboma,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0105,CMR,CMR.003.002.010,Messamena,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0106,CMR,CMR.003.002.011,Messok,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0107,CMR,CMR.003.002.012,Ngoyla,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0108,CMR,CMR.003.002.013,Nguelemendouka,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0109,CMR,CMR.003.002.014,Somalomo,Haut-Nyong,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0110,CMR,CMR.003.003.001,Batouri,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0111,CMR,CMR.003.003.002,Bombe,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0112,CMR,CMR.003.003.003,Kette,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0113,CMR,CMR.003.003.004,Mbang,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0114,CMR,CMR.003.003.005,Mbotoro,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0115,CMR,CMR.003.003.006,Ndelele,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0116,CMR,CMR.003.003.007,Ndem Nam,Kadey,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0117,CMR,CMR.003.004.001,Belabo,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0118,CMR,CMR.003.004.002,Bertoua 1er,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0119,CMR,CMR.003.004.003,Bertoua 2e,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0120,CMR,CMR.003.004.004,Betare-Oya,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0121,CMR,CMR.003.004.005,Diang,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0122,CMR,CMR.003.004.006,Garoua-Boulai,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0123,CMR,CMR.003.004.007,Mandjou,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0124,CMR,CMR.003.004.008,Ngoura,Lom-et-Djérem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0125,CMR,CMR.004.001.001,Bogo,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0126,CMR,CMR.004.001.002,Dargala,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0127,CMR,CMR.004.001.003,Gazawa,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0128,CMR,CMR.004.001.004,Maroua 1er,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0129,CMR,CMR.004.001.005,Maroua 2e,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0130,CMR,CMR.004.001.006,Maroua 3e,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0131,CMR,CMR.004.001.007,Meri,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0132,CMR,CMR.004.001.008,Ndoukoula,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0133,CMR,CMR.004.001.009,Pette,Diamaré,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0134,CMR,CMR.004.002.001,Blangoua,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0135,CMR,CMR.004.002.002,Darak,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0136,CMR,CMR.004.002.003,Fotokol,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0137,CMR,CMR.004.002.004,Goulfey,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0138,CMR,CMR.004.002.005,Hile-Alifa,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0139,CMR,CMR.004.002.006,Kousseri,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0140,CMR,CMR.004.002.007,Logone-Birni,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0141,CMR,CMR.004.002.008,Makary,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0142,CMR,CMR.004.002.009,Waza,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0143,CMR,CMR.004.002.010,Zina,Logone-et-Chari,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0144,CMR,CMR.004.003.001,Datcheka,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0145,CMR,CMR.004.003.002,Gobo,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0146,CMR,CMR.004.003.003,Guere,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0147,CMR,CMR.004.003.004,Kai-Kai,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0148,CMR,CMR.004.003.005,Kalfou,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0149,CMR,CMR.004.003.006,Kar-Hay,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0150,CMR,CMR.004.003.007,Maga,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0151,CMR,CMR.004.003.008,Tchatibali,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0152,CMR,CMR.004.003.009,Vele,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0153,CMR,CMR.004.003.010,Wina,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0154,CMR,CMR.004.003.011,Yagoua,Mayo-Danay,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0155,CMR,CMR.004.004.001,Guidiguis,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0156,CMR,CMR.004.004.002,Kaele,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0157,CMR,CMR.004.004.003,Mindif,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0158,CMR,CMR.004.004.004,Moulvoudaye,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0159,CMR,CMR.004.004.005,Moutourwa,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0160,CMR,CMR.004.004.006,Porhi,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0161,CMR,CMR.004.004.007,Taibong,Mayo-Kani,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0162,CMR,CMR.004.005.001,Kolofata,Mayo-Sava,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0163,CMR,CMR.004.005.002,Mora,Mayo-Sava,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0164,CMR,CMR.004.005.003,Tokombere,Mayo-Sava,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0165,CMR,CMR.004.006.001,Bourrha,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0166,CMR,CMR.004.006.002,Hina,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0167,CMR,CMR.004.006.003,Koza,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0168,CMR,CMR.004.006.004,Mayo-Moskota,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0169,CMR,CMR.004.006.005,Mogode,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0170,CMR,CMR.004.006.006,Mokolo,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0171,CMR,CMR.004.006.007,Soulede-Roua,Mayo-Tsanaga,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0172,CMR,CMR.005.001.001,Bare-Bakem,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0173,CMR,CMR.005.001.002,Dibombari,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0174,CMR,CMR.005.001.003,Fiko,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0175,CMR,CMR.005.001.004,Loum,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0176,CMR,CMR.005.001.005,Manjo,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0177,CMR,CMR.005.001.006,Mbanga,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0178,CMR,CMR.005.001.007,Melong,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0179,CMR,CMR.005.001.008,Mombo,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0180,CMR,CMR.005.001.009,Njombe-Penja,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0181,CMR,CMR.005.001.010,Nkongsamba 1er,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0182,CMR,CMR.005.001.011,Nkongsamba 2e,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0183,CMR,CMR.005.001.012,Nkongsamba 3e,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0184,CMR,CMR.005.001.013,Nlonako,Moungo,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0185,CMR,CMR.005.002.001,Nkondjock,Nkam,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0186,CMR,CMR.005.002.002,Nord-Makombe,Nkam,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0187,CMR,CMR.005.002.003,Yabassi,Nkam,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0188,CMR,CMR.005.002.004,Yingui,Nkam,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0189,CMR,CMR.005.003.001,Dibamba,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0190,CMR,CMR.005.003.002,Dizangue,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0191,CMR,CMR.005.003.003,Edea 1er,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0192,CMR,CMR.005.003.004,Edea 2e,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0193,CMR,CMR.005.003.005,Massock-Songloulou,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0194,CMR,CMR.005.003.006,Mouanko,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0195,CMR,CMR.005.003.007,Ndom,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0196,CMR,CMR.005.003.008,Ngambe,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0197,CMR,CMR.005.003.009,Ngwei,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0198,CMR,CMR.005.003.010,Nyanon,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0199,CMR,CMR.005.003.011,Pouma,Sanaga-Maritime,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0200,CMR,CMR.005.004.001,Douala 1er,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0201,CMR,CMR.005.004.002,Douala 2e,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0202,CMR,CMR.005.004.003,Douala 3e,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0203,CMR,CMR.005.004.004,Douala 4e,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0204,CMR,CMR.005.004.005,Douala 5e,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0205,CMR,CMR.005.004.006,Douala 6e,Wouri,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0206,CMR,CMR.006.001.001,Bascheo,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0207,CMR,CMR.006.001.002,Bibemi,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0208,CMR,CMR.006.001.003,Dembo,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0209,CMR,CMR.006.001.004,Demsa,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0210,CMR,CMR.006.001.005,Garoua 1er,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0211,CMR,CMR.006.001.006,Garoua 2e,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0212,CMR,CMR.006.001.007,Garoua 3e,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0213,CMR,CMR.006.001.008,Lagdo,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0214,CMR,CMR.006.001.009,Mayo-Hourna,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0215,CMR,CMR.006.001.010,Pitoa,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0216,CMR,CMR.006.001.011,Tcheboa,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0217,CMR,CMR.006.001.012,Touroua,Bénoué,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0218,CMR,CMR.006.002.001,Beka,Faro,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0219,CMR,CMR.006.002.002,Poli,Faro,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0220,CMR,CMR.006.003.001,Figuil,Mayo-Louti,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0221,CMR,CMR.006.003.002,Guider,Mayo-Louti,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0222,CMR,CMR.006.003.003,Mayo-Oulo,Mayo-Louti,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0223,CMR,CMR.006.004.001,Madingring,Mayo-Rey,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0224,CMR,CMR.006.004.002,Rey-Bouba,Mayo-Rey,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0225,CMR,CMR.006.004.003,Tchollire,Mayo-Rey,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0226,CMR,CMR.006.004.004,Touboro,Mayo-Rey,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0227,CMR,CMR.008.001.001,Babadjou,Bamboutos,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0228,CMR,CMR.008.001.002,Batcham,Bamboutos,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0229,CMR,CMR.008.001.003,Galim,Bamboutos,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0230,CMR,CMR.008.001.004,Mbouda,Bamboutos,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0231,CMR,CMR.008.002.001,Bafang,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0232,CMR,CMR.008.002.002,Bakou,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0233,CMR,CMR.008.002.003,Bana,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0234,CMR,CMR.008.002.004,Bandja,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0235,CMR,CMR.008.002.005,Banka,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0236,CMR,CMR.008.002.006,Banwa,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0237,CMR,CMR.008.002.007,Kekem,Haut-Nkam,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0238,CMR,CMR.008.003.001,Baham,Hauts-Plateaux,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0239,CMR,CMR.008.003.002,Bamendjou,Hauts-Plateaux,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0240,CMR,CMR.008.003.003,Bangou,Hauts-Plateaux,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0241,CMR,CMR.008.003.004,Batie,Hauts-Plateaux,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0242,CMR,CMR.008.004.001,Bayangam,Koung-Khi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0243,CMR,CMR.008.004.002,Djebem,Koung-Khi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0244,CMR,CMR.008.004.003,Poumougne,Koung-Khi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0245,CMR,CMR.008.005.001,Dschang,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0246,CMR,CMR.008.005.002,Fokoue,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0247,CMR,CMR.008.005.003,Fongo-Tongo,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0248,CMR,CMR.008.005.004,Nkong-Ni,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0249,CMR,CMR.008.005.005,Penka-Michel,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0250,CMR,CMR.008.005.006,Santchou,Menoua,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0251,CMR,CMR.008.006.001,Bafoussam 1er,Mifi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0252,CMR,CMR.008.006.002,Bafoussam 2e,Mifi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0253,CMR,CMR.008.006.003,Bafoussam 3e,Mifi,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0254,CMR,CMR.008.007.001,Bangangte,Ndé,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0255,CMR,CMR.008.007.002,Bassamba,Ndé,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0256,CMR,CMR.008.007.003,Bazou,Ndé,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0257,CMR,CMR.008.007.004,Tonga,Ndé,,,region_epoque,Cameroun,Cameroun,Nord,2,
+C0258,CMR,CMR.008.008.001,Bangourain,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0259,CMR,CMR.008.008.002,Foumban,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0260,CMR,CMR.008.008.003,Foumbot,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0261,CMR,CMR.008.008.004,Kouoptamo,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0262,CMR,CMR.008.008.005,Koutaba,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0263,CMR,CMR.008.008.006,Magba,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0264,CMR,CMR.008.008.007,Malantouen,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0265,CMR,CMR.008.008.008,Massangam,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0266,CMR,CMR.008.008.009,Njimom,Noun,,,region_epoque,Cameroun,Cameroun,Nord,1,
+C0267,CMR,CMR.009.001.001,Bengbis,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0268,CMR,CMR.009.001.002,Djoum,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0269,CMR,CMR.009.001.003,Meyomessala,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0270,CMR,CMR.009.001.004,Meyomessi,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0271,CMR,CMR.009.001.005,Mintom,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0272,CMR,CMR.009.001.006,Oveng,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0273,CMR,CMR.009.001.007,Sangmelima,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0274,CMR,CMR.009.001.008,Zoetele,Dja-et-Lobo,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0275,CMR,CMR.009.002.001,Biwong-Bane,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0276,CMR,CMR.009.002.002,Biwong-Bulu,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0277,CMR,CMR.009.002.003,Ebolowa 1er,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0278,CMR,CMR.009.002.004,Ebolowa 2e,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0279,CMR,CMR.009.002.005,Efoulan,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0280,CMR,CMR.009.002.006,Mengong,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0281,CMR,CMR.009.002.007,Mvangane,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0282,CMR,CMR.009.002.008,Ngoulemakong,Mvila,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0283,CMR,CMR.009.003.001,Akom 2,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0284,CMR,CMR.009.003.002,Bipindi,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0285,CMR,CMR.009.003.003,Campo,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0286,CMR,CMR.009.003.004,Kribi 1er,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0287,CMR,CMR.009.003.005,Kribi 2e,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0288,CMR,CMR.009.003.006,Lokoundje,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0289,CMR,CMR.009.003.007,Lolodorf,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0290,CMR,CMR.009.003.008,Mvengue,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0291,CMR,CMR.009.003.009,Niete,Océan,,,region_epoque,Cameroun,Cameroun,Sud,2,
+C0292,CMR,CMR.009.004.001,Ambam,Vallée-du-Ntem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0293,CMR,CMR.009.004.002,Kye-Ossi,Vallée-du-Ntem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0294,CMR,CMR.009.004.003,Maan,Vallée-du-Ntem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+C0295,CMR,CMR.009.004.004,Olamze,Vallée-du-Ntem,,,region_epoque,Cameroun,Cameroun,Sud,3,
+M0001,MDG,MDG.001.001,Antananarivo Avaradrano,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0002,MDG,MDG.001.002,Ambohidratrimo,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0003,MDG,MDG.001.003,Ankazobe,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0004,MDG,MDG.001.004,Manjakandriana,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0005,MDG,MDG.001.005,Anjozorobe,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0006,MDG,MDG.001.006,Andramasina,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0007,MDG,MDG.001.007,Antananarivo Atsimondrano,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0008,MDG,MDG.001.008,1er Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0009,MDG,MDG.001.009,2e Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0010,MDG,MDG.001.010,3e Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0011,MDG,MDG.001.011,4e Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0012,MDG,MDG.001.012,5e Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0013,MDG,MDG.001.013,6e Arrondissement,Analamanga,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0014,MDG,MDG.002.001,Antsirabe I,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0015,MDG,MDG.002.002,Betafo,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0016,MDG,MDG.002.003,Ambatolampy,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0017,MDG,MDG.002.004,Antanifotsy,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0018,MDG,MDG.002.005,Faratsiho,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0019,MDG,MDG.002.006,Antsirabe II,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0020,MDG,MDG.002.007,Mandoto,Vakinankaratra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0021,MDG,MDG.003.001,Arivonimamo,Itasy,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0022,MDG,MDG.003.002,Miarinarivo,Itasy,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0023,MDG,MDG.003.003,Soavinandriana,Itasy,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0024,MDG,MDG.004.001,Tsiroanomandidy,Bongolava,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0025,MDG,MDG.004.002,Fenoarivobe,Bongolava,,,a_verifier,Centre et Est,Centre et Est,Centre,,
+M0026,MDG,MDG.005.001,Fianarantsoa I,Haute Matsiatra,,,nomme,Centre et Est,Centre et Est,Centre,,
+M0027,MDG,MDG.005.002,Ambalavao,Haute Matsiatra,,,nomme,Centre et Est,Centre et Est,Centre,,
+M0028,MDG,MDG.005.003,Ambohimahasoa,Haute Matsiatra,,,nomme,Centre et Est,Centre et Est,Centre,,
+M0029,MDG,MDG.005.004,Ikalamavony,Haute Matsiatra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0030,MDG,MDG.005.005,Lalangina,Haute Matsiatra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0031,MDG,MDG.005.006,Vohibato,Haute Matsiatra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0032,MDG,MDG.005.007,Isandra,Haute Matsiatra,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0033,MDG,MDG.006.001,Ambatofinandrahana,Amoron I Mania,,,nomme,Centre et Est,Centre et Est,Centre,,
+M0034,MDG,MDG.006.002,Ambositra,Amoron I Mania,,,nomme,Centre et Est,Centre et Est,Centre,,
+M0035,MDG,MDG.006.003,Fandriana,Amoron I Mania,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0036,MDG,MDG.006.004,Manandriana,Amoron I Mania,,,region_supposee,Centre et Est,Centre et Est,Centre,,
+M0037,MDG,MDG.007.001,Ihosy,Ihorombe,,,nomme,Ouest et Sud,Ouest et Sud,Centre,,
+M0038,MDG,MDG.007.002,Ivohibe,Ihorombe,,,nomme,Ouest et Sud,Ouest et Sud,Centre,,
+M0039,MDG,MDG.007.003,Iakora,Ihorombe,,,a_verifier,Ouest et Sud,Ouest et Sud,Centre,,
+M0040,MDG,MDG.008.001,Farafangana,Atsimo Atsinanana,,,a_verifier,Ouest et Sud,Ouest et Sud,Est,,
+M0041,MDG,MDG.008.002,Vangaindrano,Atsimo Atsinanana,,,a_verifier,Ouest et Sud,Ouest et Sud,Est,,
+M0042,MDG,MDG.008.003,Midongy-Atsimo,Atsimo Atsinanana,,,a_verifier,Ouest et Sud,Ouest et Sud,Est,,
+M0043,MDG,MDG.008.004,Vondrozo,Atsimo Atsinanana,,,a_verifier,Ouest et Sud,Ouest et Sud,Est,,
+M0044,MDG,MDG.008.005,Befotaka,Atsimo Atsinanana,,,a_verifier,Ouest et Sud,Ouest et Sud,Est,,
+M0045,MDG,MDG.009.001,Ifanadiana,Vatovavy,,,nomme,Centre et Est,Centre et Est,Est,,
+M0046,MDG,MDG.009.002,Nosy-Varika,Vatovavy,,,nomme,Centre et Est,Centre et Est,Est,,
+M0047,MDG,MDG.009.003,Mananjary,Vatovavy,,,nomme,Centre et Est,Centre et Est,Est,,
+M0048,MDG,MDG.010.001,Manakara Atsimo,Fitovinany,,,nomme,Centre et Est,Centre et Est,Est,,
+M0049,MDG,MDG.010.002,Ikongo,Fitovinany,,,a_verifier,Centre et Est,Centre et Est,Est,,
+M0050,MDG,MDG.010.003,Vohipeno,Fitovinany,,,nomme,Centre et Est,Centre et Est,Est,,
+M0051,MDG,MDG.011.001,Toamasina I,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0052,MDG,MDG.011.002,Brickaville,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0053,MDG,MDG.011.003,Vatomandry,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0054,MDG,MDG.011.004,Mahanoro,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0055,MDG,MDG.011.005,Marolambo,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0056,MDG,MDG.011.006,Toamasina II,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0057,MDG,MDG.011.007,Antanambao Manampontsy,Atsinanana,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0058,MDG,MDG.012.001,Sainte Marie,Analanjirofo,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0059,MDG,MDG.012.002,Fenerive Est,Analanjirofo,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0060,MDG,MDG.012.003,Vavatenina,Analanjirofo,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0061,MDG,MDG.012.004,Soanierana Ivongo,Analanjirofo,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0062,MDG,MDG.013.001,Amparafaravola,Alaotra Mangoro,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0063,MDG,MDG.013.002,Ambatondrazaka,Alaotra Mangoro,,,nomme,Centre et Est,Centre et Est,Est,,
+M0064,MDG,MDG.013.003,Moramanga,Alaotra Mangoro,,,nomme,Centre et Est,Centre et Est,Est,,
+M0065,MDG,MDG.013.004,Andilamena,Alaotra Mangoro,,,a_verifier,Centre et Est,Centre et Est,Est,,
+M0066,MDG,MDG.013.005,Anosibe-An'ala,Alaotra Mangoro,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0067,MDG,MDG.014.001,Maroantsetra,Ambatosoa,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0068,MDG,MDG.014.002,Mananara-Avaratra,Ambatosoa,,,region_supposee,Centre et Est,Centre et Est,Est,,
+M0069,MDG,MDG.015.001,Mahajanga I,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0070,MDG,MDG.015.002,Soalala,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0071,MDG,MDG.015.003,Ambato Boeni,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0072,MDG,MDG.015.004,Marovoay,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0073,MDG,MDG.015.005,Mitsinjo,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0074,MDG,MDG.015.006,Mahajanga II,Boeny,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0075,MDG,MDG.016.001,Port-Berge (Boriziny-Vaovao),Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0076,MDG,MDG.016.002,Mandritsara,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0077,MDG,MDG.016.003,Analalava,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0078,MDG,MDG.016.004,Befandriana Nord,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0079,MDG,MDG.016.005,Antsohihy,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0080,MDG,MDG.016.006,Bealanana,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0081,MDG,MDG.016.007,Mampikony,Sofia,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0082,MDG,MDG.017.001,Maevatanana,Betsiboka,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0083,MDG,MDG.017.002,Tsaratanana,Betsiboka,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0084,MDG,MDG.017.003,Kandreho,Betsiboka,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0085,MDG,MDG.018.001,Besalampy,Melaky,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0086,MDG,MDG.018.002,Ambatomainty,Melaky,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0087,MDG,MDG.018.003,Antsalova,Melaky,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0088,MDG,MDG.018.004,Maintirano,Melaky,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0089,MDG,MDG.018.005,Morafenobe,Melaky,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0090,MDG,MDG.019.001,Toliary-I,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0091,MDG,MDG.019.002,Beroroha,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0092,MDG,MDG.019.003,Morombe,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0093,MDG,MDG.019.004,Ankazoabo,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0094,MDG,MDG.019.005,Betioky Atsimo,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0095,MDG,MDG.019.006,Ampanihy Ouest,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0096,MDG,MDG.019.007,Sakaraha,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0097,MDG,MDG.019.008,Toliary-II,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0098,MDG,MDG.019.009,Benenitra,Atsimo Andrefana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0099,MDG,MDG.020.001,Beloha,Androy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0100,MDG,MDG.020.002,Tsihombe,Androy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0101,MDG,MDG.020.003,Ambovombe-Androy,Androy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0102,MDG,MDG.020.004,Bekily,Androy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0103,MDG,MDG.020.005,Antanimora Atsimo,Androy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0104,MDG,MDG.021.001,Taolagnaro,Anosy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0105,MDG,MDG.021.002,Betroka,Anosy,,,nomme,Ouest et Sud,Ouest et Sud,Centre,,
+M0106,MDG,MDG.021.003,Amboasary-Atsimo,Anosy,,,region_supposee,Ouest et Sud,Ouest et Sud,Est,,
+M0107,MDG,MDG.022.001,Manja,Menabe,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0108,MDG,MDG.022.002,Morondava,Menabe,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0109,MDG,MDG.022.003,Mahabo,Menabe,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0110,MDG,MDG.022.004,Belo Sur Tsiribihina,Menabe,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0111,MDG,MDG.022.005,Miandrivazo,Menabe,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0112,MDG,MDG.023.001,Antsiranana II,Diana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0113,MDG,MDG.023.002,Antsiranana I,Diana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0114,MDG,MDG.023.003,Ambilobe,Diana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0115,MDG,MDG.023.004,Nosy-Be,Diana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0116,MDG,MDG.023.005,Ambanja,Diana,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0117,MDG,MDG.024.001,Antalaha,Sava,,,nomme,Ouest et Sud,Ouest et Sud,Est,,
+M0118,MDG,MDG.024.002,Sambava,Sava,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,
+M0119,MDG,MDG.024.003,Andapa,Sava,,,nomme,Ouest et Sud,Ouest et Sud,Est,,
+M0120,MDG,MDG.024.004,Vohemar,Sava,,,region_supposee,Ouest et Sud,Ouest et Sud,Ouest,,

@@ -1,0 +1,831 @@
+dep,pcode,nom,division_actuelle,region_epoque,du,au,college,circo,mode
+CMR,CMR.001.001.001,Ngaoundal,Djérem,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.001.001,Ngaoundal,Djérem,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.001.002,Tibati,Djérem,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.001.002,Tibati,Djérem,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.002.001,Galim-Tignere,Faro-et-Déo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.002.001,Galim-Tignere,Faro-et-Déo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.002.002,Kontcha,Faro-et-Déo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.002.002,Kontcha,Faro-et-Déo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.002.003,Mayo-Baleo,Faro-et-Déo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.002.003,Mayo-Baleo,Faro-et-Déo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.002.004,Tignere,Faro-et-Déo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.002.004,Tignere,Faro-et-Déo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.003.001,Bankim,Mayo-Banyo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.003.001,Bankim,Mayo-Banyo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.003.002,Banyo,Mayo-Banyo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.003.002,Banyo,Mayo-Banyo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.003.003,Mayo-Darle,Mayo-Banyo,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.003.003,Mayo-Darle,Mayo-Banyo,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.004.001,Dir,Mbéré,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.004.001,Dir,Mbéré,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.004.002,Djohong,Mbéré,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.004.002,Djohong,Mbéré,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.004.003,Meiganga,Mbéré,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.004.003,Meiganga,Mbéré,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.004.004,Ngaoui,Mbéré,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.004.004,Ngaoui,Mbéré,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.001,Belel,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.001,Belel,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.002,Martap,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.002,Martap,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.003,Mbe,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.003,Mbe,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.004,Nganha,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.004,Nganha,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.005,Ngaoundere 1er,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.005,Ngaoundere 1er,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.006,Ngaoundere 2e,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.006,Ngaoundere 2e,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.007,Ngaoundere 3e,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.007,Ngaoundere 3e,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.001.005.008,Nyambaka,Vina,Adamaoua,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.001.005.008,Nyambaka,Vina,Adamaoua,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.002.001.001,Bibey,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.001,Bibey,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.002,Lembe Yezoum,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.002,Lembe Yezoum,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.003,Mbandjock,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.003,Mbandjock,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.004,Minta,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.004,Minta,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.005,Nanga-Eboko,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.005,Nanga-Eboko,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.006,Nkoteng,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.006,Nkoteng,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.001.007,Nsem,Haute-Sanaga,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.001.007,Nsem,Haute-Sanaga,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.001,Batchenga,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.001,Batchenga,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.002,Ebebda,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.002,Ebebda,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.003,Elig-Mfomo,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.003,Elig-Mfomo,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.004,Evodoula,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.004,Evodoula,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.005,Lobo,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.005,Lobo,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.006,Monatele,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.006,Monatele,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.007,Obala,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.007,Obala,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.008,Okola,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.008,Okola,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.002.009,Saa,Lekié,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.002.009,Saa,Lekié,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.001,Bafia,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.001,Bafia,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.002,Bokito,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.002,Bokito,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.003,Deuk,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.003,Deuk,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.004,Kiiki,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.004,Kiiki,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.005,Kon Yambetta,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.005,Kon Yambetta,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.006,Makenene,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.006,Makenene,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.007,Ndikinimeki,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.007,Ndikinimeki,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.008,Nitoukou,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.008,Nitoukou,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.003.009,Ombessa,Mbam-et-Inoubou,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.003.009,Ombessa,Mbam-et-Inoubou,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.004.001,Mbangassina,Mbam-et-Kim,M'Bam,1946-11-10,1951-06-17,2e,Nord,a_verifier
+CMR,CMR.002.004.001,Mbangassina,Mbam-et-Kim,M'Bam,1951-06-17,1958-12-08,2e,3,a_verifier
+CMR,CMR.002.004.002,Ngambe-Tikar,Mbam-et-Kim,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.004.002,Ngambe-Tikar,Mbam-et-Kim,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.004.003,Ngoro,Mbam-et-Kim,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.004.003,Ngoro,Mbam-et-Kim,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.004.004,Ntui,Mbam-et-Kim,M'Bam,1946-11-10,1951-06-17,2e,Nord,a_verifier
+CMR,CMR.002.004.004,Ntui,Mbam-et-Kim,M'Bam,1951-06-17,1958-12-08,2e,3,a_verifier
+CMR,CMR.002.004.005,Yoko,Mbam-et-Kim,M'Bam,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.002.004.005,Yoko,Mbam-et-Kim,M'Bam,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.001,Afanloum,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.001,Afanloum,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.002,Assamba,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.002,Assamba,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.003,Awae,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.003,Awae,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.004,Edzendouan,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.004,Edzendouan,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.005,Esse,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.005,Esse,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.006,Mfou,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.006,Mfou,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.007,Nkolafamba,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.007,Nkolafamba,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.005.008,Soa,Mefou-et-Afamba,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.005.008,Soa,Mefou-et-Afamba,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.006.001,Akono,Mefou-et-Akono,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.006.001,Akono,Mefou-et-Akono,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.006.002,Bikok,Mefou-et-Akono,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.006.002,Bikok,Mefou-et-Akono,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.006.003,Mbankomo,Mefou-et-Akono,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.006.003,Mbankomo,Mefou-et-Akono,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.006.004,Ngoumou,Mefou-et-Akono,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.006.004,Ngoumou,Mefou-et-Akono,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.001,Yaounde 1er,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.001,Yaounde 1er,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.002,Yaounde 2e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.002,Yaounde 2e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.003,Yaounde 3e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.003,Yaounde 3e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.004,Yaounde 4e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.004,Yaounde 4e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.005,Yaounde 5e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.005,Yaounde 5e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.006,Yaounde 6e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.006,Yaounde 6e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.007.007,Yaounde 7e,Mfoundi,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.007.007,Yaounde 7e,Mfoundi,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.008.001,Biyouha,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.001,Biyouha,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.002,Bondjock,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.002,Bondjock,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.003,Bot-Makak,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.003,Bot-Makak,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.004,Dibang,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.004,Dibang,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.005,Eseka,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.005,Eseka,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.006,Makak,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.006,Makak,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.007,Matomb,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.007,Matomb,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.008,Messondo,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.008,Messondo,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.009,Ngog-Mapubi,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.009,Ngog-Mapubi,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.008.010,Nguibassal,Nyong-et-Kellé,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.002.008.010,Nguibassal,Nyong-et-Kellé,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.002.009.001,Akonolinga,Nyong-et-Mfoumou,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.009.001,Akonolinga,Nyong-et-Mfoumou,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.009.002,Ayos,Nyong-et-Mfoumou,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.009.002,Ayos,Nyong-et-Mfoumou,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.009.003,Endom,Nyong-et-Mfoumou,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.009.003,Endom,Nyong-et-Mfoumou,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.009.004,Mengang,Nyong-et-Mfoumou,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.009.004,Mengang,Nyong-et-Mfoumou,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.009.005,Nyakokombo,Nyong-et-Mfoumou,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.009.005,Nyakokombo,Nyong-et-Mfoumou,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.001,Akoeman,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.001,Akoeman,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.002,Dzeng,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.002,Dzeng,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.003,Mbalmayo,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.003,Mbalmayo,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.004,Mengueme,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.004,Mengueme,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.005,Ngomedzap,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.005,Ngomedzap,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.002.010.006,Nkolmetet,Nyong-et-So'o,Nyong et Sanaga,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.002.010.006,Nkolmetet,Nyong-et-So'o,Nyong et Sanaga,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.001.001,Gari Gombo,Boumba-et-Ngoko,Boumba-Ngoko,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.001.001,Gari Gombo,Boumba-et-Ngoko,Boumba-Ngoko,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.001.002,Moloundou,Boumba-et-Ngoko,Boumba-Ngoko,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.001.002,Moloundou,Boumba-et-Ngoko,Boumba-Ngoko,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.001.003,Salapoumbe,Boumba-et-Ngoko,Boumba-Ngoko,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.001.003,Salapoumbe,Boumba-et-Ngoko,Boumba-Ngoko,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.001.004,Yokadouma,Boumba-et-Ngoko,Boumba-Ngoko,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.001.004,Yokadouma,Boumba-et-Ngoko,Boumba-Ngoko,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.001,Abong-Mbang,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.001,Abong-Mbang,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.002,Bebend,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.002,Bebend,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.003,Dimako,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.003,Dimako,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.004,Dja,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.004,Dja,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.005,Doumaintang,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.005,Doumaintang,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.006,Doume,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.006,Doume,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.007,Lomie,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.007,Lomie,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.008,Mboanz,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.008,Mboanz,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.009,Mboma,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.009,Mboma,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.010,Messamena,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.010,Messamena,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.011,Messok,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.011,Messok,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.012,Ngoyla,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.012,Ngoyla,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.013,Nguelemendouka,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.013,Nguelemendouka,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.002.014,Somalomo,Haut-Nyong,Haut-Nyong,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.002.014,Somalomo,Haut-Nyong,Haut-Nyong,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.001,Batouri,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.001,Batouri,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.002,Bombe,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.002,Bombe,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.003,Kette,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.003,Kette,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.004,Mbang,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.004,Mbang,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.005,Mbotoro,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.005,Mbotoro,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.006,Ndelele,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.006,Ndelele,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.003.007,Ndem Nam,Kadey,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.003.007,Ndem Nam,Kadey,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.001,Belabo,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.001,Belabo,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.002,Bertoua 1er,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.002,Bertoua 1er,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.003,Bertoua 2e,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.003,Bertoua 2e,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.004,Betare-Oya,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.004,Betare-Oya,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.005,Diang,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.005,Diang,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.006,Garoua-Boulai,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.006,Garoua-Boulai,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.007,Mandjou,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.007,Mandjou,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.003.004.008,Ngoura,Lom-et-Djérem,Lom et Kadei,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.003.004.008,Ngoura,Lom-et-Djérem,Lom et Kadei,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.004.001.001,Bogo,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.001,Bogo,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.002,Dargala,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.002,Dargala,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.003,Gazawa,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.003,Gazawa,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.004,Maroua 1er,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.004,Maroua 1er,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.005,Maroua 2e,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.005,Maroua 2e,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.006,Maroua 3e,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.006,Maroua 3e,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.007,Meri,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.007,Meri,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.008,Ndoukoula,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.008,Ndoukoula,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.001.009,Pette,Diamaré,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.001.009,Pette,Diamaré,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.001,Blangoua,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.001,Blangoua,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.002,Darak,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.002,Darak,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.003,Fotokol,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.003,Fotokol,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.004,Goulfey,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.004,Goulfey,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.005,Hile-Alifa,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.005,Hile-Alifa,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.006,Kousseri,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.006,Kousseri,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.007,Logone-Birni,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.007,Logone-Birni,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.008,Makary,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.008,Makary,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.009,Waza,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.009,Waza,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.002.010,Zina,Logone-et-Chari,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.002.010,Zina,Logone-et-Chari,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.001,Datcheka,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.001,Datcheka,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.002,Gobo,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.002,Gobo,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.003,Guere,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.003,Guere,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.004,Kai-Kai,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.004,Kai-Kai,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.005,Kalfou,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.005,Kalfou,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.006,Kar-Hay,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.006,Kar-Hay,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.007,Maga,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.007,Maga,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.008,Tchatibali,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.008,Tchatibali,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.009,Vele,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.009,Vele,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.010,Wina,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.010,Wina,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.003.011,Yagoua,Mayo-Danay,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.003.011,Yagoua,Mayo-Danay,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.001,Guidiguis,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.001,Guidiguis,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.002,Kaele,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.002,Kaele,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.003,Mindif,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.003,Mindif,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.004,Moulvoudaye,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.004,Moulvoudaye,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.005,Moutourwa,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.005,Moutourwa,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.006,Porhi,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.006,Porhi,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.004.007,Taibong,Mayo-Kani,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.004.007,Taibong,Mayo-Kani,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.005.001,Kolofata,Mayo-Sava,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.005.001,Kolofata,Mayo-Sava,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.005.002,Mora,Mayo-Sava,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.005.002,Mora,Mayo-Sava,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.005.003,Tokombere,Mayo-Sava,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.005.003,Tokombere,Mayo-Sava,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.001,Bourrha,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.001,Bourrha,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.002,Hina,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.002,Hina,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.003,Koza,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.003,Koza,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.004,Mayo-Moskota,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.004,Mayo-Moskota,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.005,Mogode,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.005,Mogode,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.006,Mokolo,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.006,Mokolo,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.004.006.007,Soulede-Roua,Mayo-Tsanaga,Nord-Cameroun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.004.006.007,Soulede-Roua,Mayo-Tsanaga,Nord-Cameroun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.005.001.001,Bare-Bakem,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.001,Bare-Bakem,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.002,Dibombari,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.002,Dibombari,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.003,Fiko,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.003,Fiko,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.004,Loum,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.004,Loum,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.005,Manjo,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.005,Manjo,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.006,Mbanga,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.006,Mbanga,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.007,Melong,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.007,Melong,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.008,Mombo,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.008,Mombo,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.009,Njombe-Penja,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.009,Njombe-Penja,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.010,Nkongsamba 1er,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.010,Nkongsamba 1er,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.011,Nkongsamba 2e,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.011,Nkongsamba 2e,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.012,Nkongsamba 3e,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.012,Nkongsamba 3e,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.001.013,Nlonako,Moungo,Mongo,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.001.013,Nlonako,Moungo,Mongo,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.002.001,Nkondjock,Nkam,N'Kam,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.005.002.001,Nkondjock,Nkam,N'Kam,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.005.002.002,Nord-Makombe,Nkam,N'Kam,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.005.002.002,Nord-Makombe,Nkam,N'Kam,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.005.002.003,Yabassi,Nkam,N'Kam,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.005.002.003,Yabassi,Nkam,N'Kam,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.005.002.004,Yingui,Nkam,N'Kam,1946-11-10,1951-06-17,2e,Sud,a_verifier
+CMR,CMR.005.002.004,Yingui,Nkam,N'Kam,1951-06-17,1958-12-08,2e,2,a_verifier
+CMR,CMR.005.003.001,Dibamba,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.001,Dibamba,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.002,Dizangue,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.002,Dizangue,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.003,Edea 1er,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.003,Edea 1er,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.004,Edea 2e,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.004,Edea 2e,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.005,Massock-Songloulou,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.005,Massock-Songloulou,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.006,Mouanko,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.006,Mouanko,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.007,Ndom,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.007,Ndom,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.008,Ngambe,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.008,Ngambe,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.009,Ngwei,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.009,Ngwei,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.010,Nyanon,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.010,Nyanon,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.003.011,Pouma,Sanaga-Maritime,Sanaga-Maritime,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.003.011,Pouma,Sanaga-Maritime,Sanaga-Maritime,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.001,Douala 1er,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.001,Douala 1er,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.002,Douala 2e,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.002,Douala 2e,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.003,Douala 3e,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.003,Douala 3e,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.004,Douala 4e,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.004,Douala 4e,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.005,Douala 5e,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.005,Douala 5e,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.005.004.006,Douala 6e,Wouri,Wouri,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.005.004.006,Douala 6e,Wouri,Wouri,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.006.001.001,Bascheo,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.001,Bascheo,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.002,Bibemi,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.002,Bibemi,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.003,Dembo,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.003,Dembo,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.004,Demsa,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.004,Demsa,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.005,Garoua 1er,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.005,Garoua 1er,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.006,Garoua 2e,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.006,Garoua 2e,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.007,Garoua 3e,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.007,Garoua 3e,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.008,Lagdo,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.008,Lagdo,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.009,Mayo-Hourna,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.009,Mayo-Hourna,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.010,Pitoa,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.010,Pitoa,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.011,Tcheboa,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.011,Tcheboa,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.001.012,Touroua,Bénoué,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.001.012,Touroua,Bénoué,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.002.001,Beka,Faro,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.002.001,Beka,Faro,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.002.002,Poli,Faro,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.002.002,Poli,Faro,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.003.001,Figuil,Mayo-Louti,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.003.001,Figuil,Mayo-Louti,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.003.002,Guider,Mayo-Louti,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.003.002,Guider,Mayo-Louti,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.003.003,Mayo-Oulo,Mayo-Louti,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.003.003,Mayo-Oulo,Mayo-Louti,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.004.001,Madingring,Mayo-Rey,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.004.001,Madingring,Mayo-Rey,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.004.002,Rey-Bouba,Mayo-Rey,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.004.002,Rey-Bouba,Mayo-Rey,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.004.003,Tchollire,Mayo-Rey,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.004.003,Tchollire,Mayo-Rey,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.006.004.004,Touboro,Mayo-Rey,Bénoué,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.006.004.004,Touboro,Mayo-Rey,Bénoué,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.001.001,Babadjou,Bamboutos,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.001.001,Babadjou,Bamboutos,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.001.002,Batcham,Bamboutos,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.001.002,Batcham,Bamboutos,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.001.003,Galim,Bamboutos,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.001.003,Galim,Bamboutos,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.001.004,Mbouda,Bamboutos,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.001.004,Mbouda,Bamboutos,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.001,Bafang,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.001,Bafang,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.002,Bakou,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.002,Bakou,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.003,Bana,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.003,Bana,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.004,Bandja,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.004,Bandja,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.005,Banka,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.005,Banka,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.006,Banwa,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.006,Banwa,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.002.007,Kekem,Haut-Nkam,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.002.007,Kekem,Haut-Nkam,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.003.001,Baham,Hauts-Plateaux,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.003.001,Baham,Hauts-Plateaux,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.003.002,Bamendjou,Hauts-Plateaux,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.003.002,Bamendjou,Hauts-Plateaux,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.003.003,Bangou,Hauts-Plateaux,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.003.003,Bangou,Hauts-Plateaux,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.003.004,Batie,Hauts-Plateaux,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.003.004,Batie,Hauts-Plateaux,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.004.001,Bayangam,Koung-Khi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.004.001,Bayangam,Koung-Khi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.004.002,Djebem,Koung-Khi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.004.002,Djebem,Koung-Khi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.004.003,Poumougne,Koung-Khi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.004.003,Poumougne,Koung-Khi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.001,Dschang,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.001,Dschang,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.002,Fokoue,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.002,Fokoue,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.003,Fongo-Tongo,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.003,Fongo-Tongo,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.004,Nkong-Ni,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.004,Nkong-Ni,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.005,Penka-Michel,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.005,Penka-Michel,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.005.006,Santchou,Menoua,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.005.006,Santchou,Menoua,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.006.001,Bafoussam 1er,Mifi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.006.001,Bafoussam 1er,Mifi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.006.002,Bafoussam 2e,Mifi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.006.002,Bafoussam 2e,Mifi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.006.003,Bafoussam 3e,Mifi,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.006.003,Bafoussam 3e,Mifi,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.007.001,Bangangte,Ndé,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.007.001,Bangangte,Ndé,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.007.002,Bassamba,Ndé,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.007.002,Bassamba,Ndé,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.007.003,Bazou,Ndé,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.007.003,Bazou,Ndé,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.007.004,Tonga,Ndé,Bamiléké,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.007.004,Tonga,Ndé,Bamiléké,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.008.008.001,Bangourain,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.001,Bangourain,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.002,Foumban,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.002,Foumban,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.003,Foumbot,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.003,Foumbot,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.004,Kouoptamo,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.004,Kouoptamo,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.005,Koutaba,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.005,Koutaba,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.006,Magba,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.006,Magba,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.007,Malantouen,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.007,Malantouen,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.008,Massangam,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.008,Massangam,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.008.008.009,Njimom,Noun,Bamoun,1946-11-10,1951-06-17,2e,Nord,region_supposee
+CMR,CMR.008.008.009,Njimom,Noun,Bamoun,1951-06-17,1958-12-08,2e,1,region_supposee
+CMR,CMR.009.001.001,Bengbis,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.001,Bengbis,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.002,Djoum,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.002,Djoum,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.003,Meyomessala,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.003,Meyomessala,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.004,Meyomessi,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.004,Meyomessi,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.005,Mintom,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.005,Mintom,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.006,Oveng,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.006,Oveng,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.007,Sangmelima,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.007,Sangmelima,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.001.008,Zoetele,Dja-et-Lobo,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.001.008,Zoetele,Dja-et-Lobo,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.001,Biwong-Bane,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.001,Biwong-Bane,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.002,Biwong-Bulu,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.002,Biwong-Bulu,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.003,Ebolowa 1er,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.003,Ebolowa 1er,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.004,Ebolowa 2e,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.004,Ebolowa 2e,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.005,Efoulan,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.005,Efoulan,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.006,Mengong,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.006,Mengong,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.007,Mvangane,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.007,Mvangane,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.002.008,Ngoulemakong,Mvila,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.002.008,Ngoulemakong,Mvila,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.003.001,Akom 2,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.001,Akom 2,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.002,Bipindi,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.002,Bipindi,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.003,Campo,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.003,Campo,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.004,Kribi 1er,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.004,Kribi 1er,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.005,Kribi 2e,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.005,Kribi 2e,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.006,Lokoundje,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.006,Lokoundje,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.007,Lolodorf,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.007,Lolodorf,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.008,Mvengue,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.008,Mvengue,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.003.009,Niete,Océan,Kribi,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.003.009,Niete,Océan,Kribi,1951-06-17,1958-12-08,2e,2,region_supposee
+CMR,CMR.009.004.001,Ambam,Vallée-du-Ntem,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.004.001,Ambam,Vallée-du-Ntem,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.004.002,Kye-Ossi,Vallée-du-Ntem,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.004.002,Kye-Ossi,Vallée-du-Ntem,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.004.003,Maan,Vallée-du-Ntem,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.004.003,Maan,Vallée-du-Ntem,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+CMR,CMR.009.004.004,Olamze,Vallée-du-Ntem,N'Tem,1946-11-10,1951-06-17,2e,Sud,region_supposee
+CMR,CMR.009.004.004,Olamze,Vallée-du-Ntem,N'Tem,1951-06-17,1958-12-08,2e,3,region_supposee
+MDG,MDG.001.001,Antananarivo Avaradrano,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.001,Antananarivo Avaradrano,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.002,Ambohidratrimo,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.002,Ambohidratrimo,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.003,Ankazobe,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.003,Ankazobe,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.004,Manjakandriana,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.004,Manjakandriana,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.005,Anjozorobe,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.005,Anjozorobe,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.006,Andramasina,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.006,Andramasina,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.007,Antananarivo Atsimondrano,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.007,Antananarivo Atsimondrano,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.008,1er Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.008,1er Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.009,2e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.009,2e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.010,3e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.010,3e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.011,4e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.011,4e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.012,5e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.012,5e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.001.013,6e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.001.013,6e Arrondissement,Analamanga,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.001,Antsirabe I,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.001,Antsirabe I,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.002,Betafo,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.002,Betafo,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.003,Ambatolampy,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.003,Ambatolampy,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.004,Antanifotsy,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.004,Antanifotsy,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.005,Faratsiho,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.005,Faratsiho,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.006,Antsirabe II,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.006,Antsirabe II,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.002.007,Mandoto,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.002.007,Mandoto,Vakinankaratra,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.003.001,Arivonimamo,Itasy,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.003.001,Arivonimamo,Itasy,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.003.002,Miarinarivo,Itasy,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.003.002,Miarinarivo,Itasy,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.003.003,Soavinandriana,Itasy,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.003.003,Soavinandriana,Itasy,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.004.001,Tsiroanomandidy,Bongolava,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.004.001,Tsiroanomandidy,Bongolava,Tananarive,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.004.002,Fenoarivobe,Bongolava,Tananarive,1946-11-10,1958-12-08,1er,1,a_verifier
+MDG,MDG.004.002,Fenoarivobe,Bongolava,Tananarive,1946-11-10,1958-12-08,2e,Centre,a_verifier
+MDG,MDG.005.001,Fianarantsoa I,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.005.001,Fianarantsoa I,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.005.002,Ambalavao,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.005.002,Ambalavao,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.005.003,Ambohimahasoa,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.005.003,Ambohimahasoa,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.005.004,Ikalamavony,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.005.004,Ikalamavony,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.005.005,Lalangina,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.005.005,Lalangina,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.005.006,Vohibato,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.005.006,Vohibato,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.005.007,Isandra,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.005.007,Isandra,Haute Matsiatra,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.006.001,Ambatofinandrahana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.006.001,Ambatofinandrahana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.006.002,Ambositra,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.006.002,Ambositra,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.006.003,Fandriana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.006.003,Fandriana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.006.004,Manandriana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.006.004,Manandriana,Amoron I Mania,Fianarantsoa,1946-11-10,1958-12-08,2e,Centre,region_supposee
+MDG,MDG.007.001,Ihosy,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,nomme
+MDG,MDG.007.001,Ihosy,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.007.002,Ivohibe,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,nomme
+MDG,MDG.007.002,Ivohibe,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.007.003,Iakora,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.007.003,Iakora,Ihorombe,Fort-Dauphin,1946-11-10,1958-12-08,2e,Centre,a_verifier
+MDG,MDG.008.001,Farafangana,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.008.001,Farafangana,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.008.002,Vangaindrano,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.008.002,Vangaindrano,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.008.003,Midongy-Atsimo,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.008.003,Midongy-Atsimo,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.008.004,Vondrozo,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.008.004,Vondrozo,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.008.005,Befotaka,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,a_verifier
+MDG,MDG.008.005,Befotaka,Atsimo Atsinanana,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.009.001,Ifanadiana,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.009.001,Ifanadiana,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.009.002,Nosy-Varika,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.009.002,Nosy-Varika,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.009.003,Mananjary,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.009.003,Mananjary,Vatovavy,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.010.001,Manakara Atsimo,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.010.001,Manakara Atsimo,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.010.002,Ikongo,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,1er,1,a_verifier
+MDG,MDG.010.002,Ikongo,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.010.003,Vohipeno,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.010.003,Vohipeno,Fitovinany,Fianarantsoa,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.011.001,Toamasina I,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.001,Toamasina I,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.002,Brickaville,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.002,Brickaville,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.003,Vatomandry,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.003,Vatomandry,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.004,Mahanoro,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.004,Mahanoro,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.005,Marolambo,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.005,Marolambo,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.006,Toamasina II,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.006,Toamasina II,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.011.007,Antanambao Manampontsy,Atsinanana,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.011.007,Antanambao Manampontsy,Atsinanana,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.012.001,Sainte Marie,Analanjirofo,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.012.001,Sainte Marie,Analanjirofo,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.012.002,Fenerive Est,Analanjirofo,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.012.002,Fenerive Est,Analanjirofo,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.012.003,Vavatenina,Analanjirofo,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.012.003,Vavatenina,Analanjirofo,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.012.004,Soanierana Ivongo,Analanjirofo,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.012.004,Soanierana Ivongo,Analanjirofo,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.013.001,Amparafaravola,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.013.001,Amparafaravola,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.013.002,Ambatondrazaka,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.013.002,Ambatondrazaka,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.013.003,Moramanga,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,1er,1,nomme
+MDG,MDG.013.003,Moramanga,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.013.004,Andilamena,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,1er,1,a_verifier
+MDG,MDG.013.004,Andilamena,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,2e,Est,a_verifier
+MDG,MDG.013.005,Anosibe-An'ala,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.013.005,Anosibe-An'ala,Alaotra Mangoro,Tananarive,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.014.001,Maroantsetra,Ambatosoa,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.014.001,Maroantsetra,Ambatosoa,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.014.002,Mananara-Avaratra,Ambatosoa,Tamatave,1946-11-10,1958-12-08,1er,1,region_supposee
+MDG,MDG.014.002,Mananara-Avaratra,Ambatosoa,Tamatave,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.015.001,Mahajanga I,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.001,Mahajanga I,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.015.002,Soalala,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.002,Soalala,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.015.003,Ambato Boeni,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.003,Ambato Boeni,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.015.004,Marovoay,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.004,Marovoay,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.015.005,Mitsinjo,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.005,Mitsinjo,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.015.006,Mahajanga II,Boeny,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.015.006,Mahajanga II,Boeny,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.001,Port-Berge (Boriziny-Vaovao),Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.001,Port-Berge (Boriziny-Vaovao),Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.002,Mandritsara,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.002,Mandritsara,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.003,Analalava,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.003,Analalava,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.004,Befandriana Nord,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.004,Befandriana Nord,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.005,Antsohihy,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.005,Antsohihy,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.006,Bealanana,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.006,Bealanana,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.016.007,Mampikony,Sofia,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.016.007,Mampikony,Sofia,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.017.001,Maevatanana,Betsiboka,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.017.001,Maevatanana,Betsiboka,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.017.002,Tsaratanana,Betsiboka,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.017.002,Tsaratanana,Betsiboka,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.017.003,Kandreho,Betsiboka,Majunga,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.017.003,Kandreho,Betsiboka,Majunga,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.018.001,Besalampy,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.018.001,Besalampy,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.018.002,Ambatomainty,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.018.002,Ambatomainty,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.018.003,Antsalova,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.018.003,Antsalova,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.018.004,Maintirano,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.018.004,Maintirano,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.018.005,Morafenobe,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.018.005,Morafenobe,Melaky,Majunga ou Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.001,Toliary-I,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.001,Toliary-I,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.002,Beroroha,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.002,Beroroha,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.003,Morombe,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.003,Morombe,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.004,Ankazoabo,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.004,Ankazoabo,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.005,Betioky Atsimo,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.005,Betioky Atsimo,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.006,Ampanihy Ouest,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.006,Ampanihy Ouest,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.007,Sakaraha,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.007,Sakaraha,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.008,Toliary-II,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.008,Toliary-II,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.019.009,Benenitra,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.019.009,Benenitra,Atsimo Andrefana,Tuléar,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.020.001,Beloha,Androy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.020.001,Beloha,Androy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.020.002,Tsihombe,Androy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.020.002,Tsihombe,Androy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.020.003,Ambovombe-Androy,Androy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.020.003,Ambovombe-Androy,Androy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.020.004,Bekily,Androy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.020.004,Bekily,Androy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.020.005,Antanimora Atsimo,Androy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.020.005,Antanimora Atsimo,Androy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.021.001,Taolagnaro,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.021.001,Taolagnaro,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.021.002,Betroka,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,nomme
+MDG,MDG.021.002,Betroka,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Centre,nomme
+MDG,MDG.021.003,Amboasary-Atsimo,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.021.003,Amboasary-Atsimo,Anosy,Fort-Dauphin,1946-11-10,1958-12-08,2e,Est,region_supposee
+MDG,MDG.022.001,Manja,Menabe,Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.022.001,Manja,Menabe,Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.022.002,Morondava,Menabe,Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.022.002,Morondava,Menabe,Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.022.003,Mahabo,Menabe,Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.022.003,Mahabo,Menabe,Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.022.004,Belo Sur Tsiribihina,Menabe,Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.022.004,Belo Sur Tsiribihina,Menabe,Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.022.005,Miandrivazo,Menabe,Morondava,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.022.005,Miandrivazo,Menabe,Morondava,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.023.001,Antsiranana II,Diana,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.023.001,Antsiranana II,Diana,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.023.002,Antsiranana I,Diana,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.023.002,Antsiranana I,Diana,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.023.003,Ambilobe,Diana,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.023.003,Ambilobe,Diana,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.023.004,Nosy-Be,Diana,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.023.004,Nosy-Be,Diana,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.023.005,Ambanja,Diana,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.023.005,Ambanja,Diana,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.024.001,Antalaha,Sava,Diego-Suarez,1946-11-10,1958-12-08,1er,2,nomme
+MDG,MDG.024.001,Antalaha,Sava,Diego-Suarez,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.024.002,Sambava,Sava,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.024.002,Sambava,Sava,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee
+MDG,MDG.024.003,Andapa,Sava,Diego-Suarez,1946-11-10,1958-12-08,1er,2,nomme
+MDG,MDG.024.003,Andapa,Sava,Diego-Suarez,1946-11-10,1958-12-08,2e,Est,nomme
+MDG,MDG.024.004,Vohemar,Sava,Diego-Suarez,1946-11-10,1958-12-08,1er,2,region_supposee
+MDG,MDG.024.004,Vohemar,Sava,Diego-Suarez,1946-11-10,1958-12-08,2e,Ouest,region_supposee

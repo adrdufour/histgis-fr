@@ -96,12 +96,23 @@ REGLES = {
               "plus": ["Villeneuve-sur-Yonne", "Cerisiers", "Brienon-sur-Armançon",
                        "Joigny", "Saint-Julien-du-Sault"]},
         "1": {"reste": True}}},
-    {"depuis": 1820, "jusqu": 1831, "base": "1852", "deplacer": [
-        (["Vermenton", "Coulanges-sur-Yonne", "Chablis"], "2"),
-        (["Charny", "Aillant", "Bléneau", "Saint-Fargeau"], "1")]},
+    # La 1re au nord (2e de 1852), la 2e au milieu (1re de 1852), la 3e à l'est :
+    # atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 298`).
+    {"depuis": 1820, "jusqu": 1831, "base": "1852", "circos": {
+        "1": {"reprend": ["2"],
+              "plus": ["Charny", "Aillant", "Bléneau", "Saint-Fargeau"]},
+        "3": {"reprend": ["3"],
+              "moins": ["Vermenton", "Coulanges-sur-Yonne", "Chablis"]},
+        "2": {"reste": True}}},
     # « 1831-1848 : même découpage qu'en 1815 » — et 1815 est décrit par
     # rapport à 1876. La période 1831 hérite donc de 1815, calculé plus bas.
-    {"depuis": 1831, "jusqu": 1848, "base": "1815", "copie": True},
+    # Numéros de l'atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 297`).
+    {"depuis": 1831, "jusqu": 1848, "base": "1815", "circos": {
+        "1": {"reprend": ["Auxerre"]},
+        "2": {"reprend": ["Avallon"]},
+        "3": {"reprend": ["Joigny"]},
+        "4": {"reprend": ["Sens"]},
+        "5": {"reprend": ["Tonnerre"]}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
         (["Auxerre-1", "Auxerre-2"], "Auxerre")]},
   ]},
@@ -179,10 +190,17 @@ REGLES = {
         "1": {"reprend": ["Meaux"]},
         "2": {"reprend": ["Provins", "Coulommiers"]},
         "3": {"reste": True}}},
-    # Était une copie de 1820 ; laissé tel quel (décision d'Adrien, 24 décembre 2026).
+    # Atlas : même découpage que de 1820 à 1831, renuméroté (1re de 1852 = 3e de
+    # 1820, 2e = 1re, 3e = 2e). Adrien, 25 décembre 2026 (`avant_1945.sql § 287`).
     {"depuis": 1852, "jusqu": 1863, "base": "1863", "deplacer": [
-        (["Brie-Comte-Robert", "Tournan-en-Brie"], "3")]},
-    {"depuis": 1831, "jusqu": 1848, "base": "1876", "copie": True},
+        (["Brie-Comte-Robert", "Tournan-en-Brie"], "1")]},
+    # Numéros de l'atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 297`).
+    {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
+        "1": {"reprend": ["Melun"]},
+        "2": {"reprend": ["Meaux"]},
+        "3": {"reprend": ["Fontainebleau"]},
+        "4": {"reprend": ["Provins"]},
+        "5": {"reprend": ["Coulommiers"]}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "copie": True},
   ]},
 
@@ -203,7 +221,12 @@ REGLES = {
         "1": {"reprend": ["2"], "plus": ["Champdeniers",
               "Saint-Maixent-l'École-1", "Saint-Maixent-l'École-2"]},
         "2": {"reste": True}}},
-    {"depuis": 1831, "jusqu": 1848, "base": "1815", "copie": True},
+    # Numéros de l'atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 297`).
+    {"depuis": 1831, "jusqu": 1848, "base": "1815", "circos": {
+        "1": {"reprend": ["Niort"]},
+        "2": {"reprend": ["Melle"]},
+        "3": {"reprend": ["Parthenay"]},
+        "4": {"reprend": ["Bressuire"]}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
         (["Niort-1", "Niort-2"], "Niort")]},
   ]},
@@ -286,14 +309,18 @@ REGLES = {
     # Avignon-Sud n'a en 1876 qu'un atome-fraction, sans circonscription : la
     # « copie » de 1876 le laissait orphelin (partition rompue). Il suit
     # Avignon-Nord, comme ailleurs les cantons d'une même ville (4 oct. 2026).
-    {"depuis": 1831, "jusqu": 1848, "base": "1876",
-     "deplacer": [(["Avignon-Sud"], "Avignon")]},
-    # Telle qu'écrite, cette règle ne change RIEN : Avignon-Nord et Bédarrides
-    # sont déjà dans la 1re en 1869, et Pernes, Mormoiron et Sault n'y sont pas.
-    # Transcrite littéralement et SIGNALÉE — la base visée est peut-être 1852.
+    # Numéros de l'atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 297`).
+    {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
+        "1": {"reprend": ["Avignon"], "plus": ["Avignon-Sud"]},
+        "2": {"reprend": ["Orange"]},
+        "3": {"reprend": ["Carpentras"]},
+        "4": {"reprend": ["Apt"]}}},
+    # La 1re au sud, la 2e au nord : atlas, Adrien, 25 décembre 2026
+    # (`avant_1945.sql § 295`). L'ancienne règle copiait 1869.
     {"depuis": 1820, "jusqu": 1831, "base": "1869", "circos": {
-        "1": {"reprend": ["1"], "plus": ["Avignon-Nord", "Bédarrides"],
-              "moins": ["Pernes-les-Fontaines", "Mormoiron", "Sault"]},
+        "1": {"cantons": ["Avignon-Nord", "Avignon-Sud", "Bédarrides",
+                          "L'Isle-sur-la-Sorgue", "Cavaillon", "Gordes", "Apt",
+                          "Bonnieux", "Cadenet", "Pertuis"]},
         "2": {"reste": True}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1876",
      "deplacer": [(["Avignon-Sud"], "Avignon")]},
@@ -317,7 +344,14 @@ REGLES = {
     {"depuis": 1820, "jusqu": 1821, "base": "1876", "circos": {
         "1": {"reprend": ["Loudun", "Poitiers-1", "Poitiers-2"]},
         "2": {"reste": True}}},
-    {"depuis": 1831, "jusqu": 1848, "base": "1815", "copie": True},
+    # Numéros de l'atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 297`).
+    # Pour Montmorillon, l'atlas imprime « 2ème » : coquille pour la 5e.
+    {"depuis": 1831, "jusqu": 1848, "base": "1815", "circos": {
+        "1": {"reprend": ["Poitiers"]},
+        "2": {"reprend": ["Châtellerault"]},
+        "3": {"reprend": ["Civray"]},
+        "4": {"reprend": ["Loudun"]},
+        "5": {"reprend": ["Montmorillon"]}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1876", "fusionner": [
         (["Poitiers-1", "Poitiers-2"], "Poitiers")]},
   ]},
@@ -334,8 +368,12 @@ REGLES = {
     {"depuis": 1869, "jusqu": 1870, "base": "1876", "circos": {
         "3": {"reprend": ["Péronne-1", "Péronne-2"]},
         "4": {"reprend": ["Montdidier"], "plus": ["Boves", "Conty"]},
+        # Gamaches, Hallencourt et Moyenneville sont dans la 1re de 1857 à
+        # 1870, Albert dans la 5e et Conty dans la 4e en 1863-1869 : atlas,
+        # Adrien, 25 décembre 2026 (`avant_1945.sql § 292` et `§ 293`).
         "2": {"reprend": ["Abbeville-1", "Abbeville-2"],
-              "plus": ["Saint-Valery-sur-Somme", "Ault"]},
+              "plus": ["Saint-Valery-sur-Somme", "Ault"],
+              "moins": ["Gamaches", "Hallencourt", "Moyenneville"]},
         "5": {"reprend": ["Doullens"],
               "plus": ["Picquigny", "Villers-Bocage", "Corbie"]},
         "1": {"reste": True}}},
@@ -343,12 +381,14 @@ REGLES = {
         "3": {"reprend": ["3"], "plus": ["Rosières-en-Santerre"],
               "moins": ["Albert"]},
         "2": {"reprend": ["2"]},
-        "5": {"reprend": ["5"], "moins": ["Villers-Bocage"]},
-        "1": {"reprend": ["1"], "plus": ["Conty"]},
+        "5": {"reprend": ["5"], "plus": ["Albert"],
+              "moins": ["Villers-Bocage"]},
+        "1": {"reprend": ["1"]},
         "4": {"reste": True}}},
     {"depuis": 1857, "jusqu": 1863, "base": "1863", "deplacer": [
-        (["Corbie"], "4")]},
-    # Albert est dans la 5e (Adrien, 24 décembre 2026), en 1852-1857 seulement.
+        (["Corbie"], "4"),
+        (["Conty"], "1")]},
+    # Albert est aussi dans la 5e en 1852-1857 (Adrien, 24 décembre 2026).
     {"depuis": 1852, "jusqu": 1857, "base": "1857", "deplacer": [
         (["Roye"], "3"),
         (["Conty"], "4"),
@@ -452,7 +492,11 @@ REGLES = {
     # circonscription Versailles-1, qui contient les trois cantons de
     # Versailles ; la 1re les lui reprend, d'où l'ordre.
     {"depuis": 1831, "jusqu": 1848, "base": "1876", "circos": {
-        "2": {"reprend": ["Versailles-1"], "plus": ["Sèvres", "Palaiseau"]},
+        # Marly-le-Roi, dans Versailles-3 en 1876, est ici dans la 2e, et de là
+        # dans la 4e de 1820 et le collège de Versailles de 1815 : atlas,
+        # Adrien, 25 décembre 2026 (`avant_1945.sql § 288` et `§ 289`).
+        "2": {"reprend": ["Versailles-1"], "plus": ["Sèvres", "Palaiseau",
+                                                    "Marly-le-Roi"]},
         "1": {"cantons": ["Versailles-Nord", "Versailles-Ouest",
                           "Versailles-Sud"]},
         "3": {"reprend": ["Corbeil"]},
@@ -507,7 +551,10 @@ REGLES = {
         "2": {"reprend": ["1", "2"]},
         "3": {"reprend": ["5"]}}},
     {"depuis": 1815, "jusqu": 1820, "base": "1869", "circos": {
-        "Les Sables-d'Olonne": {"reprend": ["3"]},
+        # Rocheservière et Le Poiré, dans la 3e de 1869, sont dans Napoléon :
+        # atlas, Adrien, 25 décembre 2026 (`avant_1945.sql § 296`).
+        "Les Sables-d'Olonne": {"reprend": ["3"],
+              "moins": ["Rocheservière", "Le Poiré-sur-Vie"]},
         "Fontenay-le-Comte": {"reprend": ["2"], "plus": ["Chantonnay",
                                                           "Pouzauges"]},
         "Napoléon": {"reste": True}}},

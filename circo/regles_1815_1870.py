@@ -1297,12 +1297,11 @@ REGLES_1815_1870 = {
         "1": {"reprend": ["Auch", "Mirande"]},
         "2": {"reprend": ["Condom"]},
         "3": {"reprend": ["Lectoure", "Lombez"]}}},
-    # DOUTE : Cologne en 1831-1848. Il était dans la 1re par héritage de la
-    # lecture « Auch » de 1815, corrigée depuis. Laissé dans la 1re en
-    # attendant la relecture de cette carte ; s'il suit Lombez, il va à la 4e.
+    # Même découpage qu'en 1815 : Cologne suit Lombez dans la 4e. Adrien,
+    # 25 décembre 2026 (sql/avant_1945.sql § 286).
     {"depuis": 1831, "jusqu": 1848, "base": "1815", "renommer": {
         "Auch": "1", "Condom": "2", "Lectoure": "3", "Lombez": "4",
-        "Mirande": "5"}, "deplacer": [(["Cologne"], "1")]},
+        "Mirande": "5"}},
     {"depuis": 1852, "jusqu": 1870, "base": "1876", "circos": {
         "2": {"reprend": ["Condom"], "moins": ["Nogaro"],
               "plus": ["Lectoure", "Miradoux", "Fleurance", "Saint-Clar"]},
@@ -1627,11 +1626,13 @@ REGLES_1815_1870 = {
         "5": {"reprend": ["Vienne-1"],
               "plus": ["Vienne-Sud", "Saint-Jean-de-Bournay", "La Verpillière",
                        "La Côte-Saint-André"]},
+        # Adrien, 25 décembre 2026 : Le Grand-Lemps dans la 3e (la règle le laissait dans la 4e).
         "4": {"reprend": ["La Tour-du-Pin-1", "La Tour-du-Pin-2"],
-              "moins": ["La Verpillière"]},
+              "moins": ["La Verpillière", "Le Grand-Lemps"]},
         "3": {"cantons": ["Roussillon", "Beaurepaire", "Roybon",
                           "Saint-Étienne-de-Saint-Geoirs", "Rives", "Tullins",
-                          "Voiron", "Saint-Laurent-du-Pont"]},
+                          "Voiron", "Saint-Laurent-du-Pont",
+                          "Le Grand-Lemps"]},
         "1": {"cantons": ["Grenoble-Nord", "Grenoble-Est", "Grenoble-Sud",
                           "Le Touvet", "Goncelin", "Allevard", "Domène",
                           "Le Bourg-d'Oisans"]},
@@ -2310,13 +2311,13 @@ REGLES_1815_1870 = {
         "3": {"cantons": ["Metz-1", "Metz-2", "Metz-3", "Gorze", "Verny",
                           "Vigy"]},
         "4": {"reste": True}}},
-    # DOUTE : Metz-2. « 2 » est posé sur Vigy, et un second « 2 » désigne
-    # Metz III par une flèche ; Metz II, entre les deux, est rangé dans la 2e.
+    # Metz-2 dans la 1re : tranché par Adrien, 25 décembre 2026. « 2 » est posé sur
+    # Vigy, un second désigne Metz III par une flèche ; Metz II n'a pas de chiffre.
     {"depuis": 1831, "jusqu": 1848, "base": "1876",
      "absents": ["Albestroff", "Delme", "Lorquin", "Fontoy", "Hayange"],
      "circos": {
-        "1": {"cantons": ["Metz-1"]},
-        "2": {"cantons": ["Vigy", "Metz-2", "Metz-3"]},
+        "1": {"cantons": ["Metz-1", "Metz-2"]},
+        "2": {"cantons": ["Vigy", "Metz-3"]},
         "3": {"cantons": ["Gorze", "Verny", "Pange", "Boulay-Moselle",
                           "Faulquemont"]},
         "4": {"cantons": ["Cattenom", "Sierck-les-Bains", "Thionville",
@@ -2777,10 +2778,11 @@ REGLES_1815_1870 = {
                           "Truchtersheim", "Wasselonne"]},
         "3": {"cantons": ["Wissembourg", "Niederbronn-les-Bains", "Woerth",
                           "Soultz-sous-Forêts", "Lauterbourg", "Seltz",
-                          "Haguenau", "Bischwiller", "Brumath"]},
-        "4": {"cantons": ["Schiltigheim", "Strasbourg-Est",
-                          "Strasbourg-Nord", "Strasbourg-Ouest",
-                          "Strasbourg-Sud"]},
+                          "Haguenau", "Bischwiller", "Brumath",
+                          "Schiltigheim"]},
+        # Adrien, 25 décembre 2026, planche relue : Schiltigheim dans la 3e (la règle le mettait dans la 4e).
+        "4": {"cantons": ["Strasbourg-Est", "Strasbourg-Nord",
+                          "Strasbourg-Ouest", "Strasbourg-Sud"]},
         "2": {"reste": True}}},
     # LIMITE — la ville de Strasbourg forme à elle seule les 1re ET 2e
     # circonscriptions (« 1 & 2 ») ; la carte ne dit pas comment. Les quatre
@@ -2979,9 +2981,11 @@ REGLES_1815_1870 = {
         "5": {"cantons": ["Monsols", "Beaujeu", "Lamure-sur-Azergues",
                           "Belleville", "Villefranche-sur-Saône", "Thizy",
                           "Amplepuis", "Le Bois-d'Oingt"]},
+        # Vaugneray dans la 3e : trait fin avec L'Arbresle et Limonest, épais
+        # avec Lyon (p. 514 ; Adrien, `avant_1945.sql § 308`).
         "3": {"cantons": ["Tarare", "L'Arbresle", "Anse", "Limonest",
-                          "Neuville-sur-Saône"]},
-        "1": {"cantons": ["Vaugneray", "Villeurbanne", "Lyon-1", "Lyon-2",
+                          "Neuville-sur-Saône", "Vaugneray"]},
+        "1": {"cantons": ["Villeurbanne", "Lyon-1", "Lyon-2",
                           "Lyon-3", "Lyon-4", "Lyon-5", "Lyon-6", "Lyon-7",
                           "Lyon-8"]},
         "4": {"reste": True}}},
@@ -3154,11 +3158,11 @@ REGLES_1815_1870 = {
   # Département français depuis le 14 juin 1860 ; circonscriptions fixées
   # par le décret du 14 novembre 1860 (élections partielles du 10 décembre
   # 1860). En 1860, sql/avant_1945.sql § 254 met à leur place les collèges
-  # sardes de mars. Les découpages sardes de 1848 et celui du Mont-Blanc des
-  # Cent-Jours (1815) ne sont pas posés : territoire non français.
+  # sardes de mars. Les collèges sardes de 1848-1860 et le Mont-Blanc de 1815
+  # (code « MB ») sont posés par § 307, hors de ces règles.
   # DOUTE : Chamoux, que le trait épais contourne par une boucle, est rangé
   # dans la 1re. Page 547, photo 82 (photos 79-81 : Mont-Blanc 1815 et
-  # Savoie sarde, non posés).
+  # Savoie sarde).
   "periodes": [
     {"depuis": 1860, "jusqu": 1870, "base": "1876", "circos": {
         "1": {"reprend": ["Chambéry-1", "Chambéry-2"]},
